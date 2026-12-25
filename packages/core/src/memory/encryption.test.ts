@@ -32,10 +32,14 @@ describe('deriveKey', () => {
     expect(deriveKey('pw', salt).equals(deriveKey('pw', salt))).toBe(true);
   });
 
-  it('produces a different key for a different password or salt', () => {
-    expect(deriveKey('pw1', salt).equals(deriveKey('pw2', salt))).toBe(false);
+  // Compared with the shared key: each derivation is slow by design, over a second on a busy CI.
+  it('produces a different key for a different password', () => {
+    expect(deriveKey('other-password', salt).equals(key)).toBe(false);
+  });
+
+  it('produces a different key for a different salt', () => {
     const otherSalt = Buffer.from('b'.repeat(64), 'hex');
-    expect(deriveKey('pw', salt).equals(deriveKey('pw', otherSalt))).toBe(false);
+    expect(deriveKey('master-password', otherSalt).equals(key)).toBe(false);
   });
 
   it('uses a strong default iteration count', () => {
