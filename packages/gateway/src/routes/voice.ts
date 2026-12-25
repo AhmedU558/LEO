@@ -435,7 +435,7 @@ voiceRoutes.post('/command', async (c) => {
 });
 import { getVoiceSessionManager } from '../services/voice/session-manager.js';
 import {
-  DEFAULT_LOCAL_MODEL,
+  defaultLocalModel,
   listOllamaModels,
   transcribeLocally,
 } from '../services/voice/providers/local-provider.js';
@@ -529,7 +529,8 @@ const VOICE_MODEL_NAME = /^[\w.\-/:]{1,120}$/;
 /** Models the local voice pipeline can answer with (installed in Ollama). */
 voiceRoutes.get('/models', async (c) => {
   try {
-    return apiResponse(c, { models: await listOllamaModels(), default: DEFAULT_LOCAL_MODEL });
+    const models = await listOllamaModels();
+    return apiResponse(c, { models, default: defaultLocalModel(models) });
   } catch (err) {
     return apiError(
       c,
