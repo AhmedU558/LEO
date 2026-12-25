@@ -138,6 +138,22 @@ describe('social tools', () => {
     expect(res).toEqual({ success: false, error: 'linkedin rejected the post: Token expired' });
   });
 
+  it('says the post may exist when the outcome is unknown, instead of "still publishing"', async () => {
+    repo.getPublishRequest.mockResolvedValue({
+      status: 'unknown',
+      error: { message: 'The upload was cut off. Check YouTube Studio before trying again.' },
+    });
+    const res = await executeSocialTool(
+      'publish_social_post',
+      { accountId: 'acc-me', text: 'Hi' },
+      'default',
+      { requestApproval: vi.fn().mockResolvedValue(true) }
+    );
+    expect(res.success).toBe(false);
+    expect(res.error).toMatch(/cut off.*may already be on linkedin/i);
+    expect(repo.getPublishRequest).toHaveBeenCalledTimes(1);
+  });
+
   describe('youtube', () => {
     const channel = { id: 'acc-yt', platform: 'youtube', accountId: 'UC1', accountName: 'Aqvion' };
     const clip = { id: 'm-1', filename: 'demo.mp4', mediaType: 'video', createdAt: 'today' };

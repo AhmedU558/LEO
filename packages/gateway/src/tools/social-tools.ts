@@ -239,6 +239,14 @@ async function publish(
         error: `${account.platform} rejected the post: ${current.error?.message ?? 'unknown error'}`,
       };
     }
+    if (current?.status === 'unknown') {
+      return {
+        success: false,
+        error:
+          `${current.error?.message ?? 'The outcome is unknown.'} The post may already be on ` +
+          `${account.platform}: ask the user to check there, and do not post it again until they have.`,
+      };
+    }
     await new Promise((r) => setTimeout(r, 1000));
   }
   return {
