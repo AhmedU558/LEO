@@ -9,7 +9,7 @@ import type {
 import { parseSiteCommand } from '../site-commands.js';
 import { checkRemoteProvider, remoteReply } from '../remote-replies.js';
 
-/** Default local reply model; a session can choose another installed Ollama model. */
+/** Preferred local reply model; see defaultLocalModel() for when it isn't installed. */
 export const DEFAULT_LOCAL_MODEL = 'qwen3:4b-instruct';
 const OLLAMA = 'http://127.0.0.1:11434';
 const WHISPER = `
@@ -68,11 +68,13 @@ function runProcess(
         maxBuffer: 12 * 1024 * 1024,
         signal,
       },
-      (error, stdout) => {
+      (error, stdout, stderr) => {
         if (error)
           reject(
             new Error(
-              `Local speech failed (${command}). Check the installed voice and cached Whisper model.`
+              /LocalEntryNotFoundError/.test(stderr)
+                ? 'The Whisper "tiny" speech model is missing from this PC. Download Systran/faster-whisper-tiny again.'
+                : `Local speech failed (${command}). Check the installed voice and cached Whisper model.`
             )
           );
         else resolve(stdout.trim());
@@ -140,6 +142,14 @@ export async function listOllamaModels(): Promise<OllamaModel[]> {
   }));
 }
 
+/** The preferred model if installed, else the first one that runs on this PC. Never a cloud model. */
+export function defaultLocalModel(models: OllamaModel[]): string {
+  const local = models.filter((m) => !m.cloud && !/embed/i.test(m.name)); // embedders can't chat
+  return (
+    (local.find((m) => m.name === DEFAULT_LOCAL_MODEL) ?? local[0])?.name ?? DEFAULT_LOCAL_MODEL
+  );
+}
+
 /** Name of the client action that opens a site in a new browser tab. */
 export const OPEN_URL_ACTION = 'open_url';
 
@@ -201,6 +211,7 @@ export class LocalVoiceProvider implements VoiceProvider {
         if (!options?.model) throw new Error(`Choose a ${this.replyProvider} model.`);
         await checkRemoteProvider(this.replyProvider);
       } else {
+        if (!options?.model) this.model = defaultLocalModel(await listOllamaModels());
         const response = await ollamaFetch('/api/show', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -385,6 +396,7 @@ export class LocalVoiceProvider implements VoiceProvider {
         model: this.model,
         messages: this.history,
         stream: false,
+        think: false, // thinking models spend the whole num_predict budget before replying
         options: { num_predict: 160 },
       }),
       signal: AbortSignal.any([signal, AbortSignal.timeout(40_000)]),

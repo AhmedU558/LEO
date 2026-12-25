@@ -10,7 +10,8 @@ vi.mock('../remote-replies.js', () => ({
   remoteReply: (...args: unknown[]) => remoteReply(...args),
 }));
 
-const { LocalVoiceProvider, forSpeech, listOllamaModels } = await import('./local-provider.js');
+const { LocalVoiceProvider, defaultLocalModel, forSpeech, listOllamaModels } =
+  await import('./local-provider.js');
 type Synth = NonNullable<ConstructorParameters<typeof LocalVoiceProvider>[1]>;
 
 const WINDOWS_PCM = Buffer.alloc(8, 1).toString('base64');
@@ -243,10 +244,52 @@ describe('model choice', () => {
     expect(sentModels()).toEqual(['gemma4:31b-cloud', 'gemma4:31b-cloud']);
   });
 
-  it('defaults to qwen3:4b-instruct', async () => {
-    await new LocalVoiceProvider().connect(recorder().events);
+  const model = (name: string, cloud = false) => ({ name, cloud, sizeBytes: 1 });
 
-    expect(sentModels()).toEqual(['qwen3:4b-instruct']);
+  it('prefers qwen3:4b-instruct, else the first model on this PC, never a cloud one', () => {
+    const others = [
+      model('gemma4:31b-cloud', true),
+      model('nomic-embed-text'),
+      model('qwen3.5:4b'),
+    ];
+
+    expect(defaultLocalModel([...others, model('qwen3:4b-instruct')])).toBe('qwen3:4b-instruct');
+    expect(defaultLocalModel(others)).toBe('qwen3.5:4b');
+    expect(defaultLocalModel([model('gemma4:31b-cloud', true)])).toBe('qwen3:4b-instruct');
+  });
+
+  it('connects and replies with an installed model, thinking off, when none was chosen', async () => {
+    const bodies: Array<{ model: string; think?: boolean }> = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string, init: RequestInit) => {
+        if (url.endsWith('/api/tags'))
+          return new Response(JSON.stringify({ models: [{ name: 'qwen3.5:4b' }] }));
+        bodies.push(JSON.parse(String(init.body)));
+        return new Response(JSON.stringify({ message: { content: 'Hi from LEO.' } }));
+      })
+    );
+    const provider = new LocalVoiceProvider();
+    const r = recorder();
+    await provider.connect(r.events);
+    provider.sendText('Tell me a joke');
+    await vi.waitFor(() => expect(r.audio.length).toBeGreaterThan(0));
+
+    expect(bodies.map((b) => b.model)).toEqual(['qwen3.5:4b', 'qwen3.5:4b']);
+    expect(bodies[1]?.think).toBe(false);
+  });
+
+  it('says which speech model is missing', async () => {
+    execFileMock.mockImplementation((_cmd, _args, _opts, cb) => {
+      queueMicrotask(() =>
+        cb(new Error('exit 1'), '', 'huggingface_hub.errors.LocalEntryNotFoundError')
+      );
+      return { stdin: { on: () => {}, end: () => {} } };
+    });
+
+    await expect(new LocalVoiceProvider().connect(recorder().events)).rejects.toThrow(
+      /faster-whisper-tiny/
+    );
   });
 
   it('lists installed Ollama models and marks cloud ones', async () => {
