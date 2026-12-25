@@ -21,6 +21,7 @@
   },
   "dependencies": {
     "@dagrejs/dagre": "^2.0.4",
+    "@fontsource-variable/mona-sans": "^5.3.1",
     "@monaco-editor/react": "^4.7.0",
     "@xterm/addon-fit": "^0.11.0",
     "@xterm/addon-web-links": "^0.12.0",

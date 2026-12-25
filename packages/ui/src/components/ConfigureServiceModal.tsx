@@ -119,7 +119,7 @@ export function ConfigureServiceModal({
   }, [service.name, activeEntryId]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#050920]/70 backdrop-blur-sm">
       <div className="bg-bg-primary dark:bg-dark-bg-primary rounded-xl shadow-xl w-full max-w-lg border border-border dark:border-dark-border max-h-[90vh] flex flex-col">
         {/* Modal header */}
         <div className="flex items-start justify-between p-6 border-b border-border dark:border-dark-border">

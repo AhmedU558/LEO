@@ -140,24 +140,28 @@ export const SIDEBAR_DATA_SECTIONS: Record<string, SidebarDataSectionDef> = {
     maxItems: 5,
     showPlus: true,
     fetchItems: () =>
-      workflowsApi.list({ limit: '5' }).then((res) =>
-        (res.workflows ?? []).map((wf) => ({
-          id: wf.id,
-          label: wf.name,
-          route: `/workflows/${wf.id}`,
-          // Active = armed (triggers fire, runs allowed); inactive = idle.
-          // Execution-time progress isn't on WS yet, so the dot is a static
-          // armed/idle indicator — still much more informative than the
-          // generic icon and lets the operator confirm at a glance which
-          // workflows would actually fire if their trigger arrived.
-          badge:
-            wf.status === 'active'
-              ? ({
-                  tone: 'pending',
-                  title: `armed${wf.runCount ? ` · ${wf.runCount} runs` : ''}`,
-                } as SidebarItemBadge)
-              : ({ tone: 'idle', title: 'inactive' } as SidebarItemBadge),
-        }))
+      workflowsApi.list({ limit: '20' }).then((res) =>
+        // LEO's internal workflows (`__system_*`) are not the user's to open
+        (res.workflows ?? [])
+          .filter((wf) => !wf.name.startsWith('__system_'))
+          .slice(0, 5)
+          .map((wf) => ({
+            id: wf.id,
+            label: wf.name,
+            route: `/workflows/${wf.id}`,
+            // Active = armed (triggers fire, runs allowed); inactive = idle.
+            // Execution-time progress isn't on WS yet, so the dot is a static
+            // armed/idle indicator — still much more informative than the
+            // generic icon and lets the operator confirm at a glance which
+            // workflows would actually fire if their trigger arrived.
+            badge:
+              wf.status === 'active'
+                ? ({
+                    tone: 'pending',
+                    title: `armed${wf.runCount ? ` · ${wf.runCount} runs` : ''}`,
+                  } as SidebarItemBadge)
+                : ({ tone: 'idle', title: 'inactive' } as SidebarItemBadge),
+          }))
       ),
   },
 

@@ -358,7 +358,7 @@ Skills: ${selectedSkills.join(', ') || 'none selected'}`;
     'w-full px-3 py-2 text-sm rounded-lg border border-border dark:border-dark-border bg-bg-secondary dark:bg-dark-bg-secondary text-text-primary dark:text-dark-text-primary';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#050920]/70 backdrop-blur-sm animate-fade-in">
       <div className="bg-bg-primary dark:bg-dark-bg-primary rounded-xl shadow-xl border border-border dark:border-dark-border w-full max-w-xl mx-4 p-6 animate-fade-in-up max-h-[85vh] overflow-y-auto">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">

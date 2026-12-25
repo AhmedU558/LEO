@@ -27,11 +27,11 @@ describe('useTheme', () => {
   });
   afterEach(cleanup);
 
-  it('defaults to the JARVIS theme when nothing is saved', () => {
+  it('defaults to the LEO theme when nothing is saved', () => {
     mount();
-    expect(api.theme).toBe('jarvis');
-    expect(api.resolvedTheme).toBe('jarvis');
-    expect(classes()).toEqual(['jarvis']);
+    expect(api.theme).toBe('leo');
+    expect(api.resolvedTheme).toBe('leo');
+    expect(classes()).toEqual(['leo']);
   });
 
   it('keeps an explicit saved choice', () => {
@@ -44,13 +44,13 @@ describe('useTheme', () => {
   it('ignores an unknown saved value', () => {
     localStorage.setItem('theme', 'neon');
     mount();
-    expect(api.theme).toBe('jarvis');
+    expect(api.theme).toBe('leo');
   });
 
   it.each<[Theme, string[]]>([
     ['light', []],
     ['dark', ['dark']],
-    ['jarvis', ['jarvis']],
+    ['leo', ['leo']],
   ])('switching to %s applies exactly its class and persists it', (theme, expected) => {
     localStorage.setItem('theme', 'claude');
     mount();

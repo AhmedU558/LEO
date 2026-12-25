@@ -77,7 +77,7 @@ export function SystemTabContent({
               Theme
             </label>
             <div className="flex gap-2">
-              {(['jarvis', 'system', 'light', 'dark', 'claude'] as const).map((option) => (
+              {(['leo', 'system', 'light', 'dark', 'claude'] as const).map((option) => (
                 <button
                   key={option}
                   onClick={() => setTheme(option)}

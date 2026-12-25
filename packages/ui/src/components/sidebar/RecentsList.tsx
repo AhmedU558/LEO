@@ -94,7 +94,7 @@ export function RecentsList({
         </button>
         <button
           onClick={onAllConversationsClick}
-          className="flex-1 text-left text-[15px] font-semibold text-text-muted dark:text-dark-text-muted uppercase tracking-wider hover:text-text-secondary dark:hover:text-dark-text-secondary transition-colors"
+          className="flex-1 text-left text-xs font-semibold text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary transition-colors"
         >
           Recent
         </button>
@@ -108,7 +108,7 @@ export function RecentsList({
               type="text"
               value={search}
               onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="Search\u2026"
+              placeholder="Search conversations"
               data-testid="sidebar-recents-search"
               className="w-full px-2 py-1 text-xs rounded border border-border dark:border-dark-border bg-bg-primary dark:bg-dark-bg-primary text-text-primary dark:text-dark-text-primary placeholder:text-text-muted focus:outline-none focus:border-primary"
             />
@@ -194,7 +194,7 @@ export function RecentsList({
               {/* Grouped conversations */}
               {groups.map((group) => (
                 <div key={group.label}>
-                  <p className="px-3 pt-2 pb-0.5 text-[10px] font-semibold uppercase tracking-wide text-text-muted dark:text-dark-text-muted">
+                  <p className="px-3 pt-2 pb-0.5 text-[11px] font-medium text-text-muted dark:text-dark-text-muted">
                     {group.label}
                   </p>
                   {group.items.map((conv) => {

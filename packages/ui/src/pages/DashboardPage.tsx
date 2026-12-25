@@ -263,7 +263,7 @@ export function DashboardPage() {
           "Welcome" tile pointing to changelog. */}
       <Link
         to="/mission-control"
-        className="block p-4 rounded-xl border border-primary/30 bg-gradient-to-r from-primary/10 to-purple-500/10 hover:border-primary/60 transition-colors group"
+        className="block p-4 rounded-xl border border-border dark:border-dark-border bg-bg-secondary dark:bg-dark-bg-secondary hover:border-primary/60 transition-colors group"
       >
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center shrink-0">
@@ -291,7 +291,7 @@ export function DashboardPage() {
       <AIBriefingCard />
 
       {/* Stats Grid — 5 cards, responsive */}
-      <div className="grid gap-3 grid-cols-2 lg:grid-cols-5">
+      <div className="grid gap-3 grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))]">
         {stats.map((stat) => (
           <Link
             key={stat.label}
@@ -312,9 +312,7 @@ export function DashboardPage() {
                 <p className="text-xl font-bold text-text-primary dark:text-dark-text-primary leading-tight">
                   {stat.value}
                 </p>
-                <p className="text-xs text-text-muted dark:text-dark-text-muted truncate">
-                  {stat.label}
-                </p>
+                <p className="text-xs text-text-muted dark:text-dark-text-muted">{stat.label}</p>
               </div>
             </div>
             {stat.sub && (

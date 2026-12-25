@@ -1,28 +1,63 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/mona-sans/wdth.css';
 
 /* Configure dark mode to use class-based selector instead of media query */
-/* Both .dark and .claude are dark themes — claude overrides the color palette */
-@variant dark (&:where(.dark, .dark *, .claude, .claude *, .jarvis, .jarvis *));
+/* .dark, .claude and .leo are all dark themes; .claude and .leo override the palette */
+@variant dark (&:where(.dark, .dark *, .claude, .claude *, .leo, .leo *));
 
 /* Custom CSS variables for theming */
 @theme {
-  --color-primary: #3b82f6;
-  --color-primary-dark: #2563eb;
-  --color-secondary: #64748b;
-  --color-success: #22c55e;
-  --color-warning: #f59e0b;
-  --color-error: #ef4444;
+  --font-sans: 'Mona Sans Variable', system-ui, 'Segoe UI', sans-serif;
+
+  --color-primary: #3a5bd9;
+  --color-primary-dark: #2c48b8;
+  --color-primary-hover: var(--color-primary-dark);
+  /* Text and icons that sit on a solid primary fill */
+  --color-on-primary: #ffffff;
+  --color-secondary: #64709b;
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-error: #dc2f3f;
+  --color-info: #0e86a8;
+
+  /* Gold is LEO itself (orb, brand mark, LEO's activity) — never a generic accent */
+  --color-heart: #ffc65c;
+
+  /* Aliases: pages use these names, which used to resolve to nothing */
+  --color-accent: var(--color-primary);
+  --color-danger: var(--color-error);
+  --color-destructive: var(--color-error);
+  --color-foreground: var(--color-text-primary);
+  --color-muted-foreground: var(--color-text-muted);
+  --color-primary-foreground: var(--color-on-primary);
+  --color-card: var(--color-bg-secondary);
+  --color-surface: var(--color-bg-secondary);
+  --color-dark-surface: var(--color-dark-bg-secondary);
+  --color-dark-brand: var(--color-primary);
+  --color-dark-text: var(--color-dark-text-primary);
+  --color-dark-border-primary: var(--color-dark-border);
+  --color-text-tertiary: var(--color-text-muted);
+  --color-dark-text-tertiary: var(--color-dark-text-muted);
+  --color-bg-quaternary: var(--color-border);
+  --color-dark-bg-quaternary: var(--color-dark-border);
+  --background-color-muted: var(--color-bg-tertiary);
+  --text-color-muted: var(--color-text-muted);
 
   --color-bg-primary: #ffffff;
-  --color-bg-secondary: #f8fafc;
-  --color-bg-tertiary: #f1f5f9;
+  --color-bg-secondary: #f3f5fc;
+  --color-bg-tertiary: #e6eaf8;
 
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #475569;
-  --color-text-muted: #94a3b8;
+  --color-text-primary: #111a3d;
+  --color-text-secondary: #434f7a;
+  --color-text-muted: #626d98;
 
-  --color-border: #e2e8f0;
-  --color-border-focus: #3b82f6;
+  --color-border: #d8deef;
+  --color-border-focus: #3a5bd9;
+
+  --radius-md: 0.5rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.25rem;
 
   /* Dark mode colors */
   --color-dark-bg-primary: #0f172a;
@@ -52,19 +87,11 @@
     }
   }
   @keyframes leo-pulse {
-    0%,
-    100% {
-      transform: scale(1);
-    }
     50% {
-      transform: scale(1.07);
+      transform: scale(1.06);
     }
   }
   @keyframes leo-breathe {
-    0%,
-    100% {
-      opacity: 0.55;
-    }
     50% {
       opacity: 0.9;
     }
@@ -73,18 +100,25 @@
 
 /* Base styles */
 html {
-  font-family:
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    Roboto,
-    Oxygen,
-    Ubuntu,
-    Cantarell,
-    'Open Sans',
-    'Helvetica Neue',
-    sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* In the base layer so utilities still win */
+@layer base {
+  h1,
+  h2 {
+    font-stretch: 116%;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  /* Pressing a button is felt */
+  button {
+    transition: scale 0.12s ease-out;
+  }
+  button:not(:disabled):active {
+    scale: 0.98;
+  }
 }
 
 body {
@@ -94,11 +128,26 @@ body {
     color 0.2s;
 }
 
-/* Dark mode body styles - when .dark class is on html */
-.dark body,
-html.dark body {
-  background-color: var(--color-dark-bg-primary);
-  color: var(--color-dark-text-primary);
+.dark,
+.claude,
+.leo {
+  /* Native selects, checkboxes, file inputs and scrollbars */
+  color-scheme: dark;
+  accent-color: var(--color-primary);
+
+  /* An element that only sets its light classes still lands on the dark palette */
+  --color-bg-primary: var(--color-dark-bg-primary);
+  --color-bg-secondary: var(--color-dark-bg-secondary);
+  --color-bg-tertiary: var(--color-dark-bg-tertiary);
+  --color-text-primary: var(--color-dark-text-primary);
+  --color-text-secondary: var(--color-dark-text-secondary);
+  --color-text-muted: var(--color-dark-text-muted);
+  --color-border: var(--color-dark-border);
+}
+
+.dark {
+  --color-primary: #4f7df3;
+  --color-primary-dark: #3f68da;
 }
 
 /* Dark mode shadows */
@@ -149,107 +198,177 @@ html.dark body {
   --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
-/* Claude mode body styles */
-.claude body,
-html.claude body {
-  background-color: var(--color-dark-bg-primary);
-  color: var(--color-dark-text-primary);
-}
-
 /*
- * JARVIS theme — HUD styling modelled on JARVIS interface references
- * (dark HUD component kits and holographic-interface demos): near-black navy,
- * one electric-blue accent, glow instead of drop shadows, sharp corners,
- * monospace type, a faint instrument grid. Registered as a dark variant, so
- * every `dark:` utility in the app picks these tokens up.
+ * LEO theme — the night sky the logo is drawn on. The constellation Leo sits in
+ * a deep blue sky with a teal horizon; its brightest star, Regulus ("the heart
+ * of the lion"), is gold. Star blue is for things you can press; gold is
+ * reserved for LEO itself. Can be put on any element to force the night palette.
  */
-.jarvis {
-  --color-dark-bg-primary: #03070d;
-  --color-dark-bg-secondary: #071019;
-  --color-dark-bg-tertiary: #0c1a28;
+.leo {
+  --color-dark-bg-primary: #0e1536;
+  --color-dark-bg-secondary: #151e48;
+  --color-dark-bg-tertiary: #202b5f;
 
-  --color-dark-text-primary: #dff4ff;
-  --color-dark-text-secondary: #9cc3d8;
-  --color-dark-text-muted: #6d93aa; /* ~5:1 on #071019 */
+  --color-dark-text-primary: #eef1ff;
+  --color-dark-text-secondary: #c0caec;
+  --color-dark-text-muted: #95a1cd; /* 6:1 on bg-secondary */
 
-  --color-dark-border: #143047;
+  --color-dark-border: #2b3870;
 
-  /* sky-600/700 keep white button text readable; glow supplies the brightness */
-  --color-primary: #0b8fd6;
-  --color-primary-dark: #0369a1;
+  --color-primary: #8fb4ff;
+  --color-primary-dark: #b0caff; /* hover brightens at night */
+  --color-on-primary: #0b1130;
+  --color-success: #4fd8a0;
+  --color-warning: #ff9f5a; /* orange, so it never reads as LEO's gold */
+  --color-error: #ff7a80;
+  --color-info: #55c8e0;
 
-  --shadow-card: 0 0 0 1px rgba(56, 189, 248, 0.08), 0 0 18px rgba(56, 189, 248, 0.05);
-  --shadow-card-hover: 0 0 0 1px rgba(56, 189, 248, 0.25), 0 0 24px rgba(56, 189, 248, 0.15);
+  /* Pages that use Tailwind's stock greys pick up the night tint */
+  --color-gray-50: #f5f7ff;
+  --color-gray-100: #eef1ff;
+  --color-gray-200: #dbe2f8;
+  --color-gray-300: #c0caec;
+  --color-gray-400: #95a1cd;
+  --color-gray-500: #8290c2;
+  --color-gray-600: #33427f;
+  --color-gray-700: #202b5f;
+  --color-gray-800: #151e48;
+  --color-gray-900: #0e1536;
+  --color-gray-950: #0a1030;
+  --color-zinc-50: var(--color-gray-50);
+  --color-zinc-100: var(--color-gray-100);
+  --color-zinc-200: var(--color-gray-200);
+  --color-zinc-300: var(--color-gray-300);
+  --color-zinc-400: var(--color-gray-400);
+  --color-zinc-500: var(--color-gray-500);
+  --color-zinc-600: var(--color-gray-600);
+  --color-zinc-700: var(--color-gray-700);
+  --color-zinc-800: var(--color-gray-800);
+  --color-zinc-900: var(--color-gray-900);
+  --color-zinc-950: var(--color-gray-950);
+  --color-slate-50: var(--color-gray-50);
+  --color-slate-100: var(--color-gray-100);
+  --color-slate-200: var(--color-gray-200);
+  --color-slate-300: var(--color-gray-300);
+  --color-slate-400: var(--color-gray-400);
+  --color-slate-500: var(--color-gray-500);
+  --color-slate-600: var(--color-gray-600);
+  --color-slate-700: var(--color-gray-700);
+  --color-slate-800: var(--color-gray-800);
+  --color-slate-900: var(--color-gray-900);
+  --color-slate-950: var(--color-gray-950);
+  --color-neutral-50: var(--color-gray-50);
+  --color-neutral-100: var(--color-gray-100);
+  --color-neutral-200: var(--color-gray-200);
+  --color-neutral-300: var(--color-gray-300);
+  --color-neutral-400: var(--color-gray-400);
+  --color-neutral-500: var(--color-gray-500);
+  --color-neutral-600: var(--color-gray-600);
+  --color-neutral-700: var(--color-gray-700);
+  --color-neutral-800: var(--color-gray-800);
+  --color-neutral-900: var(--color-gray-900);
+  --color-neutral-950: var(--color-gray-950);
 
-  /* Sharp, instrument-like corners (rounded-full is untouched) */
-  --radius-sm: 2px;
-  --radius-md: 3px;
-  --radius-lg: 4px;
-  --radius-xl: 6px;
-  --radius-2xl: 8px;
-  --radius-3xl: 10px;
-}
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 8px 24px -16px rgb(3 6 24 / 0.9);
+  --shadow-card-hover: 0 1px 0 rgb(255 255 255 / 0.07) inset, 0 16px 32px -16px rgb(3 6 24 / 1);
 
-html.jarvis {
-  font-family:
-    'Cascadia Mono', 'Cascadia Code', 'JetBrains Mono', 'SF Mono', Consolas, ui-monospace, monospace;
-}
-
-.jarvis body,
-html.jarvis body {
   color: var(--color-dark-text-primary);
-  background-color: var(--color-dark-bg-primary);
+}
+
+/* Solid primary fills are bright at night, so what sits on them goes dark */
+.leo :is(.bg-primary, .bg-accent),
+.leo :is(.bg-primary, .bg-accent).text-white,
+.leo :is(.bg-primary, .bg-accent) .text-white,
+.leo .hover\:bg-primary:hover {
+  color: var(--color-on-primary);
+}
+
+/* ---- Sky: the backdrop behind the shell, Command Center and login ---- */
+.sky {
+  background-color: var(--color-bg-secondary);
+}
+
+.leo.sky,
+.leo .sky {
+  position: relative;
+  isolation: isolate;
+  background-color: #0a1030;
   background-image:
-    radial-gradient(ellipse at 50% -10%, rgba(56, 189, 248, 0.1), transparent 60%),
-    linear-gradient(rgba(56, 189, 248, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
-  background-size:
-    100% 100%,
-    44px 44px,
-    44px 44px;
-  background-attachment: fixed;
+    radial-gradient(90% 55% at 78% 108%, rgb(28 140 163 / 0.38), transparent 70%),
+    radial-gradient(80% 60% at 12% -12%, rgb(74 92 220 / 0.34), transparent 70%);
 }
 
-.jarvis h1,
-.jarvis h2 {
-  letter-spacing: 0.04em;
+/* Two star fields with unrelated tile sizes, so the repeat never lines up.
+   The second one twinkles. */
+.leo.sky::before,
+.leo.sky::after,
+.leo .sky::before,
+.leo .sky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
 }
 
-.jarvis ::selection {
-  background: rgba(56, 189, 248, 0.35);
-  color: #ffffff;
+.leo.sky::before,
+.leo .sky::before {
+  background-image:
+    radial-gradient(1px 1px at 23px 41px, rgb(223 231 255 / 0.75), transparent),
+    radial-gradient(1px 1px at 131px 187px, rgb(223 231 255 / 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 247px 73px, rgb(223 231 255 / 0.6), transparent),
+    radial-gradient(1px 1px at 311px 269px, rgb(223 231 255 / 0.45), transparent),
+    radial-gradient(1px 1px at 89px 311px, rgb(223 231 255 / 0.6), transparent);
+  background-size: 353px 337px;
 }
 
-.jarvis :focus-visible {
-  outline: 1px solid #38bdf8;
-  outline-offset: 2px;
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+.leo.sky::after,
+.leo .sky::after {
+  background-image:
+    radial-gradient(1.5px 1.5px at 67px 113px, rgb(143 180 255 / 0.95), transparent),
+    radial-gradient(1px 1px at 293px 37px, rgb(255 236 200 / 0.8), transparent),
+    radial-gradient(1.5px 1.5px at 409px 331px, rgb(223 231 255 / 0.8), transparent);
+  background-size: 487px 431px;
+  animation: twinkle 7s ease-in-out infinite;
 }
 
-/* Solid accent controls glow like lit instrument keys */
-.jarvis .bg-primary {
-  box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+@keyframes twinkle {
+  50% {
+    opacity: 0.25;
+  }
 }
 
-.jarvis ::-webkit-scrollbar-track {
-  background-color: var(--color-dark-bg-primary);
-}
-.jarvis ::-webkit-scrollbar-thumb {
-  background-color: #1d4a68;
-}
-.jarvis ::-webkit-scrollbar-thumb:hover {
-  background-color: #38bdf8;
+/* LEO's activity running along the constellation lines */
+@keyframes star-flow {
+  to {
+    stroke-dashoffset: -100;
+  }
 }
 
-/* Claude mode scrollbar */
-.claude ::-webkit-scrollbar-track {
-  background-color: var(--color-dark-bg-secondary);
+/* A constellation line being drawn, then its stars lighting up (login) */
+@keyframes star-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
 }
-.claude ::-webkit-scrollbar-thumb {
-  background-color: var(--color-dark-text-muted);
+
+@keyframes star-lit {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
 }
-.claude ::-webkit-scrollbar-thumb:hover {
-  background-color: var(--color-dark-text-secondary);
+
+/* Page change: the new page settles into the panel */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+#main-content > * {
+  animation: page-in 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 /* Card elevation utilities */
@@ -279,45 +398,29 @@ html.jarvis body {
   }
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+/* Scrollbars: thin, no track, follow the theme */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-text-muted) 45%, transparent) transparent;
 }
 
-::-webkit-scrollbar-track {
-  @apply bg-bg-secondary;
-}
-
-::-webkit-scrollbar-thumb {
-  @apply bg-secondary rounded-full;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-text-secondary;
-}
-
-/* Dark mode scrollbar */
-.dark ::-webkit-scrollbar-track {
-  background-color: var(--color-dark-bg-secondary);
-}
-
-.dark ::-webkit-scrollbar-thumb {
-  background-color: var(--color-dark-text-muted);
-}
-
-.dark ::-webkit-scrollbar-thumb:hover {
-  background-color: var(--color-dark-text-secondary);
+/* The sidebar's scrollbar appears only when it is being used */
+[data-testid='sidebar-nav']:not(:hover, :focus-within) {
+  scrollbar-color: transparent transparent;
 }
 
 /* Focus styles */
 *:focus-visible {
-  @apply outline-none ring-2 ring-primary ring-offset-2;
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+:is(input, textarea, select):focus-visible {
+  outline-offset: -1px;
 }
 
 /* Selection */
 ::selection {
-  @apply bg-primary/20;
+  background: color-mix(in srgb, var(--color-primary) 35%, transparent);
 }
 
 /* Dialog animations */

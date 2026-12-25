@@ -6,6 +6,7 @@
  * above the chat input when no messages have been sent yet.
  */
 
+import { Constellation } from './leo/Constellation';
 import { useState, useEffect } from 'react';
 import { AlertCircle, Settings } from './icons';
 import { STORAGE_KEYS } from '../constants/storage-keys';
@@ -210,7 +211,8 @@ export function ChatStarterPrompts({
     <div className="flex-1 overflow-y-auto px-6 py-4">
       <div className="h-full flex items-center justify-center">
         <div className="text-center max-w-md">
-          <h3 className="text-xl font-medium text-text-primary dark:text-dark-text-primary mb-2">
+          <Constellation stars className="mx-auto mb-4 w-56 text-text-muted" />
+          <h3 className="text-2xl font-bold font-stretch-115% text-text-primary dark:text-dark-text-primary mb-2">
             Welcome to LEO
           </h3>
 

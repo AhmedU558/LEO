@@ -169,7 +169,7 @@ export function Sidebar({
           ? `fixed inset-y-0 left-0 z-40 w-64 bg-bg-secondary dark:bg-dark-bg-secondary flex flex-col transform transition-transform duration-200 ease-out ${
               isOpen ? 'translate-x-0' : '-translate-x-full'
             }`
-          : `${desktopWidthClass} border-r border-border dark:border-dark-border bg-bg-secondary dark:bg-dark-bg-secondary flex flex-col`
+          : `${desktopWidthClass} shrink-0 flex flex-col`
       }
     >
       {/* Mobile close button */}
@@ -186,7 +186,7 @@ export function Sidebar({
       )}
 
       {/* Navigation — config-driven section rendering */}
-      <nav className="flex-1 p-2 overflow-y-auto" data-testid="sidebar-nav">
+      <nav className="flex-1 px-3 pb-3 space-y-0.5 overflow-y-auto" data-testid="sidebar-nav">
         {visibleSections.map((section, sectionIdx) => {
           // Show divider when entering a data group (not if first section)
           const currentGroup = getSectionGroup(section.id);
@@ -194,10 +194,7 @@ export function Sidebar({
             sectionIdx > 0 ? getSectionGroup(visibleSections[sectionIdx - 1]!.id) : currentGroup;
           const divider =
             sectionIdx > 0 && currentGroup !== prevGroup && DATA_GROUPS.has(currentGroup) ? (
-              <div
-                key={`div-${section.id}`}
-                className="border-t border-border dark:border-dark-border my-2"
-              />
+              <div key={`div-${section.id}`} className="my-3" />
             ) : null;
 
           // Registry-driven data sections (workspaces, workflows, and all future data sections)
@@ -247,10 +244,15 @@ export function Sidebar({
                   key="search"
                   onClick={onSearchOpen}
                   data-testid="sidebar-search-btn"
-                  className="w-full flex items-center gap-2 px-3 py-2.5 md:py-1.5 rounded-md transition-all text-base text-text-secondary dark:text-dark-text-secondary hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary hover:translate-x-0.5 text-left"
+                  className="w-full flex items-center gap-2.5 px-3 py-2.5 md:py-1.5 rounded-lg transition-colors text-sm font-medium text-text-secondary dark:text-dark-text-secondary hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary text-left"
                 >
                   <Search className="w-4 h-4 shrink-0" />
                   <span className="truncate flex-1">Search</span>
+                  {!isMobile && (
+                    <kbd className="rounded-md border border-border dark:border-dark-border px-1.5 py-0.5 font-sans text-[10px] text-text-muted dark:text-dark-text-muted">
+                      Ctrl K
+                    </kbd>
+                  )}
                 </button>
               );
 
@@ -263,10 +265,10 @@ export function Sidebar({
                   onClick={onCloseCustomize}
                   data-testid="sidebar-scheduled-link"
                   className={({ isActive }) =>
-                    `flex items-center gap-2 px-3 py-2.5 md:py-1.5 rounded-md transition-all text-base ${
+                    `flex items-center gap-2.5 px-3 py-2.5 md:py-1.5 rounded-lg transition-colors text-sm font-medium ${
                       isActive && !isCustomizeOpen
-                        ? 'bg-primary/10 text-primary border-l-[3px] border-primary'
-                        : 'text-text-secondary dark:text-dark-text-secondary hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary hover:translate-x-0.5'
+                        ? 'bg-primary/15 text-primary'
+                        : 'text-text-secondary dark:text-dark-text-secondary hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary'
                     }`
                   }
                 >
@@ -280,10 +282,10 @@ export function Sidebar({
                 <div key="customize" data-testid="sidebar-customize-link">
                   <button
                     onClick={onCustomizeToggle}
-                    className={`w-full flex items-center gap-2 px-3 py-2.5 md:py-1.5 rounded-md transition-all text-base text-left ${
+                    className={`w-full flex items-center gap-2.5 px-3 py-2.5 md:py-1.5 rounded-lg transition-colors text-sm font-medium text-left ${
                       isCustomizeOpen
-                        ? 'bg-primary/10 text-primary border-l-[3px] border-primary'
-                        : 'text-text-secondary dark:text-dark-text-secondary hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary hover:translate-x-0.5'
+                        ? 'bg-primary/15 text-primary'
+                        : 'text-text-secondary dark:text-dark-text-secondary hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary'
                     }`}
                   >
                     <ChevronRight className="w-4 h-4 shrink-0" />
@@ -303,7 +305,7 @@ export function Sidebar({
                         navigate('/history');
                       }}
                       data-testid="sidebar-recents"
-                      className="w-full flex items-center gap-2 px-3 py-2.5 md:py-1.5 rounded-md transition-all text-base text-text-secondary dark:text-dark-text-secondary hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary hover:translate-x-0.5 text-left"
+                      className="w-full flex items-center gap-2.5 px-3 py-2.5 md:py-1.5 rounded-lg transition-colors text-sm font-medium text-text-secondary dark:text-dark-text-secondary hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary text-left"
                     >
                       <MessageSquare className="w-4 h-4 shrink-0" />
                       <span className="truncate flex-1">Recent</span>

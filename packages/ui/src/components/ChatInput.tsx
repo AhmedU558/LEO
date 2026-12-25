@@ -146,7 +146,9 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
     const textarea = textareaRef.current;
     if (textarea) {
       textarea.style.height = 'auto';
-      textarea.style.height = `${Math.min(textarea.scrollHeight, 200)}px`;
+      // scrollHeight leaves out the border; without it a scrollbar always shows
+      const border = textarea.offsetHeight - textarea.clientHeight;
+      textarea.style.height = `${Math.min(textarea.scrollHeight + border, 200)}px`;
     }
   }, [value]);
 
@@ -372,7 +374,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
           />
 
           {/* Textarea */}
-          <div className="flex-1">
+          <div className="flex-1 min-w-0">
             <textarea
               ref={textareaRef}
               value={value}
@@ -387,7 +389,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
               }
               disabled={isLoading}
               rows={1}
-              className="w-full px-4 py-3 bg-bg-tertiary dark:bg-dark-bg-tertiary text-text-primary dark:text-dark-text-primary placeholder:text-text-muted dark:placeholder:text-dark-text-muted border border-border dark:border-dark-border rounded-xl resize-none focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+              className="w-full px-4 py-3 bg-bg-tertiary dark:bg-dark-bg-tertiary text-text-primary dark:text-dark-text-primary placeholder:text-text-muted dark:placeholder:text-dark-text-muted placeholder:whitespace-nowrap placeholder-shown:overflow-hidden border border-border dark:border-dark-border rounded-xl resize-none focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary disabled:opacity-50 disabled:cursor-not-allowed transition-all"
             />
           </div>
         </div>

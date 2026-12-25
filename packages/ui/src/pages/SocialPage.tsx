@@ -386,15 +386,19 @@ export const SocialPage = () => {
                 <div key={camp.id} className="p-4 rounded-lg border border-border bg-bg-secondary">
                   <div className="flex items-start justify-between mb-4">
                     <div>
-                      <p className="font-medium text-text-primary">Campaign: {camp.id}</p>
-                      <p className="text-xs text-text-tertiary">
-                        Created: {new Date(camp.createdAt).toLocaleString()}
+                      <p className="font-medium text-text-primary">
+                        Post from{' '}
+                        {new Date(camp.createdAt).toLocaleString(undefined, {
+                          dateStyle: 'medium',
+                          timeStyle: 'short',
+                        })}
                       </p>
+                      <p className="text-xs text-text-tertiary break-all">{camp.id}</p>
                     </div>
                     <span
-                      className={`px-2 py-1 text-xs rounded-full bg-bg-tertiary text-text-secondary`}
+                      className={`px-2 py-1 text-xs rounded-full bg-bg-tertiary text-text-secondary capitalize`}
                     >
-                      {camp.status}
+                      {camp.status.toLowerCase().replaceAll('_', ' ')}
                     </span>
                   </div>
                   <div className="flex gap-2 mb-2">

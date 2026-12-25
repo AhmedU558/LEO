@@ -29,7 +29,7 @@ describe('LayoutConfigPage theme selector', () => {
   });
   afterEach(cleanup);
 
-  it('offers JARVIS first, selected by default, and switches themes', () => {
+  it('offers LEO first, selected by default, and switches themes', () => {
     const container = render(
       <ThemeProvider>
         <LayoutConfigPage />
@@ -38,13 +38,13 @@ describe('LayoutConfigPage theme selector', () => {
     expect(hasText(container, 'Layout Configuration')).toBe(true);
 
     const buttons = [...container.querySelectorAll('button')];
-    const jarvis = buttons.find((b) => b.textContent === 'JARVIS')!;
+    const leo = buttons.find((b) => b.textContent === 'LEO')!;
     const light = buttons.find((b) => b.textContent === 'Light')!;
-    expect(jarvis.className).toContain('bg-primary');
+    expect(leo.className).toContain('bg-primary');
 
     act(() => light.click());
-    expect(document.documentElement.classList.contains('jarvis')).toBe(false);
-    act(() => jarvis.click());
-    expect(document.documentElement.classList.contains('jarvis')).toBe(true);
+    expect(document.documentElement.classList.contains('leo')).toBe(false);
+    act(() => leo.click());
+    expect(document.documentElement.classList.contains('leo')).toBe(true);
   });
 });

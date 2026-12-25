@@ -384,7 +384,7 @@ export function ProviderAuthPanel() {
 
       {configDialog && (
         <div
-          className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#050920]/70 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => !configDialog.saving && setConfigDialog(null)}
         >
           <div
