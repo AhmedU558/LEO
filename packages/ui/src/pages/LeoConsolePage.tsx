@@ -1,5 +1,5 @@
 /**
- * LEO Command Center — the JARVIS-style home page.
+ * LEO Command Center — the home page.
  *
  * Every panel reads real LEO data (health, host metrics, summary, agents,
  * providers, tasks, memory, workflow runs). The core orb is the push-to-talk
@@ -21,7 +21,6 @@ import {
   Power,
   Radio,
   Send,
-  Server,
   SlidersHorizontal,
   Sparkles,
   Wifi,
@@ -32,7 +31,8 @@ import {
 import { useVoiceSession, type SpeechOutput } from '../hooks/useVoiceSession';
 import { useWakeWord, useSilenceStop } from '../hooks/useWakeWord';
 import { usePageData } from '../hooks/usePageData';
-import { LeoOrb, orbStateFor, ORB_COLOR } from '../components/leo/LeoOrb';
+import { LeoOrb, orbStateFor } from '../components/leo/LeoOrb';
+import { Constellation, LEO_STARS, REGULUS, type LeoStar } from '../components/leo/Constellation';
 import { VoiceWaveform } from '../components/leo/VoiceWaveform';
 import { systemApi } from '../api/endpoints/misc';
 import { summaryApi } from '../api/endpoints/summary';
@@ -151,52 +151,40 @@ function chime() {
 }
 
 // ---------------------------------------------------------------------------
-// HUD primitives
+// Panel primitives
 // ---------------------------------------------------------------------------
 
-function HudPanel({
+function Panel({
   title,
   icon,
-  action,
+  to,
   className = '',
   children,
 }: {
   title: string;
   icon: ReactNode;
-  action?: ReactNode;
+  /** Page with the full list. */
+  to?: string;
   className?: string;
   children: ReactNode;
 }) {
   return (
     <section
       aria-label={title}
-      className={`relative flex min-h-0 flex-col border border-sky-400/15 bg-[#06101c]/80 shadow-[0_0_24px_rgba(56,189,248,0.05)] ${className}`}
+      className={`flex flex-col rounded-2xl border border-border bg-bg-primary/70 p-4 shadow-card ${className}`}
     >
-      {/* Corner brackets */}
-      <span
-        aria-hidden
-        className="absolute -left-px -top-px size-3 border-l-2 border-t-2 border-sky-400/70"
-      />
-      <span
-        aria-hidden
-        className="absolute -right-px -top-px size-3 border-r-2 border-t-2 border-sky-400/70"
-      />
-      <span
-        aria-hidden
-        className="absolute -bottom-px -left-px size-3 border-b-2 border-l-2 border-sky-400/70"
-      />
-      <span
-        aria-hidden
-        className="absolute -bottom-px -right-px size-3 border-b-2 border-r-2 border-sky-400/70"
-      />
-      <header className="flex items-center justify-between gap-2 border-b border-sky-400/10 px-4 py-2.5">
-        <h2 className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-sky-300">
-          {icon}
+      <header className="mb-3 flex items-center justify-between gap-2">
+        <h2 className="flex items-center gap-2 text-sm font-semibold">
+          <span className="text-text-muted">{icon}</span>
           {title}
         </h2>
-        {action}
+        {to && (
+          <Link to={to} className="text-xs font-medium text-primary hover:underline">
+            View all
+          </Link>
+        )}
       </header>
-      <div className="min-h-0 flex-1 overflow-y-auto p-4">{children}</div>
+      {children}
     </section>
   );
 }
@@ -205,22 +193,27 @@ function Dot({ ok }: { ok: boolean | null }) {
   return (
     <span
       aria-hidden
-      className={`size-1.5 shrink-0 rounded-full ${
-        ok === null ? 'bg-slate-500' : ok ? 'bg-emerald-400 shadow-[0_0_6px_#34d399]' : 'bg-red-400'
+      className={`size-2 shrink-0 rounded-full ${
+        ok === null ? 'bg-text-muted' : ok ? 'bg-success' : 'bg-error'
       }`}
     />
   );
 }
 
 function Empty({ children }: { children: ReactNode }) {
-  return <p className="py-3 text-center text-xs text-slate-500">{children}</p>;
+  return <p className="py-2 text-sm text-text-muted">{children}</p>;
 }
 
 function Ring({ label, percent }: { label: string; percent: number | null }) {
-  const r = 30;
+  const r = 32;
   const c = 2 * Math.PI * r;
   const value = percent ?? 0;
-  const color = value > 85 ? '#f87171' : value > 65 ? '#fbbf24' : '#38bdf8';
+  const color =
+    value > 85
+      ? 'var(--color-error)'
+      : value > 65
+        ? 'var(--color-warning)'
+        : 'var(--color-primary)';
   return (
     <div className="flex flex-col items-center gap-1.5">
       <svg
@@ -229,30 +222,76 @@ function Ring({ label, percent }: { label: string; percent: number | null }) {
         role="img"
         aria-label={`${label} ${percent ?? '—'}%`}
       >
-        <circle cx="40" cy="40" r={r} fill="none" stroke="rgba(56,189,248,0.12)" strokeWidth="6" />
+        <circle
+          cx="40"
+          cy="40"
+          r={r}
+          fill="none"
+          stroke="var(--color-bg-tertiary)"
+          strokeWidth="7"
+        />
         <circle
           cx="40"
           cy="40"
           r={r}
           fill="none"
           stroke={color}
-          strokeWidth="6"
+          strokeWidth="7"
           strokeLinecap="round"
           strokeDasharray={c}
           strokeDashoffset={c * (1 - value / 100)}
           transform="rotate(-90 40 40)"
-          style={{ filter: `drop-shadow(0 0 4px ${color})`, transition: 'stroke-dashoffset .6s' }}
+          style={{ transition: 'stroke-dashoffset .6s, stroke .6s' }}
         />
-        <text x="40" y="45" textAnchor="middle" className="fill-slate-100 font-mono text-[15px]">
+        <text x="40" y="45" textAnchor="middle" className="fill-text-primary text-[15px] font-bold">
           {percent === null ? '—' : `${percent}%`}
         </text>
       </svg>
-      <span className="font-mono text-[10px] uppercase tracking-widest text-slate-400">
-        {label}
-      </span>
+      <span className="text-xs text-text-muted">{label}</span>
     </div>
   );
 }
+
+/** A healthy system shines; one that isn't running yet is a hollow star. */
+const STAR_TONE: Record<string, string> = {
+  true: 'bg-white shadow-[0_0_14px_3px_rgb(169_196_255/0.85)]',
+  false: 'bg-error shadow-[0_0_14px_3px_rgb(255_122_128/0.7)]',
+  null: 'border border-text-secondary bg-[#0a1030]',
+};
+
+/** Which side of its star each label sits on, clear of the lines. */
+const STAR_LABEL: Partial<Record<LeoStar, string>> = {
+  denebola: '@3xl:left-0 @3xl:bottom-3 @3xl:-translate-x-1/2 @3xl:text-center',
+  zosma: '@3xl:left-0 @3xl:bottom-3 @3xl:-translate-x-1/2 @3xl:text-center',
+  chertan: '@3xl:bottom-1 @3xl:left-4',
+  algieba: '@3xl:top-2.5 @3xl:right-2.5 @3xl:text-right',
+  rasalas: '@3xl:-top-4 @3xl:left-4',
+  algenubi: '@3xl:-top-4 @3xl:left-4',
+};
+
+const FEED_TONE = { warn: 'bg-warning', ok: 'bg-success', info: 'bg-primary' } as const;
+
+const PICKER =
+  'h-9 rounded-lg border border-border bg-bg-primary px-2 text-text-secondary transition-colors hover:border-primary disabled:opacity-60';
+
+/** Due dates arrive as `2026-10-26` or a full timestamp; show the calendar day either way. */
+const formatDay = (date: string) =>
+  new Date(`${date.slice(0, 10)}T00:00`).toLocaleDateString(undefined, {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+
+const greeting = (d: Date) => {
+  const h = d.getHours();
+  return h < 5
+    ? 'Good night'
+    : h < 12
+      ? 'Good morning'
+      : h < 18
+        ? 'Good afternoon'
+        : 'Good evening';
+};
 
 interface VoiceModel {
   name: string;
@@ -271,10 +310,10 @@ const HINT: Record<ReturnType<typeof orbStateFor>, string> = {
 };
 
 const PRIORITY_COLOR: Record<string, string> = {
-  urgent: 'text-red-300',
-  high: 'text-amber-300',
-  normal: 'text-sky-300',
-  low: 'text-slate-400',
+  urgent: 'text-error',
+  high: 'text-warning',
+  normal: 'text-text-primary',
+  low: 'text-text-secondary',
 };
 
 // ---------------------------------------------------------------------------
@@ -283,6 +322,13 @@ const PRIORITY_COLOR: Record<string, string> = {
 
 export function LeoConsolePage() {
   const voice = useVoiceSession();
+  const [conversationMode, setConversationMode] = useState(true);
+  const panelsRef = useRef<HTMLDivElement>(null);
+  const togglePanels = () => setConversationMode((value) => !value);
+  // The panels open below the fold; bring them into view.
+  useEffect(() => {
+    if (!conversationMode) panelsRef.current?.scrollIntoView?.({ behavior: 'smooth' });
+  }, [conversationMode]);
   const health = useGatewayHealth();
   const metrics = useHostMetrics();
   const now = useClock();
@@ -317,6 +363,7 @@ export function LeoConsolePage() {
   }
 
   const live = Boolean(voice.session) && voice.status !== 'disconnected';
+  const connecting = voice.status === 'connecting';
   const orbState = live ? orbStateFor(voice.status) : 'offline';
   const busy =
     voice.status === 'listening' || voice.status === 'processing' || voice.status === 'speaking';
@@ -425,7 +472,7 @@ export function LeoConsolePage() {
     });
   for (const log of runs.data?.logs ?? [])
     feed.push({
-      text: `${log.workflowName ?? 'Workflow'} · ${log.status}`,
+      text: `${log.workflowName === '__system_social_publish' ? 'Social post' : (log.workflowName ?? 'Workflow')} ${log.status}`,
       to: '/workflows',
       tone: log.status === 'failed' ? 'warn' : 'ok',
     });
@@ -436,39 +483,51 @@ export function LeoConsolePage() {
     ? pct(metrics.disk.total - metrics.disk.free, metrics.disk.total)
     : null;
 
-  const overview: Array<{ label: string; value: string; ok: boolean | null; to: string }> = [
+  const overview: Array<{
+    label: string;
+    value: string;
+    ok: boolean | null;
+    to: string;
+    star: LeoStar;
+  }> = [
     {
-      label: 'AI Core',
+      label: 'Gateway',
+      star: 'denebola',
       value: health === null ? 'Checking' : gatewayOk ? 'Online' : 'Degraded',
       ok: health === null ? null : gatewayOk,
       to: '/',
     },
     {
       label: 'Memory',
+      star: 'algieba',
       value: memory.data ? `${memory.data.total} stored` : '—',
       ok: memory.data ? true : null,
       to: '/memories',
     },
     {
       label: 'Voice',
+      star: 'algenubi',
       value: live ? voice.status : wakeEnabled ? 'Wake word on' : 'Offline',
       ok: live ? voice.status !== 'error' : null,
       to: '/voice',
     },
     {
       label: 'Agents',
+      star: 'zosma',
       value: agents.data ? `${agents.data.length} ready` : '—',
       ok: agents.data ? true : null,
       to: '/agents',
     },
     {
-      label: 'LLMs',
+      label: 'AI models',
+      star: 'chertan',
       value: providers.data ? `${connected.length} connected` : '—',
       ok: providers.data ? connected.length > 0 : null,
       to: '/settings',
     },
     {
       label: 'System',
+      star: 'rasalas',
       value: dbCheck ? (dbCheck.status === 'pass' ? 'Optimal' : 'Check database') : '—',
       ok: dbCheck ? dbCheck.status === 'pass' : null,
       to: '/settings',
@@ -476,157 +535,162 @@ export function LeoConsolePage() {
   ];
 
   return (
-    <div className="relative flex h-full flex-col overflow-hidden bg-[#03070d] text-slate-100">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.05] [background-image:linear-gradient(#38bdf8_1px,transparent_1px),linear-gradient(90deg,#38bdf8_1px,transparent_1px)] [background-size:44px_44px]"
-      />
-
-      {/* Top bar */}
-      <header className="relative flex flex-wrap items-center justify-between gap-3 border-b border-sky-400/10 px-4 py-3 sm:px-6">
-        <div>
-          <h1 className="font-mono text-lg font-semibold tracking-[0.35em] text-sky-200">LEO</h1>
-          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-slate-400">
-            Command Center
-          </p>
-        </div>
-        <div className="flex items-center gap-3 rounded border border-sky-400/20 px-3 py-1.5 font-mono text-xs">
-          <Dot ok={health === null ? null : gatewayOk} />
-          <span className="uppercase tracking-widest text-slate-300">
+    <div className="leo sky @container flex h-full flex-col overflow-hidden">
+      <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 pt-4 @2xl:px-8">
+        <p className="text-sm text-text-secondary">
+          {now.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}
+          <span
+            className="ml-3 font-semibold tabular-nums text-text-primary"
+            aria-label="Local time"
+          >
+            {now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}
+          </span>
+        </p>
+        <div className="flex items-center gap-4">
+          <span className="flex items-center gap-2 text-sm text-text-secondary">
+            <Dot ok={health === null ? null : gatewayOk} />
             System {health === null ? 'checking' : gatewayOk ? 'optimal' : 'degraded'}
           </span>
-        </div>
-        <div className="text-right font-mono">
-          <p className="text-[10px] uppercase tracking-widest text-slate-400">
-            {now.toLocaleDateString(undefined, {
-              weekday: 'long',
-              day: 'numeric',
-              month: 'long',
-              year: 'numeric',
-            })}
-          </p>
-          <p className="text-xl tabular-nums tracking-wider text-sky-200" aria-label="Local time">
-            {now.toLocaleTimeString()}
-          </p>
+          <button
+            type="button"
+            aria-pressed={!conversationMode}
+            onClick={togglePanels}
+            className="rounded-lg border border-border px-3 py-1.5 text-sm font-medium text-text-primary transition-colors hover:border-primary hover:bg-primary/10"
+          >
+            {conversationMode ? 'Show system panels' : 'Focus on conversation'}
+          </button>
         </div>
       </header>
 
       {voice.permissionError && (
         <div
           role="alert"
-          className="relative mx-4 mt-3 flex items-center gap-2 border border-red-400/30 bg-red-500/10 px-3 py-2 text-sm text-red-200 sm:mx-6"
+          className="mx-4 mt-3 flex items-center gap-3 rounded-xl border border-error/40 bg-error/10 px-4 py-2.5 text-sm @2xl:mx-8"
         >
-          <AlertTriangle className="size-4 shrink-0" />
+          <AlertTriangle className="size-4 shrink-0 text-error" />
           <span>{voice.permissionError}</span>
         </div>
       )}
 
-      <main className="relative grid flex-1 auto-rows-min grid-cols-1 gap-4 overflow-y-auto p-4 sm:p-6 md:grid-cols-2 xl:grid-cols-12">
-        {/* AI core overview */}
-        <HudPanel
-          title="AI Core Overview"
-          icon={<Cpu className="size-3.5" />}
-          className="xl:col-span-3"
-        >
-          <ul className="space-y-1">
-            {overview.map((row) => (
-              <li key={row.label}>
-                <Link
-                  to={row.to}
-                  className="flex items-center justify-between gap-3 px-2 py-1.5 text-sm hover:bg-sky-400/5"
-                >
-                  <span className="flex items-center gap-2 text-slate-300">
-                    <Dot ok={row.ok} />
-                    {row.label}
-                  </span>
-                  <span className="font-mono text-xs capitalize text-sky-200">{row.value}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </HudPanel>
-
-        {/* Core */}
+      <main className="min-h-0 flex-1 overflow-y-auto px-4 py-6 @2xl:px-8">
+        {/* LEO is the star Regulus; the systems it depends on are the other stars. */}
         <section
           aria-label="Voice control"
-          className="relative flex flex-col items-center justify-center gap-4 py-4 md:col-span-2 xl:col-span-6 xl:row-span-1"
+          className="relative mx-auto flex max-w-5xl flex-col items-center gap-8 @3xl:block @3xl:aspect-[2/1]"
         >
-          <div className="text-center">
-            <p className="font-mono text-3xl font-semibold tracking-[0.5em] text-sky-100 [text-shadow:0_0_18px_rgba(56,189,248,0.7)]">
-              LEO
-            </p>
-            <p className="font-mono text-[10px] uppercase tracking-[0.4em] text-sky-300/80">
-              AI Core
-            </p>
+          <Constellation
+            active={busy || connecting}
+            className="absolute inset-0 hidden size-full @3xl:block"
+          />
+
+          <div
+            className="z-10 @3xl:absolute @3xl:-translate-x-1/2 @3xl:-translate-y-22"
+            style={{ left: `${REGULUS.x / 2}%`, top: `${REGULUS.y}%` }}
+          >
+            <LeoOrb
+              state={orbState}
+              label={
+                connecting
+                  ? 'Checking voice setup'
+                  : live
+                    ? 'Hold to talk to LEO'
+                    : 'Start a voice session'
+              }
+              disabled={connecting || voice.status === 'error'}
+              onPress={pressCore}
+              onRelease={() => void voice.stopRecording()}
+              onKeyDown={voice.handleKeyDown}
+              onKeyUp={voice.handleKeyUp}
+            />
           </div>
-          <LeoOrb
-            state={orbState}
-            label={live ? 'Hold to talk to LEO' : 'Start a voice session'}
-            onPress={pressCore}
-            onRelease={() => void voice.stopRecording()}
-            onKeyDown={voice.handleKeyDown}
-            onKeyUp={voice.handleKeyUp}
-          />
-          <VoiceWaveform
-            state={orbState}
-            micStream={voice.micStream}
-            getOutputAnalyser={voice.getOutputAnalyser}
-          />
-          <p className="max-w-sm text-center text-sm text-slate-400">{HINT[orbState]}</p>
+
+          <div className="w-full @3xl:absolute @3xl:bottom-0 @3xl:left-0 @3xl:w-[56%]">
+            <h1 className="text-3xl font-bold @3xl:text-4xl">{greeting(now)}</h1>
+            <p role="status" className="mt-1.5 text-sm text-text-secondary">
+              {connecting ? 'Checking your microphone and voice provider…' : HINT[orbState]}
+            </p>
+            <form
+              onSubmit={submitTyped}
+              className="mt-4 flex items-center gap-2 rounded-2xl border border-border bg-bg-primary/80 p-1.5 pl-4 backdrop-blur transition-[border-color,box-shadow] focus-within:border-primary focus-within:shadow-[0_0_32px_-8px_var(--color-primary)]"
+            >
+              <input
+                type="text"
+                value={typed}
+                onChange={(e) => setTyped(e.target.value)}
+                maxLength={2000}
+                placeholder="Ask LEO anything, or say “open YouTube”"
+                aria-label="Type a message to LEO"
+                className="min-w-0 flex-1 bg-transparent py-1.5 text-sm outline-none! placeholder:text-text-muted"
+              />
+              <button
+                type="submit"
+                disabled={!typed.trim() || pendingText !== null}
+                aria-label="Send to LEO"
+                className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary transition-colors hover:bg-primary-dark disabled:opacity-35"
+              >
+                <Send className="size-4" />
+              </button>
+            </form>
+          </div>
+
+          <ul
+            aria-label="System status"
+            className="grid w-full grid-cols-2 gap-2 @lg:grid-cols-3 @3xl:contents"
+          >
+            {overview.map((row) => {
+              const star = LEO_STARS[row.star];
+              return (
+                <li
+                  key={row.label}
+                  className="@3xl:absolute @3xl:size-0"
+                  style={{ left: `${star.x / 2}%`, top: `${star.y}%` }}
+                >
+                  <Link
+                    to={row.to}
+                    className="group flex items-center gap-2.5 rounded-lg border border-border px-3 py-2 @3xl:border-0 @3xl:p-0"
+                  >
+                    <span
+                      aria-hidden
+                      className={`size-2.5 shrink-0 rounded-full transition-transform duration-300 group-hover:scale-150 @3xl:absolute @3xl:top-0 @3xl:left-0 @3xl:-translate-1/2 ${STAR_TONE[String(row.ok)]}`}
+                    />
+                    <span
+                      className={`text-xs leading-tight whitespace-nowrap @3xl:absolute ${STAR_LABEL[row.star]}`}
+                    >
+                      <span className="block font-semibold text-text-primary group-hover:text-primary">
+                        {row.label}
+                      </span>
+                      <span className="block text-text-muted first-letter:uppercase">
+                        {row.value}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        <div className="mx-auto mt-8 max-w-5xl space-y-3">
+          {live && (
+            <VoiceWaveform
+              state={orbState}
+              micStream={voice.micStream}
+              getOutputAnalyser={voice.getOutputAnalyser}
+            />
+          )}
           {busy && (
             <button
               type="button"
               onClick={() => void voice.cancelActiveTurn()}
-              className="flex items-center gap-1.5 border border-amber-400/30 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-200 hover:bg-amber-500/20"
+              className="flex items-center gap-1.5 rounded-lg border border-warning/40 bg-warning/10 px-3 py-1.5 text-sm font-medium text-warning hover:bg-warning/20"
             >
-              <XCircle className="size-3.5" /> Cancel turn
+              <XCircle className="size-4" /> Stop response
             </button>
           )}
-          <div className="w-full max-w-lg space-y-2" aria-live="polite">
-            {voice.transcripts.length === 0 && !voice.streamingDelta ? (
-              <p className="text-center text-xs text-slate-500">
-                Your words and LEO&apos;s replies appear here.
-              </p>
-            ) : (
-              [...voice.transcripts.slice(-3)].map((t) => (
-                <p
-                  key={t.id}
-                  className={`text-sm ${t.role === 'user' ? 'text-right text-sky-200' : 'text-slate-100'}`}
-                >
-                  <span className="mr-2 font-mono text-[10px] uppercase tracking-widest text-slate-500">
-                    {t.role === 'user' ? 'You' : 'LEO'}
-                  </span>
-                  {t.text}
-                </p>
-              ))
-            )}
-            {voice.streamingDelta && (
-              <p className="text-sm text-slate-300">{voice.streamingDelta}</p>
-            )}
-          </div>
-          <form onSubmit={submitTyped} className="flex w-full max-w-lg gap-2">
-            <input
-              type="text"
-              value={typed}
-              onChange={(e) => setTyped(e.target.value)}
-              maxLength={2000}
-              placeholder='Type to LEO — e.g. "open YouTube" or "what is the weather in Lahore?"'
-              aria-label="Type a message to LEO"
-              className="min-w-0 flex-1 rounded-lg border border-sky-400/20 bg-[#06101c]/80 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-sky-300 focus:outline-none"
-            />
-            <button
-              type="submit"
-              disabled={!typed.trim() || pendingText !== null}
-              aria-label="Send to LEO"
-              className="flex items-center gap-1.5 rounded-lg border border-sky-400/30 bg-sky-500/10 px-3 py-2 text-sm text-sky-100 hover:bg-sky-500/20 disabled:opacity-40"
-            >
-              <Send className="size-4" /> Send
-            </button>
-          </form>
           {voice.blockedLink && (
             <p
               role="alert"
-              className="w-full max-w-lg rounded-lg border border-amber-400/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-100"
+              className="rounded-xl border border-warning/40 bg-warning/10 px-4 py-3 text-sm"
             >
               Your browser blocked the new tab.{' '}
               <a
@@ -634,7 +698,7 @@ export function LeoConsolePage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={voice.dismissBlockedLink}
-                className="font-semibold underline"
+                className="font-semibold text-primary underline"
               >
                 Open {new URL(voice.blockedLink).hostname}
               </a>
@@ -642,352 +706,323 @@ export function LeoConsolePage() {
               pop-up icon at the right of the address bar and choose &quot;Always allow&quot;.
             </p>
           )}
-        </section>
+          <div
+            className="max-h-96 space-y-3 overflow-y-auto rounded-2xl border border-border bg-bg-primary/60 p-4"
+            role="log"
+            aria-label="Conversation transcript"
+            tabIndex={0}
+          >
+            {voice.transcripts.length === 0 && !voice.streamingDelta ? (
+              <p className="py-2 text-sm text-text-muted">
+                Your words and LEO&apos;s replies appear here.
+              </p>
+            ) : (
+              voice.transcripts.map((t) => (
+                <p
+                  key={t.id}
+                  className={`w-fit max-w-[85%] rounded-2xl px-3.5 py-2 text-sm ${
+                    t.role === 'user'
+                      ? 'ml-auto rounded-br-md bg-bg-tertiary'
+                      : 'rounded-bl-md bg-heart/12'
+                  }`}
+                >
+                  <span className="sr-only">{t.role === 'user' ? 'You' : 'LEO'}: </span>
+                  {t.text}
+                </p>
+              ))
+            )}
+            {voice.streamingDelta && (
+              <p className="w-fit max-w-[85%] rounded-2xl rounded-bl-md bg-heart/12 px-3.5 py-2 text-sm">
+                {voice.streamingDelta}
+              </p>
+            )}
+          </div>
+        </div>
 
-        {/* Live intelligence feed */}
-        <HudPanel
-          title="Live Intelligence"
-          icon={<Radio className="size-3.5" />}
-          action={<span className="font-mono text-[10px] text-emerald-300">● LIVE</span>}
-          className="xl:col-span-3"
+        <div
+          ref={panelsRef}
+          hidden={conversationMode}
+          className="mx-auto mt-8 grid max-w-5xl scroll-mt-4 gap-4 @2xl:grid-cols-2 @4xl:grid-cols-3"
         >
-          {feed.length === 0 ? (
-            <Empty>All quiet. Nothing needs your attention.</Empty>
-          ) : (
-            <ul className="space-y-1.5">
-              {feed.slice(0, 7).map((item, i) => (
-                <li key={i}>
+          <Panel title="AI Core Overview" icon={<Cpu className="size-4" />}>
+            <ul className="-mx-2">
+              {overview.map((row) => (
+                <li key={row.label}>
                   <Link
-                    to={item.to}
-                    className="flex items-center gap-2 border-l-2 px-2 py-1.5 text-sm hover:bg-sky-400/5"
-                    style={{
-                      borderColor:
-                        item.tone === 'warn'
-                          ? '#fbbf24'
-                          : item.tone === 'ok'
-                            ? '#34d399'
-                            : '#38bdf8',
-                    }}
+                    to={row.to}
+                    className="flex items-center justify-between gap-3 rounded-lg px-2 py-1.5 text-sm hover:bg-bg-tertiary"
                   >
-                    {item.text}
+                    <span className="flex items-center gap-2.5 text-text-secondary">
+                      <Dot ok={row.ok} />
+                      {row.label}
+                    </span>
+                    <span className="font-medium first-letter:uppercase">{row.value}</span>
                   </Link>
                 </li>
               ))}
             </ul>
-          )}
-        </HudPanel>
+          </Panel>
 
-        {/* Active agents */}
-        <HudPanel
-          title="Agents"
-          icon={<Bot className="size-3.5" />}
-          action={
-            <Link to="/agents" className="text-[10px] text-sky-300 hover:underline">
-              View all
-            </Link>
-          }
-          className="xl:col-span-5"
-        >
-          {agents.isLoading ? (
-            <Empty>Loading…</Empty>
-          ) : !agents.data?.length ? (
-            <Empty>No agents yet.</Empty>
-          ) : (
-            <ul className="grid gap-2 sm:grid-cols-2">
-              {agents.data.slice(0, 6).map((a) => (
-                <li
-                  key={a.id}
-                  className="flex items-center gap-3 border border-sky-400/10 px-3 py-2"
-                >
-                  <Bot className="size-4 shrink-0 text-sky-300" />
-                  <div className="min-w-0">
-                    <p className="truncate text-sm text-slate-100">{a.name}</p>
-                    <p className="truncate font-mono text-[10px] text-slate-500">
-                      {a.model || a.provider}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-        </HudPanel>
-
-        {/* Mission timeline */}
-        <HudPanel
-          title="Mission Timeline"
-          icon={<CalendarDays className="size-3.5" />}
-          action={
-            <Link to="/tasks" className="text-[10px] text-sky-300 hover:underline">
-              Tasks
-            </Link>
-          }
-          className="xl:col-span-4"
-        >
-          {timeline.length === 0 ? (
-            <Empty>No upcoming deadlines.</Empty>
-          ) : (
-            <ol className="space-y-2 border-l border-sky-400/20 pl-3">
-              {timeline.map((t) => (
-                <li key={t.id} className="relative text-sm">
-                  <span
-                    aria-hidden
-                    className="absolute -left-[17px] top-1.5 size-2 rounded-full bg-sky-400 shadow-[0_0_6px_#38bdf8]"
-                  />
-                  <span className="mr-2 font-mono text-[11px] text-slate-400">
-                    {t.dueDate}
-                    {t.dueTime ? ` ${t.dueTime}` : ''}
-                  </span>
-                  <span className={PRIORITY_COLOR[t.priority] ?? 'text-slate-200'}>{t.title}</span>
-                </li>
-              ))}
-            </ol>
-          )}
-        </HudPanel>
-
-        {/* Quick commands */}
-        <HudPanel
-          title="Quick Commands"
-          icon={<SlidersHorizontal className="size-3.5" />}
-          className="xl:col-span-3"
-        >
-          <div className="grid gap-2 text-sm">
-            {[
-              { to: '/tasks', icon: <ListChecks className="size-4" />, label: 'Start new task' },
-              {
-                to: '/calendar',
-                icon: <CalendarDays className="size-4" />,
-                label: 'Open calendar',
-              },
-              { to: CHAT_PATH, icon: <MessageSquare className="size-4" />, label: 'Open chat' },
-              { to: '/workflows', icon: <Workflow className="size-4" />, label: 'Run workflow' },
-            ].map((cmd) => (
-              <Link
-                key={cmd.to}
-                to={cmd.to}
-                className="flex items-center gap-2 border border-sky-400/15 px-3 py-2 text-slate-200 hover:border-sky-400/40 hover:bg-sky-400/5"
-              >
-                <span className="text-sky-300">{cmd.icon}</span>
-                {cmd.label}
-              </Link>
-            ))}
-          </div>
-        </HudPanel>
-
-        {/* System monitor */}
-        <HudPanel
-          title="System Monitor"
-          icon={<Activity className="size-3.5" />}
-          className="xl:col-span-3"
-        >
-          <div className="flex justify-around gap-2">
-            <Ring label="CPU" percent={metrics ? metrics.cpu.percent : null} />
-            <Ring
-              label="RAM"
-              percent={metrics ? pct(metrics.memory.used, metrics.memory.total) : null}
-            />
-            <Ring label="Disk" percent={disk} />
-          </div>
-          {metrics && (
-            <p className="mt-3 text-center font-mono text-[10px] text-slate-500">
-              {metrics.cpu.cores} cores · up {Math.floor(metrics.uptime / 3600)} h
-            </p>
-          )}
-        </HudPanel>
-
-        {/* Memory insights */}
-        <HudPanel
-          title="Memory Insights"
-          icon={<Brain className="size-3.5" />}
-          action={
-            <Link to="/memories" className="text-[10px] text-sky-300 hover:underline">
-              Open
-            </Link>
-          }
-          className="xl:col-span-3"
-        >
-          {!memory.data ? (
-            <Empty>{memory.isLoading ? 'Loading…' : 'Memory unavailable.'}</Empty>
-          ) : (
-            <div className="space-y-2">
-              <p className="font-mono text-2xl text-sky-200">
-                {memory.data.total}
-                <span className="ml-2 text-[10px] uppercase tracking-widest text-slate-400">
-                  memories
-                </span>
-              </p>
-              {Object.entries(memory.data.byType)
-                .filter(([, n]) => n > 0)
-                .sort((a, b) => b[1] - a[1])
-                .slice(0, 4)
-                .map(([type, n]) => (
-                  <div key={type} className="text-xs">
-                    <div className="flex justify-between text-slate-300">
-                      <span className="capitalize">{type}</span>
-                      <span className="font-mono">{n}</span>
-                    </div>
-                    <div className="mt-0.5 h-1 bg-sky-400/10">
-                      <div
-                        className="h-full bg-sky-400"
-                        style={{ width: `${pct(n, memory.data!.total)}%` }}
+          <Panel title="Live Intelligence" icon={<Radio className="size-4" />}>
+            {feed.length === 0 ? (
+              <Empty>All quiet. Nothing needs your attention.</Empty>
+            ) : (
+              <ul className="-mx-2">
+                {feed.slice(0, 7).map((item, i) => (
+                  <li key={i}>
+                    <Link
+                      to={item.to}
+                      className="flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm hover:bg-bg-tertiary"
+                    >
+                      <span
+                        aria-hidden
+                        className={`size-1.5 shrink-0 rounded-full ${FEED_TONE[item.tone]}`}
                       />
-                    </div>
-                  </div>
+                      {item.text}
+                    </Link>
+                  </li>
                 ))}
-            </div>
-          )}
-        </HudPanel>
+              </ul>
+            )}
+          </Panel>
 
-        {/* LLM status */}
-        <HudPanel
-          title="LLM Status"
-          icon={<Sparkles className="size-3.5" />}
-          action={
-            <span className="font-mono text-[10px] text-slate-400">
-              {connected.length} connected
-            </span>
-          }
-          className="md:col-span-2 xl:col-span-6"
-        >
-          {!providers.data ? (
-            <Empty>{providers.isLoading ? 'Loading…' : 'Providers unavailable.'}</Empty>
-          ) : connected.length === 0 ? (
-            <Empty>No AI providers connected. Add one in Settings.</Empty>
-          ) : (
-            <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-              {connected.slice(0, 9).map((p) => (
-                <li
-                  key={p.id}
-                  className="flex items-center gap-2 border border-sky-400/10 px-3 py-2 text-sm"
+          <Panel title="Quick Commands" icon={<SlidersHorizontal className="size-4" />}>
+            <div className="grid grid-cols-2 gap-2 text-sm">
+              {[
+                { to: '/tasks', icon: ListChecks, label: 'New task' },
+                { to: '/calendar', icon: CalendarDays, label: 'Calendar' },
+                { to: CHAT_PATH, icon: MessageSquare, label: 'Chat' },
+                { to: '/workflows', icon: Workflow, label: 'Workflows' },
+              ].map(({ to, icon: Icon, label }) => (
+                <Link
+                  key={to}
+                  to={to}
+                  className="flex flex-col gap-2 rounded-xl bg-bg-tertiary/60 px-3 py-2.5 font-medium transition-colors hover:bg-primary/20"
                 >
-                  <Dot ok />
-                  <span className="truncate text-slate-100">{p.name}</span>
-                </li>
+                  <Icon className="size-4 text-primary" />
+                  {label}
+                </Link>
               ))}
-            </ul>
-          )}
-        </HudPanel>
+            </div>
+          </Panel>
+
+          <Panel title="System Monitor" icon={<Activity className="size-4" />}>
+            <div className="flex justify-around gap-2">
+              <Ring label="CPU" percent={metrics ? metrics.cpu.percent : null} />
+              <Ring
+                label="RAM"
+                percent={metrics ? pct(metrics.memory.used, metrics.memory.total) : null}
+              />
+              <Ring label="Disk" percent={disk} />
+            </div>
+            {metrics && (
+              <p className="mt-3 text-center text-xs text-text-muted">
+                {metrics.cpu.cores} cores, up {Math.floor(metrics.uptime / 3600)} h
+              </p>
+            )}
+          </Panel>
+
+          <Panel title="Mission Timeline" icon={<CalendarDays className="size-4" />} to="/tasks">
+            {timeline.length === 0 ? (
+              <Empty>No upcoming deadlines.</Empty>
+            ) : (
+              <ol className="ml-1 space-y-3 border-l border-border pl-4">
+                {timeline.map((t) => (
+                  <li key={t.id} className="relative text-sm">
+                    <span
+                      aria-hidden
+                      className="absolute top-1.5 -left-[21px] size-2 rounded-full bg-primary"
+                    />
+                    <span className={`block ${PRIORITY_COLOR[t.priority] ?? ''}`}>{t.title}</span>
+                    <span className="text-xs tabular-nums text-text-muted">
+                      {t.dueDate && formatDay(t.dueDate)}
+                      {t.dueTime ? ` ${t.dueTime}` : ''}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </Panel>
+
+          <Panel title="Memory Insights" icon={<Brain className="size-4" />} to="/memories">
+            {!memory.data ? (
+              <Empty>{memory.isLoading ? 'Loading…' : 'Memory unavailable.'}</Empty>
+            ) : (
+              <div className="space-y-2.5">
+                <p className="text-sm text-text-muted">
+                  <span className="mr-2 text-3xl font-bold tabular-nums text-text-primary">
+                    {memory.data.total}
+                  </span>
+                  memories
+                </p>
+                {Object.entries(memory.data.byType)
+                  .filter(([, n]) => n > 0)
+                  .sort((a, b) => b[1] - a[1])
+                  .slice(0, 4)
+                  .map(([type, n]) => (
+                    <div key={type} className="text-xs">
+                      <div className="flex justify-between text-text-secondary">
+                        <span className="capitalize">{type}</span>
+                        <span className="tabular-nums">{n}</span>
+                      </div>
+                      <div className="mt-1 h-1.5 rounded-full bg-bg-tertiary">
+                        <div
+                          className="h-full rounded-full bg-primary"
+                          style={{ width: `${pct(n, memory.data!.total)}%` }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+              </div>
+            )}
+          </Panel>
+
+          <Panel title="Agents" icon={<Bot className="size-4" />} to="/agents">
+            {agents.isLoading ? (
+              <Empty>Loading…</Empty>
+            ) : !agents.data?.length ? (
+              <Empty>No agents yet.</Empty>
+            ) : (
+              <ul className="space-y-2.5">
+                {agents.data.slice(0, 5).map((a) => (
+                  <li key={a.id} className="min-w-0 text-sm">
+                    <p className="truncate font-medium">{a.name}</p>
+                    <p className="truncate text-xs text-text-muted">{a.model || a.provider}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Panel>
+
+          <Panel
+            title="LLM Status"
+            icon={<Sparkles className="size-4" />}
+            to="/settings/providers"
+            className="@2xl:col-span-2 @4xl:col-span-2"
+          >
+            {!providers.data ? (
+              <Empty>{providers.isLoading ? 'Loading…' : 'Providers unavailable.'}</Empty>
+            ) : connected.length === 0 ? (
+              <Empty>No AI providers connected. Add one in Settings.</Empty>
+            ) : (
+              <ul className="grid gap-x-4 gap-y-2.5 @2xl:grid-cols-3">
+                {connected.slice(0, 12).map((p) => (
+                  <li key={p.id} className="flex items-center gap-2.5 text-sm">
+                    <Dot ok />
+                    <span className="truncate">{p.name}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Panel>
+        </div>
       </main>
 
-      {/* Bottom command bar */}
-      <footer className="relative flex flex-wrap items-center justify-between gap-3 border-t border-sky-400/15 bg-[#040b14]/90 px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-4 font-mono text-[11px] text-slate-400">
-          <span className="flex items-center gap-1.5">
-            {online ? (
-              <Wifi className="size-3.5 text-emerald-300" />
-            ) : (
-              <WifiOff className="size-3.5 text-red-300" />
-            )}
-            {online ? 'Network online' : 'Offline'}
-          </span>
-          <span className="hidden items-center gap-1.5 sm:flex">
-            <Server className="size-3.5 text-sky-300" /> Whisper + Ollama local
-          </span>
-        </div>
-
-        <button
-          type="button"
-          onClick={pressCore}
-          className="flex min-w-[220px] flex-col items-center border border-sky-400/40 bg-sky-500/10 px-6 py-2 shadow-[0_0_24px_rgba(56,189,248,0.25)] hover:bg-sky-500/20"
-          style={{ color: ORB_COLOR[orbState] }}
-        >
-          <span className="font-mono text-sm font-semibold uppercase tracking-[0.3em]">
-            Talk to LEO
-          </span>
-          <span className="text-[11px] text-slate-300">
-            {live ? HINT[orbState] : wakeEnabled ? 'Say "Hey Leo"' : 'Press to start'}
-          </span>
-        </button>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            role="switch"
-            aria-checked={wakeEnabled}
-            onClick={toggleWake}
-            title={wake.error ?? 'Listen for "Hey Leo" (audio is checked by local Whisper only)'}
-            className={`flex items-center gap-2 border px-3 py-2 text-xs ${
-              wakeEnabled
-                ? 'border-emerald-400/40 bg-emerald-500/10 text-emerald-200'
-                : 'border-sky-400/20 text-slate-300'
-            }`}
-          >
-            <Ear className="size-4" />
-            Hey Leo: {wakeEnabled ? (wake.state === 'error' ? 'error' : wake.state) : 'off'}
-          </button>
-          <label className="sr-only" htmlFor="leo-voice-model">
-            Reply model
-          </label>
-          <select
-            id="leo-voice-model"
-            value={voice.voiceModel}
-            disabled={live}
-            onChange={(e) => voice.chooseVoiceModel(e.target.value)}
-            title="Model LEO answers with. Cloud and provider models need little memory on this PC; your words are sent to that service."
-            className="max-w-56 border border-sky-400/20 bg-[#03070d] px-2 py-2 text-xs text-slate-200 disabled:opacity-60"
-          >
-            <option value="">
-              Default model ({voiceModels.data?.default ?? 'qwen3:4b-instruct'})
-            </option>
-            <optgroup label="Ollama">
-              {(voiceModels.data?.models ?? []).map((m) => (
-                <option key={m.name} value={`ollama::${m.name}`}>
-                  {m.name} · {m.cloud ? 'cloud' : 'this PC'}
-                </option>
-              ))}
-              {voiceModels.error && (
-                <option disabled>Ollama not running — start it to list models</option>
-              )}
-            </optgroup>
-            {[...modelsByProvider].map(([provider, models]) => (
-              <optgroup key={provider} label={provider}>
-                {models.map((m) => (
-                  <option key={m.id} value={`${provider}::${m.id}`}>
-                    {m.name}
-                  </option>
-                ))}
-              </optgroup>
-            ))}
-          </select>
-          <label className="sr-only" htmlFor="leo-speech-output">
-            Speech output
-          </label>
-          <select
-            id="leo-speech-output"
-            value={voice.speechOutput}
-            disabled={live}
-            onChange={(e) => voice.chooseSpeechOutput(e.target.value as SpeechOutput)}
-            className="border border-sky-400/20 bg-[#03070d] px-2 py-2 text-xs text-slate-200 disabled:opacity-60"
-          >
-            <option value="local">Windows speech (offline)</option>
-            <option value="local-gradium">Gradium voice clone (cloud)</option>
-          </select>
-          {live ? (
-            <button
-              type="button"
-              onClick={() => void voice.endSession()}
-              className="flex items-center gap-1.5 border border-red-400/30 bg-red-500/10 px-3 py-2 text-xs text-red-300 hover:bg-red-500/20"
-            >
-              <Power className="size-3.5" /> End session
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => void voice.startSession()}
-              className="flex items-center gap-1.5 border border-sky-400/30 bg-sky-500/10 px-3 py-2 text-xs text-sky-200 hover:bg-sky-500/20"
-            >
-              <Play className="size-3.5" /> Start session
-            </button>
-          )}
-        </div>
-      </footer>
       {wake.error && wakeEnabled && (
         <p
           role="status"
-          className="absolute bottom-20 right-6 border border-amber-400/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200"
+          className="mx-4 mb-2 rounded-xl border border-warning/40 bg-warning/10 px-4 py-2 text-sm text-warning @2xl:mx-8"
         >
           {wake.error}
         </p>
       )}
+
+      {/* Voice controls */}
+      <footer className="flex flex-wrap items-center gap-2 border-t border-border/60 px-4 py-3 text-xs @2xl:px-8">
+        <div className="mr-auto flex items-center gap-4 text-text-muted">
+          <span className="flex items-center gap-1.5">
+            {online ? (
+              <Wifi className="size-3.5 text-success" />
+            ) : (
+              <WifiOff className="size-3.5 text-error" />
+            )}
+            {online ? 'Network online' : 'Offline'}
+          </span>
+          <span className="hidden @2xl:inline">
+            {live ? 'Voice connected' : 'Voice not connected'}
+          </span>
+        </div>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={wakeEnabled}
+          onClick={toggleWake}
+          title={wake.error ?? 'Listen for "Hey Leo" (audio is checked by local Whisper only)'}
+          className={`flex h-9 items-center gap-2 rounded-lg border px-3 font-medium transition-colors ${
+            wakeEnabled
+              ? 'border-heart/50 bg-heart/10 text-heart'
+              : 'border-border text-text-secondary hover:border-primary'
+          }`}
+        >
+          <Ear className="size-4" />
+          Hey Leo: {wakeEnabled ? (wake.state === 'error' ? 'error' : wake.state) : 'off'}
+        </button>
+        <label className="sr-only" htmlFor="leo-voice-model">
+          Reply model
+        </label>
+        <select
+          id="leo-voice-model"
+          value={voice.voiceModel}
+          disabled={live || connecting}
+          onChange={(e) => voice.chooseVoiceModel(e.target.value)}
+          title="Model LEO answers with. Cloud and provider models need little memory on this PC; your words are sent to that service."
+          className={`max-w-52 ${PICKER}`}
+        >
+          <option value="">
+            Default model ({voiceModels.data?.default ?? 'qwen3:4b-instruct'})
+          </option>
+          <optgroup label="Ollama">
+            {(voiceModels.data?.models ?? []).map((m) => (
+              <option key={m.name} value={`ollama::${m.name}`}>
+                {m.name} · {m.cloud ? 'cloud' : 'this PC'}
+              </option>
+            ))}
+            {voiceModels.error && (
+              <option disabled>Ollama not running — start it to list models</option>
+            )}
+          </optgroup>
+          {[...modelsByProvider].map(([provider, models]) => (
+            <optgroup key={provider} label={provider}>
+              {models.map((m) => (
+                <option key={m.id} value={`${provider}::${m.id}`}>
+                  {m.name}
+                </option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+        <label className="sr-only" htmlFor="leo-speech-output">
+          Speech output
+        </label>
+        <select
+          id="leo-speech-output"
+          value={voice.speechOutput}
+          disabled={live || connecting}
+          onChange={(e) => voice.chooseSpeechOutput(e.target.value as SpeechOutput)}
+          className={PICKER}
+        >
+          <option value="local">Windows speech (offline)</option>
+          <option value="local-gradium">Gradium voice clone (cloud)</option>
+        </select>
+        {live ? (
+          <button
+            type="button"
+            onClick={() => void voice.endSession()}
+            className="flex h-9 items-center gap-1.5 rounded-lg border border-error/40 bg-error/10 px-3 font-semibold text-error hover:bg-error/20"
+          >
+            <Power className="size-3.5" /> End session
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => void voice.startSession()}
+            disabled={connecting}
+            className="flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3.5 font-semibold transition-colors hover:bg-primary-dark"
+          >
+            <Play className="size-3.5" /> {connecting ? 'Connecting…' : 'Start session'}
+          </button>
+        )}
+      </footer>
     </div>
   );
 }

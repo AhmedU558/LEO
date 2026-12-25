@@ -55,14 +55,14 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
+      className="fixed inset-0 bg-[#050920]/70 backdrop-blur-sm flex items-center justify-center z-50 animate-[fadeIn_150ms_ease-out]"
       onClick={onBackdropClick}
     >
       <div
         ref={panelRef}
         role="dialog"
         aria-modal="true"
-        className={`w-full ${SIZE_CLASSES[size]} bg-bg-primary dark:bg-dark-bg-primary border border-border dark:border-dark-border rounded-xl shadow-xl max-h-[90vh] overflow-hidden flex flex-col`}
+        className={`w-full ${SIZE_CLASSES[size]} bg-bg-primary dark:bg-dark-bg-primary border border-border dark:border-dark-border rounded-xl shadow-2xl max-h-[90vh] overflow-hidden flex flex-col animate-[scaleIn_160ms_cubic-bezier(.2,.8,.2,1)]`}
       >
         {(title || headerContent) && (
           <div className="p-4 border-b border-border dark:border-dark-border">

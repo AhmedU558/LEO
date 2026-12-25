@@ -645,7 +645,7 @@ function RecordModal({ dataType, config, record, onClose, onSave }: RecordModalP
 
   return (
     <div
-      className="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
+      className="fixed inset-0 bg-[#050920]/70 backdrop-blur-sm flex items-center justify-center z-50"
       onClick={onBackdropClick}
     >
       <div className="w-full max-w-lg bg-bg-primary dark:bg-dark-bg-primary border border-border dark:border-dark-border rounded-xl shadow-xl max-h-[90vh] overflow-hidden flex flex-col">

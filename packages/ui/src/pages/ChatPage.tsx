@@ -524,9 +524,9 @@ export function ChatPage() {
       {/* Main chat area — ConversationSidebar moved to left Sidebar */}
       <div className="flex flex-col flex-1 min-w-0">
         {/* Header */}
-        <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-          <div className="flex items-center gap-4">
-            <div>
+        <header className="flex flex-wrap items-center justify-between gap-3 px-6 py-3 border-b border-border dark:border-dark-border">
+          <div className="flex flex-wrap items-center gap-3 min-w-0">
+            <div className="mr-2 whitespace-nowrap">
               <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary flex items-center gap-2">
                 {isChannelMode ? (
                   <>
@@ -575,7 +575,7 @@ export function ChatPage() {
               <button
                 onClick={() => setShowProviderMenu(!showProviderMenu)}
                 disabled={isLoadingModels}
-                className="flex items-center gap-2 px-3 py-1.5 text-sm bg-bg-tertiary dark:bg-dark-bg-tertiary border border-border dark:border-dark-border rounded-lg hover:bg-bg-secondary dark:hover:bg-dark-bg-secondary transition-colors disabled:opacity-50"
+                className="flex items-center gap-2 px-3 py-1.5 text-sm whitespace-nowrap bg-bg-tertiary dark:bg-dark-bg-tertiary border border-border dark:border-dark-border rounded-lg hover:bg-bg-secondary dark:hover:bg-dark-bg-secondary transition-colors disabled:opacity-50"
               >
                 {isLoadingModels ? (
                   <span className="text-text-muted dark:text-dark-text-muted animate-pulse">
@@ -770,11 +770,11 @@ export function ChatPage() {
             {/* Timeline toggle */}
             <button
               onClick={() => setTimelineMode(!timelineMode)}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs rounded-lg border transition-colors ${
+              className={`flex items-center gap-1.5 px-2.5 py-1.5 text-xs rounded-lg border transition-colors ${
                 timelineMode
                   ? 'bg-primary/10 border-primary/30 text-primary'
                   : 'border-border dark:border-dark-border text-text-muted dark:text-dark-text-muted hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary'
-              }"
+              }`}
               title="Toggle timeline view"
             >
               <span
@@ -794,7 +794,7 @@ export function ChatPage() {
             {/* New Chat button */}
             <button
               onClick={handleNewChat}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-white bg-primary hover:bg-primary-dark rounded-lg transition-colors"
+              className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium whitespace-nowrap text-white bg-primary hover:bg-primary-dark rounded-lg transition-colors"
               title="Start a new chat"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -373,7 +373,8 @@ export function MiniChat() {
   const maxContextTokens = sessionInfo?.maxContextTokens ?? 128_000;
 
   // Hidden on ChatPage and mobile
-  if (location.pathname === CHAT_PATH || isMobile) return null;
+  // Chat and the Command Center (`/`) have their own message box
+  if (location.pathname === CHAT_PATH || location.pathname === '/' || isMobile) return null;
 
   // ---- Collapsed: Chat bubble ----
   if (!isOpen) {

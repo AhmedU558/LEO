@@ -91,7 +91,7 @@ export function NewSessionModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#050920]/70 backdrop-blur-sm">
       <div className="bg-bg-primary dark:bg-dark-bg-primary border border-border dark:border-dark-border rounded-xl shadow-xl w-full max-w-lg mx-4 max-h-[90vh] overflow-y-auto">
         <div className="p-5">
           <h3 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary mb-4">

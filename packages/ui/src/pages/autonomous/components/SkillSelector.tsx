@@ -211,7 +211,7 @@ function SkillDetailModal({ skill, onClose, isSelected, onToggle }: SkillDetailM
   const content = skill.manifest?.instructions || skill.manifest?.docs || '';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050920]/70 backdrop-blur-sm">
       <div className="bg-bg-primary dark:bg-dark-bg-primary rounded-xl border border-border dark:border-dark-border shadow-xl max-w-2xl w-full max-h-[80vh] flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-border dark:border-dark-border">

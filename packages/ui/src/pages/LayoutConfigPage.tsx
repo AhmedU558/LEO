@@ -25,7 +25,7 @@ const THEME_OPTIONS: {
   label: string;
   icon: React.ComponentType<{ className?: string }>;
 }[] = [
-  { value: 'jarvis', label: 'JARVIS', icon: Sparkles },
+  { value: 'leo', label: 'LEO', icon: Sparkles },
   { value: 'system', label: 'System', icon: Monitor },
   { value: 'light', label: 'Light', icon: Sun },
   { value: 'dark', label: 'Dark', icon: Moon },

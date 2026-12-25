@@ -281,7 +281,7 @@ export function WorkspaceSelector({
       {showCreateModal && (
         <>
           <div
-            className="fixed inset-0 bg-black/50 z-50"
+            className="fixed inset-0 bg-[#050920]/70 backdrop-blur-sm z-50"
             onClick={() => setShowCreateModal(false)}
           />
           <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 bg-bg-primary dark:bg-dark-bg-primary border border-border dark:border-dark-border rounded-lg shadow-xl z-50 p-4">

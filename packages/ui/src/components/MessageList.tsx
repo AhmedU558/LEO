@@ -216,7 +216,7 @@ function MessageBubble({
             <div
               className={`${hasCodeBlock ? 'block w-full' : 'inline-block'} px-4 py-3 rounded-2xl ${
                 isUser
-                  ? 'bg-primary text-white rounded-tr-md'
+                  ? 'bg-primary/20 text-text-primary dark:text-dark-text-primary rounded-tr-md'
                   : isError
                     ? 'bg-error/10 text-error border border-error/30 rounded-tl-md'
                     : 'bg-bg-secondary dark:bg-dark-bg-secondary text-text-primary dark:text-dark-text-primary rounded-tl-md border border-border dark:border-dark-border'

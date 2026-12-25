@@ -256,16 +256,16 @@ export function DebugDrawer() {
   return (
     <div
       className={`shrink-0 flex flex-col transition-all duration-200 ease-out ${
-        isOpen ? 'h-[40vh]' : 'h-9'
+        isOpen ? 'h-[40vh]' : 'h-7'
       }`}
     >
       {/* Handle bar */}
       <div
-        className="h-9 shrink-0 flex items-center gap-2 px-3 bg-bg-secondary dark:bg-dark-bg-secondary border-t border-border dark:border-dark-border cursor-pointer select-none"
+        className="h-7 shrink-0 flex items-center gap-2 px-4 cursor-pointer select-none"
         onClick={toggle}
       >
         <button
-          className="text-xs font-mono font-semibold text-text-secondary dark:text-dark-text-secondary"
+          className="text-[11px] font-medium text-text-muted dark:text-dark-text-muted hover:text-text-primary dark:hover:text-dark-text-primary transition-colors"
           title="Toggle Debug Drawer (Ctrl+Shift+D)"
         >
           {isOpen ? '\u25BC' : '\u25B2'} Debug

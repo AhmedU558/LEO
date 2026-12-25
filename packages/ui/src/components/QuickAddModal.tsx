@@ -125,7 +125,7 @@ export function QuickAddModal({ type, onClose, onCreated }: QuickAddModalProps) 
   return (
     <div
       ref={backdropRef}
-      className="fixed inset-0 bg-black/50 flex items-center justify-center z-[100] animate-[fadeIn_150ms_ease-out]"
+      className="fixed inset-0 bg-[#050920]/70 backdrop-blur-sm flex items-center justify-center z-[100] animate-[fadeIn_150ms_ease-out]"
       onClick={(e) => {
         if (e.target === backdropRef.current) onClose();
       }}

@@ -630,10 +630,10 @@ export function StatsPanel({ isCollapsed, onToggle }: StatsPanelProps) {
   // Collapsed state
   if (isCollapsed) {
     return (
-      <aside className="w-12 border-l border-border dark:border-dark-border bg-bg-secondary dark:bg-dark-bg-secondary flex flex-col">
+      <aside className="w-12 shrink-0 flex flex-col items-center">
         <button
           onClick={onToggle}
-          className="p-3 hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary transition-colors"
+          className="p-2 rounded-lg hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary transition-colors"
           title="Expand stats panel"
           aria-label="Expand stats panel"
         >
@@ -667,7 +667,7 @@ export function StatsPanel({ isCollapsed, onToggle }: StatsPanelProps) {
   }
 
   return (
-    <aside className="w-96 border-l border-border dark:border-dark-border bg-bg-secondary dark:bg-dark-bg-secondary flex flex-col overflow-hidden">
+    <aside className="w-96 shrink-0 mx-3 rounded-2xl border border-border dark:border-dark-border shadow-card bg-bg-secondary dark:bg-dark-bg-secondary flex flex-col overflow-hidden">
       {/* Header with Tabs */}
       <div className="border-b border-border dark:border-dark-border">
         <div className="flex items-center justify-between px-4 pt-3 pb-0">

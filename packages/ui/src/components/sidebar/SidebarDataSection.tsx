@@ -148,7 +148,7 @@ export function SidebarDataSection({
           navigate(def.route);
         }}
         data-testid={`sidebar-${config.id}`}
-        className="w-full flex items-center gap-2 px-3 py-2.5 md:py-1.5 rounded-md transition-all text-base text-text-secondary dark:text-dark-text-secondary hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary hover:translate-x-0.5 text-left"
+        className="w-full flex items-center gap-2.5 px-3 py-2.5 md:py-1.5 rounded-lg transition-colors text-sm font-medium text-text-secondary dark:text-dark-text-secondary hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary text-left"
       >
         <Icon className="w-4 h-4 shrink-0" />
         <span className="truncate flex-1">{label}</span>
@@ -174,7 +174,7 @@ export function SidebarDataSection({
             onCloseCustomize();
             navigate(def.route);
           }}
-          className="flex-1 text-left text-[15px] font-semibold text-text-muted dark:text-dark-text-muted uppercase tracking-wider hover:text-text-secondary dark:hover:text-dark-text-secondary transition-colors flex items-center gap-1.5"
+          className="flex-1 text-left text-xs font-semibold text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary transition-colors flex items-center gap-1.5"
         >
           <span>{label}</span>
           {headerAttention && (
@@ -228,7 +228,7 @@ export function SidebarDataSection({
                   onCloseCustomize();
                   navigate(item.route);
                 }}
-                className="w-full flex items-center gap-2 px-3 py-2.5 md:py-1.5 rounded-md transition-all text-base text-text-secondary dark:text-dark-text-secondary hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary hover:translate-x-0.5 text-left"
+                className="w-full flex items-center gap-2.5 px-3 py-2.5 md:py-1.5 rounded-lg transition-colors text-sm font-medium text-text-secondary dark:text-dark-text-secondary hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary text-left"
                 title={item.badge?.title ? `${item.label} \u2014 ${item.badge.title}` : item.label}
               >
                 {item.badge ? (

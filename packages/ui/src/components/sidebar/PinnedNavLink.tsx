@@ -54,10 +54,10 @@ export function PinnedNavLink({
       end={item.to === '/'}
       onClick={handleClick}
       className={({ isActive }) =>
-        `flex items-center gap-2 px-3 py-2.5 md:py-1.5 rounded-md transition-all text-base ${
+        `flex items-center gap-2.5 px-3 py-2.5 md:py-1.5 rounded-lg transition-colors text-sm font-medium ${
           isActive && !isCustomizeOpen && !hasActiveConversation
-            ? 'bg-primary/10 text-primary border-l-[3px] border-primary'
-            : 'text-text-secondary dark:text-dark-text-secondary hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary hover:translate-x-0.5'
+            ? 'bg-primary/15 text-primary'
+            : 'text-text-secondary dark:text-dark-text-secondary hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary'
         }`
       }
     >

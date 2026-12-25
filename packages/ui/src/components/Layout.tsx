@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react';
-import { Outlet, useLocation, useNavigate } from 'react-router';
+import { Link, Outlet, useLocation, useNavigate } from 'react-router';
 import { useGateway, type ConnectionStatus } from '../hooks/useWebSocket';
 import { useIsMobile } from '../hooks/useMediaQuery';
 import { Menu, Settings } from './icons';
@@ -130,9 +130,12 @@ export function Layout() {
             Skip to content
           </a>
 
-          <div className="flex flex-col h-screen bg-bg-primary dark:bg-dark-bg-primary">
+          <div className="sky flex flex-col h-screen">
             {/* Global Header Bar — 5 zones: Brand | Left | Center | Right | Settings */}
-            <header className="relative h-12 flex items-center px-4 border-b border-border dark:border-dark-border bg-bg-secondary dark:bg-dark-bg-secondary shrink-0 z-50">
+            {/* Raised only while its menu is open, so dialogs in the body cover it */}
+            <header
+              className={`relative h-14 flex items-center px-4 shrink-0 ${isSettingsDropdownOpen ? 'z-50' : ''}`}
+            >
               {/* Zone 1: Brand (fixed) */}
               <div className="flex items-center gap-2 shrink-0">
                 {isMobile && (
@@ -144,17 +147,22 @@ export function Layout() {
                     <Menu className="w-5 h-5" />
                   </button>
                 )}
-                <h1 className="font-semibold text-text-primary dark:text-dark-text-primary whitespace-nowrap text-sm">
-                  LEO
+                <h1>
+                  <Link
+                    to="/"
+                    className="flex items-center gap-2.5 rounded-lg font-bold font-stretch-125% tracking-wide text-text-primary dark:text-dark-text-primary"
+                  >
+                    <img src="/logo.svg" alt="" className="size-7 rounded-lg" />
+                    LEO
+                  </Link>
                 </h1>
               </div>
 
               {/* Zones 2-4: Configurable header zones (desktop only) */}
               {!isMobile && (
-                <>
-                  <div className="w-px h-5 bg-border dark:bg-dark-border mx-3 shrink-0" />
+                <div className="ml-6">
                   <HeaderItemsBar />
-                </>
+                </div>
               )}
 
               {/* Spacer — pushes settings to far right */}
@@ -185,7 +193,7 @@ export function Layout() {
                     <Settings className="w-4 h-4" />
                   </button>
                   {isSettingsDropdownOpen && settingsGroup && (
-                    <div className="absolute top-full right-0 mt-1 min-w-[200px] max-h-[320px] overflow-y-auto py-1 rounded-lg border border-border dark:border-dark-border bg-bg-secondary dark:bg-dark-bg-secondary shadow-lg z-50">
+                    <div className="absolute top-full right-0 mt-2 min-w-[220px] max-h-[70vh] overflow-y-auto p-1.5 rounded-xl border border-border dark:border-dark-border bg-bg-secondary dark:bg-dark-bg-secondary shadow-2xl z-50 origin-top-right animate-[scaleIn_140ms_ease-out]">
                       {settingsGroup.items.map((item) => {
                         const Icon = item.icon;
                         const isActive = location.pathname === item.to;
@@ -196,7 +204,7 @@ export function Layout() {
                               navigate(item.to);
                               setIsSettingsDropdownOpen(false);
                             }}
-                            className={`w-full flex items-center gap-2 px-3 py-1.5 text-sm transition-colors ${
+                            className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm transition-colors ${
                               isActive
                                 ? 'bg-primary/10 text-primary'
                                 : 'text-text-secondary dark:text-dark-text-secondary hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary'
@@ -218,7 +226,7 @@ export function Layout() {
               {/* Backdrop (mobile only, when sidebar open) */}
               {isMobile && isMobileSidebarOpen && (
                 <div
-                  className="fixed inset-0 bg-black/50 z-30"
+                  className="fixed inset-0 bg-black/60 z-30 animate-[fadeIn_150ms_ease-out]"
                   onClick={() => setIsMobileSidebarOpen(false)}
                   aria-hidden="true"
                 />
@@ -244,7 +252,7 @@ export function Layout() {
               )}
 
               {/* Main Content */}
-              <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+              <div className="flex-1 flex flex-col min-w-0 overflow-hidden bg-bg-primary dark:bg-dark-bg-primary md:rounded-2xl md:border border-border dark:border-dark-border shadow-card">
                 <SecurityBanner />
                 <main
                   id="main-content"

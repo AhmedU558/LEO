@@ -1,11 +1,11 @@
 import { createContext, useContext, useEffect, useState, useCallback, type ReactNode } from 'react';
 import { STORAGE_KEYS } from '../constants/storage-keys';
 
-export type Theme = 'system' | 'light' | 'dark' | 'claude' | 'jarvis';
+export type Theme = 'system' | 'light' | 'dark' | 'claude' | 'leo';
 type ResolvedTheme = Exclude<Theme, 'system'>;
 
 /** LEO's signature look; used until the user picks another theme. */
-export const DEFAULT_THEME: Theme = 'jarvis';
+export const DEFAULT_THEME: Theme = 'leo';
 
 interface ThemeContextType {
   theme: Theme;
@@ -15,7 +15,7 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | null>(null);
 
-const THEME_CLASSES = ['dark', 'claude', 'jarvis'] as const;
+const THEME_CLASSES = ['dark', 'claude', 'leo'] as const;
 
 function getSystemTheme(): 'light' | 'dark' {
   if (typeof window === 'undefined') return 'light';
@@ -28,7 +28,7 @@ function readSavedTheme(): Theme {
     saved === 'light' ||
     saved === 'dark' ||
     saved === 'claude' ||
-    saved === 'jarvis'
+    saved === 'leo'
     ? saved
     : DEFAULT_THEME;
 }

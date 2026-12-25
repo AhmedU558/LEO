@@ -90,7 +90,7 @@ describe('SocialPage', () => {
 
     expect(hasText(container, 'Social Publishing')).toBe(true);
     expect(hasText(container, 'LEO Channel')).toBe(true);
-    expect(hasText(container, 'PUBLISHING')).toBe(true);
+    expect(hasText(container, 'publishing')).toBe(true);
   });
 
   it('renders the empty state when nothing is connected', async () => {

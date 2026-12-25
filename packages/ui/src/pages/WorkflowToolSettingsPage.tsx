@@ -302,7 +302,7 @@ export function WorkflowToolSettingsPage() {
 
       {/* Confirmation Dialog */}
       {confirmDialog && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#050920]/70 backdrop-blur-sm">
           <div className="bg-background border border-border rounded-lg shadow-lg p-6 max-w-md mx-4">
             <h2 className="text-lg font-semibold mb-2">Tool in Active Workflow</h2>
             <p className="text-sm text-muted-foreground mb-4">

@@ -28,7 +28,7 @@ export function AddLocalProviderDialog({ templates, onAdd, onClose }: AddLocalPr
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#050920]/70 backdrop-blur-sm">
       <div className="bg-bg-primary dark:bg-dark-bg-primary rounded-xl shadow-xl w-full max-w-lg mx-4 max-h-[90vh] overflow-y-auto">
         <div className="p-6 border-b border-border dark:border-dark-border flex items-center justify-between">
           <div>

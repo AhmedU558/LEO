@@ -102,7 +102,7 @@ export function ExecutionApprovalDialog({ approval, onResolve }: ExecutionApprov
   return (
     <div
       ref={backdropRef}
-      className="fixed inset-0 bg-black/50 flex items-center justify-center z-[100] animate-[fadeIn_150ms_ease-out]"
+      className="fixed inset-0 bg-[#050920]/70 backdrop-blur-sm flex items-center justify-center z-[100] animate-[fadeIn_150ms_ease-out]"
       onClick={handleBackdropClick}
     >
       <div className="w-full max-w-lg mx-4 bg-bg-primary dark:bg-dark-bg-primary border border-border dark:border-dark-border rounded-xl shadow-2xl animate-[scaleIn_150ms_ease-out]">

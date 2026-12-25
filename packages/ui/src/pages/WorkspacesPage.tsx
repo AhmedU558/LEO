@@ -681,7 +681,7 @@ export function WorkspacesPage() {
       {/* Delete Confirmation Modal */}
       {deleteConfirm && (
         <div
-          className="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
+          className="fixed inset-0 bg-[#050920]/70 backdrop-blur-sm flex items-center justify-center z-50"
           onClick={onDeleteBackdropClick}
         >
           <div className="bg-bg-primary dark:bg-dark-bg-primary border border-border dark:border-dark-border rounded-xl shadow-xl p-6 max-w-md w-full mx-4">

@@ -49,7 +49,7 @@ function ConfirmDialog({
   onCancel: () => void;
 }) {
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[60]">
+    <div className="fixed inset-0 bg-[#050920]/70 backdrop-blur-sm flex items-center justify-center z-[60]">
       <div className="bg-bg-primary dark:bg-dark-bg-primary border border-border dark:border-dark-border rounded-xl p-6 max-w-sm w-full mx-4 shadow-xl">
         <div className="flex items-start gap-3 mb-5">
           <AlertTriangle className="w-5 h-5 text-warning shrink-0 mt-0.5" />
