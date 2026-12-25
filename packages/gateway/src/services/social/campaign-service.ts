@@ -105,7 +105,7 @@ export class CampaignService {
           text: variant!.caption || variant!.description || variant!.title || '',
           hashtags: variant!.hashtags || [],
           media: mediaAssets,
-          metadata: variant!.metadata || {},
+          metadata: { ...variant!.metadata, privacyStatus: variant!.privacyStatus },
           scheduledFor: request.scheduledFor,
         });
 
@@ -156,6 +156,34 @@ export class CampaignService {
     return repo.listCampaigns();
   }
 
+  /** Campaigns with how each account's post turned out, picking up publishes that have finished. */
+  async listCampaignsWithResults() {
+    const repo = new SocialRepository(this.userId, this.workspaceId);
+    const campaigns = [];
+    for (const campaign of await repo.listCampaigns()) {
+      const results = [];
+      let changed = false;
+      for (const target of await repo.getCampaignTargets(campaign.id)) {
+        const request = await repo.getPublishRequest(target.publishRequestId);
+        const status = request ? this.mapPublishStatusToCampaign(request.status) : target.status;
+        if (status !== target.status) {
+          await repo.updateCampaignTarget(target.id, { status });
+          changed = true;
+        }
+        results.push({
+          platform: target.platform,
+          status,
+          url: request?.publishedUrl,
+          error: (request?.error ?? target.error)?.message,
+        });
+      }
+      if (changed) await this.aggregateCampaignStatus(campaign.id);
+      const status = changed ? (await repo.getCampaign(campaign.id))?.status : undefined;
+      campaigns.push({ ...campaign, status: status ?? campaign.status, results });
+    }
+    return campaigns;
+  }
+
   async getCampaignTargets(id: string) {
     const repo = new SocialRepository(this.userId, this.workspaceId);
     return repo.getCampaignTargets(id);
@@ -195,7 +223,7 @@ export class CampaignService {
     const socialService = new SocialService(this.userId, this.workspaceId);
 
     for (const target of targets) {
-      if (target.status === 'UNKNOWN' || target.status === 'PUBLISHING') {
+      if (target.status === 'UNKNOWN') {
         try {
           const result = await socialService.reconcilePublish(target.publishRequestId);
           await repo.updateCampaignTarget(target.id, {

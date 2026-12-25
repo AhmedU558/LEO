@@ -18,6 +18,13 @@ vi.mock('../services/social/service.js', () => ({
   }),
 }));
 
+const media = { listMedia: vi.fn(), getMedia: vi.fn() };
+vi.mock('../services/media/service.js', () => ({
+  MediaService: vi.fn(function () {
+    return media;
+  }),
+}));
+
 const { executeSocialTool } = await import('./social-tools.js');
 
 const personal = {
@@ -129,5 +136,67 @@ describe('social tools', () => {
       { requestApproval: vi.fn().mockResolvedValue(true) }
     );
     expect(res).toEqual({ success: false, error: 'linkedin rejected the post: Token expired' });
+  });
+
+  describe('youtube', () => {
+    const channel = { id: 'acc-yt', platform: 'youtube', accountId: 'UC1', accountName: 'Aqvion' };
+    const clip = { id: 'm-1', filename: 'demo.mp4', mediaType: 'video', createdAt: 'today' };
+    const post = (args: Record<string, unknown>, requestApproval = vi.fn()) =>
+      executeSocialTool(
+        'publish_social_post',
+        { accountId: 'acc-yt', text: 'What we built.', ...args },
+        'default',
+        { requestApproval }
+      );
+    beforeEach(() => {
+      repo.getAccount.mockResolvedValue(channel);
+      media.getMedia.mockImplementation(async (id: string) => (id === 'm-1' ? clip : undefined));
+    });
+
+    it('lists the videos that can be published', async () => {
+      repo.listAccounts.mockResolvedValue([channel]);
+      media.listMedia.mockResolvedValue([clip, { id: 'm-2', mediaType: 'image' }]);
+      const res = await executeSocialTool('list_social_accounts', {});
+      expect(res.result).toEqual({
+        accounts: [expect.objectContaining({ kind: 'channel' })],
+        videos: [{ id: 'm-1', filename: 'demo.mp4', uploadedAt: 'today' }],
+      });
+    });
+
+    it('shows title, video and visibility for approval, then uploads exactly that', async () => {
+      const approve = vi.fn().mockResolvedValue(true);
+      await post({ videoId: 'm-1', title: 'Demo', privacy: 'public', hashtags: ['AI'] }, approve);
+      const [, , question, { code }] = approve.mock.calls[0]!;
+      expect(question).toBe('Upload this video to the Aqvion channel on YouTube as public?');
+      for (const line of ['Title: Demo', 'Video: demo.mp4', 'Visibility: public', 'Tags: AI']) {
+        expect(code).toContain(line);
+      }
+      expect(createPublishTask).toHaveBeenCalledWith(
+        expect.objectContaining({
+          platform: 'youtube',
+          title: 'Demo',
+          text: 'What we built.',
+          media: [clip],
+          metadata: { privacyStatus: 'public' },
+        })
+      );
+    });
+
+    it('is private unless the user chose otherwise', async () => {
+      const approve = vi.fn().mockResolvedValue(false);
+      await post({ videoId: 'm-1', title: 'Demo' }, approve);
+      expect(approve.mock.calls[0]![2]).toMatch(/as private\?$/);
+      expect(createPublishTask).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      [{ title: 'Demo' }, /needs a video/],
+      [{ videoId: 'm-1' }, /need a title/],
+    ])('asks for what is missing before the approval: %o', async (args, message) => {
+      const approve = vi.fn();
+      const res = await post(args, approve);
+      expect(res.error).toMatch(message);
+      expect(approve).not.toHaveBeenCalled();
+    });
   });
 });

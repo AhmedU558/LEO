@@ -24,6 +24,7 @@ const m = vi.hoisted(() => ({
   media: { getMedia: vi.fn() },
   campaign: {
     listCampaigns: vi.fn(),
+    listCampaignsWithResults: vi.fn(),
     createCampaign: vi.fn(),
     getCampaign: vi.fn(),
     getCampaignTargets: vi.fn(),
@@ -181,7 +182,6 @@ describe('social routes', () => {
 
   describe('OAuth connect', () => {
     it.each([
-      ['youtube', 'accounts.google.com'],
       ['instagram', 'www.facebook.com'],
       ['facebook', 'www.facebook.com'],
       ['tiktok', 'tiktok.com'],
@@ -198,7 +198,7 @@ describe('social routes', () => {
   });
 
   describe('OAuth callbacks', () => {
-    it.each(['youtube', 'instagram', 'facebook', 'tiktok'])(
+    it.each(['instagram', 'facebook', 'tiktok'])(
       '%s rejects a callback without a code',
       async (platform) => {
         const res = await app.request(`${BASE}/${platform}/callback`);
@@ -207,7 +207,7 @@ describe('social routes', () => {
       }
     );
 
-    it.each(['youtube', 'instagram', 'tiktok'])(
+    it.each(['instagram', 'tiktok'])(
       '%s stores the tokens with the account in one upsert',
       async (platform) => {
         m.provider.connect.mockResolvedValueOnce({
@@ -238,15 +238,12 @@ describe('social routes', () => {
       }
     );
 
-    it.each(['youtube', 'instagram', 'tiktok'])(
-      '%s maps a provider failure to 500',
-      async (platform) => {
-        m.provider.connect.mockRejectedValueOnce(new Error('invalid_grant'));
-        const res = await app.request(`${BASE}/${platform}/callback?code=abc`);
-        expect(res.status).toBe(500);
-        expect((await res.json()).error.message).toBe('invalid_grant');
-      }
-    );
+    it.each(['instagram', 'tiktok'])('%s maps a provider failure to 500', async (platform) => {
+      m.provider.connect.mockRejectedValueOnce(new Error('invalid_grant'));
+      const res = await app.request(`${BASE}/${platform}/callback?code=abc`);
+      expect(res.status).toBe(500);
+      expect((await res.json()).error.message).toBe('invalid_grant');
+    });
 
     describe('facebook', () => {
       const ok = (body: unknown) => new Response(JSON.stringify(body), { status: 200 });
@@ -378,7 +375,7 @@ describe('social routes', () => {
     });
 
     it('lists campaigns', async () => {
-      m.campaign.listCampaigns.mockResolvedValueOnce([{ id: 'c' }]);
+      m.campaign.listCampaignsWithResults.mockResolvedValueOnce([{ id: 'c' }]);
       expect((await (await app.request(`${BASE}/campaigns`)).json()).data).toEqual([{ id: 'c' }]);
     });
 
@@ -559,6 +556,81 @@ describe('social routes', () => {
       const location = new URL(res.headers.get('location')!, 'http://localhost');
       expect(location.pathname).toBe('/social');
       expect(location.searchParams.get('error')).toBe('LinkedIn: The user cancelled');
+    });
+  });
+
+  describe('youtube', () => {
+    beforeEach(() => {
+      vi.stubEnv('YOUTUBE_CLIENT_ID', 'cid');
+      vi.stubEnv('YOUTUBE_CLIENT_SECRET', 'secret');
+    });
+    afterEach(() => vi.unstubAllEnvs());
+
+    const startConnect = async () => {
+      const res = await app.request(`http://localhost:8199${BASE}/youtube/connect`);
+      const location = new URL(res.headers.get('location')!);
+      return {
+        location,
+        cookie: res.headers.get('set-cookie')!.split(';')[0]!,
+        state: location.searchParams.get('state')!,
+      };
+    };
+    const finish = (query: string, cookie = '') =>
+      app.request(`http://localhost:8199${BASE}/youtube/callback?${query}`, {
+        headers: { Cookie: cookie },
+      });
+    const errorOf = (res: Response) =>
+      new URL(res.headers.get('location')!, 'http://x').searchParams.get('error');
+
+    it('says what is missing when YouTube is not set up', async () => {
+      vi.stubEnv('YOUTUBE_CLIENT_SECRET', '');
+      const res = await app.request(`${BASE}/youtube/connect`);
+      expect(errorOf(res)).toContain('YOUTUBE_CLIENT_ID');
+    });
+
+    it('asks Google for lasting upload access, with a state cookie', async () => {
+      const { location, cookie, state } = await startConnect();
+      expect(location.host).toBe('accounts.google.com');
+      expect(location.searchParams.get('access_type')).toBe('offline');
+      expect(location.searchParams.get('scope')).toContain('youtube.upload');
+      expect(location.searchParams.get('redirect_uri')).toBe(
+        `http://localhost:8199${BASE}/youtube/callback`
+      );
+      expect(cookie).toBe(`leo_youtube_oauth_state=${state}`);
+    });
+
+    it('stores the channel with its token expiry and returns to the Social page', async () => {
+      const { cookie, state } = await startConnect();
+      const expiresAt = new Date('2027-01-01');
+      m.provider.connect.mockResolvedValueOnce({
+        accountId: 'UC1',
+        accountName: 'My Channel',
+        accessToken: 'tok',
+        refreshToken: 'ref',
+        expiresAt,
+      });
+      const res = await finish(`code=c1&state=${state}`, cookie);
+      expect(res.headers.get('location')).toBe('/social?connected=youtube');
+      expect(m.repo.createAccount).toHaveBeenCalledWith(
+        expect.objectContaining({
+          platform: 'youtube',
+          accountId: 'UC1',
+          accessToken: 'tok',
+          refreshToken: 'ref',
+          expiresAt,
+        })
+      );
+    });
+
+    it('rejects a callback LEO did not start, a refusal, and a failed exchange', async () => {
+      expect(errorOf(await finish('code=c1&state=forged'))).toMatch(/not started here/);
+      expect(errorOf(await finish('error=access_denied'))).toBe('YouTube: access_denied');
+      expect(m.provider.connect).not.toHaveBeenCalled();
+
+      const { cookie, state } = await startConnect();
+      m.provider.connect.mockRejectedValueOnce(new Error('No YouTube channel found'));
+      expect(errorOf(await finish(`code=c&state=${state}`, cookie))).toMatch(/No YouTube channel/);
+      expect(m.repo.createAccount).not.toHaveBeenCalled();
     });
   });
 });

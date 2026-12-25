@@ -31,24 +31,49 @@ const PLATFORM_NAMES: Record<string, string> = {
   'linkedin-pages': 'LinkedIn company pages',
 };
 
+/** GET /social/campaigns adds how each account's post turned out. */
+type Campaign = PublishingCampaign & {
+  results?: Array<{ platform: string; status: string; url?: string; error?: string }>;
+};
+
+const stillPublishing = (camp: Campaign) =>
+  ['QUEUED', 'PUBLISHING'].includes(camp.status) &&
+  // One that never finished must not keep the page asking forever.
+  Date.now() - new Date(camp.createdAt).getTime() < 60 * 60_000;
+
 export const SocialPage = () => {
   const { isAuthenticated } = useAuth();
   const toast = useToast();
   const [accounts, setAccounts] = useState<SocialAccount[]>([]);
-  const [campaigns, setCampaigns] = useState<PublishingCampaign[]>([]);
+  const [campaigns, setCampaigns] = useState<Campaign[]>([]);
 
   const [draftTitle, setDraftTitle] = useState('');
   const [draftText, setDraftText] = useState('');
   const [draftTags, setDraftTags] = useState('');
-  const [draftPrivacy] = useState('public');
+  const [youtubePrivacy, setYoutubePrivacy] = useState('private');
   const [selectedAccounts, setSelectedAccounts] = useState<string[]>([]);
   const [uploading, setUploading] = useState(false);
-  const [uploadedMediaId, setUploadedMediaId] = useState<string | null>(null);
+  const [uploadedMedia, setUploadedMedia] = useState<{
+    id: string;
+    filename: string;
+    mediaType: string;
+  } | null>(null);
 
   useEffect(() => {
     fetchAccounts();
     fetchCampaigns();
   }, [isAuthenticated]);
+
+  // Uploads finish in the background; keep looking until they have.
+  useEffect(() => {
+    if (!campaigns.some(stillPublishing)) return;
+    const timer = setTimeout(fetchCampaigns, 5000);
+    return () => clearTimeout(timer);
+  }, [campaigns]);
+
+  const toYouTube = accounts.some(
+    (a) => a.platform === 'youtube' && selectedAccounts.includes(a.id)
+  );
 
   // OAuth callbacks return here with ?connected=<platform> or ?error=<message>.
   const [searchParams] = useSearchParams();
@@ -95,12 +120,12 @@ export const SocialPage = () => {
         body: formData,
       });
 
-      if (!res.ok) throw new Error('Upload failed');
-      const data = await res.json();
-      setUploadedMediaId(data.data.id);
+      const data = await res.json().catch(() => null);
+      if (!res.ok) throw new Error(data?.error?.message ?? 'Failed to upload media');
+      setUploadedMedia(data.data);
       toast.success('Media uploaded successfully');
     } catch (error) {
-      toast.error('Failed to upload media');
+      toast.error(error instanceof Error ? error.message : 'Failed to upload media');
       console.error(error);
     } finally {
       setUploading(false);
@@ -110,6 +135,10 @@ export const SocialPage = () => {
   const handleCreateCampaign = async () => {
     if (!draftText || selectedAccounts.length === 0) {
       toast.error('Please enter text and select at least one account');
+      return;
+    }
+    if (toYouTube && (!draftTitle.trim() || uploadedMedia?.mediaType !== 'video')) {
+      toast.error('YouTube needs a title and an uploaded video');
       return;
     }
 
@@ -125,7 +154,7 @@ export const SocialPage = () => {
             .split(',')
             .map((t) => t.trim())
             .filter(Boolean),
-          mediaAssetIds: uploadedMediaId ? [uploadedMediaId] : [],
+          mediaAssetIds: uploadedMedia ? [uploadedMedia.id] : [],
         }),
       });
 
@@ -148,7 +177,7 @@ export const SocialPage = () => {
               .split(',')
               .map((t) => t.trim())
               .filter(Boolean),
-            privacyStatus: draftPrivacy,
+            privacyStatus: platform === 'youtube' ? youtubePrivacy : 'public',
           }),
         });
         if (!variantRes.ok) throw new Error(`Failed to prepare the ${platform} version`);
@@ -174,7 +203,7 @@ export const SocialPage = () => {
       setDraftText('');
       setDraftTags('');
       setSelectedAccounts([]);
-      setUploadedMediaId(null);
+      setUploadedMedia(null);
       fetchCampaigns();
     } catch (error) {
       toast.error(error instanceof Error ? error.message : 'Failed to create campaign');
@@ -329,8 +358,11 @@ export const SocialPage = () => {
                   accept="video/*,image/*"
                   className="w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-accent/10 file:text-accent hover:file:bg-accent/20 cursor-pointer disabled:opacity-50"
                 />
-                {uploadedMediaId && (
-                  <p className="text-xs text-success mt-2">Media ready: {uploadedMediaId}</p>
+                {uploading && <p className="text-xs text-text-tertiary mt-2">Uploading…</p>}
+                {uploadedMedia && (
+                  <p className="text-xs text-success mt-2 break-all">
+                    Media ready: {uploadedMedia.filename}
+                  </p>
                 )}
               </div>
 
@@ -341,9 +373,35 @@ export const SocialPage = () => {
                   value={draftTitle}
                   onChange={(e) => setDraftTitle(e.target.value)}
                   className="w-full bg-bg-tertiary border border-border rounded-lg p-3"
-                  placeholder="Optional"
+                  placeholder={toYouTube ? 'Required for YouTube' : 'Optional'}
+                  maxLength={toYouTube ? 100 : undefined}
                 />
               </div>
+
+              {toYouTube && (
+                <div>
+                  <label
+                    htmlFor="youtube-privacy"
+                    className="block text-sm font-medium text-text-secondary mb-2"
+                  >
+                    Who can watch on YouTube
+                  </label>
+                  <select
+                    id="youtube-privacy"
+                    value={youtubePrivacy}
+                    onChange={(e) => setYoutubePrivacy(e.target.value)}
+                    className="w-full bg-bg-tertiary border border-border rounded-lg p-3"
+                  >
+                    <option value="private">Private: only you</option>
+                    <option value="unlisted">Unlisted: anyone with the link</option>
+                    <option value="public">Public: everyone</option>
+                  </select>
+                  <p className="text-xs text-text-tertiary mt-2">
+                    Uploaded as &quot;not made for kids&quot;. You can change that in YouTube
+                    Studio.
+                  </p>
+                </div>
+              )}
 
               <div>
                 <label className="block text-sm font-medium text-text-secondary mb-2">
@@ -401,6 +459,27 @@ export const SocialPage = () => {
                       {camp.status.toLowerCase().replaceAll('_', ' ')}
                     </span>
                   </div>
+                  {camp.results?.map((result, i) => (
+                    <p key={i} className="mb-2 text-sm break-words">
+                      {PLATFORM_NAMES[result.platform] ?? result.platform}:{' '}
+                      {result.url ? (
+                        <a
+                          href={result.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-accent underline"
+                        >
+                          View post
+                        </a>
+                      ) : result.error ? (
+                        <span className="text-error">{result.error}</span>
+                      ) : (
+                        <span className="text-text-tertiary">
+                          {result.status.toLowerCase().replaceAll('_', ' ')}
+                        </span>
+                      )}
+                    </p>
+                  ))}
                   <div className="flex gap-2 mb-2">
                     {camp.status !== 'CANCELLED' && camp.status !== 'PUBLISHED' && (
                       <button

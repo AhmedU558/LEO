@@ -6,6 +6,7 @@ import type {
 } from '@ownpilot/core/social';
 import { SocialRepository } from '../../db/repositories/social.js';
 import { socialProviderRegistry } from './provider-registry.js';
+import { getValidCredentials } from './credentials.js';
 import { ExecutionTaskService } from '../execution-task-service.js';
 import { createWorkflowsRepository } from '../../db/repositories/workflows/index.js';
 import { randomUUID } from 'node:crypto';
@@ -53,7 +54,7 @@ export class SocialService {
     const account = await this.getAccount(accountId);
     if (!account) throw new Error('Account not found');
     const repo = new SocialRepository(this.userId, this.workspaceId);
-    const creds = await repo.getAccountCredentials(accountId);
+    const creds = await getValidCredentials(repo, account).catch(() => null);
     if (!creds?.accessToken) return 'disconnected';
     const provider = socialProviderRegistry.get(account.platform);
     return provider.getConnectionStatus(creds.accessToken);
@@ -166,7 +167,7 @@ export class SocialService {
       throw new Error('Platform does not support cancellation');
     }
 
-    const creds = await repo.getAccountCredentials(account.id);
+    const creds = await getValidCredentials(repo, account);
     if (!creds) throw new Error('No credentials');
 
     let success = false;
@@ -203,7 +204,7 @@ export class SocialService {
       throw new Error('No provider correlation ID to reconcile');
     }
 
-    const creds = await repo.getAccountCredentials(account.id);
+    const creds = await getValidCredentials(repo, account);
     if (!creds?.accessToken) throw new Error('No access token available');
 
     const result = await provider.checkPublishStatus(request.providerPostId, creds.accessToken);
