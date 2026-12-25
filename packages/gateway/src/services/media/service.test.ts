@@ -1,7 +1,12 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { MediaService } from './service.js';
 import { storageProvider } from '../storage/index.js';
+import { LocalStorageProvider } from '../storage/local-provider.js';
 import { Readable } from 'node:stream';
+import { createHash } from 'node:crypto';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 vi.mock('../../db/repositories/media.js', () => ({
   createMediaRepository: vi.fn(() => ({
@@ -51,6 +56,40 @@ describe('MediaService', () => {
     expect(asset.storageKey).toBe('test_key');
     expect(asset.status).toBe('READY');
     expect(storageProvider.upload).toHaveBeenCalled();
+  });
+
+  it('saves every byte of the file, not just its size and checksum', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'leo-media-'));
+    try {
+      const disk = new LocalStorageProvider(dir);
+      vi.mocked(storageProvider.upload).mockImplementationOnce((...args) => disk.upload(...args));
+      const file = new File([Buffer.alloc(200_000, 'leo')], 'clip.mp4', { type: 'video/mp4' });
+
+      const asset = await service.uploadMedia(
+        file.name,
+        file.type,
+        Readable.fromWeb(file.stream() as Parameters<typeof Readable.fromWeb>[0])
+      );
+
+      const saved = await readFile(join(dir, asset.storageKey));
+      expect(saved.length).toBe(200_000);
+      expect(asset.sizeBytes).toBe(200_000);
+      expect(asset.checksum).toBe(createHash('sha256').update(saved).digest('hex'));
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('fails when the incoming file breaks off', async () => {
+    const broken = Readable.from(
+      (async function* () {
+        yield Buffer.from('start');
+        throw new Error('connection lost');
+      })()
+    );
+    await expect(service.uploadMedia('clip.mp4', 'video/mp4', broken)).rejects.toThrow(
+      'connection lost'
+    );
   });
 
   it('creates valid delivery URLs', () => {

@@ -1,5 +1,5 @@
 ﻿import { getUserId, getWorkspaceId } from './helpers.js';
-import { Hono } from 'hono';
+import { Hono, type Context } from 'hono';
 import { apiResponse, apiError, ERROR_CODES, parseJsonBody } from './helpers.js';
 import { SocialService } from '../services/social/service.js';
 
@@ -12,6 +12,7 @@ import {
   LINKEDIN_SCOPES,
   type LinkedInProvider,
 } from '../services/social/providers/linkedin.js';
+import { YOUTUBE_SCOPES } from '../services/social/providers/youtube.js';
 
 export const socialRoutes = new Hono();
 
@@ -88,56 +89,98 @@ socialRoutes.post('/publish/:id/reconcile', async (c) => {
   }
 });
 
-socialRoutes.get('/youtube/connect', async (c) => {
-  const clientId = process.env.YOUTUBE_CLIENT_ID || '';
-  const redirectUri = `${new URL(c.req.url).origin}/api/v1/social/youtube/callback`;
+// The OAuth `state` is kept in an httpOnly cookie and checked on the way back, so a
+// callback LEO didn't start (login CSRF) is rejected.
+const stateCookie = (platform: string) => ({
+  name: `leo_${platform}_oauth_state`,
+  path: `/api/v1/social/${platform}`,
+});
+const callbackUrl = (c: Context, platform: string) =>
+  `${new URL(c.req.url).origin}/api/v1/social/${platform}/callback`;
+
+/** Starts a sign-in and returns its `state`; `mode` comes back from finishOAuth. */
+function startOAuth(c: Context, platform: string, mode?: string): string {
   const state = randomUUID();
+  const { name, path } = stateCookie(platform);
+  setCookie(c, name, mode ? `${state}|${mode}` : state, {
+    httpOnly: true,
+    sameSite: 'Lax',
+    secure: new URL(c.req.url).protocol === 'https:',
+    path,
+    maxAge: 600,
+  });
+  return state;
+}
 
-  const authUrl =
-    `https://accounts.google.com/o/oauth2/v2/auth?` +
-    new URLSearchParams({
-      client_id: clientId,
-      redirect_uri: redirectUri,
-      response_type: 'code',
-      scope:
-        'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly',
-      access_type: 'offline',
-      prompt: 'consent',
-      state,
-    }).toString();
+function finishOAuth(
+  c: Context,
+  platform: string,
+  label: string
+): { code: string; mode?: string } | { error: string } {
+  const { name, path } = stateCookie(platform);
+  const [expected, mode] = (getCookie(c, name) ?? '').split('|');
+  deleteCookie(c, name, { path });
 
-  return c.redirect(authUrl);
+  const denied = c.req.query('error_description') ?? c.req.query('error');
+  if (denied) return { error: `${label}: ${denied}` };
+  const code = c.req.query('code');
+  if (!code || !expected || c.req.query('state') !== expected) {
+    return { error: `${label} sign-in expired or was not started here. Try Connect again.` };
+  }
+  return { code, mode };
+}
+
+const backToSocialPage = (c: Context, query: Record<string, string>) =>
+  c.redirect(`/social?${new URLSearchParams(query).toString()}`);
+
+socialRoutes.get('/youtube/connect', async (c) => {
+  const clientId = process.env.YOUTUBE_CLIENT_ID;
+  if (!clientId || !process.env.YOUTUBE_CLIENT_SECRET) {
+    return backToSocialPage(c, {
+      error: 'YouTube is not set up: add YOUTUBE_CLIENT_ID and YOUTUBE_CLIENT_SECRET to .env',
+    });
+  }
+  return c.redirect(
+    'https://accounts.google.com/o/oauth2/v2/auth?' +
+      new URLSearchParams({
+        client_id: clientId,
+        redirect_uri: callbackUrl(c, 'youtube'),
+        response_type: 'code',
+        scope: YOUTUBE_SCOPES,
+        access_type: 'offline',
+        prompt: 'consent',
+        state: startOAuth(c, 'youtube'),
+      }).toString()
+  );
 });
 
 socialRoutes.get('/youtube/callback', async (c) => {
-  const code = c.req.query('code');
-  if (!code) return apiError(c, { code: ERROR_CODES.INVALID_INPUT, message: 'Missing code' }, 400);
-
-  const redirectUri = `${new URL(c.req.url).origin}/api/v1/social/youtube/callback`;
-  const provider = socialProviderRegistry.get('youtube');
+  const oauth = finishOAuth(c, 'youtube', 'YouTube');
+  if ('error' in oauth) return backToSocialPage(c, oauth);
 
   try {
-    const authData = await provider.connect(code, redirectUri);
-    const repo = new SocialRepository(getUserId(c), getWorkspaceId(c));
-
-    await repo.createAccount({
+    const auth = await socialProviderRegistry
+      .get('youtube')
+      .connect(oauth.code, callbackUrl(c, 'youtube'));
+    await new SocialRepository(getUserId(c), getWorkspaceId(c)).createAccount({
       id: `acc_${randomUUID()}`,
       platform: 'youtube',
-      accountId: authData.accountId!,
+      accountId: auth.accountId!,
       userId: getUserId(c),
       workspaceId: getWorkspaceId(c),
-      accountName: authData.accountName!,
-      profileUrl: authData.profileUrl,
+      accountName: auth.accountName!,
+      profileUrl: auth.profileUrl,
       status: 'active',
-      accessToken: authData.accessToken,
-      refreshToken: authData.refreshToken,
+      accessToken: auth.accessToken,
+      refreshToken: auth.refreshToken,
+      expiresAt: auth.expiresAt,
     });
-
-    return apiResponse(c, { success: true, message: 'YouTube account connected' });
+    return backToSocialPage(c, { connected: 'youtube' });
   } catch (err: unknown) {
-    return apiError(c, { code: ERROR_CODES.INTERNAL_ERROR, message: (err as Error).message }, 500);
+    return backToSocialPage(c, { error: (err as Error).message });
   }
 });
+
 socialRoutes.get('/instagram/connect', async (c) => {
   const clientId = process.env.META_CLIENT_ID || '';
   const redirectUri = `${new URL(c.req.url).origin}/api/v1/social/instagram/callback`;
@@ -255,11 +298,6 @@ socialRoutes.get('/facebook/callback', async (c) => {
     return apiError(c, { code: ERROR_CODES.INTERNAL_ERROR, message: (err as Error).message }, 500);
   }
 });
-// LinkedIn — the OAuth `state` is kept in an httpOnly cookie and checked on the
-// way back, so a callback LEO didn't start (login CSRF) is rejected.
-const LINKEDIN_STATE_COOKIE = 'leo_linkedin_oauth_state';
-const linkedInRedirectUri = (url: string) =>
-  `${new URL(url).origin}/api/v1/social/linkedin/callback`;
 
 socialRoutes.get('/linkedin/connect', async (c) => {
   const clientId = process.env.LINKEDIN_CLIENT_ID;
@@ -276,42 +314,26 @@ socialRoutes.get('/linkedin/connect', async (c) => {
   }
   // `?pages=1` also asks for company-page access (needs the Community Management API).
   const pages = c.req.query('pages') === '1';
-  const state = randomUUID();
-  setCookie(c, LINKEDIN_STATE_COOKIE, pages ? `${state}|pages` : state, {
-    httpOnly: true,
-    sameSite: 'Lax',
-    secure: new URL(c.req.url).protocol === 'https:',
-    path: '/api/v1/social/linkedin',
-    maxAge: 600,
-  });
   return c.redirect(
     'https://www.linkedin.com/oauth/v2/authorization?' +
       new URLSearchParams({
         response_type: 'code',
         client_id: clientId,
-        redirect_uri: linkedInRedirectUri(c.req.url),
-        state,
+        redirect_uri: callbackUrl(c, 'linkedin'),
+        state: startOAuth(c, 'linkedin', pages ? 'pages' : undefined),
         scope: pages ? LINKEDIN_PAGE_SCOPES : LINKEDIN_SCOPES,
       }).toString()
   );
 });
 
 socialRoutes.get('/linkedin/callback', async (c) => {
-  const [expected, mode] = (getCookie(c, LINKEDIN_STATE_COOKIE) ?? '').split('|');
-  deleteCookie(c, LINKEDIN_STATE_COOKIE, { path: '/api/v1/social/linkedin' });
-  const back = (query: Record<string, string>) =>
-    c.redirect(`/social?${new URLSearchParams(query).toString()}`);
-
-  const denied = c.req.query('error_description') ?? c.req.query('error');
-  if (denied) return back({ error: `LinkedIn: ${denied}` });
-  const code = c.req.query('code');
-  if (!code || !expected || c.req.query('state') !== expected) {
-    return back({ error: 'LinkedIn sign-in expired or was not started here. Try Connect again.' });
-  }
+  const oauth = finishOAuth(c, 'linkedin', 'LinkedIn');
+  if ('error' in oauth) return backToSocialPage(c, oauth);
+  const back = (query: Record<string, string>) => backToSocialPage(c, query);
 
   try {
     const linkedin = socialProviderRegistry.get('linkedin') as LinkedInProvider;
-    const auth = await linkedin.connect(code, linkedInRedirectUri(c.req.url));
+    const auth = await linkedin.connect(oauth.code, callbackUrl(c, 'linkedin'));
     const repo = new SocialRepository(getUserId(c), getWorkspaceId(c));
     await repo.createAccount({
       id: `acc_${randomUUID()}`,
@@ -326,7 +348,7 @@ socialRoutes.get('/linkedin/callback', async (c) => {
       refreshToken: auth.refreshToken,
       expiresAt: auth.expiresAt,
     });
-    if (mode === 'pages') {
+    if (oauth.mode === 'pages') {
       const companyPages = await linkedin.listAdminPages(auth.accessToken);
       if (companyPages.length === 0) {
         return back({ error: 'LinkedIn: you are not an admin of any company page.' });
@@ -459,7 +481,7 @@ socialRoutes.post('/campaigns', async (c) => {
 
 socialRoutes.get('/campaigns', async (c) => {
   const service = new CampaignService(getUserId(c), getWorkspaceId(c));
-  const campaigns = await service.listCampaigns();
+  const campaigns = await service.listCampaignsWithResults();
   return apiResponse(c, campaigns);
 });
 

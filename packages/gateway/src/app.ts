@@ -247,7 +247,10 @@ export function createApp(config: Partial<GatewayConfig> = {}): Hono {
         HTTP_PAYLOAD_TOO_LARGE
       ),
   });
-  app.use('/api/*', bodyLimiter);
+  // Media uploads are far larger; that route applies its own limit, after authentication.
+  app.use('/api/*', (c, next) =>
+    /^\/api\/v\d+\/media\/upload$/.test(c.req.path) ? next() : bodyLimiter(c, next)
+  );
   app.use('/webhooks/*', bodyLimiter);
 
   // Request ID

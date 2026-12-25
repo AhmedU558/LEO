@@ -353,6 +353,9 @@ export const HSTS_MAX_AGE = 31_536_000;
 /** Default HTTP request body size limit (bytes) — 1 MB */
 export const DEFAULT_BODY_LIMIT_BYTES = 1_048_576;
 
+/** Largest file the media library accepts (bytes) — 500 MB, so videos fit */
+export const MAX_MEDIA_BYTES = 500 * 1024 * 1024;
+
 /** HTTP 413 Payload Too Large status code */
 export const HTTP_PAYLOAD_TOO_LARGE = 413;
 

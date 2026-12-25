@@ -37,6 +37,13 @@ export interface SocialProvider {
   >;
 
   /**
+   * Trade a refresh token for a new access token, on platforms whose tokens are short-lived.
+   */
+  refreshAccessToken?(
+    refreshToken: string
+  ): Promise<{ accessToken: string; refreshToken?: string; expiresAt?: Date }>;
+
+  /**
    * Return the current status of the account connection.
    */
   getConnectionStatus(accessToken: string): Promise<'active' | 'disconnected' | 'error'>;

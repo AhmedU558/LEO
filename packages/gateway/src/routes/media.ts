@@ -1,11 +1,31 @@
 ﻿import { Hono } from 'hono';
+import { bodyLimit } from 'hono/body-limit';
 import { getUserId, getWorkspaceId, apiResponse, apiError, ERROR_CODES } from './helpers.js';
 import { MediaService } from '../services/media/service.js';
 import { Readable } from 'node:stream';
+import type { ReadableStream } from 'node:stream/web';
+import {
+  DEFAULT_BODY_LIMIT_BYTES,
+  HTTP_PAYLOAD_TOO_LARGE,
+  MAX_MEDIA_BYTES,
+} from '../config/defaults.js';
 
 export const mediaRoutes = new Hono();
 
-mediaRoutes.post('/upload', async (c) => {
+// The app-wide limit skips this route (see app.ts). The extra covers the multipart wrapping.
+const uploadLimit = bodyLimit({
+  maxSize: MAX_MEDIA_BYTES + DEFAULT_BODY_LIMIT_BYTES,
+  onError: (c) =>
+    apiError(
+      c,
+      { code: 'PAYLOAD_TOO_LARGE', message: 'Files can be up to 500 MB' },
+      HTTP_PAYLOAD_TOO_LARGE
+    ),
+});
+
+// ponytail: the multipart parser holds the whole file in memory; stream the raw body if
+// uploads near the limit become common.
+mediaRoutes.post('/upload', uploadLimit, async (c) => {
   const service = new MediaService(getUserId(c), getWorkspaceId(c));
 
   // Extract file from multipart
@@ -15,8 +35,7 @@ mediaRoutes.post('/upload', async (c) => {
     return apiError(c, { code: ERROR_CODES.INVALID_INPUT, message: 'No file provided' }, 400);
 
   try {
-    const arrayBuffer = await file.arrayBuffer();
-    const stream = Readable.from(Buffer.from(arrayBuffer));
+    const stream = Readable.fromWeb(file.stream() as ReadableStream);
     const asset = await service.uploadMedia(file.name, file.type, stream);
     return apiResponse(c, asset);
   } catch (err: unknown) {

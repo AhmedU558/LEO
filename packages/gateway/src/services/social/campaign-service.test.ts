@@ -166,4 +166,77 @@ describe('CampaignService', () => {
 
     expect(mockSocialRepo.updateCampaign).toHaveBeenCalledWith('camp1', { status: 'PARTIAL' });
   });
+
+  it('createCampaign: passes the chosen visibility on to the platform', async () => {
+    const createPublishTask = vi.fn().mockResolvedValue({ request: { id: 'req1' } });
+    (ContentService as any).mockImplementation(function () {
+      return {
+        getContent: vi.fn().mockResolvedValue({
+          item: { id: 'content1', workspaceId: 'workspace1', mediaAssetIds: [] },
+          variants: [{ platform: 'youtube', title: 'T', privacyStatus: 'unlisted' }],
+        }),
+      };
+    });
+    (SocialRepository as any).mockImplementation(function () {
+      return {
+        getAccount: vi.fn().mockResolvedValue({ id: 'acc1', platform: 'youtube' }),
+        createCampaign: vi.fn(),
+        createCampaignTarget: vi.fn(),
+        getCampaign: vi.fn().mockResolvedValue({ id: 'camp1', status: 'READY' }),
+        getCampaignTargets: vi.fn().mockResolvedValue([]),
+        listCampaigns: vi.fn().mockResolvedValue([]),
+      };
+    });
+    (SocialService as any).mockImplementation(function () {
+      return { createPublishTask };
+    });
+
+    await service.createCampaign({ contentItemId: 'content1', accountIds: ['acc1'] });
+    expect(createPublishTask).toHaveBeenCalledWith(
+      expect.objectContaining({ metadata: { privacyStatus: 'unlisted' } })
+    );
+  });
+
+  it('listCampaignsWithResults: picks up finished publishes with their link or reason', async () => {
+    const targets = [
+      { id: 't1', platform: 'youtube', status: 'QUEUED', publishRequestId: 'r1' },
+      { id: 't2', platform: 'linkedin', status: 'QUEUED', publishRequestId: 'r2' },
+    ];
+    const requests: Record<string, unknown> = {
+      r1: { status: 'published', publishedUrl: 'https://youtu.be/v1' },
+      r2: { status: 'failed', error: { message: 'Token expired' } },
+    };
+    const campaign = { id: 'camp1', status: 'QUEUED' };
+    const repo = {
+      listCampaigns: vi.fn().mockResolvedValue([{ ...campaign }]),
+      getCampaign: vi.fn(async () => ({ ...campaign })),
+      getCampaignTargets: vi.fn(async () => targets.map((t) => ({ ...t }))),
+      getPublishRequest: vi.fn(async (id: string) => requests[id]),
+      updateCampaignTarget: vi.fn(async (id: string, u: { status: string }) => {
+        targets.find((t) => t.id === id)!.status = u.status;
+      }),
+      updateCampaign: vi.fn(async (_id: string, u: { status: string }) => {
+        campaign.status = u.status;
+      }),
+    };
+    (SocialRepository as any).mockImplementation(function () {
+      return repo;
+    });
+
+    expect(await service.listCampaignsWithResults()).toEqual([
+      {
+        id: 'camp1',
+        status: 'PARTIAL',
+        results: [
+          {
+            platform: 'youtube',
+            status: 'PUBLISHED',
+            url: 'https://youtu.be/v1',
+            error: undefined,
+          },
+          { platform: 'linkedin', status: 'FAILED', url: undefined, error: 'Token expired' },
+        ],
+      },
+    ]);
+  });
 });

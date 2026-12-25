@@ -195,4 +195,86 @@ describe('SocialPage', () => {
       'LinkedIn: The user cancelled'
     );
   });
+
+  it('asks for a title, a video and who can watch when posting to YouTube', async () => {
+    const fetchMock = vi.fn((input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      const ok = (data: unknown) =>
+        Promise.resolve({ ok: true, json: () => Promise.resolve({ data }) } as Response);
+      if (url.endsWith('/social/accounts')) return ok({ accounts: [account] });
+      if (url.endsWith('/media/upload'))
+        return ok({ id: 'm-1', filename: 'demo.mp4', mediaType: 'video' });
+      if (url.endsWith('/social/campaigns') && init?.method !== 'POST') return ok([]);
+      return ok({ id: 'content-1' });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const container = mount();
+    await flushAsyncUpdates();
+
+    const type = (el: Element, value: string) =>
+      act(async () => {
+        const proto = Object.getPrototypeOf(el);
+        Object.getOwnPropertyDescriptor(proto, 'value')!.set!.call(el, value);
+        el.dispatchEvent(
+          new Event(el.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true })
+        );
+      });
+    const submit = async () => {
+      const button = [...container.querySelectorAll('button')].find(
+        (b) => b.textContent === 'Create Campaign'
+      )!;
+      await act(async () => button.click());
+      await flushAsyncUpdates();
+    };
+
+    expect(container.querySelector('#youtube-privacy')).toBeNull();
+    await act(async () =>
+      (container.querySelector('input[type="checkbox"]') as HTMLInputElement).click()
+    );
+    await type(container.querySelector('textarea')!, 'What we built');
+    await submit();
+    expect(mockToast.error).toHaveBeenCalledWith('YouTube needs a title and an uploaded video');
+
+    await type(container.querySelector('input[placeholder="Required for YouTube"]')!, 'Demo');
+    const file = container.querySelector('input[type="file"]') as HTMLInputElement;
+    Object.defineProperty(file, 'files', { value: [new File(['x'], 'demo.mp4')] });
+    await act(async () => file.dispatchEvent(new Event('change', { bubbles: true })));
+    await flushAsyncUpdates();
+    expect(hasText(container, 'demo.mp4')).toBe(true);
+
+    const privacy = container.querySelector('#youtube-privacy') as HTMLSelectElement;
+    expect(privacy.value).toBe('private');
+    await type(privacy, 'unlisted');
+    await submit();
+    const variant = fetchMock.mock.calls.find((c) => String(c[0]).includes('/variants/youtube'))!;
+    expect(JSON.parse(variant[1]!.body as string)).toMatchObject({
+      title: 'Demo',
+      privacyStatus: 'unlisted',
+    });
+  });
+
+  it('shows the link or the reason for each account', async () => {
+    vi.stubGlobal(
+      'fetch',
+      stubFetch({
+        '/social/accounts': { data: { accounts: [] } },
+        '/social/campaigns': {
+          data: [
+            {
+              ...campaign,
+              status: 'PARTIAL',
+              results: [
+                { platform: 'youtube', status: 'PUBLISHED', url: 'https://youtu.be/v1' },
+                { platform: 'linkedin', status: 'FAILED', error: 'Token expired' },
+              ],
+            },
+          ],
+        },
+      })
+    );
+    const container = mount();
+    await flushAsyncUpdates();
+    expect(container.querySelector('a[href="https://youtu.be/v1"]')).not.toBeNull();
+    expect(hasText(container, 'Token expired')).toBe(true);
+  });
 });

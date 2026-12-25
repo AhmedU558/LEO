@@ -333,6 +333,21 @@ describe('createApp', () => {
     });
   });
 
+  describe('media upload size', () => {
+    const post = (path: string) =>
+      createApp().request(path, {
+        method: 'POST',
+        headers: { 'Content-Length': String(2 * 1024 * 1024) },
+        body: new Uint8Array(2 * 1024 * 1024),
+      });
+
+    it('lets files over the default limit reach the media upload route only', async () => {
+      expect((await post('/api/v1/media/upload')).status).not.toBe(413);
+      expect((await post('/api/v1/media/other')).status).toBe(413);
+      expect((await post('/api/v1/agents')).status).toBe(413);
+    });
+  });
+
   describe('middleware factory calls', () => {
     it('calls createRateLimitMiddleware when rateLimit config provided', () => {
       vi.clearAllMocks();

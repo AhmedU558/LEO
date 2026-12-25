@@ -2,9 +2,9 @@ import { randomUUID, createHash, createHmac } from 'node:crypto';
 import type { MediaAsset, MediaType } from '@ownpilot/core/media';
 import { storageProvider } from '../storage/index.js';
 import { createMediaRepository } from '../../db/repositories/media.js';
-import type { Readable } from 'node:stream';
-import { PassThrough } from 'node:stream';
+import { Readable } from 'node:stream';
 import { getLog } from '../log.js';
+import { MAX_MEDIA_BYTES } from '../../config/defaults.js';
 
 const log = getLog('MediaService');
 
@@ -26,28 +26,25 @@ export class MediaService {
 
     const id = `media_${randomUUID()}`;
 
-    // Create a pass-through to calculate checksum and size on the fly
+    // Measured as storage reads it. A 'data' listener would start the flow before storage is
+    // ready to write, and the file would be saved without its first bytes, or empty.
     const hash = createHash('sha256');
     let sizeBytes = 0;
 
-    const monitorStream = new PassThrough();
-    monitorStream.on('data', (chunk) => {
-      hash.update(chunk);
-      sizeBytes += chunk.length;
-      if (sizeBytes > 1024 * 1024 * 500) {
-        // 500MB limit
-        monitorStream.destroy(new Error('Media exceeds 500MB limit'));
+    const measure = async function* () {
+      for await (const chunk of stream) {
+        hash.update(chunk);
+        sizeBytes += chunk.length;
+        if (sizeBytes > MAX_MEDIA_BYTES) throw new Error('Media exceeds 500MB limit');
+        yield chunk;
       }
-    });
-
-    // Pipe the input stream through the monitor, then to storage
-    stream.pipe(monitorStream);
+    };
 
     try {
       const storageKey = await storageProvider.upload(
         this.workspaceId,
         filename,
-        monitorStream,
+        Readable.from(measure()),
         mimeType
       );
 

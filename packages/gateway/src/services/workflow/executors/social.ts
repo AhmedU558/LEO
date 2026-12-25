@@ -2,6 +2,7 @@ import type { WorkflowNode, NodeResult } from '../../../db/repositories/workflow
 import type { DispatchNodeContext } from '../workflow-context.js';
 import { SocialRepository } from '../../../db/repositories/social.js';
 import { socialProviderRegistry } from '../../social/provider-registry.js';
+import { getValidCredentials } from '../../social/credentials.js';
 import { getErrorMessage } from '../../../utils/common.js';
 
 export async function executeSocialPublishNode(
@@ -27,17 +28,21 @@ export async function executeSocialPublishNode(
     const post = await repo.getPost(request.postId);
     if (!post) throw new Error('Post not found');
 
-    const creds = await repo.getAccountCredentials(request.accountId);
+    const account = await repo.getAccount(request.accountId);
+    if (!account) throw new Error('Account not found');
+
+    let authError = 'No credentials available';
+    const creds = await getValidCredentials(repo, account).catch((e: unknown) => {
+      authError = getErrorMessage(e);
+      return null;
+    });
     if (!creds?.accessToken) {
       await repo.updatePublishRequest(publishRequestId, {
         status: 'failed',
-        error: { code: 'AUTH_FAILED', message: 'No credentials available', retryable: false },
+        error: { code: 'AUTH_FAILED', message: authError, retryable: false },
       });
-      throw new Error('No credentials available');
+      throw new Error(authError);
     }
-
-    const account = await repo.getAccount(request.accountId);
-    if (!account) throw new Error('Account not found');
 
     let provider;
     try {
