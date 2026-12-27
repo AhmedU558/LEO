@@ -64,6 +64,37 @@ describe('social tools', () => {
     });
   });
 
+  it('posts to a Facebook Page, naming it as one in the approval', async () => {
+    const facebook = {
+      id: 'acc-fb',
+      platform: 'facebook',
+      accountId: '900',
+      accountName: 'Aqvion Labs',
+      status: 'active',
+    };
+    repo.listAccounts.mockResolvedValue([facebook]);
+    repo.getAccount.mockResolvedValue(facebook);
+    const listed = await executeSocialTool('list_social_accounts', {});
+    expect(listed.result).toEqual({ accounts: [expect.objectContaining({ kind: 'Page' })] });
+
+    const requestApproval = vi.fn().mockResolvedValue(true);
+    await executeSocialTool(
+      'publish_social_post',
+      { accountId: 'acc-fb', text: 'Hi', hashtags: ['AI'] },
+      'default',
+      { requestApproval }
+    );
+    expect(requestApproval).toHaveBeenCalledWith(
+      'social',
+      'publish_social_post',
+      'Publish this post publicly to the Aqvion Labs Page on facebook?',
+      { code: 'Hi\n\n#AI' }
+    );
+    expect(createPublishTask).toHaveBeenCalledWith(
+      expect.objectContaining({ platform: 'facebook', text: 'Hi', hashtags: ['AI'] })
+    );
+  });
+
   it('refuses to post where nobody can approve it', async () => {
     const res = await executeSocialTool('publish_social_post', { accountId: 'acc-me', text: 'Hi' });
     expect(res.success).toBe(false);
