@@ -24,14 +24,14 @@ the window and uses the mouse.
 
 ## Parts
 
-| File                                | Job                                                     |
-| ----------------------------------- | ------------------------------------------------------- |
-| `services/desktop/helper-script.ts` | The PowerShell part: list, read, press, type, picture   |
-| `services/desktop/helper.ts`        | Starts it, talks to it, ends it on Stop or when idle    |
-| `services/desktop/rules.ts`         | Free, ask or refuse. Pure functions                     |
-| `services/desktop/desktop.ts`       | Permissions, steps, and what the model gets back        |
-| `tools/desktop-tools.ts`            | `list_apps`, `open_app`, `read_app`, `use_app`          |
-| `core/src/agent/tool-pictures.ts`   | Sends a tool's newest picture to the model              |
+| File                                | Job                                                   |
+| ----------------------------------- | ----------------------------------------------------- |
+| `services/desktop/helper-script.ts` | The PowerShell part: list, read, press, type, picture |
+| `services/desktop/helper.ts`        | Starts it, talks to it, ends it on Stop or when idle  |
+| `services/desktop/rules.ts`         | Free, ask or refuse. Pure functions                   |
+| `services/desktop/desktop.ts`       | Permissions, steps, and what the model gets back      |
+| `tools/desktop-tools.ts`            | `list_apps`, `open_app`, `read_app`, `use_app`        |
+| `core/src/agent/tool-pictures.ts`   | Sends a tool's newest picture to the model            |
 
 ## Rules
 
