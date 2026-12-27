@@ -216,7 +216,7 @@ function CommandsTab({ device }: { device: EdgeDevice }) {
     <div className="space-y-4">
       {/* Send command */}
       <div className="border border-border dark:border-dark-border rounded-lg p-3 space-y-2">
-        <p className="text-xs font-medium text-text-secondary dark:text-dark-text-secondary uppercase tracking-wide">
+        <p className="text-xs font-medium text-text-secondary dark:text-dark-text-secondary">
           Send Command
         </p>
         {sendError && <p className="text-xs text-red-500">{sendError}</p>}
@@ -247,7 +247,7 @@ function CommandsTab({ device }: { device: EdgeDevice }) {
       {/* History */}
       <div>
         <div className="flex items-center justify-between mb-2">
-          <p className="text-xs font-medium text-text-secondary dark:text-dark-text-secondary uppercase tracking-wide">
+          <p className="text-xs font-medium text-text-secondary dark:text-dark-text-secondary">
             Command History
           </p>
           <button
@@ -354,7 +354,7 @@ function InfoTab({
       </div>
 
       <div className="border-t border-border dark:border-dark-border pt-4 space-y-2">
-        <p className="text-xs font-medium text-text-secondary dark:text-dark-text-secondary uppercase tracking-wide">
+        <p className="text-xs font-medium text-text-secondary dark:text-dark-text-secondary">
           MQTT Topics
         </p>
         {[

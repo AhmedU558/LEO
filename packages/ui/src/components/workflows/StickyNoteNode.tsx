@@ -66,7 +66,7 @@ function StickyNoteNodeComponent({ data, selected }: NodeProps<StickyNoteNodeTyp
         ${style.bg} ${style.shadow}
         ${selected ? 'ring-2 ring-primary ring-offset-1' : ''}
         transition-all duration-200
-      `}
+`}
       style={{ transform: 'rotate(-2deg)' }}
     >
       {/* No handles -- sticky notes are not connected */}

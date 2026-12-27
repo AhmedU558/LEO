@@ -68,7 +68,7 @@ export function ConfigTab({ claw }: { claw: ClawConfig }) {
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search config..."
-          className="flex-1 px-2 py-1 text-xs rounded border border-gray-700 bg-[#1a1a1a] text-gray-300 font-mono placeholder:text-gray-600 focus:outline-none focus:border-gray-500"
+          className="flex-1 px-2 py-1 text-xs rounded border border-gray-700 bg-gray-800 text-gray-300 font-mono placeholder:text-gray-600 focus:outline-none focus:border-gray-500"
         />
         {!searchQuery && statRows.length > 9 && (
           <button
@@ -209,7 +209,7 @@ export function ConfigTab({ claw }: { claw: ClawConfig }) {
           </button>
         </div>
       </div>
-      <pre className="p-4 text-xs font-mono bg-[#0d0d0d] text-gray-300 rounded-lg overflow-auto max-h-96 whitespace-pre-wrap leading-relaxed border border-border dark:border-dark-border">
+      <pre className="p-4 text-xs font-mono bg-gray-950 text-gray-300 rounded-lg overflow-auto max-h-96 whitespace-pre-wrap leading-relaxed border border-border dark:border-dark-border">
         {config}
       </pre>
     </div>

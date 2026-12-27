@@ -44,7 +44,7 @@ export function AgentPreviewCard({ config, onConfirm, confirmLabel, isCreating }
               {config.name}
             </h4>
             <span className="text-xs px-2 py-0.5 rounded-full shrink-0 bg-primary/10 text-primary">
-              Soul Agent
+              Team member
             </span>
           </div>
           <p className="text-xs text-text-muted dark:text-dark-text-muted">{config.role}</p>

@@ -283,7 +283,7 @@ export function SkillsTab({
               }}
               className="flex items-center gap-1 text-xs text-primary hover:underline"
             >
-              {selectedSkills.includes(detailSkill.id) ? 'Remove from claw' : 'Add to claw'}
+              {selectedSkills.includes(detailSkill.id) ? 'Remove from job' : 'Add to job'}
             </button>
           </div>
         </div>

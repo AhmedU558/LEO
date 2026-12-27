@@ -111,7 +111,7 @@ export function DeviceCard({ device, onDelete, onUpdate: _onUpdate, onClick }: D
       {/* Sensors */}
       {device.sensors.length > 0 && (
         <div className="mb-3">
-          <p className="text-[10px] font-medium text-text-muted dark:text-dark-text-muted uppercase tracking-wide mb-1.5">
+          <p className="text-[10px] font-medium text-text-muted dark:text-dark-text-muted mb-1.5">
             Sensors ({device.sensors.length})
           </p>
           <div className="space-y-1">
@@ -137,7 +137,7 @@ export function DeviceCard({ device, onDelete, onUpdate: _onUpdate, onClick }: D
       {/* Actuators */}
       {device.actuators.length > 0 && (
         <div className="mb-3">
-          <p className="text-[10px] font-medium text-text-muted dark:text-dark-text-muted uppercase tracking-wide mb-1.5">
+          <p className="text-[10px] font-medium text-text-muted dark:text-dark-text-muted mb-1.5">
             Actuators ({device.actuators.length})
           </p>
           <div className="flex flex-wrap gap-1.5">

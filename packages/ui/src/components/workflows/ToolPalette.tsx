@@ -268,7 +268,7 @@ const NODE_TYPES: Array<{
   // --- Autonomous Agents ---
   {
     type: 'clawNode',
-    label: 'Claw Agent',
+    label: 'Background job',
     icon: Bot,
     bg: 'bg-gradient-to-r from-orange-100 to-amber-100 dark:from-orange-900/30 dark:to-amber-900/30',
     text: 'text-orange-700 dark:text-orange-300',
@@ -600,7 +600,7 @@ export function ToolPalette({
       {/* Node type buttons */}
       {onAddNode && (
         <div className="px-3 py-2.5 border-b border-border dark:border-dark-border">
-          <p className="text-[10px] font-semibold text-text-muted dark:text-dark-text-muted uppercase tracking-wider mb-2">
+          <p className="text-[10px] font-semibold text-text-muted dark:text-dark-text-muted mb-2">
             Nodes
           </p>
           <div className="grid grid-cols-2 gap-1.5">

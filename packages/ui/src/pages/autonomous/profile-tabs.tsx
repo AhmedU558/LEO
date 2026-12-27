@@ -570,7 +570,7 @@ export function ActivityTab({
           {/* Heartbeat entries */}
           {hasHeartbeats && (
             <>
-              <h4 className="text-xs font-medium text-text-muted dark:text-dark-text-muted uppercase tracking-wider">
+              <h4 className="text-xs font-medium text-text-muted dark:text-dark-text-muted">
                 Heartbeat Cycles ({heartbeats.length})
               </h4>
               {heartbeats.map((hb) => {

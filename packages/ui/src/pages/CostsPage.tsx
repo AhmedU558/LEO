@@ -1,3 +1,4 @@
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useCallback } from 'react';
 import { formatNumber } from '../utils/formatters';
 import { costsApi } from '../api';
@@ -6,7 +7,6 @@ import { LoadingSpinner } from '../components/LoadingSpinner';
 import { useToast } from '../components/ToastProvider';
 import {
   DollarSign,
-  Home,
   BarChart,
   TrendingUp,
   Calendar,
@@ -31,21 +31,16 @@ import {
   ResponsiveContainer,
 } from 'recharts';
 import { PageHomeTab } from '../components/PageHomeTab';
-import { useSkipHome } from '../hooks/useSkipHome';
 
 type Period = 'day' | 'week' | 'month' | 'year';
 
 export function CostsPage() {
   const toast = useToast();
 
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'costs',
-    defaultTab: 'overview',
-    onNavigate: (tab) => setActiveTab(tab as 'home' | 'overview' | 'breakdown' | 'budget'),
-  });
-
   const [period, setPeriod] = useState<Period>('month');
-  const [activeTab, setActiveTab] = useState<'home' | 'overview' | 'breakdown' | 'budget'>('home');
+  const [activeTab, setActiveTab] = useState<'home' | 'overview' | 'breakdown' | 'budget'>(
+    'overview'
+  );
 
   // Budget form state
   const [dailyLimit, setDailyLimit] = useState<string>('');
@@ -95,23 +90,24 @@ export function CostsPage() {
   }, [dailyLimit, weeklyLimit, monthlyLimit, toast, setCosts]);
 
   if (isLoading && !summary) {
-    return <LoadingSpinner message="Loading cost data..." />;
+    return (
+      <>
+        <PageHeader page="/costs" />
+        <LoadingSpinner message="Loading cost data..." />
+      </>
+    );
   }
 
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            Cost Dashboard
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
-            AI usage costs and budget tracking
-          </p>
-        </div>
-
-        {/* Period Selector */}
+      <PageHeader
+        page="/costs"
+        guide={{
+          open: activeTab === 'home',
+          onToggle: () => setActiveTab(activeTab === 'home' ? 'overview' : 'home'),
+        }}
+      >
         <div className="flex gap-2">
           {(['day', 'week', 'month', 'year'] as Period[]).map((p) => (
             <button
@@ -127,11 +123,11 @@ export function CostsPage() {
             </button>
           ))}
         </div>
-      </header>
+      </PageHeader>
 
       {/* Tabs */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
-        {(['home', 'overview', 'breakdown', 'budget'] as const).map((tab) => (
+      <div className="flex flex-wrap border-b border-border dark:border-dark-border px-6">
+        {(['overview', 'breakdown', 'budget'] as const).map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
@@ -141,7 +137,6 @@ export function CostsPage() {
                 : 'border-transparent text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary hover:border-border dark:hover:border-dark-border'
             }`}
           >
-            {tab === 'home' && <Home className="w-3.5 h-3.5" />}
             {tab.charAt(0).toUpperCase() + tab.slice(1)}
           </button>
         ))}
@@ -151,11 +146,6 @@ export function CostsPage() {
       {activeTab === 'home' && (
         <div className="flex-1 overflow-auto p-4">
           <PageHomeTab
-            heroIcons={[
-              { icon: DollarSign, color: 'text-primary bg-primary/10' },
-              { icon: BarChart, color: 'text-emerald-500 bg-emerald-500/10' },
-              { icon: TrendingUp, color: 'text-violet-500 bg-violet-500/10' },
-            ]}
             title="Track Your AI Spending"
             subtitle="Monitor API usage costs across all providers — daily breakdowns, monthly trends, and spending alerts."
             cta={{
@@ -163,33 +153,26 @@ export function CostsPage() {
               icon: Calendar,
               onClick: () => setActiveTab('overview'),
             }}
-            skipHomeChecked={skipHome}
-            onSkipHomeChange={onSkipHomeChange}
-            skipHomeLabel="Skip this screen and go directly to Costs"
             features={[
               {
                 icon: Calendar,
-                color: 'text-primary bg-primary/10',
                 title: 'Daily Breakdown',
                 description:
                   'See exactly how much you spend each day across all AI providers and models.',
               },
               {
                 icon: BarChart,
-                color: 'text-emerald-500 bg-emerald-500/10',
                 title: 'Monthly Overview',
                 description:
                   'Track monthly spending trends and compare usage across billing periods.',
               },
               {
                 icon: Layers,
-                color: 'text-orange-500 bg-orange-500/10',
                 title: 'Provider Costs',
                 description: 'Break down costs by provider to understand where your budget goes.',
               },
               {
                 icon: TrendingUp,
-                color: 'text-violet-500 bg-violet-500/10',
                 title: 'Usage Analytics',
                 description:
                   'Analyze token usage patterns and identify opportunities to optimize costs.',

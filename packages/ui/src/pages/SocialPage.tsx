@@ -1,6 +1,6 @@
+import { PageHeader } from '../components/frame/PageHeader';
 import { useEffect, useState, type ChangeEvent, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router';
-import { Share2 } from 'lucide-react';
 import { useToast } from '../components/ToastProvider';
 import { useAuth } from '../hooks/useAuth';
 import type { PublishingCampaign, SocialAccount } from '../types/leo';
@@ -241,10 +241,7 @@ export const SocialPage = () => {
 
   return (
     <div className="flex flex-col h-full overflow-y-auto bg-bg-primary dark:bg-dark-bg-primary text-text-primary dark:text-dark-text-primary p-6">
-      <header className="flex items-center gap-3 mb-6">
-        <Share2 className="w-5 h-5 text-accent" />
-        <h2 className="text-lg font-semibold">Social Publishing</h2>
-      </header>
+      <PageHeader page="/social" />
       {connectResult && (
         <p
           role="status"

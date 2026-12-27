@@ -112,7 +112,7 @@ export function OverviewTab({
       {session?.state === 'paused' && (
         <div className="flex items-center gap-3 p-3 rounded-lg bg-amber-500/10 border border-amber-500/20">
           <Pause className="w-4 h-4 text-amber-500 shrink-0" />
-          <p className="text-sm text-amber-700 dark:text-amber-400">Claw is paused</p>
+          <p className="text-sm text-amber-700 dark:text-amber-400">Job is paused</p>
         </div>
       )}
 
@@ -513,7 +513,7 @@ export function OverviewTab({
         <div className="space-y-1.5">
           <div className="flex items-center gap-2">
             <MessageSquare className="w-3.5 h-3.5 text-text-muted shrink-0" />
-            <span className="text-xs text-text-muted">Send message to claw</span>
+            <span className="text-xs text-text-muted">Send message to job</span>
             <span className="text-[10px] text-text-muted ml-auto">{message.length}/2000</span>
           </div>
           <div className="flex items-center gap-2">

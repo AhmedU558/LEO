@@ -295,7 +295,7 @@ Current mission: ${userBrief}`;
               onChange={(e) => setEditMission(e.target.value)}
               rows={5}
               className={`${ic} resize-none`}
-              placeholder="What should this claw do?"
+              placeholder="What should this job do?"
             />
             {aiSuggestion && (
               <div className="mt-2 p-2 rounded-lg bg-primary/5 border border-primary/20">
@@ -505,7 +505,7 @@ Current mission: ${userBrief}`;
 
           <div className="p-3 rounded-lg bg-bg-secondary dark:bg-dark-bg-secondary border border-border dark:border-dark-border">
             <p className="text-xs text-text-muted dark:text-dark-text-muted">
-              Model selection requires a provider. The claw will use system defaults when no
+              Model selection requires a provider. The job will use system defaults when no
               provider/model is selected. Set both to lock the model for this claw.
             </p>
           </div>
@@ -527,7 +527,7 @@ Current mission: ${userBrief}`;
                 <span className="text-sm font-medium text-text-primary dark:text-dark-text-primary">
                   Sub-claws
                 </span>
-                <p className="text-xs text-text-muted">Allow spawning child claws</p>
+                <p className="text-xs text-text-muted">Allow spawning child jobs</p>
               </div>
             </label>
             <label className="flex items-center gap-2 p-3 rounded-lg bg-bg-secondary dark:bg-dark-bg-secondary border border-border dark:border-dark-border cursor-pointer">

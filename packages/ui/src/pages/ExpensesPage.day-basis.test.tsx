@@ -54,10 +54,6 @@ vi.mock('../components/ConfirmDialog', () => ({ useDialog: () => ({ confirm: vi.
 vi.mock('../components/ToastProvider', () => ({
   useToast: () => ({ success: vi.fn(), error: vi.fn() }),
 }));
-vi.mock('../hooks/useSkipHome', () => ({
-  useSkipHome: () => ({ skipHome: false, onSkipHomeChange: vi.fn() }),
-}));
-
 let root: Root | null = null;
 let container: HTMLElement;
 

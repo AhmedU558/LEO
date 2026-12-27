@@ -70,7 +70,7 @@ function AggregateNodeComponent({ data, selected }: NodeProps<AggregateNodeType>
         ${selected ? 'ring-2 ring-amber-500 ring-offset-1' : ''}
         ${status === 'running' ? 'animate-pulse' : ''}
         transition-all duration-200
-      `}
+`}
     >
       <Handle
         type="target"
@@ -112,7 +112,7 @@ function AggregateNodeComponent({ data, selected }: NodeProps<AggregateNodeType>
         {/* Large operation badge */}
         {operation && (
           <span
-            className={`inline-block px-2.5 py-1 text-[11px] font-extrabold rounded uppercase tracking-wider ${opStyle.bg} ${opStyle.text}`}
+            className={`inline-block px-2.5 py-1 text-[11px] font-extrabold rounded ${opStyle.bg} ${opStyle.text}`}
           >
             {operation}
           </span>

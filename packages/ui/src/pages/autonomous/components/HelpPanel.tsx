@@ -54,7 +54,7 @@ export function HelpPanel({ onClose }: Props) {
               <div className="flex items-center gap-2 mb-2">
                 <Heart className="w-4 h-4 text-primary" />
                 <h4 className="font-medium text-text-primary dark:text-dark-text-primary">
-                  Soul Agents
+                  Team members
                 </h4>
               </div>
               <p className="text-xs text-text-muted dark:text-dark-text-muted">
@@ -66,7 +66,7 @@ export function HelpPanel({ onClose }: Props) {
               <div className="flex items-center gap-2 mb-2">
                 <Zap className="w-4 h-4 text-text-muted dark:text-dark-text-muted" />
                 <h4 className="font-medium text-text-primary dark:text-dark-text-primary">
-                  Claw Agents
+                  Full access helpers
                 </h4>
               </div>
               <p className="text-xs text-text-muted dark:text-dark-text-muted">

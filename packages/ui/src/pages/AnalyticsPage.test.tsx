@@ -158,7 +158,7 @@ describe('AnalyticsPage', () => {
     await flushAsyncUpdates();
 
     expect(container.textContent).toBeTruthy();
-    expect(hasText(container, 'Analytics')).toBe(true);
+    expect(hasText(container, 'Usage')).toBe(true);
   });
 
   it('renders an empty dataset without crashing', async () => {
@@ -183,7 +183,7 @@ describe('AnalyticsPage', () => {
     const container = render(<AnalyticsPage />);
     await flushAsyncUpdates();
 
-    expect(hasText(container, 'Analytics')).toBe(true);
+    expect(hasText(container, 'Usage')).toBe(true);
   });
 
   it('refetches when the period toggle changes', async () => {

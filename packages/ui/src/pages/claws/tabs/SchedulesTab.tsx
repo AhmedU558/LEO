@@ -114,7 +114,7 @@ export function SchedulesTab({ claw }: { claw: ClawConfig }) {
             <div className="mt-3">
               <div className="flex items-center gap-1.5 text-[10px] text-text-muted mb-1">
                 <span>{timeAgo(lastRun)}</span>
-                <div className="flex-1 h-1.5 bg-[#1a1a1a] rounded relative overflow-hidden">
+                <div className="flex-1 h-1.5 bg-gray-800 rounded relative overflow-hidden">
                   {/* Progress bar showing time since last run */}
                   <div
                     className={`absolute left-0 top-0 h-full rounded ${isOverdue ? 'bg-red-500' : 'bg-green-500'}`}
@@ -153,9 +153,9 @@ export function SchedulesTab({ claw }: { claw: ClawConfig }) {
               <Clock className="w-4 h-4 text-text-muted shrink-0" />
               <p className="text-sm text-text-secondary dark:text-dark-text-secondary">
                 {session?.state === 'stopped'
-                  ? 'Claw is stopped'
+                  ? 'Job is stopped'
                   : session?.state === 'paused'
-                    ? 'Claw is paused'
+                    ? 'Job is paused'
                     : 'No active session'}
               </p>
             </>
@@ -217,8 +217,8 @@ export function SchedulesTab({ claw }: { claw: ClawConfig }) {
               {missedRuns} missed runs detected
             </p>
             <p className="text-xs text-red-600/80 dark:text-red-400/80 mt-0.5">
-              This claw has an interval of {Math.round(intervalMs! / 1000)}s but no cycle has run in{' '}
-              {timeAgo(lastRun!)}. The claw may be stuck, disabled, or the interval may have been
+              This job has an interval of {Math.round(intervalMs! / 1000)}s but no cycle has run in{' '}
+              {timeAgo(lastRun!)}. The job may be stuck, disabled, or the interval may have been
               changed recently.
             </p>
           </div>
@@ -234,7 +234,7 @@ export function SchedulesTab({ claw }: { claw: ClawConfig }) {
               No interval configured
             </p>
             <p className="text-xs text-amber-600/80 dark:text-amber-400/80 mt-0.5">
-              This claw is set to interval mode but has no intervalMs. Edit the config to add an
+              This job is set to interval mode but has no intervalMs. Edit the config to add an
               interval.
             </p>
           </div>
@@ -244,7 +244,7 @@ export function SchedulesTab({ claw }: { claw: ClawConfig }) {
       {/* All claws schedule table (overview section) */}
       <div className="p-3 rounded-lg bg-bg-secondary dark:bg-dark-bg-secondary border border-border dark:border-dark-border">
         <div className="flex items-center justify-between mb-2">
-          <p className={lbl}>All Claw Schedules</p>
+          <p className={lbl}>All job schedules</p>
           <a
             href="/api/v1/claws"
             target="_blank"

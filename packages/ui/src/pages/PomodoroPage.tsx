@@ -1,3 +1,4 @@
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useGateway } from '../hooks/useWebSocket';
 import { Pause, RotateCcw, Target, CheckCircle2, Zap } from '../components/icons';
@@ -201,105 +202,112 @@ export function PomodoroPage() {
   }
 
   return (
-    <div className="h-full flex flex-col items-center justify-center p-6">
-      <div className="max-w-md w-full space-y-8">
-        {/* Timer Circle */}
-        <div className="relative flex items-center justify-center">
-          <svg className="w-64 h-64 -rotate-90" viewBox="0 0 120 120">
-            <circle
-              cx="60"
-              cy="60"
-              r="54"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="4"
-              className="text-border dark:text-dark-border"
-            />
-            {activeSession?.status === 'running' && (
+    <div className="flex h-full flex-col">
+      <PageHeader page="/pomodoro" />
+      <div className="flex flex-1 flex-col items-center justify-center p-6">
+        <div className="max-w-md w-full space-y-8">
+          {/* Timer Circle */}
+          <div className="relative flex items-center justify-center">
+            <svg className="w-64 h-64 -rotate-90" viewBox="0 0 120 120">
               <circle
                 cx="60"
                 cy="60"
                 r="54"
                 fill="none"
-                strokeWidth="4"
-                strokeDasharray={`${2 * Math.PI * 54}`}
-                strokeDashoffset={`${2 * Math.PI * 54 * (1 - progress / 100)}`}
-                strokeLinecap="round"
-                className={`${activeType?.color ?? 'text-primary'} transition-all duration-1000`}
                 stroke="currentColor"
+                strokeWidth="4"
+                className="text-border dark:text-dark-border"
               />
-            )}
-          </svg>
-          <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <div className="text-5xl font-mono font-bold">
-              {activeSession?.status === 'running' ? formatTime(timeLeft) : '00:00'}
-            </div>
-            <div className="text-sm text-text-muted dark:text-dark-text-muted mt-1">
-              {activeSession?.status === 'running' ? (activeType?.label ?? 'Session') : 'Ready'}
-            </div>
-            {activeSession?.taskDescription && (
-              <div className="text-xs text-text-muted dark:text-dark-text-muted mt-1 max-w-[180px] truncate">
-                {activeSession.taskDescription}
+              {activeSession?.status === 'running' && (
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="54"
+                  fill="none"
+                  strokeWidth="4"
+                  strokeDasharray={`${2 * Math.PI * 54}`}
+                  strokeDashoffset={`${2 * Math.PI * 54 * (1 - progress / 100)}`}
+                  strokeLinecap="round"
+                  className={`${activeType?.color ?? 'text-primary'} transition-all duration-1000`}
+                  stroke="currentColor"
+                />
+              )}
+            </svg>
+            <div className="absolute inset-0 flex flex-col items-center justify-center">
+              <div className="text-5xl font-mono font-bold">
+                {activeSession?.status === 'running' ? formatTime(timeLeft) : '00:00'}
               </div>
-            )}
+              <div className="text-sm text-text-muted dark:text-dark-text-muted mt-1">
+                {activeSession?.status === 'running' ? (activeType?.label ?? 'Session') : 'Ready'}
+              </div>
+              {activeSession?.taskDescription && (
+                <div className="text-xs text-text-muted dark:text-dark-text-muted mt-1 max-w-[180px] truncate">
+                  {activeSession.taskDescription}
+                </div>
+              )}
+            </div>
           </div>
-        </div>
 
-        {/* Controls */}
-        {activeSession?.status === 'running' ? (
-          <div className="flex items-center justify-center gap-4">
-            <button
-              onClick={handleComplete}
-              className="flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 text-white font-semibold hover:bg-emerald-600 active:scale-95 transition-all"
-            >
-              <CheckCircle2 className="w-5 h-5" />
-              Complete
-            </button>
-            <button
-              onClick={handleInterrupt}
-              className="flex items-center gap-2 px-6 py-3 rounded-xl bg-surface dark:bg-dark-surface border border-border dark:border-dark-border text-text-muted dark:text-dark-text-muted hover:text-error transition-colors"
-            >
-              <RotateCcw className="w-5 h-5" />
-              Stop
-            </button>
-          </div>
-        ) : (
-          <div className="flex items-center justify-center gap-3">
-            {SESSION_TYPES.map((st) => (
+          {/* Controls */}
+          {activeSession?.status === 'running' ? (
+            <div className="flex items-center justify-center gap-4">
               <button
-                key={st.type}
-                onClick={() => handleStart(st.type, st.duration)}
-                className={`flex flex-col items-center gap-1.5 px-5 py-3 rounded-xl border border-border dark:border-dark-border hover:border-primary/30 transition-all active:scale-95`}
+                onClick={handleComplete}
+                className="flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 text-white font-semibold hover:bg-emerald-600 active:scale-95 transition-all"
               >
-                <st.icon className={`w-6 h-6 ${st.color}`} />
-                <span className="text-xs font-medium">{st.label}</span>
-                <span className="text-[10px] text-text-muted dark:text-dark-text-muted">
-                  {st.duration} min
-                </span>
+                <CheckCircle2 className="w-5 h-5" />
+                Complete
               </button>
-            ))}
-          </div>
-        )}
+              <button
+                onClick={handleInterrupt}
+                className="flex items-center gap-2 px-6 py-3 rounded-xl bg-surface dark:bg-dark-surface border border-border dark:border-dark-border text-text-muted dark:text-dark-text-muted hover:text-error transition-colors"
+              >
+                <RotateCcw className="w-5 h-5" />
+                Stop
+              </button>
+            </div>
+          ) : (
+            <div className="flex items-center justify-center gap-3">
+              {SESSION_TYPES.map((st) => (
+                <button
+                  key={st.type}
+                  onClick={() => handleStart(st.type, st.duration)}
+                  className={`flex flex-col items-center gap-1.5 px-5 py-3 rounded-xl border border-border dark:border-dark-border hover:border-primary/30 transition-all active:scale-95`}
+                >
+                  <st.icon className={`w-6 h-6 ${st.color}`} />
+                  <span className="text-xs font-medium">{st.label}</span>
+                  <span className="text-[10px] text-text-muted dark:text-dark-text-muted">
+                    {st.duration} min
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
 
-        {/* Stats */}
-        {stats && (
-          <div className="grid grid-cols-3 gap-3 pt-4 border-t border-border dark:border-dark-border">
-            <div className="text-center">
-              <div className="text-xl font-bold text-primary">{stats.completedSessions}</div>
-              <div className="text-[10px] text-text-muted dark:text-dark-text-muted">Sessions</div>
-            </div>
-            <div className="text-center">
-              <div className="text-xl font-bold text-emerald-500">{stats.totalWorkMinutes}</div>
-              <div className="text-[10px] text-text-muted dark:text-dark-text-muted">Focus min</div>
-            </div>
-            <div className="text-center">
-              <div className="text-xl font-bold text-warning">{stats.interruptions}</div>
-              <div className="text-[10px] text-text-muted dark:text-dark-text-muted">
-                Interrupts
+          {/* Stats */}
+          {stats && (
+            <div className="grid grid-cols-3 gap-3 pt-4 border-t border-border dark:border-dark-border">
+              <div className="text-center">
+                <div className="text-xl font-bold text-primary">{stats.completedSessions}</div>
+                <div className="text-[10px] text-text-muted dark:text-dark-text-muted">
+                  Sessions
+                </div>
+              </div>
+              <div className="text-center">
+                <div className="text-xl font-bold text-emerald-500">{stats.totalWorkMinutes}</div>
+                <div className="text-[10px] text-text-muted dark:text-dark-text-muted">
+                  Focus min
+                </div>
+              </div>
+              <div className="text-center">
+                <div className="text-xl font-bold text-warning">{stats.interruptions}</div>
+                <div className="text-[10px] text-text-muted dark:text-dark-text-muted">
+                  Interrupts
+                </div>
               </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </div>
   );

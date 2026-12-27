@@ -71,7 +71,7 @@ function CodeNodeComponent({ data, selected }: NodeProps<CodeNodeType>) {
         ${selected ? 'ring-2 ring-teal-500 ring-offset-1' : ''}
         ${status === 'running' ? 'animate-pulse' : ''}
         transition-all duration-200
-      `}
+`}
     >
       {/* Input Handle */}
       <Handle

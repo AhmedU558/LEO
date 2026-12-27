@@ -221,7 +221,7 @@ export function RunsTab({
                   color: historyStats.failCount > 0 ? 'text-red-400' : 'text-text-muted',
                 },
               ].map((s) => (
-                <div key={s.label} className="bg-[#1a1a1a] rounded p-2 text-center">
+                <div key={s.label} className="bg-gray-800 rounded p-2 text-center">
                   <p className={`text-sm font-bold font-mono ${s.color}`}>{s.value}</p>
                   <p className="text-[10px] text-gray-500 mt-0.5">{s.label}</p>
                 </div>
@@ -233,12 +233,12 @@ export function RunsTab({
               value={historySearch}
               onChange={(e) => setHistorySearch(e.target.value)}
               placeholder="Search cycles..."
-              className="flex-1 px-2 py-1 text-xs rounded bg-[#1a1a1a] border border-gray-700 text-gray-300 font-mono placeholder:text-gray-600 focus:outline-none focus:border-gray-500"
+              className="flex-1 px-2 py-1 text-xs rounded bg-gray-800 border border-gray-700 text-gray-300 font-mono placeholder:text-gray-600 focus:outline-none focus:border-gray-500"
             />
             <select
               value={historyFilter}
               onChange={(e) => setHistoryFilter(e.target.value as typeof historyFilter)}
-              className="px-2 py-1 text-xs rounded border border-gray-700 bg-[#1a1a1a] text-gray-400 font-mono focus:outline-none focus:border-gray-500"
+              className="px-2 py-1 text-xs rounded border border-gray-700 bg-gray-800 text-gray-400 font-mono focus:outline-none focus:border-gray-500"
             >
               <option value="all">All</option>
               <option value="success">Success</option>
@@ -252,7 +252,7 @@ export function RunsTab({
               onClick={exportTrajectory}
               disabled={isExportingTrajectory || history.length === 0}
               title="Export run history as a ShareGPT-format trajectory (for eval / fine-tuning)"
-              className="px-2 py-1 text-xs rounded border border-gray-700 bg-[#1a1a1a] text-gray-400 font-mono hover:border-gray-500 disabled:opacity-50"
+              className="px-2 py-1 text-xs rounded border border-gray-700 bg-gray-800 text-gray-400 font-mono hover:border-gray-500 disabled:opacity-50"
             >
               {isExportingTrajectory ? 'Exporting…' : 'Export ShareGPT'}
             </button>
@@ -302,16 +302,14 @@ export function RunsTab({
                       <span className="text-gray-500 text-xs">{isExpanded ? '▲' : '▼'}</span>
                     </button>
                     {isExpanded && (
-                      <div className="px-4 pb-3 pt-1 border-t border-[#1a1a1a] bg-[#0d0d0d] space-y-2">
-                        <pre className="text-[11px] text-gray-300 font-mono whitespace-pre-wrap bg-[#161616] rounded p-2 max-h-32 overflow-y-auto">
+                      <div className="px-4 pb-3 pt-1 border-t border-gray-800 bg-gray-950 space-y-2">
+                        <pre className="text-[11px] text-gray-300 font-mono whitespace-pre-wrap bg-gray-900 rounded p-2 max-h-32 overflow-y-auto">
                           {entry.outputMessage?.slice(0, 1000) || '(no output)'}
                           {entry.outputMessage && entry.outputMessage.length > 1000 ? '\n...' : ''}
                         </pre>
                         {entry.error && (
                           <div>
-                            <p className="text-[10px] text-red-400 uppercase tracking-wider mb-1">
-                              Error
-                            </p>
+                            <p className="text-[10px] text-red-400 mb-1">Error</p>
                             <pre className="text-[11px] text-red-300 font-mono whitespace-pre-wrap bg-red-500/5 rounded p-2">
                               {entry.error}
                             </pre>
@@ -319,7 +317,7 @@ export function RunsTab({
                         )}
                         {entry.toolCalls.length > 0 && (
                           <div>
-                            <p className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">
+                            <p className="text-[10px] text-gray-500 mb-1">
                               Tool calls ({entry.toolCalls.length})
                             </p>
                             <div className="space-y-1">
@@ -419,12 +417,12 @@ export function RunsTab({
               value={auditSearch}
               onChange={(e) => setAuditSearch(e.target.value)}
               placeholder="Search tool, result..."
-              className="flex-1 min-w-[140px] px-2 py-1 text-xs rounded bg-[#1a1a1a] border border-gray-700 text-gray-300 font-mono placeholder:text-gray-600 focus:outline-none focus:border-gray-500"
+              className="flex-1 min-w-[140px] px-2 py-1 text-xs rounded bg-gray-800 border border-gray-700 text-gray-300 font-mono placeholder:text-gray-600 focus:outline-none focus:border-gray-500"
             />
             <select
               value={auditFilter}
               onChange={(e) => setAuditFilter(e.target.value)}
-              className="px-2 py-1 text-xs rounded border border-gray-700 bg-[#1a1a1a] text-gray-400 font-mono focus:outline-none focus:border-gray-500"
+              className="px-2 py-1 text-xs rounded border border-gray-700 bg-gray-800 text-gray-400 font-mono focus:outline-none focus:border-gray-500"
             >
               <option value="">All categories</option>
               {/* 'blocked' (guardrail denials) is always offered even when no
@@ -530,11 +528,9 @@ export function RunsTab({
                     </button>
 
                     {isExpanded && (
-                      <div className="px-4 pb-3 pt-1 border-t border-[#1a1a1a] bg-[#0d0d0d] space-y-2">
+                      <div className="px-4 pb-3 pt-1 border-t border-gray-800 bg-gray-950 space-y-2">
                         <div className="flex items-center gap-2 pt-1">
-                          <span className="text-[10px] text-gray-500 uppercase tracking-wider">
-                            Args
-                          </span>
+                          <span className="text-[10px] text-gray-500">Args</span>
                           <button
                             onClick={() => copyEntry(entry)}
                             className="text-[10px] text-gray-600 hover:text-gray-400 font-mono"
@@ -543,7 +539,7 @@ export function RunsTab({
                             📋
                           </button>
                         </div>
-                        <pre className="text-[11px] text-gray-300 font-mono whitespace-pre-wrap bg-[#161616] rounded p-2 max-h-32 overflow-y-auto">
+                        <pre className="text-[11px] text-gray-300 font-mono whitespace-pre-wrap bg-gray-900 rounded p-2 max-h-32 overflow-y-auto">
                           {Object.keys(entry.toolArgs).length > 0
                             ? JSON.stringify(entry.toolArgs, null, 2)
                             : '(no args)'}
@@ -552,7 +548,7 @@ export function RunsTab({
                           <>
                             <div className="flex items-center gap-2 pt-1">
                               <span
-                                className={`text-[10px] uppercase tracking-wider ${
+                                className={`text-[10px] ${
                                   isBlocked(entry.category)
                                     ? 'text-rose-400'
                                     : entry.success
@@ -572,7 +568,7 @@ export function RunsTab({
                                 isBlocked(entry.category)
                                   ? 'text-rose-300 bg-rose-500/5'
                                   : entry.success
-                                    ? 'text-gray-400 bg-[#161616]'
+                                    ? 'text-gray-400 bg-gray-900'
                                     : 'text-red-300 bg-red-500/5'
                               }`}
                             >

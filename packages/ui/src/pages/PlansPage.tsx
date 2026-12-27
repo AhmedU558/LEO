@@ -1,6 +1,6 @@
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useGateway } from '../hooks/useWebSocket';
-import { useSkipHome } from '../hooks/useSkipHome';
 import { plansApi } from '../api';
 import { silentCatch, ignoreError } from '../utils/ignore-error';
 import type { Plan, PlanStep, PlanHistoryEntry } from '../api';
@@ -21,9 +21,7 @@ import {
   History,
   Copy,
   Code,
-  Home,
   Target,
-  Star,
   LayoutTemplate,
   Sparkles,
   RefreshCw,
@@ -68,7 +66,6 @@ const stepStatusIcons: Record<PlanStep['status'], typeof Circle> = {
 type PlansTabId = 'home' | 'goals' | 'plans' | 'templates';
 
 const PLANS_TABS: { key: PlansTabId; label: string; icon: typeof Target }[] = [
-  { key: 'home', label: 'Home', icon: Home },
   { key: 'goals', label: 'Goals', icon: Target },
   { key: 'plans', label: 'Plans', icon: ListChecks },
   { key: 'templates', label: 'Templates', icon: LayoutTemplate },
@@ -78,13 +75,7 @@ export function PlansPage() {
   const { confirm } = useDialog();
   const toast = useToast();
   const { subscribe } = useGateway();
-  const [activeTab, setActiveTab] = useState<PlansTabId>('home');
-
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'plans',
-    defaultTab: 'goals',
-    onNavigate: (tab) => setActiveTab(tab as PlansTabId),
-  });
+  const [activeTab, setActiveTab] = useState<PlansTabId>('goals');
   const [plans, setPlans] = useState<Plan[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -209,15 +200,18 @@ export function PlansPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            Plans
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
+      <PageHeader
+        page="/plans"
+        note={
+          <>
             {runningCount} running, {completedCount} completed
-          </p>
-        </div>
+          </>
+        }
+        guide={{
+          open: activeTab === 'home',
+          onToggle: () => setActiveTab(activeTab === 'home' ? 'goals' : 'home'),
+        }}
+      >
         <button
           onClick={() => setShowCreateModal(true)}
           className="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary-dark text-white rounded-lg transition-colors"
@@ -225,10 +219,10 @@ export function PlansPage() {
           <Plus className="w-4 h-4" />
           New Plan
         </button>
-      </header>
+      </PageHeader>
 
       {/* Tab bar */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
+      <div className="flex flex-wrap border-b border-border dark:border-dark-border px-6">
         {PLANS_TABS.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.key;
@@ -253,11 +247,6 @@ export function PlansPage() {
       {activeTab === 'home' && (
         <div className="flex-1 overflow-y-auto p-6">
           <PageHomeTab
-            heroIcons={[
-              { icon: Target, color: 'text-primary bg-primary/10' },
-              { icon: ListChecks, color: 'text-orange-500 bg-orange-500/10' },
-              { icon: Star, color: 'text-violet-500 bg-violet-500/10' },
-            ]}
             title="Plan and Achieve Your Goals"
             subtitle="Set personal goals, break them into actionable plans, and track progress — with AI-powered suggestions and templates."
             cta={{
@@ -265,34 +254,27 @@ export function PlansPage() {
               icon: Target,
               onClick: () => setActiveTab('goals'),
             }}
-            skipHomeChecked={skipHome}
-            onSkipHomeChange={onSkipHomeChange}
-            skipHomeLabel="Skip this screen and go directly to Goals"
             features={[
               {
                 icon: Target,
-                color: 'text-primary bg-primary/10',
                 title: 'Goal Tracking',
                 description:
                   'Define clear objectives and track your progress toward achieving them over time.',
               },
               {
                 icon: ListChecks,
-                color: 'text-orange-500 bg-orange-500/10',
                 title: 'Action Plans',
                 description:
                   'Break goals into step-by-step plans that the AI can execute autonomously.',
               },
               {
                 icon: LayoutTemplate,
-                color: 'text-emerald-500 bg-emerald-500/10',
                 title: 'Templates',
                 description:
                   'Start from proven plan templates for common workflows and objectives.',
               },
               {
                 icon: Sparkles,
-                color: 'text-violet-500 bg-violet-500/10',
                 title: 'AI Suggestions',
                 description: 'Get intelligent recommendations for goals, steps, and optimizations.',
               },
@@ -341,7 +323,7 @@ export function PlansPage() {
 
       {/* Filters */}
       {activeTab !== 'home' && (
-        <div className="flex gap-2 px-6 py-3 border-b border-border dark:border-dark-border overflow-x-auto">
+        <div className="flex flex-wrap gap-2 px-6 py-3 border-b border-border dark:border-dark-border overflow-x-auto">
           {(
             ['all', 'pending', 'running', 'paused', 'completed', 'failed', 'cancelled'] as const
           ).map((status) => (

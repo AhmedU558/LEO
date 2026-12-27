@@ -109,9 +109,7 @@ export class AcpServerAgent implements Agent {
     // settings store.
     const resolved = await resolveDefaultProviderAndModel('default', 'default');
     if (!resolved.provider || !resolved.model) {
-      throw new Error(
-        'No default LLM provider configured — visit Settings → AI Models to set one up'
-      );
+      throw new Error('No default LLM provider configured — visit Connect → Models to set one up');
     }
 
     const leoAgent = await getOrCreateChatAgent(

@@ -54,6 +54,8 @@ export interface NavItem {
   to: string;
   icon: React.ComponentType<{ className?: string }>;
   label: string;
+  /** Its former or technical name, so Find still knows it. */
+  aka?: string;
 }
 
 export interface PlaceGroup {
@@ -128,42 +130,57 @@ export const PLACES: Place[] = [
       {
         label: 'Helpers',
         items: [
-          { to: '/agents', icon: Bot, label: 'Agent Presets' },
-          { to: '/autonomous', icon: Bot, label: 'Soul & Crew Hub' },
-          { to: '/claws', icon: Zap, label: 'Claw Runners' },
-          { to: '/coding-agents', icon: Terminal, label: 'Code Runners (CLI)' },
-          { to: '/agentic', icon: Brain, label: 'Agentic Center' },
-          { to: '/mission-control', icon: Activity, label: 'Mission Control' },
+          { to: '/agents', icon: Bot, label: 'Assistants', aka: 'Agent Presets' },
+          { to: '/autonomous', icon: Bot, label: 'Team', aka: 'Soul & Crew Hub' },
+          { to: '/claws', icon: Zap, label: 'Background jobs', aka: 'Claw Runners' },
+          {
+            to: '/coding-agents',
+            icon: Terminal,
+            label: 'Coding helpers',
+            aka: 'Code Runners CLI',
+          },
+          { to: '/agentic', icon: Brain, label: 'New job', aka: 'Agentic Center' },
+          {
+            to: '/mission-control',
+            icon: Activity,
+            label: 'Job monitor',
+            aka: 'Mission Control claws',
+          },
         ],
       },
       {
         label: 'Automate',
         items: [
           { to: '/workflows', icon: GitBranch, label: 'Workflows' },
-          { to: '/triggers', icon: Zap, label: 'Triggers' },
+          { to: '/triggers', icon: Zap, label: 'Triggers', aka: 'cron' },
           { to: '/plans', icon: ListChecks, label: 'Plans' },
           { to: '/approvals', icon: ShieldCheck, label: 'Approvals' },
-          { to: '/autonomy', icon: Shield, label: 'Autonomy' },
+          { to: '/autonomy', icon: Shield, label: 'Goal runner', aka: 'Advanced Autonomy' },
         ],
       },
       {
         label: 'Make',
         items: [
-          { to: '/social', icon: Share2, label: 'Social' },
-          { to: '/artifacts', icon: LayoutTemplate, label: 'Artifacts' },
-          { to: '/canvas', icon: LayoutTemplate, label: 'Live Canvas' },
-          { to: '/workspaces', icon: HardDrive, label: 'Workspaces' },
+          { to: '/social', icon: Share2, label: 'Social posts' },
+          { to: '/artifacts', icon: LayoutTemplate, label: 'Creations', aka: 'Artifacts' },
+          { to: '/canvas', icon: LayoutTemplate, label: 'Canvas', aka: 'Live Canvas' },
+          { to: '/workspaces', icon: HardDrive, label: 'Work folders', aka: 'Workspaces' },
         ],
       },
       {
         label: 'Watch',
         items: [
-          { to: '/dashboard', icon: LayoutDashboard, label: 'Overview' },
-          { to: '/analytics', icon: Activity, label: 'Analytics' },
+          { to: '/dashboard', icon: LayoutDashboard, label: 'Overview', aka: 'Dashboard' },
+          { to: '/analytics', icon: Activity, label: 'Usage', aka: 'Analytics' },
           { to: '/costs', icon: DollarSign, label: 'Costs' },
           { to: '/logs', icon: Activity, label: 'Logs' },
-          { to: '/agent-observability', icon: Activity, label: 'Live Runtime' },
-          { to: '/event-monitor', icon: Activity, label: 'Events' },
+          {
+            to: '/agent-observability',
+            icon: Activity,
+            label: 'Helper activity',
+            aka: 'Live Runtime Observability',
+          },
+          { to: '/event-monitor', icon: Activity, label: 'Events', aka: 'Event Monitor' },
         ],
       },
     ],
@@ -177,47 +194,67 @@ export const PLACES: Place[] = [
       {
         label: 'Models',
         items: [
-          { to: '/settings/ai-models', icon: Cpu, label: 'AI Models' },
+          { to: '/settings/ai-models', icon: Cpu, label: 'Models', aka: 'AI Models' },
           { to: '/settings/providers', icon: Server, label: 'Providers' },
-          { to: '/settings/api-keys', icon: Key, label: 'API Keys' },
-          { to: '/settings/model-routing', icon: Sparkles, label: 'Model Routing' },
+          { to: '/settings/api-keys', icon: Key, label: 'API keys' },
+          {
+            to: '/settings/model-routing',
+            icon: Sparkles,
+            label: 'Model per task',
+            aka: 'Model Routing',
+          },
         ],
       },
       {
         label: 'This PC',
         items: [
-          { to: '/settings/pc-folders', icon: FolderOpen, label: 'PC Folders' },
+          { to: '/settings/pc-folders', icon: FolderOpen, label: 'PC folders' },
           { to: '/computer', icon: Terminal, label: 'Computer control' },
-          { to: '/settings/cli-tools', icon: Code, label: 'CLI Tools' },
-          { to: '/settings/coding-agents', icon: Terminal, label: 'Coding Agents' },
-          { to: '/edge-devices', icon: Wifi, label: 'Edge Devices' },
+          {
+            to: '/settings/cli-tools',
+            icon: Code,
+            label: 'Programs',
+            aka: 'CLI Tools command line',
+          },
+          {
+            to: '/settings/coding-agents',
+            icon: Terminal,
+            label: 'Coding helper setup',
+            aka: 'Coding Agents',
+          },
+          { to: '/edge-devices', icon: Wifi, label: 'Smart devices', aka: 'Edge Devices IoT MQTT' },
         ],
       },
       {
         label: 'Chrome and apps',
         items: [
-          { to: '/settings/mcp-servers', icon: Zap, label: 'MCP Servers' },
-          { to: '/settings/connected-apps', icon: Link, label: 'Connected Apps' },
+          {
+            to: '/settings/mcp-servers',
+            icon: Zap,
+            label: 'Chrome and add-ons',
+            aka: 'MCP Servers',
+          },
+          { to: '/settings/connected-apps', icon: Link, label: 'Connected apps', aka: 'Composio' },
         ],
       },
       {
         label: 'Messages and voice',
         items: [
-          { to: '/channels', icon: Send, label: 'Channels' },
+          { to: '/channels', icon: Send, label: 'Message apps', aka: 'Channels' },
           { to: '/voice', icon: Mic, label: 'Voice test' },
-          { to: '/command-center', icon: Mic, label: 'Command Center' },
-          { to: '/tunnel', icon: Wifi, label: 'Tunnel' },
+          { to: '/command-center', icon: Mic, label: 'Voice console', aka: 'Command Center' },
+          { to: '/tunnel', icon: Wifi, label: 'Outside access', aka: 'Tunnel Cloudflare ngrok' },
         ],
       },
       {
         label: 'Tools',
         items: [
-          { to: '/tools', icon: Wrench, label: 'Tools' },
-          { to: '/custom-tools', icon: Code, label: 'Custom Tools' },
-          { to: '/skills', icon: BookOpen, label: 'Skills Hub' },
+          { to: '/tools', icon: Wrench, label: 'All tools' },
+          { to: '/custom-tools', icon: Code, label: 'Custom tools' },
+          { to: '/skills', icon: BookOpen, label: 'Skills', aka: 'Skills Hub' },
           { to: '/plugins', icon: Puzzle, label: 'Plugins' },
-          { to: '/settings/tool-groups', icon: Wrench, label: 'Tool Groups' },
-          { to: '/settings/workflow-tools', icon: GitBranch, label: 'Workflow Tools' },
+          { to: '/settings/tool-groups', icon: Wrench, label: 'Tool groups' },
+          { to: '/settings/workflow-tools', icon: GitBranch, label: 'Workflow tools' },
         ],
       },
     ],
@@ -232,24 +269,50 @@ export const PLACES: Place[] = [
         label: 'You',
         items: [
           { to: '/profile', icon: UserCircle, label: 'Profile' },
-          { to: '/settings/layout', icon: LayoutDashboard, label: 'Appearance' },
+          {
+            to: '/settings/layout',
+            icon: LayoutDashboard,
+            label: 'Appearance',
+            aka: 'Theme Layout',
+          },
           { to: '/about', icon: Info, label: 'About' },
         ],
       },
       {
         label: 'Safety',
         items: [
-          { to: '/settings/security', icon: Lock, label: 'Auth & Password' },
-          { to: '/settings/security-scanner', icon: Shield, label: 'Security Scanner' },
-          { to: '/settings/action-ledger', icon: Activity, label: 'Action Ledger' },
+          { to: '/settings/security', icon: Lock, label: 'Password', aka: 'Auth Security' },
+          {
+            to: '/settings/autonomy',
+            icon: ShieldCheck,
+            label: 'What LEO may do',
+            aka: 'Autonomy trust level',
+          },
+          {
+            to: '/settings/security-scanner',
+            icon: Shield,
+            label: 'Security check',
+            aka: 'Security Scanner',
+          },
+          {
+            to: '/settings/action-ledger',
+            icon: Activity,
+            label: 'Action history',
+            aka: 'Action Ledger audit',
+          },
         ],
       },
       {
         label: 'System',
         items: [
           { to: '/settings/system', icon: Container, label: 'System' },
-          { to: '/settings/config-center', icon: Globe, label: 'Config Center' },
-          { to: '/wizards', icon: Sparkles, label: 'Wizards' },
+          {
+            to: '/settings/config-center',
+            icon: Globe,
+            label: 'Service settings',
+            aka: 'Config Center',
+          },
+          { to: '/wizards', icon: Sparkles, label: 'Setup guides', aka: 'Wizards' },
         ],
       },
     ],

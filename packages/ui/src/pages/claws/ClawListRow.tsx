@@ -126,7 +126,7 @@ export function ClawListRow({
           <span className="text-sm font-medium text-text-primary dark:text-dark-text-primary truncate">
             {claw.name}
           </span>
-          <span className="text-[10px] uppercase tracking-wider text-text-muted shrink-0">
+          <span className="text-[10px] text-text-muted shrink-0">
             {claw.mode}
             {claw.depth > 0 && ` · d${claw.depth}`}
           </span>

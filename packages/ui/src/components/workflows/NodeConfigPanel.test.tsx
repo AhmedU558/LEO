@@ -220,7 +220,7 @@ describe('NodeConfigPanel routing', () => {
 
   it('renders clawNode with ClawConfigPanel', () => {
     const r = renderPanel('clawNode', { name: 'Agent', label: 'Claw' });
-    expect(r.text()).toContain('Claw');
+    expect(r.text()).toContain('Background job');
     r.cleanup();
   });
 

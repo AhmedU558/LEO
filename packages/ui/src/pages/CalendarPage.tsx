@@ -1,7 +1,7 @@
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useEffect, useCallback } from 'react';
 import { useSearchParams, useNavigate } from 'react-router';
 import { useGateway } from '../hooks/useWebSocket';
-import { useSkipHome } from '../hooks/useSkipHome';
 import {
   Calendar,
   Plus,
@@ -11,7 +11,6 @@ import {
   Bell,
   Sparkles,
   Globe,
-  Home,
   RefreshCw,
   AlertTriangle,
 } from '../components/icons';
@@ -37,12 +36,6 @@ export function CalendarPage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
-  // Skip home preference (via useSkipHome hook)
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'calendar',
-    defaultTab: 'calendar',
-  });
-
   const { confirm } = useDialog();
   const toast = useToast();
   const { subscribe } = useGateway();
@@ -61,11 +54,10 @@ export function CalendarPage() {
   const [viewMode, setViewMode] = useState<'day' | 'week' | 'month'>('week');
 
   type TabId = 'home' | 'calendar';
-  const TAB_LABELS: Record<TabId, string> = { home: 'Home', calendar: 'Calendar' };
 
   const tabParam = searchParams.get('tab') as TabId | null;
   const activeTab: TabId =
-    tabParam && (['home', 'calendar'] as string[]).includes(tabParam) ? tabParam : 'home';
+    tabParam && (['home', 'calendar'] as string[]).includes(tabParam) ? tabParam : 'calendar';
   const setTab = (tab: TabId) => {
     const params = new URLSearchParams(searchParams);
     params.set('tab', tab);
@@ -133,16 +125,19 @@ export function CalendarPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            Calendar
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
+      <PageHeader
+        page="/calendar"
+        note={
+          <>
             {todayEvents.length} event{todayEvents.length !== 1 ? 's' : ''} today,{' '}
             {upcomingEvents.length} upcoming
-          </p>
-        </div>
+          </>
+        }
+        guide={{
+          open: activeTab === 'home',
+          onToggle: () => setTab(activeTab === 'home' ? 'calendar' : 'home'),
+        }}
+      >
         <div className="flex items-center gap-3">
           {/* View Mode Toggle */}
           <div className="flex bg-bg-tertiary dark:bg-dark-bg-tertiary rounded-lg p-1">
@@ -168,33 +163,10 @@ export function CalendarPage() {
             Add Event
           </button>
         </div>
-      </header>
-
-      {/* Tab Bar */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
-        {(['home', 'calendar'] as TabId[]).map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setTab(tab)}
-            className={`flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors -mb-px ${
-              activeTab === tab
-                ? 'border-primary text-primary'
-                : 'border-transparent text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary hover:border-border dark:hover:border-dark-border'
-            }`}
-          >
-            {tab === 'home' && <Home className="w-3.5 h-3.5" />}
-            {TAB_LABELS[tab]}
-          </button>
-        ))}
-      </div>
+      </PageHeader>
 
       {activeTab === 'home' && (
         <PageHomeTab
-          heroIcons={[
-            { icon: Calendar, color: 'text-primary bg-primary/10' },
-            { icon: Clock, color: 'text-emerald-500 bg-emerald-500/10' },
-            { icon: Bell, color: 'text-violet-500 bg-violet-500/10' },
-          ]}
           title="Your Smart Calendar"
           subtitle="Manage events, set reminders, and let your AI schedule meetings — all in one intelligent calendar."
           cta={{
@@ -205,31 +177,24 @@ export function CalendarPage() {
               setShowCreateModal(true);
             },
           }}
-          skipHomeChecked={skipHome}
-          onSkipHomeChange={onSkipHomeChange}
-          skipHomeLabel="Skip this screen and go directly to Calendar"
           features={[
             {
               icon: Calendar,
-              color: 'text-primary bg-primary/10',
               title: 'Event Management',
               description: 'Create, edit, and organize events with day/week/month views.',
             },
             {
               icon: Bell,
-              color: 'text-emerald-500 bg-emerald-500/10',
               title: 'Smart Reminders',
               description: 'Set reminders so you never miss an important event.',
             },
             {
               icon: Sparkles,
-              color: 'text-violet-500 bg-violet-500/10',
               title: 'AI Scheduling',
               description: 'Ask your AI to schedule meetings and find free slots.',
             },
             {
               icon: Globe,
-              color: 'text-amber-500 bg-amber-500/10',
               title: 'Timezone Support',
               description: 'Handle events across different timezones seamlessly.',
             },

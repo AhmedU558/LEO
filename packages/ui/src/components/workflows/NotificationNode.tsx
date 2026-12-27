@@ -97,7 +97,7 @@ function NotificationNodeComponent({ data, selected }: NodeProps<NotificationNod
         ${selected ? 'ring-2 ring-purple-500 ring-offset-1' : ''}
         ${status === 'running' ? 'animate-pulse' : ''}
         transition-all duration-200
-      `}
+`}
     >
       <Handle
         type="target"
@@ -125,7 +125,7 @@ function NotificationNodeComponent({ data, selected }: NodeProps<NotificationNod
                 </span>
                 {/* Severity badge */}
                 <span
-                  className={`inline-block mt-0.5 px-1.5 py-0.5 text-[9px] font-bold rounded uppercase tracking-wide ${sevConf.badge} ${sevConf.badgeText}`}
+                  className={`inline-block mt-0.5 px-1.5 py-0.5 text-[9px] font-bold rounded ${sevConf.badge} ${sevConf.badgeText}`}
                 >
                   {severity}
                 </span>

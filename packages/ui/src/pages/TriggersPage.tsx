@@ -1,6 +1,6 @@
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useGateway } from '../hooks/useWebSocket';
-import { useSkipHome } from '../hooks/useSkipHome';
 import { triggersApi } from '../api';
 import type {
   Trigger,
@@ -27,8 +27,6 @@ import {
   ChevronLeft,
   Filter,
   X,
-  Home,
-  Target,
   Shuffle,
   ListChecks,
   RefreshCw,
@@ -128,13 +126,7 @@ export function TriggersPage() {
   const [editingTrigger, setEditingTrigger] = useState<Trigger | null>(null);
   const [showHistory, setShowHistory] = useState<string | null>(null);
   const [history, setHistory] = useState<TriggerHistoryEntry[]>([]);
-  const [activeTab, setActiveTab] = useState<TabId>('home');
-
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'triggers',
-    defaultTab: 'triggers',
-    onNavigate: (tab) => setActiveTab(tab as TabId),
-  });
+  const [activeTab, setActiveTab] = useState<TabId>('triggers');
   const [stats, setStats] = useState<TriggerStats | null>(null);
   const [engineRunning, setEngineRunning] = useState<boolean | null>(null);
   const [engineLoading, setEngineLoading] = useState(false);
@@ -369,39 +361,39 @@ export function TriggersPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div className="flex items-center gap-4">
-          <div>
-            <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-              Triggers
-            </h2>
-            <p className="text-sm text-text-muted dark:text-dark-text-muted">
-              {enabledCount} enabled, {scheduleCount} scheduled
-            </p>
-          </div>
-
-          {/* Engine Status Indicator */}
-          {engineRunning !== null && (
-            <button
-              onClick={handleEngineToggle}
-              disabled={engineLoading}
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
-                engineRunning
-                  ? 'bg-success/10 text-success hover:bg-success/20'
-                  : 'bg-error/10 text-error hover:bg-error/20'
-              } ${engineLoading ? 'opacity-50 cursor-wait' : ''}`}
-              title={
-                engineRunning ? 'Engine running - click to stop' : 'Engine stopped - click to start'
-              }
-            >
-              <span
-                className={`w-2 h-2 rounded-full ${engineRunning ? 'bg-success animate-pulse' : 'bg-error'}`}
-              />
-              <Power className="w-3 h-3" />
-              {engineLoading ? 'Loading...' : engineRunning ? 'Engine Running' : 'Engine Stopped'}
-            </button>
-          )}
-        </div>
+      <PageHeader
+        page="/triggers"
+        note={
+          <>
+            {enabledCount} on, {scheduleCount} on a schedule
+          </>
+        }
+        guide={{
+          open: activeTab === 'home',
+          onToggle: () => setActiveTab(activeTab === 'home' ? 'triggers' : 'home'),
+        }}
+      >
+        {/* Engine Status Indicator */}
+        {engineRunning !== null && (
+          <button
+            onClick={handleEngineToggle}
+            disabled={engineLoading}
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+              engineRunning
+                ? 'bg-success/10 text-success hover:bg-success/20'
+                : 'bg-error/10 text-error hover:bg-error/20'
+            } ${engineLoading ? 'opacity-50 cursor-wait' : ''}`}
+            title={
+              engineRunning ? 'Click to pause all triggers' : 'Click to turn triggers on again'
+            }
+          >
+            <span
+              className={`w-2 h-2 rounded-full ${engineRunning ? 'bg-success animate-pulse' : 'bg-error'}`}
+            />
+            <Power className="w-3 h-3" />
+            {engineLoading ? 'Loading...' : engineRunning ? 'Triggers are on' : 'Triggers are off'}
+          </button>
+        )}
         <button
           onClick={() => setShowCreateModal(true)}
           className="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary-dark text-white rounded-lg transition-colors"
@@ -409,7 +401,7 @@ export function TriggersPage() {
           <Plus className="w-4 h-4" />
           New Trigger
         </button>
-      </header>
+      </PageHeader>
 
       {/* Stats Dashboard */}
       {stats && (
@@ -438,8 +430,8 @@ export function TriggersPage() {
       )}
 
       {/* Tab bar: Home | Triggers | Activity */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
-        {(['home', 'triggers', 'activity'] as TabId[]).map((tab) => (
+      <div className="flex flex-wrap border-b border-border dark:border-dark-border px-6">
+        {(['triggers', 'activity'] as TabId[]).map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
@@ -449,7 +441,6 @@ export function TriggersPage() {
                 : 'border-transparent text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary hover:border-border dark:hover:border-dark-border'
             }`}
           >
-            {tab === 'home' && <Home className="w-3.5 h-3.5" />}
             {tab === 'activity' && <Activity className="w-3.5 h-3.5" />}
             {TAB_LABELS[tab]}
           </button>
@@ -460,42 +451,30 @@ export function TriggersPage() {
       {activeTab === 'home' && (
         <div className="flex-1 overflow-y-auto">
           <PageHomeTab
-            heroIcons={[
-              { icon: Zap, color: 'text-primary bg-primary/10' },
-              { icon: Clock, color: 'text-orange-500 bg-orange-500/10' },
-              { icon: Target, color: 'text-violet-500 bg-violet-500/10' },
-            ]}
             title="Automate with Smart Triggers"
             subtitle="Triggers let your AI react to events automatically — schedules, webhooks, data changes, and custom conditions."
             cta={{ label: 'Create Trigger', icon: Plus, onClick: () => setShowCreateModal(true) }}
-            skipHomeChecked={skipHome}
-            onSkipHomeChange={onSkipHomeChange}
-            skipHomeLabel="Skip this screen and go directly to Triggers"
             features={[
               {
                 icon: Clock,
-                color: 'text-blue-500 bg-blue-500/10',
                 title: 'Schedule-Based',
                 description:
                   'Run actions on cron schedules — daily summaries, periodic checks, recurring tasks.',
               },
               {
                 icon: Zap,
-                color: 'text-purple-500 bg-purple-500/10',
                 title: 'Event-Driven',
                 description:
                   'React to system events like messages, data changes, or external webhooks in real time.',
               },
               {
                 icon: Shuffle,
-                color: 'text-emerald-500 bg-emerald-500/10',
                 title: 'Conditional Logic',
                 description:
                   'Define conditions that must be met before a trigger fires, enabling smart filtering.',
               },
               {
                 icon: ListChecks,
-                color: 'text-orange-500 bg-orange-500/10',
                 title: 'Execution History',
                 description:
                   'Track every trigger execution with detailed logs, status, duration, and error details.',
@@ -536,7 +515,7 @@ export function TriggersPage() {
 
       {/* Filters (only for triggers tab) */}
       {activeTab === 'triggers' && (
-        <div className="flex gap-2 px-6 py-3 border-b border-border dark:border-dark-border">
+        <div className="flex flex-wrap gap-2 px-6 py-3 border-b border-border dark:border-dark-border">
           {(['all', 'schedule', 'event', 'condition', 'webhook'] as const).map((type) => (
             <button
               key={type}
@@ -824,7 +803,7 @@ function ActivityLog({
       ) : (
         <>
           {/* Table header */}
-          <div className="grid grid-cols-[1fr_140px_80px_80px_24px] gap-2 px-3 py-2 text-xs font-medium text-text-muted dark:text-dark-text-muted uppercase tracking-wider">
+          <div className="grid grid-cols-[1fr_140px_80px_80px_24px] gap-2 px-3 py-2 text-xs font-medium text-text-muted dark:text-dark-text-muted">
             <span>Trigger</span>
             <span>Fired At</span>
             <span>Status</span>
@@ -973,14 +952,14 @@ function TriggerItem({
 
   return (
     <div
-      className={`card-elevated card-hover flex items-start gap-3 p-4 bg-bg-secondary dark:bg-dark-bg-secondary border border-border dark:border-dark-border rounded-lg ${
+      className={`card-elevated card-hover flex flex-wrap items-start gap-3 p-4 sm:flex-nowrap bg-bg-secondary dark:bg-dark-bg-secondary border border-border dark:border-dark-border rounded-lg ${
         !trigger.enabled ? 'opacity-60' : ''
       }`}
     >
       <TypeIcon className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
 
       <div className="flex-1 min-w-0 cursor-pointer" onClick={onEdit}>
-        <div className="flex items-center gap-2 mb-1">
+        <div className="flex flex-wrap items-center gap-2 mb-1">
           <span className="font-medium text-text-primary dark:text-dark-text-primary">
             {trigger.name}
           </span>
@@ -1024,7 +1003,7 @@ function TriggerItem({
           )}
         </div>
 
-        <div className="flex items-center gap-3 mt-2 text-xs text-text-muted dark:text-dark-text-muted">
+        <div className="flex flex-wrap items-center gap-x-3 mt-2 text-xs text-text-muted dark:text-dark-text-muted">
           {trigger.lastFired && <span>Last: {new Date(trigger.lastFired).toLocaleString()}</span>}
           {trigger.nextFire && nextFireInfo && (
             <span className={nextFireInfo.isSoon ? 'text-warning font-medium' : ''}>
@@ -1034,7 +1013,7 @@ function TriggerItem({
         </div>
       </div>
 
-      <div className="flex items-center gap-1">
+      <div className="flex w-full items-center justify-end gap-1 sm:w-auto">
         <button
           onClick={onViewHistory}
           className="p-1 text-text-muted dark:text-dark-text-muted hover:text-primary transition-colors"

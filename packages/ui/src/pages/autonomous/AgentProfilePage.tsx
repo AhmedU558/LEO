@@ -336,7 +336,7 @@ export function AgentProfilePage() {
       </header>
 
       {/* Tab bar */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
+      <div className="flex flex-wrap border-b border-border dark:border-dark-border px-6">
         {profileTabs.map((tab) => (
           <button
             key={tab.key}

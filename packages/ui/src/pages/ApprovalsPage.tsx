@@ -3,10 +3,10 @@
  * Allows users to approve or reject pending approvals.
  */
 
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useEffect, useCallback } from 'react';
 import { useSearchParams } from 'react-router';
 import { useGateway } from '../hooks/useWebSocket';
-import { useSkipHome } from '../hooks/useSkipHome';
 import { workflowsApi } from '../api/endpoints/workflows';
 import type { WorkflowApproval } from '../api/types';
 import {
@@ -16,11 +16,9 @@ import {
   Clock,
   AlertTriangle,
   GitBranch,
-  Shield,
   Check,
   Settings,
   History,
-  Home,
 } from '../components/icons';
 import { useDialog } from '../components/ConfirmDialog';
 import { useToast } from '../components/ToastProvider';
@@ -30,8 +28,6 @@ import { PageHomeTab } from '../components/PageHomeTab';
 
 type TabId = 'home' | 'approvals';
 type TabFilter = 'pending' | 'all';
-
-const TAB_LABELS: Record<TabId, string> = { home: 'Home', approvals: 'Approvals' };
 
 const statusStyles: Record<string, string> = {
   pending: 'bg-warning/10 text-warning',
@@ -59,13 +55,8 @@ function formatTimeAgo(dateStr: string): string {
 export function ApprovalsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'approvals',
-    defaultTab: 'approvals',
-  });
-
-  const activeTab = (searchParams.get('tab') as TabId) || 'home';
-  const setActiveTab = (t: TabId) => setSearchParams(t === 'home' ? {} : { tab: t });
+  const activeTab = (searchParams.get('tab') as TabId) || 'approvals';
+  const setActiveTab = (t: TabId) => setSearchParams(t === 'approvals' ? {} : { tab: t });
 
   const { confirm } = useDialog();
   const toast = useToast();
@@ -161,48 +152,25 @@ export function ApprovalsPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            Workflow Approvals
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
-            Review and approve paused workflow executions
-          </p>
-        </div>
+      <PageHeader
+        page="/approvals"
+        guide={{
+          open: activeTab === 'home',
+          onToggle: () => setActiveTab(activeTab === 'home' ? 'approvals' : 'home'),
+        }}
+      >
         <span className="text-xs text-text-muted dark:text-dark-text-muted">
           {total} {tab === 'pending' ? 'pending' : 'total'}
         </span>
-      </header>
+      </PageHeader>
 
       {/* URL-based tabs */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
-        {(['home', 'approvals'] as TabId[]).map((t) => (
-          <button
-            key={t}
-            onClick={() => setActiveTab(t)}
-            className={`flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors -mb-px ${
-              activeTab === t
-                ? 'border-primary text-primary'
-                : 'border-transparent text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary hover:border-border dark:hover:border-dark-border'
-            }`}
-          >
-            {t === 'home' && <Home className="w-3.5 h-3.5" />}
-            {TAB_LABELS[t]}
-          </button>
-        ))}
-      </div>
 
       {/* Tab content */}
       <div className="flex-1 min-h-0 overflow-y-auto">
         {/* Home Tab */}
         {activeTab === 'home' && (
           <PageHomeTab
-            heroIcons={[
-              { icon: CheckCircle2, color: 'text-primary bg-primary/10' },
-              { icon: Shield, color: 'text-violet-500 bg-violet-500/10' },
-              { icon: Clock, color: 'text-emerald-500 bg-emerald-500/10' },
-            ]}
             title="Review & Approve Actions"
             subtitle="Your AI requests approval before executing sensitive actions. Review pending requests, approve or deny, and set auto-approval rules."
             cta={{
@@ -210,31 +178,24 @@ export function ApprovalsPage() {
               icon: CheckCircle2,
               onClick: () => setActiveTab('approvals'),
             }}
-            skipHomeChecked={skipHome}
-            onSkipHomeChange={onSkipHomeChange}
-            skipHomeLabel="Skip this screen and go directly to Approvals"
             features={[
               {
                 icon: Clock,
-                color: 'text-amber-500 bg-amber-500/10',
                 title: 'Pending Queue',
                 description: 'See all actions waiting for your approval in one place.',
               },
               {
                 icon: Check,
-                color: 'text-green-500 bg-green-500/10',
                 title: 'One-Click Approve',
                 description: 'Approve or deny requests with a single click.',
               },
               {
                 icon: Settings,
-                color: 'text-violet-500 bg-violet-500/10',
                 title: 'Auto-Rules',
                 description: 'Define rules to automatically approve trusted actions.',
               },
               {
                 icon: History,
-                color: 'text-blue-500 bg-blue-500/10',
                 title: 'Audit Trail',
                 description: 'Full history of all approval decisions for accountability.',
               },
@@ -265,7 +226,7 @@ export function ApprovalsPage() {
         {/* Approvals Tab */}
         {activeTab === 'approvals' && (
           <>
-            <div className="p-6 max-w-4xl mx-auto space-y-6">
+            <div className="p-6 max-w-4xl space-y-6">
               {/* Tabs */}
               <div className="flex gap-1 p-0.5 bg-bg-tertiary dark:bg-dark-bg-tertiary rounded-lg w-fit">
                 {(['pending', 'all'] as const).map((t) => (

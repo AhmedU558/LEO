@@ -134,7 +134,7 @@ export function InferredFactsPanel({ onChange }: Props) {
             key={category}
             className="border border-border dark:border-dark-border rounded-lg overflow-hidden"
           >
-            <div className="px-3 py-1.5 bg-bg-secondary dark:bg-dark-bg-secondary text-xs font-medium text-text-muted dark:text-dark-text-muted uppercase">
+            <div className="px-3 py-1.5 bg-bg-secondary dark:bg-dark-bg-secondary text-xs font-medium text-text-muted dark:text-dark-text-muted">
               {category}{' '}
               <span className="font-normal text-text-muted dark:text-dark-text-muted">
                 ({items.length})

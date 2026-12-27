@@ -1,3 +1,5 @@
+import { useDebouncedValue, useModalClose } from '../hooks';
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import {
   Wrench,
@@ -7,8 +9,6 @@ import {
   Trash,
   Play,
   Code,
-  Home,
-  Sparkles,
   Edit2,
   Table,
   Globe,
@@ -18,16 +18,10 @@ import { PageHomeTab } from '../components/PageHomeTab';
 import { LoadingSpinner } from '../components/LoadingSpinner';
 import { EmptyState } from '../components/EmptyState';
 import { useToast } from '../components/ToastProvider';
-import { useDebouncedValue, useModalClose, useSkipHome } from '../hooks';
 import { customToolsApi } from '../api';
 import type { CustomTool, ToolStats, ToolStatus, ToolPermission } from '../types';
 
 type PageTabId = 'home' | 'tools';
-
-const PAGE_TAB_LABELS: Record<PageTabId, string> = {
-  home: 'Home',
-  tools: 'Tools',
-};
 
 const STATUS_COLORS: Record<ToolStatus, string> = {
   active: 'bg-green-500/10 text-green-600 dark:text-green-400',
@@ -55,14 +49,7 @@ const PERMISSION_LABELS: Record<ToolPermission, string> = {
 
 export function CustomToolsPage() {
   const toast = useToast();
-  const [pageTab, setPageTab] = useState<PageTabId>('home');
-
-  // Skip home preference from localStorage
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'customtools',
-    defaultTab: 'tools',
-    onNavigate: (tab) => setPageTab(tab as PageTabId),
-  });
+  const [pageTab, setPageTab] = useState<PageTabId>('tools');
 
   const [tools, setTools] = useState<CustomTool[]>([]);
   const [stats, setStats] = useState<ToolStats | null>(null);
@@ -143,22 +130,25 @@ export function CustomToolsPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary flex items-center gap-2">
-            Custom Tools
+      <PageHeader
+        page="/custom-tools"
+        note={
+          <>
+            {stats
+              ? `${stats.total} tools (${stats.createdByLLM} by LEO, ${stats.createdByUser} by you)`
+              : 'Loading...'}
             {pendingCount > 0 && (
-              <span className="px-2 py-0.5 text-xs bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 rounded-full">
-                {pendingCount} pending
+              <span className="ml-2 rounded-full bg-heart px-2 py-0.5 text-xs font-medium text-[#2a1c00]">
+                {pendingCount} waiting for you
               </span>
             )}
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
-            {stats
-              ? `${stats.total} tools (${stats.createdByLLM} by AI, ${stats.createdByUser} by user)`
-              : 'Loading...'}
-          </p>
-        </div>
+          </>
+        }
+        guide={{
+          open: pageTab === 'home',
+          onToggle: () => setPageTab(pageTab === 'home' ? 'tools' : 'home'),
+        }}
+      >
         <div className="flex items-center gap-3">
           <input
             type="text"
@@ -186,66 +176,36 @@ export function CustomToolsPage() {
             Create Tool
           </button>
         </div>
-      </header>
-
-      {/* Tab bar */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
-        {(['home', 'tools'] as PageTabId[]).map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setPageTab(tab)}
-            className={`flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors -mb-px ${
-              pageTab === tab
-                ? 'border-primary text-primary'
-                : 'border-transparent text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary hover:border-border dark:hover:border-dark-border'
-            }`}
-          >
-            {tab === 'home' && <Home className="w-3.5 h-3.5" />}
-            {PAGE_TAB_LABELS[tab]}
-          </button>
-        ))}
-      </div>
+      </PageHeader>
 
       {/* Home tab */}
       {pageTab === 'home' && (
         <div className="flex-1 overflow-y-auto">
           <PageHomeTab
-            heroIcons={[
-              { icon: Wrench, color: 'text-primary bg-primary/10' },
-              { icon: Code, color: 'text-emerald-500 bg-emerald-500/10' },
-              { icon: Sparkles, color: 'text-violet-500 bg-violet-500/10' },
-            ]}
             title="Create Custom AI Tools"
             subtitle="Build tools that your AI can call — from simple API wrappers to complex data processors. Define inputs, outputs, and execution logic."
             cta={{ label: 'View Tools', icon: Wrench, onClick: () => setPageTab('tools') }}
-            skipHomeChecked={skipHome}
-            onSkipHomeChange={onSkipHomeChange}
-            skipHomeLabel="Skip this screen and go directly to Tools"
             features={[
               {
                 icon: Edit2,
-                color: 'text-blue-500 bg-blue-500/10',
                 title: 'Visual Builder',
                 description:
                   'Create tools with a guided form — name, description, parameters, and implementation code.',
               },
               {
                 icon: Table,
-                color: 'text-purple-500 bg-purple-500/10',
                 title: 'Input Schemas',
                 description:
                   'Define typed input parameters with JSON Schema so the AI knows exactly what to pass.',
               },
               {
                 icon: Globe,
-                color: 'text-emerald-500 bg-emerald-500/10',
                 title: 'API Integration',
                 description:
                   'Call external APIs, query databases, or interact with any service from your custom tool code.',
               },
               {
                 icon: CheckCircle2,
-                color: 'text-orange-500 bg-orange-500/10',
                 title: 'Auto-Approval',
                 description:
                   'Tools can run automatically or require explicit user approval before each execution.',

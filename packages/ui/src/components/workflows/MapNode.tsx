@@ -55,7 +55,7 @@ function MapNodeComponent({ data, selected }: NodeProps<MapNodeType>) {
         ${selected ? 'ring-2 ring-sky-500 ring-offset-1' : ''}
         ${status === 'running' ? 'animate-pulse' : ''}
         transition-all duration-200
-      `}
+`}
     >
       {/* Input Handle */}
       <Handle

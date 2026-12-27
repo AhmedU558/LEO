@@ -1,17 +1,15 @@
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useSearchParams, useNavigate } from 'react-router';
 import { useGateway } from '../hooks/useWebSocket';
-import { useSkipHome } from '../hooks/useSkipHome';
 import {
   FileText,
   Plus,
   Trash2,
   Pin,
   Search,
-  StickyNote,
   Edit2,
   Brain,
-  Home,
   RefreshCw,
   AlertTriangle,
 } from '../components/icons';
@@ -29,11 +27,6 @@ export function NotesPage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'notes',
-    defaultTab: 'notes',
-  });
-
   const { confirm } = useDialog();
   const toast = useToast();
   const { subscribe } = useGateway();
@@ -47,11 +40,10 @@ export function NotesPage() {
   const { animatedItems, handleDelete: animatedDelete } = useAnimatedList(notes);
 
   type TabId = 'home' | 'notes';
-  const TAB_LABELS: Record<TabId, string> = { home: 'Home', notes: 'Notes' };
 
   const tabParam = searchParams.get('tab') as TabId | null;
   const activeTab: TabId =
-    tabParam && (['home', 'notes'] as string[]).includes(tabParam) ? tabParam : 'home';
+    tabParam && (['home', 'notes'] as string[]).includes(tabParam) ? tabParam : 'notes';
   const setTab = (tab: TabId) => {
     const params = new URLSearchParams(searchParams);
     params.set('tab', tab);
@@ -135,15 +127,18 @@ export function NotesPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            Notes
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
+      <PageHeader
+        page="/notes"
+        note={
+          <>
             {notes.length} {notes.length === 1 ? 'note' : 'notes'}
-          </p>
-        </div>
+          </>
+        }
+        guide={{
+          open: activeTab === 'home',
+          onToggle: () => setTab(activeTab === 'home' ? 'notes' : 'home'),
+        }}
+      >
         <button
           onClick={() => setShowCreateModal(true)}
           className="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary-dark text-white rounded-lg transition-colors"
@@ -151,33 +146,10 @@ export function NotesPage() {
           <Plus className="w-4 h-4" />
           New Note
         </button>
-      </header>
-
-      {/* Tab Bar */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
-        {(['home', 'notes'] as TabId[]).map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setTab(tab)}
-            className={`flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors -mb-px ${
-              activeTab === tab
-                ? 'border-primary text-primary'
-                : 'border-transparent text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary hover:border-border dark:hover:border-dark-border'
-            }`}
-          >
-            {tab === 'home' && <Home className="w-3.5 h-3.5" />}
-            {TAB_LABELS[tab]}
-          </button>
-        ))}
-      </div>
+      </PageHeader>
 
       {activeTab === 'home' && (
         <PageHomeTab
-          heroIcons={[
-            { icon: StickyNote, color: 'text-primary bg-primary/10' },
-            { icon: Edit2, color: 'text-emerald-500 bg-emerald-500/10' },
-            { icon: Search, color: 'text-violet-500 bg-violet-500/10' },
-          ]}
           title="Quick Notes & Snippets"
           subtitle="Capture ideas, save snippets, and jot down notes — all searchable and accessible to your AI for context."
           cta={{
@@ -188,31 +160,24 @@ export function NotesPage() {
               setShowCreateModal(true);
             },
           }}
-          skipHomeChecked={skipHome}
-          onSkipHomeChange={onSkipHomeChange}
-          skipHomeLabel="Skip this screen and go directly to Notes"
           features={[
             {
               icon: Edit2,
-              color: 'text-primary bg-primary/10',
               title: 'Quick Capture',
               description: 'Jot down ideas, snippets, or reminders in seconds.',
             },
             {
               icon: Search,
-              color: 'text-emerald-500 bg-emerald-500/10',
               title: 'Full-Text Search',
               description: 'Find any note instantly by searching titles or content.',
             },
             {
               icon: Brain,
-              color: 'text-violet-500 bg-violet-500/10',
               title: 'AI Accessible',
               description: 'Your AI can read and reference your notes for better context.',
             },
             {
               icon: Pin,
-              color: 'text-amber-500 bg-amber-500/10',
               title: 'Pin & Organize',
               description: 'Pin important notes to the top and categorize them.',
             },

@@ -53,9 +53,7 @@ export function WizardCompleteView({
               key={i}
               className="p-2.5 rounded-lg border border-border dark:border-dark-border bg-bg-tertiary/50 dark:bg-dark-bg-tertiary/50"
             >
-              <p className="text-[10px] uppercase font-semibold text-text-muted tracking-wide">
-                {f.label}
-              </p>
+              <p className="text-[10px] font-semibold text-text-muted">{f.label}</p>
               <p className="text-sm text-text-primary dark:text-dark-text-primary truncate mt-0.5">
                 {f.value}
               </p>

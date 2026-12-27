@@ -5,6 +5,7 @@
  * per-section breakdowns, top risks, and recommendations.
  */
 
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useCallback } from 'react';
 import {
   ShieldCheck,
@@ -13,10 +14,8 @@ import {
   CheckCircle2,
   Info,
   RefreshCw,
-  Home,
   Shield,
   Lock,
-  Eye,
   Activity,
   Key,
   ShieldAlert,
@@ -31,14 +30,8 @@ import type {
   RiskItem,
   SectionScanResult,
 } from '../api/endpoints/security';
-import { useSkipHome } from '../hooks/useSkipHome';
 
 type TabId = 'home' | 'dashboard';
-
-const TAB_LABELS: Record<TabId, string> = {
-  home: 'Home',
-  dashboard: 'Dashboard',
-};
 
 // =============================================================================
 // Score Colors
@@ -287,13 +280,7 @@ function RiskList({ risks }: { risks: RiskItem[] }) {
 
 export function SecurityDashboardPage() {
   const toast = useToast();
-  const [activeTab, setActiveTab] = useState<TabId>('home');
-
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'securitydashboard',
-    defaultTab: 'dashboard',
-    onNavigate: (tab) => setActiveTab(tab as TabId),
-  });
+  const [activeTab, setActiveTab] = useState<TabId>('dashboard');
 
   const [result, setResult] = useState<PlatformScanResult | null>(null);
   const [isScanning, setIsScanning] = useState(false);
@@ -324,15 +311,13 @@ export function SecurityDashboardPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            Security Scanner
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
-            Unified vulnerability analysis across all platform components
-          </p>
-        </div>
+      <PageHeader
+        page="/settings/security-scanner"
+        guide={{
+          open: activeTab === 'home',
+          onToggle: () => setActiveTab(activeTab === 'home' ? 'dashboard' : 'home'),
+        }}
+      >
         <button
           onClick={runScan}
           disabled={isScanning}
@@ -350,35 +335,12 @@ export function SecurityDashboardPage() {
             </>
           )}
         </button>
-      </header>
-
-      {/* Tab bar */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
-        {(['home', 'dashboard'] as TabId[]).map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setActiveTab(tab)}
-            className={`flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors -mb-px ${
-              activeTab === tab
-                ? 'border-primary text-primary'
-                : 'border-transparent text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary hover:border-border dark:hover:border-dark-border'
-            }`}
-          >
-            {tab === 'home' && <Home className="w-3.5 h-3.5" />}
-            {TAB_LABELS[tab]}
-          </button>
-        ))}
-      </div>
+      </PageHeader>
 
       {/* Home tab */}
       {activeTab === 'home' && (
         <div className="flex-1 overflow-y-auto">
           <PageHomeTab
-            heroIcons={[
-              { icon: Shield, color: 'text-primary bg-primary/10' },
-              { icon: Lock, color: 'text-violet-500 bg-violet-500/10' },
-              { icon: Eye, color: 'text-emerald-500 bg-emerald-500/10' },
-            ]}
             title="Security at a Glance"
             subtitle="Monitor security events, review permissions, track authentication activity, and ensure your AI assistant operates safely."
             cta={{
@@ -386,34 +348,27 @@ export function SecurityDashboardPage() {
               icon: Shield,
               onClick: () => setActiveTab('dashboard'),
             }}
-            skipHomeChecked={skipHome}
-            onSkipHomeChange={onSkipHomeChange}
-            skipHomeLabel="Skip this screen and go directly to Dashboard"
             features={[
               {
                 icon: Activity,
-                color: 'text-blue-500 bg-blue-500/10',
                 title: 'Event Monitoring',
                 description:
                   'Scan all platform components for vulnerabilities and track security events in real time.',
               },
               {
                 icon: Lock,
-                color: 'text-purple-500 bg-purple-500/10',
                 title: 'Permission Audit',
                 description:
                   'Review which tools and extensions have elevated permissions and identify over-privileged access.',
               },
               {
                 icon: Key,
-                color: 'text-emerald-500 bg-emerald-500/10',
                 title: 'Auth Tracking',
                 description:
                   'Monitor authentication activity and detect suspicious login patterns or credential issues.',
               },
               {
                 icon: ShieldAlert,
-                color: 'text-orange-500 bg-orange-500/10',
                 title: 'Threat Detection',
                 description:
                   'Identify risky configurations, insecure tool code, and potential attack vectors automatically.',
@@ -481,7 +436,7 @@ export function SecurityDashboardPage() {
           )}
 
           {result && (
-            <div className="max-w-4xl mx-auto space-y-6">
+            <div className="max-w-4xl space-y-6">
               {/* Overall Score */}
               <div className="flex items-center gap-6 bg-bg-secondary dark:bg-dark-bg-secondary rounded-lg border border-border dark:border-dark-border p-6">
                 <ScoreGauge score={result.overallScore} />

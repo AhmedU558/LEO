@@ -424,7 +424,7 @@ export function AIBriefingCard() {
               <div className="p-2">
                 {Object.entries(modelsByProvider).map(([providerId, { name, models }]) => (
                   <div key={providerId} className="mb-2 last:mb-0">
-                    <div className="px-2 py-1 text-xs font-medium text-text-muted dark:text-dark-text-muted uppercase tracking-wider">
+                    <div className="px-2 py-1 text-xs font-medium text-text-muted dark:text-dark-text-muted">
                       {name}
                     </div>
                     {models.map((model) => (

@@ -121,7 +121,7 @@ export function MemoriesTab({ memories, onMemoriesChange, onLoadAllData }: Memor
   };
 
   return (
-    <div className="space-y-6 max-w-3xl mx-auto">
+    <div className="space-y-6 max-w-3xl">
       <div className="flex items-center justify-between">
         <div>
           <h3 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">

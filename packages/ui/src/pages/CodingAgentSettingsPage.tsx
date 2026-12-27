@@ -6,10 +6,10 @@
  * Accessible at /settings/coding-agents.
  */
 
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useCallback } from 'react';
 import { useNavigate } from 'react-router';
 import { useToast } from '../components/ToastProvider';
-import { useSkipHome } from '../hooks/useSkipHome';
 import { usePageData } from '../hooks/usePageData';
 import {
   RefreshCw,
@@ -18,7 +18,6 @@ import {
   Puzzle,
   DollarSign,
   Lock,
-  Home,
   Layers,
   BookOpen,
 } from '../components/icons';
@@ -38,12 +37,7 @@ type SettingsTab = 'home' | 'providers' | 'permissions' | 'skills' | 'budget' | 
 export function CodingAgentSettingsPage() {
   const toast = useToast();
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState<SettingsTab>('home');
-
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'codingagentsettings',
-    defaultTab: 'providers',
-  });
+  const [activeTab, setActiveTab] = useState<SettingsTab>('providers');
   const [testingProvider, setTestingProvider] = useState<string | null>(null);
   const [testResults, setTestResults] = useState<Record<string, CodingAgentTestResult>>({});
 
@@ -85,7 +79,6 @@ export function CodingAgentSettingsPage() {
     label: string;
     icon: React.ComponentType<{ className?: string }>;
   }[] = [
-    { id: 'home', label: 'Home', icon: Home },
     { id: 'providers', label: 'Providers', icon: Terminal },
     { id: 'permissions', label: 'Permissions', icon: Shield },
     { id: 'skills', label: 'Skills', icon: Puzzle },
@@ -96,15 +89,18 @@ export function CodingAgentSettingsPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            Coding Agent Settings
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
+      <PageHeader
+        page="/settings/coding-agents"
+        note={
+          <>
             {installedCount} of {statuses.length} providers installed
-          </p>
-        </div>
+          </>
+        }
+        guide={{
+          open: activeTab === 'home',
+          onToggle: () => setActiveTab(activeTab === 'home' ? 'providers' : 'home'),
+        }}
+      >
         <div className="flex items-center gap-2">
           <button
             onClick={() => void fetchStatuses()}
@@ -122,10 +118,10 @@ export function CodingAgentSettingsPage() {
             Open Terminal Sessions
           </button>
         </div>
-      </header>
+      </PageHeader>
 
       {/* Tabs */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
+      <div className="flex flex-wrap border-b border-border dark:border-dark-border px-6">
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -146,11 +142,6 @@ export function CodingAgentSettingsPage() {
       <div className="flex-1 min-h-0 overflow-y-auto">
         {activeTab === 'home' && (
           <PageHomeTab
-            heroIcons={[
-              { icon: Terminal, color: 'text-primary bg-primary/10' },
-              { icon: Shield, color: 'text-violet-500 bg-violet-500/10' },
-              { icon: DollarSign, color: 'text-emerald-500 bg-emerald-500/10' },
-            ]}
             title="Configure Coding Agents"
             subtitle="Set up providers, permissions, skills, budgets, and security rules for your AI coding assistants."
             cta={{
@@ -158,31 +149,24 @@ export function CodingAgentSettingsPage() {
               icon: Terminal,
               onClick: () => setActiveTab('providers'),
             }}
-            skipHomeChecked={skipHome}
-            onSkipHomeChange={onSkipHomeChange}
-            skipHomeLabel="Skip this screen and go directly to Providers"
             features={[
               {
                 icon: Layers,
-                color: 'text-primary bg-primary/10',
                 title: 'Provider Setup',
                 description: 'Install and configure coding agent providers.',
               },
               {
                 icon: Lock,
-                color: 'text-orange-500 bg-orange-500/10',
                 title: 'Permission Control',
                 description: 'Set boundaries for what agents can do.',
               },
               {
                 icon: BookOpen,
-                color: 'text-emerald-500 bg-emerald-500/10',
                 title: 'Skill Packs',
                 description: 'Enable relevant skill packs for your agents.',
               },
               {
                 icon: DollarSign,
-                color: 'text-violet-500 bg-violet-500/10',
                 title: 'Budget Limits',
                 description: 'Control spending and usage limits.',
               },
@@ -234,7 +218,7 @@ export function CodingAgentSettingsPage() {
           />
         )}
         {activeTab !== 'home' && (
-          <div className="p-6 max-w-3xl mx-auto w-full space-y-6">
+          <div className="p-6 max-w-3xl w-full space-y-6">
             {activeTab === 'providers' && (
               <ProvidersTab
                 statuses={statuses}

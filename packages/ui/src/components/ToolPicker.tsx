@@ -729,7 +729,7 @@ export function ToolPicker({ onSelect, disabled }: ToolPickerProps) {
                     <div className="p-2">
                       {sortedCategories.map((category) => (
                         <div key={category} className="mb-2 last:mb-0">
-                          <div className="px-2 py-1 text-[10px] font-semibold text-text-muted dark:text-dark-text-muted uppercase tracking-wider">
+                          <div className="px-2 py-1 text-[10px] font-semibold text-text-muted dark:text-dark-text-muted">
                             {category}
                           </div>
                           {groupedItems[category]!.map((item) => (

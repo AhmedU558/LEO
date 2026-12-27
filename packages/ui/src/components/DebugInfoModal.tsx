@@ -484,7 +484,7 @@ function ToolCallsTab({
                 {tool.arguments && Object.keys(tool.arguments).length > 0 && (
                   <div className="p-4 border-b border-border dark:border-dark-border">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-semibold text-text-secondary dark:text-dark-text-secondary uppercase tracking-wider">
+                      <span className="text-xs font-semibold text-text-secondary dark:text-dark-text-secondary">
                         Arguments
                       </span>
                       <button
@@ -508,7 +508,7 @@ function ToolCallsTab({
                 {tool.result && (
                   <div className="p-4 border-b border-border dark:border-dark-border">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-semibold text-text-secondary dark:text-dark-text-secondary uppercase tracking-wider">
+                      <span className="text-xs font-semibold text-text-secondary dark:text-dark-text-secondary">
                         Result
                       </span>
                       <button
@@ -538,9 +538,7 @@ function ToolCallsTab({
                 {/* Error */}
                 {tool.error && (
                   <div className="p-4">
-                    <span className="text-xs font-semibold text-red-500 uppercase tracking-wider block mb-2">
-                      Error
-                    </span>
+                    <span className="text-xs font-semibold text-red-500 block mb-2">Error</span>
                     <div className="text-sm text-red-400 bg-red-500/10 p-3 rounded-lg font-mono whitespace-pre-wrap break-all">
                       {tool.error}
                     </div>
@@ -595,7 +593,7 @@ function ModelCallsTab({ trace }: { trace: TraceInfo }) {
             {/* Token Breakdown */}
             <div className="grid grid-cols-3 gap-3">
               <div className="rounded-lg bg-bg-tertiary dark:bg-dark-bg-tertiary p-3">
-                <div className="text-[10px] uppercase text-text-muted dark:text-dark-text-muted tracking-wider mb-1">
+                <div className="text-[10px] text-text-muted dark:text-dark-text-muted mb-1">
                   Input
                 </div>
                 <div className="text-lg font-bold text-blue-400">
@@ -603,7 +601,7 @@ function ModelCallsTab({ trace }: { trace: TraceInfo }) {
                 </div>
               </div>
               <div className="rounded-lg bg-bg-tertiary dark:bg-dark-bg-tertiary p-3">
-                <div className="text-[10px] uppercase text-text-muted dark:text-dark-text-muted tracking-wider mb-1">
+                <div className="text-[10px] text-text-muted dark:text-dark-text-muted mb-1">
                   Output
                 </div>
                 <div className="text-lg font-bold text-green-400">
@@ -611,7 +609,7 @@ function ModelCallsTab({ trace }: { trace: TraceInfo }) {
                 </div>
               </div>
               <div className="rounded-lg bg-bg-tertiary dark:bg-dark-bg-tertiary p-3">
-                <div className="text-[10px] uppercase text-text-muted dark:text-dark-text-muted tracking-wider mb-1">
+                <div className="text-[10px] text-text-muted dark:text-dark-text-muted mb-1">
                   Total
                 </div>
                 <div className="text-lg font-bold text-purple-400">
@@ -719,7 +717,7 @@ function EventsTab({
                 {toolCallData.arguments && Object.keys(toolCallData.arguments).length > 0 && (
                   <div className="p-4 border-b border-border dark:border-dark-border">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-semibold text-text-secondary dark:text-dark-text-secondary uppercase tracking-wider">
+                      <span className="text-xs font-semibold text-text-secondary dark:text-dark-text-secondary">
                         Arguments
                       </span>
                       <button
@@ -744,7 +742,7 @@ function EventsTab({
                 {toolCallData.result && (
                   <div className="p-4 border-b border-border dark:border-dark-border">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-semibold text-text-secondary dark:text-dark-text-secondary uppercase tracking-wider">
+                      <span className="text-xs font-semibold text-text-secondary dark:text-dark-text-secondary">
                         Result
                       </span>
                       <button
@@ -772,9 +770,7 @@ function EventsTab({
                 )}
                 {toolCallData.error && (
                   <div className="p-4">
-                    <span className="text-xs font-semibold text-red-500 uppercase tracking-wider block mb-2">
-                      Error
-                    </span>
+                    <span className="text-xs font-semibold text-red-500 block mb-2">Error</span>
                     <div className="text-sm text-red-400 bg-red-500/10 p-3 rounded-lg font-mono whitespace-pre-wrap break-all">
                       {toolCallData.error}
                     </div>

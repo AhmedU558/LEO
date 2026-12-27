@@ -1,3 +1,4 @@
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useSearchParams } from 'react-router';
 import {
@@ -12,7 +13,6 @@ import {
   X,
   Edit2,
   Settings,
-  Home,
 } from '../components/icons';
 import { PageHomeTab } from '../components/PageHomeTab';
 import { ConfigureServiceModal } from '../components/ConfigureServiceModal';
@@ -22,14 +22,8 @@ import { configServicesApi } from '../api';
 import { useToast } from '../components/ToastProvider';
 import type { ConfigEntryView, ConfigServiceView, ConfigServiceStats } from '../api';
 import { normalizeConfigFormData } from '../utils/config-form-validation';
-import { useSkipHome } from '../hooks/useSkipHome';
 
 type TabId = 'home' | 'config';
-
-const TAB_LABELS: Record<TabId, string> = {
-  home: 'Home',
-  config: 'Configuration',
-};
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -67,22 +61,17 @@ function getCategoryColor(category: string): string {
 export function ConfigCenterPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const tabParam = searchParams.get('tab') as TabId | null;
-  const [activeTab, setActiveTab] = useState<TabId>(tabParam || 'home');
-
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'configcenter',
-    defaultTab: 'config',
-  });
+  const [activeTab, setActiveTab] = useState<TabId>(tabParam || 'config');
 
   useEffect(() => {
-    const urlTab = (searchParams.get('tab') as TabId | null) || 'home';
+    const urlTab = (searchParams.get('tab') as TabId | null) || 'config';
     setActiveTab(urlTab);
   }, [searchParams]);
 
   const setTab = useCallback(
     (tab: TabId) => {
       setActiveTab(tab);
-      setSearchParams(tab === 'home' ? {} : { tab });
+      setSearchParams(tab === 'config' ? {} : { tab });
     },
     [setSearchParams]
   );
@@ -482,15 +471,13 @@ export function ConfigCenterPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            Config Center
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
-            Manage service configurations and credentials for all tools
-          </p>
-        </div>
+      <PageHeader
+        page="/settings/config-center"
+        guide={{
+          open: activeTab === 'home',
+          onToggle: () => setTab(activeTab === 'home' ? 'config' : 'home'),
+        }}
+      >
         <button
           onClick={loadAll}
           className="p-2 text-text-secondary dark:text-dark-text-secondary hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary rounded-lg transition-colors"
@@ -498,33 +485,10 @@ export function ConfigCenterPage() {
         >
           <RefreshCw className={`w-5 h-5 ${isLoading ? 'animate-spin' : ''}`} />
         </button>
-      </header>
-
-      {/* Tab Bar */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
-        {(['home', 'config'] as TabId[]).map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setTab(tab)}
-            className={`flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors -mb-px ${
-              activeTab === tab
-                ? 'border-primary text-primary'
-                : 'border-transparent text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary hover:border-border dark:hover:border-dark-border'
-            }`}
-          >
-            {tab === 'home' && <Home className="w-3.5 h-3.5" />}
-            {TAB_LABELS[tab]}
-          </button>
-        ))}
-      </div>
+      </PageHeader>
 
       {activeTab === 'home' && (
         <PageHomeTab
-          heroIcons={[
-            { icon: Settings, color: 'text-primary bg-primary/10' },
-            { icon: Server, color: 'text-emerald-500 bg-emerald-500/10' },
-            { icon: Key, color: 'text-violet-500 bg-violet-500/10' },
-          ]}
           title="API Service Configuration"
           subtitle="Configure AI providers, API keys, and service endpoints — the central hub for connecting your AI to external services."
           cta={{
@@ -532,31 +496,24 @@ export function ConfigCenterPage() {
             icon: Settings,
             onClick: () => setTab('config'),
           }}
-          skipHomeChecked={skipHome}
-          onSkipHomeChange={onSkipHomeChange}
-          skipHomeLabel="Skip this screen and go directly to Configuration"
           features={[
             {
               icon: Server,
-              color: 'text-primary bg-primary/10',
               title: 'Provider Setup',
               description: 'Connect to AI providers and external services.',
             },
             {
               icon: Key,
-              color: 'text-emerald-500 bg-emerald-500/10',
               title: 'API Keys',
               description: 'Securely manage API keys and credentials.',
             },
             {
               icon: Globe,
-              color: 'text-violet-500 bg-violet-500/10',
               title: 'Endpoint Config',
               description: 'Configure custom endpoints and base URLs.',
             },
             {
               icon: CheckCircle2,
-              color: 'text-amber-500 bg-amber-500/10',
               title: 'Connection Test',
               description: 'Verify service connectivity and credentials.',
             },

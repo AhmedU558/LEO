@@ -387,7 +387,7 @@ describe('TransformerConfigPanel', () => {
 describe('ClawConfigPanel', () => {
   it('renders title and mode/sandbox selects', () => {
     const r = renderPanel(ClawConfigPanel, makeProps());
-    expect(r.container.textContent).toContain('Claw');
+    expect(r.container.textContent).toContain('Background job');
     expect(r.container.textContent).toContain('Mode');
     expect(r.container.textContent).toContain('Sandbox');
     r.cleanup();

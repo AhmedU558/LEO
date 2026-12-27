@@ -23,7 +23,7 @@ function PlanSummary({ tasks }: { tasks: ClawTask[] }) {
           {blocked > 0 && <span className="text-amber-500"> · {blocked} blocked</span>}
         </span>
       </div>
-      <div className="w-full bg-[#1a1a1a] rounded-full h-1.5 overflow-hidden">
+      <div className="w-full bg-gray-800 rounded-full h-1.5 overflow-hidden">
         <div
           className="h-full rounded-full bg-green-500 transition-all"
           style={{ width: `${pct}%` }}
@@ -369,7 +369,7 @@ function StatTile({
       className={`px-2 py-1.5 rounded-md flex flex-col items-center ${toneCls[tone]}`}
     >
       <span className="text-sm font-bold tabular-nums leading-tight">{value}</span>
-      <span className="text-[9px] uppercase tracking-wider opacity-75 leading-tight">{label}</span>
+      <span className="text-[9px] opacity-75 leading-tight">{label}</span>
     </div>
   );
 }

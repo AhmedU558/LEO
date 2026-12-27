@@ -121,9 +121,7 @@ export function StatsTab({ claw }: { claw: ClawConfig }) {
             <div className="mt-3 pt-2 border-t border-border dark:border-dark-border space-y-1">
               <div className="flex items-center gap-1.5 mb-1">
                 <ShieldAlert className="w-3.5 h-3.5 text-rose-500" />
-                <p className="text-[10px] uppercase tracking-wider text-rose-500">
-                  Repeated failures (wasted retries)
-                </p>
+                <p className="text-[10px] text-rose-500">Repeated failures (wasted retries)</p>
               </div>
               {reliability.repeatedFailures.slice(0, 4).map((r, i) => (
                 <div key={i} className="flex items-center gap-2 text-[11px]">
@@ -190,7 +188,7 @@ export function StatsTab({ claw }: { claw: ClawConfig }) {
               {formatCost(totalCost)} / {formatCost(claw.limits.totalBudgetUsd)}
             </p>
           </div>
-          <div className="w-full bg-[#1a1a1a] rounded-full h-2.5 overflow-hidden">
+          <div className="w-full bg-gray-800 rounded-full h-2.5 overflow-hidden">
             <div
               className={`h-full rounded-full transition-all ${budgetUsedPct > 90 ? 'bg-red-500' : budgetUsedPct > 70 ? 'bg-amber-500' : 'bg-green-500'}`}
               style={{ width: `${budgetUsedPct}%` }}
@@ -286,9 +284,7 @@ export function StatsTab({ claw }: { claw: ClawConfig }) {
 
                 {/* Duration strip */}
                 <div>
-                  <p className="text-[10px] text-text-muted uppercase tracking-wider mb-1">
-                    Duration
-                  </p>
+                  <p className="text-[10px] text-text-muted mb-1">Duration</p>
                   <div className="flex items-end gap-0.5 h-14">
                     {history.map((h, i) => {
                       const barHeight = Math.max((h.durationMs / maxMs) * 56, 2);
@@ -313,9 +309,7 @@ export function StatsTab({ claw }: { claw: ClawConfig }) {
                     data; otherwise the strip is misleading flat bars. */}
                 {hasCost && (
                   <div>
-                    <p className="text-[10px] text-text-muted uppercase tracking-wider mb-1">
-                      Cost
-                    </p>
+                    <p className="text-[10px] text-text-muted mb-1">Cost</p>
                     <div className="flex items-end gap-0.5 h-10">
                       {history.map((h, i) => {
                         const cost = h.costUsd ?? 0;
@@ -428,7 +422,7 @@ export function StatsTab({ claw }: { claw: ClawConfig }) {
           {isOrphan && (
             <div className="flex items-center gap-1.5 pt-1 text-red-500">
               <Terminal className="w-3.5 h-3.5" />
-              <span className="text-xs">Orphan recovery — claw was interrupted by crash</span>
+              <span className="text-xs">Orphan recovery — job was interrupted by crash</span>
             </div>
           )}
         </div>

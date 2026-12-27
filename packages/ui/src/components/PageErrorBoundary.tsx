@@ -3,6 +3,8 @@ import { AlertTriangle, RefreshCw } from './icons';
 
 interface Props {
   children: ReactNode;
+  /** Address of the page; opening another one clears the error. */
+  address: string;
 }
 
 interface State {
@@ -26,6 +28,10 @@ export class PageErrorBoundary extends Component<Props, State> {
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     console.error('Page error:', error, errorInfo);
+  }
+
+  componentDidUpdate(prev: Props) {
+    if (this.state.hasError && prev.address !== this.props.address) this.handleRetry();
   }
 
   handleRetry = () => {

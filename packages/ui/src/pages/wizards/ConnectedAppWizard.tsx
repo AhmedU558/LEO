@@ -238,13 +238,13 @@ export function ConnectedAppWizard({ onComplete, onCancel }: Props) {
                 </span>
                 <p className="text-xs text-text-muted dark:text-dark-text-muted mt-1">
                   {configMessage ||
-                    'Set up your Composio API key in Settings > Config Center to enable connected apps.'}
+                    'Set up your Composio API key in Settings > Service settings to enable connected apps.'}
                 </p>
                 <button
                   onClick={() => navigate('/settings/config-center')}
                   className="inline-flex items-center text-xs text-primary hover:underline mt-2"
                 >
-                  Open Config Center
+                  Open Service settings
                 </button>
               </div>
             </div>

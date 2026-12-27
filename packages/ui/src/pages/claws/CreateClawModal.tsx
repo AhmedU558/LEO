@@ -345,10 +345,10 @@ Skills: ${selectedSkills.join(', ') || 'none selected'}`;
         priority: priority !== 3 ? priority : undefined,
         learn_skills: learnSkills,
       });
-      toast.success('Claw created');
+      toast.success('Job created');
       onCreated();
     } catch {
-      toast.error('Failed to create claw');
+      toast.error('Failed to create job');
     } finally {
       setIsSubmitting(false);
     }
@@ -362,7 +362,7 @@ Skills: ${selectedSkills.join(', ') || 'none selected'}`;
       <div className="bg-bg-primary dark:bg-dark-bg-primary rounded-xl shadow-xl border border-border dark:border-dark-border w-full max-w-xl mx-4 p-6 animate-fade-in-up max-h-[85vh] overflow-y-auto">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            Create Claw
+            Create job
           </h3>
           <button
             onClick={onClose}
@@ -453,7 +453,7 @@ Skills: ${selectedSkills.join(', ') || 'none selected'}`;
             <textarea
               value={mission}
               onChange={(e) => setMission(e.target.value)}
-              placeholder="Describe what this claw should accomplish..."
+              placeholder="Describe what this job should accomplish..."
               rows={3}
               className={`${inputClass} resize-none`}
             />
@@ -736,7 +736,7 @@ Skills: ${selectedSkills.join(', ') || 'none selected'}`;
                 </label>
                 <label
                   className="flex items-center gap-2 text-sm text-text-primary dark:text-dark-text-primary"
-                  title="Distill successful runs into reusable skills the claw can recall on similar tasks"
+                  title="Distill successful runs into reusable skills the job can recall on similar tasks"
                 >
                   <input
                     type="checkbox"
@@ -781,7 +781,7 @@ Skills: ${selectedSkills.join(', ') || 'none selected'}`;
                   <option value={5}>5 — Lowest (slowest cycles)</option>
                 </select>
                 <p className="text-xs text-text-muted dark:text-dark-text-muted mt-1">
-                  Higher priority claws run more frequently when multiple claws compete for CPU.
+                  Higher priority jobs run more frequently when multiple jobs compete for CPU.
                 </p>
               </div>
 

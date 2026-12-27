@@ -63,7 +63,7 @@ function SubWorkflowNodeComponent({ data, selected }: NodeProps<SubWorkflowNodeT
         ${selected ? 'ring-2 ring-indigo-500 ring-offset-1' : ''}
         ${status === 'running' ? 'animate-pulse' : ''}
         transition-all duration-200
-      `}
+`}
     >
       {/* Input Handle */}
       <Handle

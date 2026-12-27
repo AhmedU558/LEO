@@ -4,6 +4,7 @@
  * Sections: stats bar, inline command bar, executions table,
  * detail modal, capabilities browser.
  */
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useEffect, useCallback, type FormEvent } from 'react';
 import {
   Play,
@@ -294,10 +295,11 @@ function CommandBar({ onExecute }: { onExecute: () => void }) {
           </div>
           <div>
             <div className="font-semibold text-text-primary dark:text-dark-text-primary">
-              Execute Agentic Task
+              Describe a job
             </div>
             <div className="text-xs text-text-muted dark:text-dark-text-muted">
-              Run a task across claws, coding agents, LLM, sandbox, or auto-route
+              Hand a task to a background job, a coding helper, a model or the sandbox, or let LEO
+              choose
             </div>
           </div>
         </div>
@@ -830,7 +832,7 @@ function CapabilitiesPanel() {
         <div className="space-y-4">
           {Array.from(byKind.entries()).map(([kind, items]) => (
             <div key={kind}>
-              <h4 className="text-xs font-semibold text-text-muted dark:text-dark-text-muted uppercase tracking-wider mb-2">
+              <h4 className="text-xs font-semibold text-text-muted dark:text-dark-text-muted mb-2">
                 {kind.replace(/_/g, ' ')} ({items.length})
               </h4>
               <div className="space-y-2">
@@ -930,29 +932,16 @@ export function AgenticPage() {
     label: string;
     icon: React.ComponentType<{ className?: string }>;
   }> = [
-    { id: 'executions', label: 'Executions', icon: ListChecks },
-    { id: 'capabilities', label: 'Capabilities', icon: Brain },
+    { id: 'executions', label: 'Jobs', icon: ListChecks },
+    { id: 'capabilities', label: 'What helpers can do', icon: Brain },
   ];
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-6">
+    <div>
       {selectedId && (
         <ExecutionDetailModal executionId={selectedId} onClose={() => setSelectedId(null)} />
       )}
-      <div className="flex items-center justify-between mb-6">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 bg-purple-500/10 rounded-xl">
-            <Brain className="w-6 h-6 text-purple-500" />
-          </div>
-          <div>
-            <h1 className="text-2xl font-bold text-text-primary dark:text-dark-text-primary">
-              Agentic Command Center
-            </h1>
-            <p className="text-sm text-text-muted dark:text-dark-text-muted">
-              Unified task execution across all agent types
-            </p>
-          </div>
-        </div>
+      <PageHeader page="/agentic">
         <button
           onClick={fetchData}
           className="p-2 hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary rounded-lg transition-colors"
@@ -960,99 +949,98 @@ export function AgenticPage() {
         >
           <RefreshCw className={`w-5 h-5 text-text-muted ${loading ? 'animate-spin' : ''}`} />
         </button>
-      </div>
+      </PageHeader>
+      <div className="max-w-6xl px-6 pb-6">
+        <StatsBar stats={stats} />
+        <CommandBar onExecute={fetchData} />
 
-      <StatsBar stats={stats} />
-      <CommandBar onExecute={fetchData} />
+        <div className="flex items-center gap-1 mb-4 border-b border-border dark:border-dark-border">
+          {tabs.map((tab) => {
+            const Icon = tab.icon;
+            const isActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium transition-colors border-b-2 -mb-px ${isActive ? 'text-purple-500 border-purple-500' : 'text-text-muted dark:text-dark-text-muted border-transparent hover:text-text-primary dark:hover:text-dark-text-primary'}`}
+              >
+                <Icon className="w-4 h-4" />
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
 
-      <div className="flex items-center gap-1 mb-4 border-b border-border dark:border-dark-border">
-        {tabs.map((tab) => {
-          const Icon = tab.icon;
-          const isActive = activeTab === tab.id;
-          return (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium transition-colors border-b-2 -mb-px ${isActive ? 'text-purple-500 border-purple-500' : 'text-text-muted dark:text-dark-text-muted border-transparent hover:text-text-primary dark:hover:text-dark-text-primary'}`}
-            >
-              <Icon className="w-4 h-4" />
-              {tab.label}
-            </button>
-          );
-        })}
-      </div>
-
-      {activeTab === 'executions' ? (
-        <div className="bg-bg-secondary dark:bg-dark-bg-secondary rounded-xl border border-border dark:border-dark-border overflow-hidden">
-          <div className="hidden md:flex items-center gap-4 px-4 py-2 text-xs font-medium text-text-muted dark:text-dark-text-muted border-b border-border dark:border-dark-border bg-bg-tertiary/50">
-            <div className="w-5" />
-            <div className="flex-1">Task</div>
-            <div className="flex items-center gap-4">
-              <span className="w-20 text-right">Progress</span>
-              <span className="w-20 text-right">Cost</span>
-              <span className="w-20 text-right">Duration</span>
-            </div>
-            <div className="w-36 text-right hidden lg:block">Started</div>
-            <div className="w-8" />
-          </div>
-          {loading ? (
-            <div className="flex items-center justify-center py-16">
-              <RefreshCw className="w-8 h-8 animate-spin text-purple-500" />
-            </div>
-          ) : executions.length === 0 ? (
-            <div className="text-center py-16">
-              <Brain className="w-12 h-12 mx-auto text-text-muted/30 mb-3" />
-              <div className="text-text-muted dark:text-dark-text-muted text-sm">
-                No executions yet
+        {activeTab === 'executions' ? (
+          <div className="bg-bg-secondary dark:bg-dark-bg-secondary rounded-xl border border-border dark:border-dark-border overflow-hidden">
+            <div className="hidden md:flex items-center gap-4 px-4 py-2 text-xs font-medium text-text-muted dark:text-dark-text-muted border-b border-border dark:border-dark-border bg-bg-tertiary/50">
+              <div className="w-5" />
+              <div className="flex-1">Task</div>
+              <div className="flex items-center gap-4">
+                <span className="w-20 text-right">Progress</span>
+                <span className="w-20 text-right">Cost</span>
+                <span className="w-20 text-right">Duration</span>
               </div>
-              <div className="text-text-muted/60 text-xs mt-1">
-                Run a task using the command bar above
-              </div>
+              <div className="w-36 text-right hidden lg:block">Started</div>
+              <div className="w-8" />
             </div>
-          ) : (
-            <>
-              {executions.map((exec) => (
-                <ExecutionRow
-                  key={exec.id}
-                  exec={exec}
-                  onSelect={setSelectedId}
-                  onCancel={async (id) => {
-                    await agenticApi.cancel(id);
-                    fetchData();
-                  }}
-                />
-              ))}
-              {total > limit && (
-                <div className="flex items-center justify-between px-4 py-3 text-xs text-text-muted border-t border-border dark:border-dark-border">
-                  <span>
-                    {offset + 1}-{Math.min(offset + limit, total)} of {total}
-                  </span>
-                  <div className="flex gap-2">
-                    <button
-                      disabled={offset === 0}
-                      onClick={() => setOffset(Math.max(0, offset - limit))}
-                      className="px-3 py-1 bg-bg-tertiary dark:bg-dark-bg-tertiary rounded disabled:opacity-30"
-                    >
-                      Previous
-                    </button>
-                    <button
-                      disabled={offset + limit >= total}
-                      onClick={() => setOffset(offset + limit)}
-                      className="px-3 py-1 bg-bg-tertiary dark:bg-dark-bg-tertiary rounded disabled:opacity-30"
-                    >
-                      Next
-                    </button>
-                  </div>
+            {loading ? (
+              <div className="flex items-center justify-center py-16">
+                <RefreshCw className="w-8 h-8 animate-spin text-purple-500" />
+              </div>
+            ) : executions.length === 0 ? (
+              <div className="text-center py-16">
+                <Brain className="w-12 h-12 mx-auto text-text-muted/30 mb-3" />
+                <div className="text-text-muted dark:text-dark-text-muted text-sm">No jobs yet</div>
+                <div className="text-text-muted/60 text-xs mt-1">
+                  Describe a job above and LEO picks a helper for it
                 </div>
-              )}
-            </>
-          )}
-        </div>
-      ) : (
-        <div className="bg-bg-secondary dark:bg-dark-bg-secondary rounded-xl border border-border dark:border-dark-border p-5">
-          <CapabilitiesPanel />
-        </div>
-      )}
+              </div>
+            ) : (
+              <>
+                {executions.map((exec) => (
+                  <ExecutionRow
+                    key={exec.id}
+                    exec={exec}
+                    onSelect={setSelectedId}
+                    onCancel={async (id) => {
+                      await agenticApi.cancel(id);
+                      fetchData();
+                    }}
+                  />
+                ))}
+                {total > limit && (
+                  <div className="flex items-center justify-between px-4 py-3 text-xs text-text-muted border-t border-border dark:border-dark-border">
+                    <span>
+                      {offset + 1}-{Math.min(offset + limit, total)} of {total}
+                    </span>
+                    <div className="flex gap-2">
+                      <button
+                        disabled={offset === 0}
+                        onClick={() => setOffset(Math.max(0, offset - limit))}
+                        className="px-3 py-1 bg-bg-tertiary dark:bg-dark-bg-tertiary rounded disabled:opacity-30"
+                      >
+                        Previous
+                      </button>
+                      <button
+                        disabled={offset + limit >= total}
+                        onClick={() => setOffset(offset + limit)}
+                        className="px-3 py-1 bg-bg-tertiary dark:bg-dark-bg-tertiary rounded disabled:opacity-30"
+                      >
+                        Next
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+        ) : (
+          <div className="bg-bg-secondary dark:bg-dark-bg-secondary rounded-xl border border-border dark:border-dark-border p-5">
+            <CapabilitiesPanel />
+          </div>
+        )}
+      </div>
     </div>
   );
 }

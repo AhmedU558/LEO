@@ -36,13 +36,13 @@ export function MemoryTab({ claw }: { claw: ClawConfig }) {
     'TASKS.md': {
       purpose:
         'Working task list. The claw reads it at cycle start and updates it as work progresses.',
-      writtenBy: 'Both — the claw appends, the operator can re-prioritize.',
+      writtenBy: 'Both — the job appends, the operator can re-prioritize.',
       example: '- [ ] Wire feature X\n- [ ] Add regression test\n- [x] Investigate flake',
     },
     'MEMORY.md': {
       purpose:
         'Cross-cycle learnings. Findings, dead-ends, decisions worth remembering past this cycle.',
-      writtenBy: 'The claw appends. The operator prunes when it grows.',
+      writtenBy: 'The job appends. The operator prunes when it grows.',
       example:
         '## 2026-05-29\n- DFMT exec fails on Windows paths with /d/ prefix → use D:\\ instead',
     },
@@ -127,7 +127,7 @@ export function MemoryTab({ claw }: { claw: ClawConfig }) {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <p className="text-xs text-text-muted dark:text-dark-text-muted">
-          .claw/ directive files — the claw's persistent working memory.
+          .claw/ directive files — the job's persistent working memory.
         </p>
         <div className="flex items-center gap-2">
           {editingFile && (
@@ -232,9 +232,7 @@ export function MemoryTab({ claw }: { claw: ClawConfig }) {
                     return (
                       <div className="p-4 space-y-3 bg-bg-primary dark:bg-dark-bg-primary">
                         <div>
-                          <p className="text-[10px] uppercase tracking-wider text-text-muted mb-1">
-                            What it's for
-                          </p>
+                          <p className="text-[10px] text-text-muted mb-1">What it's for</p>
                           <p className="text-xs text-text-secondary dark:text-dark-text-secondary leading-relaxed">
                             {hint?.purpose ?? 'No content yet.'}
                           </p>
@@ -242,17 +240,13 @@ export function MemoryTab({ claw }: { claw: ClawConfig }) {
                         {hint && (
                           <>
                             <div>
-                              <p className="text-[10px] uppercase tracking-wider text-text-muted mb-1">
-                                Who writes it
-                              </p>
+                              <p className="text-[10px] text-text-muted mb-1">Who writes it</p>
                               <p className="text-xs text-text-secondary dark:text-dark-text-secondary leading-relaxed">
                                 {hint.writtenBy}
                               </p>
                             </div>
                             <div>
-                              <p className="text-[10px] uppercase tracking-wider text-text-muted mb-1">
-                                Example
-                              </p>
+                              <p className="text-[10px] text-text-muted mb-1">Example</p>
                               <pre className="text-[11px] font-mono text-text-muted bg-bg-secondary dark:bg-dark-bg-secondary p-2 rounded border border-border dark:border-dark-border whitespace-pre-wrap leading-relaxed">
                                 {hint.example}
                               </pre>
@@ -263,7 +257,7 @@ export function MemoryTab({ claw }: { claw: ClawConfig }) {
                     );
                   })()
                 ) : (
-                  <pre className="p-4 text-sm font-mono text-text-secondary dark:text-dark-text-secondary whitespace-pre-wrap leading-relaxed max-h-80 overflow-y-auto bg-[#0d0d0d]">
+                  <pre className="p-4 text-sm font-mono text-text-secondary dark:text-dark-text-secondary whitespace-pre-wrap leading-relaxed max-h-80 overflow-y-auto bg-gray-950">
                     {content}
                   </pre>
                 )}

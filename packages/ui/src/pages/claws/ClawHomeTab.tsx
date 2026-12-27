@@ -116,7 +116,7 @@ function FleetPulseStrip({ pulse }: { pulse: FleetPulse }) {
           const isLast = i >= pulse.buckets.length - 2 && b.count > 0;
           const tone =
             b.count === 0
-              ? 'bg-[#1a1a1a]'
+              ? 'bg-gray-800'
               : b.failed > 0 && b.failed === b.count
                 ? 'bg-red-500/70'
                 : b.failed > 0
@@ -314,7 +314,7 @@ export function ClawHomeTab({
       <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
         <KpiCard
           icon={Zap}
-          label="Total Claws"
+          label="Total jobs"
           value={claws.length}
           tone="primary"
           accent={`${runningCount} live now`}
@@ -354,7 +354,7 @@ export function ClawHomeTab({
               </span>
             </div>
             <span className="text-[11px] text-text-muted">
-              {fleet.clawsEvaluated} claw{fleet.clawsEvaluated === 1 ? '' : 's'} ·{' '}
+              {fleet.clawsEvaluated} job{fleet.clawsEvaluated === 1 ? '' : 's'} ·{' '}
               {fleet.totals.toolCalls.toLocaleString()} tool calls
             </span>
           </div>
@@ -399,9 +399,7 @@ export function ClawHomeTab({
             <div className="mt-3 pt-3 border-t border-border dark:border-dark-border space-y-1">
               <div className="flex items-center gap-1.5 mb-1">
                 <ShieldAlert className="w-3.5 h-3.5 text-rose-500" />
-                <p className="text-[10px] uppercase tracking-wider text-rose-500">
-                  Fix first — failures across the fleet
-                </p>
+                <p className="text-[10px] text-rose-500">Fix first — failures across the fleet</p>
               </div>
               {fleet.topRepeatedFailures.slice(0, 4).map((r, i) => (
                 <div key={i} className="flex items-center gap-2 text-[11px]">
@@ -410,7 +408,7 @@ export function ClawHomeTab({
                     {r.tool}
                   </span>
                   {r.claws > 1 && (
-                    <span className="text-[10px] text-rose-400 shrink-0">({r.claws} claws)</span>
+                    <span className="text-[10px] text-rose-400 shrink-0">({r.claws} jobs)</span>
                   )}
                   <span className="text-text-muted truncate">{r.signature}</span>
                   {r.lastSeen && (
@@ -431,9 +429,7 @@ export function ClawHomeTab({
       {/* === Attention chips bar (only when attention > 0) === */}
       {attentionTotal > 0 && (
         <div className="flex flex-wrap items-center gap-2 p-3 rounded-lg border border-red-500/30 bg-red-500/5">
-          <span className="text-xs font-semibold text-red-500 uppercase tracking-wider">
-            Needs attention
-          </span>
+          <span className="text-xs font-semibold text-red-500">Needs attention</span>
           {attention.escalation > 0 && (
             <ChipBtn
               color="purple"
@@ -463,7 +459,7 @@ export function ClawHomeTab({
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Charts (2-col on lg) */}
         <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <ChartCard title="Most active claws" subtitle="by cycles completed">
+          <ChartCard title="Most active jobs" subtitle="by cycles completed">
             {topActive.length === 0 ? (
               <ChartEmpty label="No cycles yet" />
             ) : (
@@ -565,7 +561,7 @@ export function ClawHomeTab({
         {/* Recent activity (right column on lg, full on mobile) */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-text-secondary dark:text-dark-text-secondary">
+            <h3 className="text-xs font-semibold text-text-secondary dark:text-dark-text-secondary">
               Recent activity
             </h3>
             <TrendingUp className="w-3.5 h-3.5 text-text-muted" />
@@ -594,19 +590,19 @@ export function ClawHomeTab({
           onClick={onCreateClaw}
           className="px-3 py-1.5 text-xs rounded-md bg-primary text-white hover:bg-primary/90 inline-flex items-center gap-1"
         >
-          <Plus className="w-3.5 h-3.5" /> New Claw
+          <Plus className="w-3.5 h-3.5" /> New job
         </button>
         <button
           onClick={onViewClaws}
           className="px-3 py-1.5 text-xs rounded-md border border-border dark:border-dark-border hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary"
         >
-          See all claws
+          See all jobs
         </button>
         <button
           onClick={() => navigate('/mission-control')}
           className="ml-auto px-3 py-1.5 text-xs rounded-md border border-primary/30 bg-primary/5 text-primary hover:bg-primary/10 inline-flex items-center gap-1"
         >
-          <Brain className="w-3.5 h-3.5" /> Open Mission Control
+          <Brain className="w-3.5 h-3.5" /> Open Job monitor
         </button>
       </div>
     </div>
@@ -656,7 +652,7 @@ function KpiCard({
       <p className="text-2xl font-bold mt-2 text-text-primary dark:text-dark-text-primary tabular-nums">
         {value}
       </p>
-      <p className="text-[11px] text-text-muted uppercase tracking-wider">{label}</p>
+      <p className="text-[11px] text-text-muted">{label}</p>
     </Wrapper>
   );
 }
@@ -763,18 +759,18 @@ function EmptyState({ onCreateClaw }: { onCreateClaw: () => void }) {
         <Zap className="w-6 h-6 text-primary" />
       </div>
       <h3 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-        No claws yet
+        No jobs yet
       </h3>
       <p className="text-sm text-text-muted dark:text-dark-text-muted mt-1 max-w-md mx-auto">
-        Claws are unified autonomous agent runtimes — they cycle through LLM reasoning + tool use
-        until their mission is done. Spin one up and watch it work.
+        Jobs run by themselves — they cycle through LLM reasoning + tool use until their mission is
+        done. Spin one up and watch it work.
       </p>
       <button
         type="button"
         onClick={onCreateClaw}
         className="mt-4 px-4 py-2 text-sm rounded-md bg-primary text-white hover:bg-primary/90 inline-flex items-center gap-1.5"
       >
-        <Play className="w-4 h-4" /> Create your first Claw
+        <Play className="w-4 h-4" /> Create your first job
       </button>
     </div>
   );

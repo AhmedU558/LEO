@@ -5,6 +5,7 @@
  * MQTT status, grid layout, and WS-driven refresh.
  */
 
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useCallback, useEffect } from 'react';
 import { DeviceCard } from '../components/DeviceCard';
 import { RegisterDeviceModal } from '../components/RegisterDeviceModal';
@@ -19,7 +20,6 @@ import {
   Search,
   RefreshCw,
   Plus,
-  Home,
   Wifi,
   Brain,
   Activity,
@@ -29,15 +29,9 @@ import { PageHomeTab } from '../components/PageHomeTab';
 import { edgeApi } from '../api/endpoints/edge';
 import type { EdgeDevice, EdgeDeviceType, EdgeDeviceStatus } from '../api/endpoints/edge';
 import { useGateway } from '../hooks/useWebSocket';
-import { useSkipHome } from '../hooks/useSkipHome';
 import { usePageData } from '../hooks/usePageData';
 
 type PageTabId = 'home' | 'devices';
-
-const PAGE_TAB_LABELS: Record<PageTabId, string> = {
-  home: 'Home',
-  devices: 'Devices',
-};
 
 // =============================================================================
 // Filter tabs
@@ -65,13 +59,7 @@ const FILTER_TABS: FilterTab[] = [
 
 export function EdgeDevicesPage() {
   const { subscribe } = useGateway();
-  const [pageTab, setPageTab] = useState<PageTabId>('home');
-
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'edgedevices',
-    defaultTab: 'devices',
-    onNavigate: (tab) => setPageTab(tab as PageTabId),
-  });
+  const [pageTab, setPageTab] = useState<PageTabId>('devices');
 
   const [filterTab, setFilterTab] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -173,15 +161,18 @@ export function EdgeDevicesPage() {
       </div>
 
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            Edge Devices
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
+      <PageHeader
+        page="/edge-devices"
+        note={
+          <>
             IoT device management ({total} device{total !== 1 ? 's' : ''})
-          </p>
-        </div>
+          </>
+        }
+        guide={{
+          open: pageTab === 'home',
+          onToggle: () => setPageTab(pageTab === 'home' ? 'devices' : 'home'),
+        }}
+      >
         <div className="flex items-center gap-3">
           {/* MQTT Status */}
           <div className="flex items-center gap-1.5 text-xs">
@@ -210,66 +201,36 @@ export function EdgeDevicesPage() {
             Register Device
           </button>
         </div>
-      </header>
-
-      {/* Page tab bar */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
-        {(['home', 'devices'] as PageTabId[]).map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setPageTab(tab)}
-            className={`flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors -mb-px ${
-              pageTab === tab
-                ? 'border-primary text-primary'
-                : 'border-transparent text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary hover:border-border dark:hover:border-dark-border'
-            }`}
-          >
-            {tab === 'home' && <Home className="w-3.5 h-3.5" />}
-            {PAGE_TAB_LABELS[tab]}
-          </button>
-        ))}
-      </div>
+      </PageHeader>
 
       {/* Home tab */}
       {pageTab === 'home' && (
         <div className="flex-1 overflow-y-auto">
           <PageHomeTab
-            heroIcons={[
-              { icon: Wifi, color: 'text-primary bg-primary/10' },
-              { icon: Cpu, color: 'text-orange-500 bg-orange-500/10' },
-              { icon: Brain, color: 'text-violet-500 bg-violet-500/10' },
-            ]}
             title="Connect Physical Devices to Your AI"
             subtitle="Stream sensor data from IoT hardware into LEO over MQTT, then query, analyze, and control devices using natural language."
             cta={{ label: 'View Devices', icon: Wifi, onClick: () => setPageTab('devices') }}
-            skipHomeChecked={skipHome}
-            onSkipHomeChange={onSkipHomeChange}
-            skipHomeLabel="Skip this screen and go directly to Devices"
             features={[
               {
                 icon: Wifi,
-                color: 'text-blue-500 bg-blue-500/10',
                 title: 'MQTT Protocol',
                 description:
                   'Connect devices over the standard MQTT protocol with automatic topic management and QoS.',
               },
               {
                 icon: Activity,
-                color: 'text-purple-500 bg-purple-500/10',
                 title: 'Sensor Data',
                 description:
                   'Stream temperature, humidity, motion, and any custom sensor readings in real time.',
               },
               {
                 icon: Zap,
-                color: 'text-emerald-500 bg-emerald-500/10',
                 title: 'Remote Control',
                 description:
                   'Send commands to your devices — toggle relays, update settings, trigger actions remotely.',
               },
               {
                 icon: Brain,
-                color: 'text-orange-500 bg-orange-500/10',
                 title: 'AI Integration',
                 description:
                   'Let your AI assistant query sensor data, detect anomalies, and control devices via natural language.',

@@ -61,7 +61,7 @@ export function CodeBlock({
   const prismLanguage = languageMap[language.toLowerCase()] || language.toLowerCase();
 
   return (
-    <div className="rounded-lg overflow-hidden border border-border dark:border-dark-border bg-[#1e1e1e]">
+    <div className="rounded-lg overflow-hidden border border-border dark:border-dark-border bg-gray-900">
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-2 bg-[#2d2d2d] border-b border-[#3d3d3d]">
         <div className="flex items-center gap-2">
@@ -110,7 +110,7 @@ export function CodeBlock({
                   <div
                     key={lineIndex}
                     {...lineProps}
-                    className={`${lineProps.className || ''} flex hover:bg-[#2a2a2a] -mx-4 px-4`}
+                    className={`${lineProps.className || ''} flex hover:bg-gray-700 -mx-4 px-4`}
                   >
                     {showLineNumbers && (
                       <span className="w-10 shrink-0 pr-4 text-right text-gray-500 select-none border-r border-[#3d3d3d] mr-4">

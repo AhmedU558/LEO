@@ -1,3 +1,4 @@
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useEffect, useCallback } from 'react';
 import { useSearchParams } from 'react-router';
 import { useDialog } from '../components/ConfirmDialog';
@@ -24,13 +25,10 @@ import {
   FileText,
   Download,
   Link,
-  Home,
-  Puzzle,
   Activity,
   Layers,
 } from '../components/icons';
 import { mcpApi } from '../api';
-import { useSkipHome } from '../hooks/useSkipHome';
 import type {
   McpServer,
   McpServerTool,
@@ -494,7 +492,7 @@ function PresetInstallDialog({
                   <span className="font-mono">{envVar.name}</span>
                   {envVar.required && <span className="text-red-500">*</span>}
                   {envVar.kind === 'secret' && (
-                    <span className="text-[10px] uppercase tracking-wide text-text-muted dark:text-dark-text-muted">
+                    <span className="text-[10px] text-text-muted dark:text-dark-text-muted">
                       secret
                     </span>
                   )}
@@ -678,34 +676,23 @@ function ServerCard({
 
 type TabId = 'home' | 'servers';
 
-const TAB_LABELS: Record<TabId, string> = {
-  home: 'Home',
-  servers: 'Servers',
-};
-
 export function McpServersPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const tabParam = searchParams.get('tab') as TabId | null;
-  const [activeTab, setActiveTab] = useState<TabId>(tabParam || 'home');
+  const [activeTab, setActiveTab] = useState<TabId>(tabParam || 'servers');
 
   useEffect(() => {
-    const urlTab = (searchParams.get('tab') as TabId | null) || 'home';
+    const urlTab = (searchParams.get('tab') as TabId | null) || 'servers';
     setActiveTab(urlTab);
   }, [searchParams]);
 
   const setTab = useCallback(
     (tab: TabId) => {
       setActiveTab(tab);
-      setSearchParams(tab === 'home' ? {} : { tab });
+      setSearchParams(tab === 'servers' ? {} : { tab });
     },
     [setSearchParams]
   );
-
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'mcpservers',
-    defaultTab: 'servers',
-    onNavigate: (tab) => setTab(tab as TabId),
-  });
 
   const [servers, setServers] = useState<McpServer[]>([]);
   const [loading, setLoading] = useState(true);
@@ -865,74 +852,40 @@ export function McpServersPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Page Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            MCP Integration
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
-            Use LEO as an MCP server for external AI clients, or connect to external MCP servers for
-            additional tools.
-          </p>
-        </div>
-      </header>
-
-      {/* Tab bar */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
-        {(['home', 'servers'] as TabId[]).map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setTab(tab)}
-            className={`flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors -mb-px ${
-              activeTab === tab
-                ? 'border-primary text-primary'
-                : 'border-transparent text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary hover:border-border dark:hover:border-dark-border'
-            }`}
-          >
-            {tab === 'home' && <Home className="w-3.5 h-3.5" />}
-            {TAB_LABELS[tab]}
-          </button>
-        ))}
-      </div>
+      <PageHeader
+        page="/settings/mcp-servers"
+        guide={{
+          open: activeTab === 'home',
+          onToggle: () => setTab(activeTab === 'home' ? 'servers' : 'home'),
+        }}
+      />
 
       {/* Home tab */}
       {activeTab === 'home' && (
         <PageHomeTab
-          heroIcons={[
-            { icon: Server, color: 'text-primary bg-primary/10' },
-            { icon: Globe, color: 'text-emerald-500 bg-emerald-500/10' },
-            { icon: Puzzle, color: 'text-violet-500 bg-violet-500/10' },
-          ]}
           title="Connect to MCP Servers"
           subtitle="Model Context Protocol servers extend your AI with external tools and data sources — databases, APIs, file systems, and more."
           cta={{ label: 'Manage Servers', icon: Server, onClick: () => setTab('servers') }}
-          skipHomeChecked={skipHome}
-          onSkipHomeChange={onSkipHomeChange}
-          skipHomeLabel="Skip this screen and go directly to Servers"
           features={[
             {
               icon: Globe,
-              color: 'text-blue-500 bg-blue-500/10',
               title: 'Protocol Standard',
               description:
                 'Built on the open Model Context Protocol standard for AI-tool interoperability.',
             },
             {
               icon: Search,
-              color: 'text-emerald-500 bg-emerald-500/10',
               title: 'Tool Discovery',
               description: 'Automatically discover and register tools from connected MCP servers.',
             },
             {
               icon: Layers,
-              color: 'text-orange-500 bg-orange-500/10',
               title: 'Multiple Transports',
               description:
                 'SSE, stdio, HTTP, WebSocket — connect using the transport that fits your setup.',
             },
             {
               icon: Activity,
-              color: 'text-purple-500 bg-purple-500/10',
               title: 'Live Connection',
               description: 'Monitor server connections in real time with automatic reconnection.',
             },
@@ -962,7 +915,6 @@ export function McpServersPage() {
           ]}
           infoBox={{
             icon: Globe,
-            color: 'blue',
             title: 'About MCP',
             description:
               'The Model Context Protocol is an open standard for connecting AI to external tools and data. Servers advertise capabilities and your AI calls them on demand.',
@@ -972,7 +924,7 @@ export function McpServersPage() {
 
       {/* Servers tab */}
       {activeTab === 'servers' && (
-        <div className="max-w-3xl mx-auto p-6 space-y-8 flex-1 overflow-y-auto w-full">
+        <div className="max-w-3xl p-6 space-y-8 flex-1 overflow-y-auto w-full">
           {/* Section 1: LEO as MCP Server */}
           <LeoServerSection />
 

@@ -13,7 +13,7 @@ export function PlaceNav({ place, badges }: PlaceNavProps) {
     <nav
       aria-label={`${place.label} pages`}
       data-testid="place-nav"
-      className="flex shrink-0 gap-1 overflow-x-auto px-2 py-2 md:w-52 md:flex-col md:gap-4 md:overflow-x-visible md:overflow-y-auto md:py-4 md:pr-3 md:pl-1"
+      className="flex shrink-0 gap-1 overflow-x-auto px-2 py-2 md:w-56 md:flex-col md:gap-4 md:overflow-x-visible md:overflow-y-auto md:py-4 md:pr-3 md:pl-1"
     >
       {place.groups.map((group) => (
         <div key={group.label} className="flex gap-1 md:flex-col md:gap-0.5">

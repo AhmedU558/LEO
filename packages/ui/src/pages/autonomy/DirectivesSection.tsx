@@ -57,7 +57,7 @@ export function DirectivesSection({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
         {/* Evaluation Rules */}
         <div>
-          <h5 className="text-xs font-medium text-text-muted dark:text-dark-text-muted mb-2 uppercase">
+          <h5 className="text-xs font-medium text-text-muted dark:text-dark-text-muted mb-2">
             Evaluation Rules
           </h5>
           <div className="space-y-1.5">
@@ -124,7 +124,7 @@ export function DirectivesSection({
 
         {/* Allowed Actions */}
         <div>
-          <h5 className="text-xs font-medium text-text-muted dark:text-dark-text-muted mb-2 uppercase">
+          <h5 className="text-xs font-medium text-text-muted dark:text-dark-text-muted mb-2">
             Allowed Actions
           </h5>
           <div className="space-y-1.5">
@@ -181,7 +181,7 @@ export function DirectivesSection({
       {/* Custom Instructions */}
       <div>
         <div className="flex items-center justify-between mb-1">
-          <h5 className="text-xs font-medium text-text-muted dark:text-dark-text-muted uppercase">
+          <h5 className="text-xs font-medium text-text-muted dark:text-dark-text-muted">
             Custom Instructions
           </h5>
           <span className="text-xs text-text-muted dark:text-dark-text-muted">

@@ -1,5 +1,6 @@
+import { PageHeader } from '../components/frame/PageHeader';
 import React, { useEffect, useState } from 'react';
-import { ShieldCheck, ShieldAlert, Activity, AlertTriangle, Info } from 'lucide-react';
+import { ShieldCheck, ShieldAlert, AlertTriangle, Info } from 'lucide-react';
 
 interface LedgerEntry {
   actionId: string;
@@ -47,19 +48,7 @@ export const ActionLedgerPage: React.FC = () => {
 
   return (
     <div className="flex flex-col h-full bg-bg-primary dark:bg-dark-bg-primary text-text-primary dark:text-dark-text-primary">
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border bg-bg-secondary dark:bg-dark-bg-secondary">
-        <div className="flex items-center gap-3">
-          <Activity className="w-5 h-5 text-accent" />
-          <div>
-            <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-              Action Ledger
-            </h2>
-            <p className="text-sm text-text-muted dark:text-dark-text-muted">
-              Immutable audit trail of all agent and workflow executions.
-            </p>
-          </div>
-        </div>
-      </header>
+      <PageHeader page="/settings/action-ledger" />
 
       <div className="flex-1 overflow-auto p-6">
         {isLoading ? (
@@ -83,7 +72,7 @@ export const ActionLedgerPage: React.FC = () => {
           <div className="bg-bg-secondary dark:bg-dark-bg-secondary rounded-lg shadow overflow-hidden border border-border dark:border-dark-border">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-border dark:border-dark-border text-xs uppercase tracking-wider text-text-secondary dark:text-dark-text-secondary bg-bg-tertiary dark:bg-dark-bg-tertiary">
+                <tr className="border-b border-border dark:border-dark-border text-xs text-text-secondary dark:text-dark-text-secondary bg-bg-tertiary dark:bg-dark-bg-tertiary">
                   <th className="p-4 font-medium">Timestamp</th>
                   <th className="p-4 font-medium">Action</th>
                   <th className="p-4 font-medium">Capability</th>

@@ -88,7 +88,7 @@ class ComposioService {
     const apiKey = this.getApiKey();
     if (!apiKey) {
       throw new Error(
-        'Composio API key not configured. Set it in Config Center → Composio, or set COMPOSIO_API_KEY environment variable.'
+        'Composio API key not configured. Set it in Settings → Service settings → Composio, or set COMPOSIO_API_KEY environment variable.'
       );
     }
 

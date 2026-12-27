@@ -28,25 +28,18 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-const defaultProps: any = {
-  heroIcons: [
-    { icon: Zap, color: 'text-primary bg-primary/10' },
-    { icon: CheckCircle2, color: 'text-green-500 bg-green-500/10' },
-    { icon: Zap, color: 'text-blue-500 bg-blue-500/10' },
-  ],
+const defaultProps = {
   title: 'Welcome',
   subtitle: 'Get started with this feature',
   cta: { label: 'Get Started', icon: Zap, onClick: vi.fn() },
   features: [
     {
       icon: Zap,
-      color: 'text-violet-500 bg-violet-500/10',
       title: 'Fast',
       description: 'Lightning fast processing',
     },
     {
       icon: CheckCircle2,
-      color: 'text-green-500 bg-green-500/10',
       title: 'Reliable',
       description: 'Always works',
     },
@@ -58,54 +51,16 @@ const defaultProps: any = {
 };
 
 describe('PageHomeTab', () => {
-  it('renders skip home checkbox when onSkipHomeChange is provided', () => {
-    const onSkipHomeChange = vi.fn();
+  it('explains the page and leads back to it', () => {
+    const onClick = vi.fn();
     const container = render(
-      <PageHomeTab {...defaultProps} onSkipHomeChange={onSkipHomeChange} skipHomeChecked={false} />
+      <PageHomeTab {...defaultProps} cta={{ label: 'Open it', icon: Zap, onClick }} />
     );
-
-    const checkbox = container.querySelector<HTMLInputElement>('#skip-home');
-    expect(checkbox).toBeDefined();
-    expect(checkbox!.checked).toBe(false);
-    expect(container.textContent).toContain('Skip this screen next time');
-  });
-
-  it('renders skip home checkbox as checked when skipHomeChecked is true', () => {
-    const container = render(
-      <PageHomeTab {...defaultProps} onSkipHomeChange={vi.fn()} skipHomeChecked={true} />
-    );
-
-    const checkbox = container.querySelector<HTMLInputElement>('#skip-home');
-    expect(checkbox).toBeDefined();
-    expect(checkbox!.checked).toBe(true);
-  });
-
-  it('calls onSkipHomeChange when checkbox is toggled', () => {
-    const onSkipHomeChange = vi.fn();
-    const container = render(
-      <PageHomeTab {...defaultProps} onSkipHomeChange={onSkipHomeChange} skipHomeChecked={false} />
-    );
-
-    const checkbox = container.querySelector<HTMLInputElement>('#skip-home');
-    act(() => {
-      checkbox!.click();
-    });
-    expect(onSkipHomeChange).toHaveBeenCalledWith(true);
-  });
-
-  it('does not render skip home checkbox when onSkipHomeChange is not provided', () => {
-    const container = render(<PageHomeTab {...defaultProps} />);
-
-    const checkbox = container.querySelector<HTMLInputElement>('#skip-home');
-    expect(checkbox).toBeNull();
-  });
-
-  it('renders custom skip home label', () => {
-    const container = render(
-      <PageHomeTab {...defaultProps} onSkipHomeChange={vi.fn()} skipHomeLabel="Don't show again" />
-    );
-
-    expect(container.textContent).toContain("Don't show again");
+    for (const text of ['Welcome', 'What you can do', 'Fast', 'To start', 'Run npm install']) {
+      expect(container.textContent).toContain(text);
+    }
+    act(() => container.querySelector('button')!.click());
+    expect(onClick).toHaveBeenCalledOnce();
   });
 
   it('renders quick actions when provided', () => {
@@ -122,7 +77,6 @@ describe('PageHomeTab', () => {
 
     expect(container.textContent).toContain('Action 1');
     expect(container.textContent).toContain('Action 2');
-    expect(container.textContent).toContain('Quick Actions');
   });
 
   it('calls quick action onClick when clicked', () => {
@@ -149,27 +103,12 @@ describe('PageHomeTab', () => {
           icon: Zap,
           title: 'Info Title',
           description: 'Info description text',
-          color: 'blue',
         }}
       />
     );
 
     expect(container.textContent).toContain('Info Title');
     expect(container.textContent).toContain('Info description text');
-  });
-
-  it('renders footer CTA when provided', () => {
-    const onClick = vi.fn();
-    const container = render(
-      <PageHomeTab {...defaultProps} footerCta={{ label: 'Finish Setup', icon: Zap, onClick }} />
-    );
-
-    const footerBtn = Array.from(container.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('Finish Setup')
-    );
-    expect(footerBtn).toBeDefined();
-    act(() => footerBtn!.click());
-    expect(onClick).toHaveBeenCalled();
   });
 
   it('renders children when provided', () => {
@@ -186,12 +125,12 @@ describe('PageHomeTab', () => {
   it('handles empty features array', () => {
     const container = render(<PageHomeTab {...defaultProps} features={[]} />);
 
-    expect(container.textContent).not.toContain('Key Features');
+    expect(container.textContent).not.toContain('What you can do');
   });
 
   it('handles empty steps array', () => {
     const container = render(<PageHomeTab {...defaultProps} steps={[]} />);
 
-    expect(container.textContent).not.toContain('Getting Started');
+    expect(container.textContent).not.toContain('To start');
   });
 });

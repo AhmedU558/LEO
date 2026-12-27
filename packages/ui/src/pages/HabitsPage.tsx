@@ -1,7 +1,7 @@
-import { useState, useEffect, useCallback, type ComponentType } from 'react';
+import { PageHeader } from '../components/frame/PageHeader';
+import { useState, useEffect, useCallback } from 'react';
 import { useSearchParams, useNavigate } from 'react-router';
 import { useGateway } from '../hooks/useWebSocket';
-import { useSkipHome } from '../hooks/useSkipHome';
 import {
   Plus,
   Trash2,
@@ -10,9 +10,6 @@ import {
   CheckCircle2,
   Circle,
   Archive,
-  Home,
-  ListChecks,
-  Repeat,
   Sparkles,
   TrendingUp,
   Activity,
@@ -98,15 +95,9 @@ export function HabitsPage() {
 
   type TabId = 'home' | 'habits';
 
-  // Skip home preference from localStorage
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'habits',
-    defaultTab: 'habits',
-  });
-
   const tabParam = searchParams.get('tab') as TabId | null;
   const activeTab: TabId =
-    tabParam && (['home', 'habits'] as string[]).includes(tabParam) ? tabParam : 'home';
+    tabParam && (['home', 'habits'] as string[]).includes(tabParam) ? tabParam : 'habits';
   const setTab = (tab: TabId) => {
     const params = new URLSearchParams(searchParams);
     params.set('tab', tab);
@@ -232,50 +223,25 @@ export function HabitsPage() {
 
   // ---- Tabs ----
 
-  const tabs: Array<{ id: TabId; label: string; icon: ComponentType<{ className?: string }> }> = [
-    { id: 'home', label: 'Home', icon: Home },
-    { id: 'habits', label: 'Habits', icon: ListChecks },
-  ];
-
   return (
     <div className="h-full flex flex-col">
-      {/* Tab bar */}
-      <div className="shrink-0 border-b border-border dark:border-dark-border px-4 bg-surface dark:bg-dark-surface">
-        <div className="flex gap-1">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setTab(tab.id)}
-              className={`flex items-center gap-1.5 px-3 py-2.5 text-sm font-medium border-b-2 transition-colors ${
-                activeTab === tab.id
-                  ? 'border-primary text-primary'
-                  : 'border-transparent text-text-muted dark:text-dark-text-muted hover:text-text dark:hover:text-dark-text'
-              }`}
-            >
-              <tab.icon className="w-4 h-4" />
-              {tab.label}
-            </button>
-          ))}
-          {/* Quick stats in tab bar */}
-          <div className="ml-auto flex items-center gap-3 text-xs text-text-muted dark:text-dark-text-muted">
-            <span>{activeCount} active</span>
-            <span className="flex items-center gap-1">
-              <Zap className="w-3 h-3 text-amber-500" />
-              {todayProgress.completed}/{todayProgress.total} today
-            </span>
-          </div>
-        </div>
-      </div>
+      <PageHeader
+        page="/habits"
+        note={
+          <>
+            {todayProgress.completed} of {todayProgress.total} done today, {activeCount} active
+          </>
+        }
+        guide={{
+          open: activeTab === 'home',
+          onToggle: () => setTab(activeTab === 'home' ? 'habits' : 'home'),
+        }}
+      />
 
       {/* Content */}
       <div className="flex-1 overflow-y-auto">
         {activeTab === 'home' && (
           <PageHomeTab
-            heroIcons={[
-              { icon: Repeat, color: 'text-primary bg-primary/10' },
-              { icon: Zap, color: 'text-amber-500 bg-amber-500/10' },
-              { icon: TrendingUp, color: 'text-emerald-500 bg-emerald-500/10' },
-            ]}
             title="Build Better Habits"
             subtitle="Track daily routines, build streaks, and let your AI help you stay consistent with habit tracking."
             cta={{
@@ -286,34 +252,27 @@ export function HabitsPage() {
                 setShowCreate(true);
               },
             }}
-            skipHomeChecked={skipHome}
-            onSkipHomeChange={onSkipHomeChange}
-            skipHomeLabel="Skip this screen and go directly to Habits"
             features={[
               {
                 icon: Zap,
-                color: 'text-amber-500 bg-amber-500/10',
                 title: 'Streak Tracking',
                 description:
                   'Build momentum with automatic streak counting. See your current and longest streaks at a glance.',
               },
               {
                 icon: Calendar,
-                color: 'text-emerald-500 bg-emerald-500/10',
                 title: 'Flexible Scheduling',
                 description:
                   'Daily, weekdays, weekly, or custom frequency. Set target counts and units.',
               },
               {
                 icon: Sparkles,
-                color: 'text-violet-500 bg-violet-500/10',
                 title: 'AI Coaching',
                 description:
                   'Your AI can log habits, check streaks, and motivate you during conversations.',
               },
               {
                 icon: Activity,
-                color: 'text-primary bg-primary/10',
                 title: 'Progress Insights',
                 description:
                   'Track completion rates, total completions, and visualize your consistency over time.',
@@ -392,7 +351,7 @@ export function HabitsPage() {
         {activeTab === 'habits' && (
           <>
             {/* Filters */}
-            <div className="flex gap-2 px-6 py-3 border-b border-border dark:border-dark-border">
+            <div className="flex flex-wrap gap-2 px-6 py-3 border-b border-border dark:border-dark-border">
               {(['active', 'archived'] as const).map((f) => (
                 <button
                   key={f}

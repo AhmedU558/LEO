@@ -81,7 +81,7 @@ function TriggerNodeComponent({ data, selected }: NodeProps<TriggerNodeType>) {
         border-emerald-400 dark:border-emerald-500
         ${selected ? 'ring-2 ring-emerald-500 ring-offset-1' : ''}
         transition-all duration-200
-      `}
+`}
     >
       {/* Gradient Green Header */}
       <div className="bg-gradient-to-r from-emerald-500 to-green-500 px-3 py-2 flex items-center gap-2">
@@ -104,7 +104,7 @@ function TriggerNodeComponent({ data, selected }: NodeProps<TriggerNodeType>) {
       <div className="px-3 py-2 space-y-1.5">
         {/* Trigger Type Badge */}
         <span
-          className={`inline-block px-2 py-0.5 text-[10px] font-bold rounded-full uppercase tracking-wide ${badgeStyle.bg} ${badgeStyle.text}`}
+          className={`inline-block px-2 py-0.5 text-[10px] font-bold rounded-full ${badgeStyle.bg} ${badgeStyle.text}`}
         >
           {triggerType}
         </span>

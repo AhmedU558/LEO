@@ -67,15 +67,15 @@ export function AgentCard({ agent, onPause, onResume, onDelete, onTestRun }: Pro
       <div className="mt-2 flex items-center gap-2">
         <span
           className={`text-xs px-2 py-0.5 rounded-full ${'bg-primary/10 text-primary'}`}
-          title="Soul Agent: Has personality, scheduled heartbeats, and can learn from feedback"
+          title="Team member: Has personality, scheduled heartbeats, and can learn from feedback"
         >
-          Soul Agent
+          Team member
         </span>
         {/* Claw mode badge */}
         {agent.soul?.autonomy.level === 5 && agent.soul.autonomy.clawMode?.enabled && (
           <span
             className="text-xs px-2 py-0.5 rounded-full bg-orange-500/10 text-orange-500 font-medium"
-            title="Claw Mode: Unrestricted tool access and elevated autonomy"
+            title="Full access: unrestricted tool access and elevated autonomy"
           >
             CLAW
           </span>

@@ -5,9 +5,9 @@
  * category filters, search, and pre-flight requirement chips.
  */
 
+import { PageHeader } from '../components/frame/PageHeader';
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams, useNavigate } from 'react-router';
-import { useSkipHome } from '../hooks/useSkipHome';
 import {
   Key,
   Telegram,
@@ -22,7 +22,6 @@ import {
   Link,
   ListChecks,
   Settings,
-  Home,
   Cpu,
   Database,
   Layers,
@@ -137,7 +136,7 @@ const WIZARDS: WizardDef[] = [
   },
   {
     id: 'claw',
-    title: 'Create a Claw',
+    title: 'Create a job',
     description:
       'An autonomous agent that runs on its own — continuous, scheduled, or event-driven.',
     icon: Sparkles,
@@ -229,16 +228,10 @@ export function WizardsPage() {
   const navigate = useNavigate();
 
   type TabId = 'home' | 'wizards';
-  const TAB_LABELS: Record<TabId, string> = { home: 'Home', wizards: 'Wizards' };
 
   const tabParam = searchParams.get('tab') as TabId | null;
   const activeTab: TabId =
-    tabParam && (['home', 'wizards'] as string[]).includes(tabParam) ? tabParam : 'home';
-
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'wizards',
-    defaultTab: 'wizards',
-  });
+    tabParam && (['home', 'wizards'] as string[]).includes(tabParam) ? tabParam : 'wizards';
 
   const setTab = (tab: TabId) => {
     const params = new URLSearchParams(searchParams);
@@ -337,43 +330,22 @@ export function WizardsPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            Setup Wizards
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
+      <PageHeader
+        page="/wizards"
+        note={
+          <>
             {completedCount} of {WIZARDS.length} completed
             {draftCount > 0 && ` · ${draftCount} in progress`}
-          </p>
-        </div>
-      </header>
-
-      {/* Tab Bar */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
-        {(['home', 'wizards'] as TabId[]).map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setTab(tab)}
-            className={`flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors -mb-px ${
-              activeTab === tab
-                ? 'border-primary text-primary'
-                : 'border-transparent text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary hover:border-border dark:hover:border-dark-border'
-            }`}
-          >
-            {tab === 'home' && <Home className="w-3.5 h-3.5" />}
-            {TAB_LABELS[tab]}
-          </button>
-        ))}
-      </div>
+          </>
+        }
+        guide={{
+          open: activeTab === 'home',
+          onToggle: () => setTab(activeTab === 'home' ? 'wizards' : 'home'),
+        }}
+      />
 
       {activeTab === 'home' && (
         <PageHomeTab
-          heroIcons={[
-            { icon: Sparkles, color: 'text-primary bg-primary/10' },
-            { icon: ListChecks, color: 'text-violet-500 bg-violet-500/10' },
-            { icon: Settings, color: 'text-emerald-500 bg-emerald-500/10' },
-          ]}
           title="Setup Wizards"
           subtitle="Guided step-by-step wizards to configure features, connect services, and get started quickly."
           cta={{
@@ -381,31 +353,24 @@ export function WizardsPage() {
             icon: Sparkles,
             onClick: () => setTab('wizards'),
           }}
-          skipHomeChecked={skipHome}
-          onSkipHomeChange={onSkipHomeChange}
-          skipHomeLabel="Skip this screen and go directly to Wizards"
           features={[
             {
               icon: ListChecks,
-              color: 'text-primary bg-primary/10',
               title: 'Step-by-Step',
               description: 'Follow guided steps to configure each feature correctly.',
             },
             {
               icon: Settings,
-              color: 'text-emerald-500 bg-emerald-500/10',
               title: 'Auto-Configuration',
               description: 'Wizards handle complex setup so you do not have to.',
             },
             {
               icon: Sparkles,
-              color: 'text-violet-500 bg-violet-500/10',
               title: 'AI-Assisted',
               description: 'Many wizards have AI suggestions when a provider is connected.',
             },
             {
               icon: Zap,
-              color: 'text-amber-500 bg-amber-500/10',
               title: 'Quick Setup',
               description: 'Most wizards take just 2-3 minutes to complete.',
             },
@@ -423,7 +388,7 @@ export function WizardsPage() {
         <div className="flex-1 overflow-y-auto animate-fade-in-up">
           {/* Search + category filter */}
           <div className="px-6 pt-4 pb-2 sticky top-0 z-10 bg-bg-primary dark:bg-dark-bg-primary border-b border-border dark:border-dark-border">
-            <div className="max-w-5xl mx-auto space-y-3">
+            <div className="max-w-5xl space-y-3">
               <div className="relative">
                 <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" />
                 <input
@@ -456,7 +421,7 @@ export function WizardsPage() {
           </div>
 
           {/* Grouped grid */}
-          <div className="p-6 max-w-5xl mx-auto">
+          <div className="p-6 max-w-5xl">
             {filtered.length === 0 && (
               <div className="text-center py-12 text-sm text-text-muted">
                 No wizards match your search.
@@ -469,7 +434,7 @@ export function WizardsPage() {
                 if (items.length === 0) return null;
                 return (
                   <section key={cat} className="mb-8 last:mb-0">
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-text-muted mb-3">
+                    <h3 className="text-xs font-semibold text-text-muted mb-3">
                       {CATEGORY_LABELS[cat]}
                       <span className="ml-2 text-text-muted/60 font-normal normal-case">
                         {items.length}

@@ -1,6 +1,7 @@
+import { PageHeader } from '../../components/frame/PageHeader';
 import { useState, useEffect, useMemo } from 'react';
 import { useSearchParams, useNavigate } from 'react-router';
-import { Wrench, Code, Puzzle, Layers, Home } from '../../components/icons';
+import { Wrench, Code, Puzzle, Layers } from '../../components/icons';
 import { toolsApi } from '../../api';
 import type { GroupedTools, ToolItem } from './types';
 import { CATEGORY_ORDER, CATEGORY_NAMES } from './constants';
@@ -9,24 +10,16 @@ import { ToolDetailModal } from './ToolDetailModal';
 import { LoadingSpinner } from '../../components/LoadingSpinner';
 import { EmptyState } from '../../components/EmptyState';
 import { PageHomeTab } from '../../components/PageHomeTab';
-import { useSkipHome } from '../../hooks/useSkipHome';
 
 export function ToolsPage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
   type TabId = 'home' | 'tools';
-  const TAB_LABELS: Record<TabId, string> = { home: 'Home', tools: 'Tools' };
 
   const tabParam = searchParams.get('tab') as TabId | null;
   const activeTab: TabId =
-    tabParam && (['home', 'tools'] as string[]).includes(tabParam) ? tabParam : 'home';
-
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'tools',
-    defaultTab: 'tools',
-    onNavigate: (tab) => setTab(tab as TabId),
-  });
+    tabParam && (['home', 'tools'] as string[]).includes(tabParam) ? tabParam : 'tools';
   const setTab = (tab: TabId) => {
     const params = new URLSearchParams(searchParams);
     params.set('tab', tab);
@@ -95,17 +88,20 @@ export function ToolsPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            Tools
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
+      <PageHeader
+        page="/tools"
+        note={
+          <>
             {groupedTools
               ? `${groupedTools.totalTools} tools in ${Object.keys(groupedTools.categories).length} categories`
               : 'Loading...'}
-          </p>
-        </div>
+          </>
+        }
+        guide={{
+          open: activeTab === 'home',
+          onToggle: () => setTab(activeTab === 'home' ? 'tools' : 'home'),
+        }}
+      >
         <div className="flex items-center gap-3">
           <input
             type="text"
@@ -127,33 +123,10 @@ export function ToolsPage() {
             Collapse All
           </button>
         </div>
-      </header>
-
-      {/* Tab Bar */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
-        {(['home', 'tools'] as TabId[]).map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setTab(tab)}
-            className={`flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors -mb-px ${
-              activeTab === tab
-                ? 'border-primary text-primary'
-                : 'border-transparent text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary hover:border-border dark:hover:border-dark-border'
-            }`}
-          >
-            {tab === 'home' && <Home className="w-3.5 h-3.5" />}
-            {TAB_LABELS[tab]}
-          </button>
-        ))}
-      </div>
+      </PageHeader>
 
       {activeTab === 'home' && (
         <PageHomeTab
-          heroIcons={[
-            { icon: Wrench, color: 'text-primary bg-primary/10' },
-            { icon: Code, color: 'text-emerald-500 bg-emerald-500/10' },
-            { icon: Puzzle, color: 'text-violet-500 bg-violet-500/10' },
-          ]}
           title="Your AI's Toolbox"
           subtitle="Browse all available tools your AI can use — built-in, custom, plugin-provided, and skill-based."
           cta={{
@@ -161,31 +134,24 @@ export function ToolsPage() {
             icon: Wrench,
             onClick: () => setTab('tools'),
           }}
-          skipHomeChecked={skipHome}
-          onSkipHomeChange={onSkipHomeChange}
-          skipHomeLabel="Skip this screen and go directly to Tools"
           features={[
             {
               icon: Wrench,
-              color: 'text-primary bg-primary/10',
               title: 'Built-in Tools',
               description: 'Core tools for memory, tasks, notes, web search, and more.',
             },
             {
               icon: Code,
-              color: 'text-emerald-500 bg-emerald-500/10',
               title: 'Custom Tools',
               description: 'Write your own JavaScript tools that the AI can call.',
             },
             {
               icon: Puzzle,
-              color: 'text-violet-500 bg-violet-500/10',
               title: 'Plugin Tools',
               description: 'Tools provided by installed plugins and MCP servers.',
             },
             {
               icon: Layers,
-              color: 'text-amber-500 bg-amber-500/10',
               title: 'Tool Groups',
               description: 'Organize tools into logical groups for easier management.',
             },

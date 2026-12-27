@@ -1,3 +1,4 @@
+import { PageHeader } from '../components/frame/PageHeader';
 import { Monitor, Moon, Sun } from '../components/icons';
 import { useTheme, type Theme } from '../hooks/useTheme';
 
@@ -21,9 +22,9 @@ const LOOKS: Array<{
 export function LayoutConfigPage() {
   const { theme, setTheme } = useTheme();
   return (
-    <div className="mx-auto w-full max-w-4xl px-5 py-8 md:px-8">
-      <h1 className="text-3xl font-bold">Appearance</h1>
-      <div role="radiogroup" aria-label="Look" className="mt-6 grid gap-3 sm:grid-cols-3">
+    <div className="max-w-4xl">
+      <PageHeader page="/settings/layout" />
+      <div role="radiogroup" aria-label="Look" className="grid px-6 gap-3 sm:grid-cols-3">
         {LOOKS.map(({ value, label, detail, icon: Icon }) => (
           <button
             key={value}

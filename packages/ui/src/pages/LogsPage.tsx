@@ -1,3 +1,4 @@
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useCallback, useMemo, useEffect } from 'react';
 import { useDialog } from '../components/ConfirmDialog';
 import { useToast } from '../components/ToastProvider';
@@ -5,7 +6,6 @@ import { LoadingSpinner } from '../components/LoadingSpinner';
 import { debugApi } from '../api';
 import type { DebugInfo, DebugLogEntry, LogDetail, RequestLog, LogStats } from '../api';
 import {
-  Home,
   FileText,
   Activity,
   Search,
@@ -15,7 +15,6 @@ import {
 } from '../components/icons';
 import { PageHomeTab } from '../components/PageHomeTab';
 import { EmptyState } from '../components/EmptyState';
-import { useSkipHome } from '../hooks/useSkipHome';
 import { DebugLogsTab, type DebugFilterType } from './logs/DebugLogsTab';
 import {
   formatDuration,
@@ -33,13 +32,7 @@ export function LogsPage() {
   const { confirm } = useDialog();
   const toast = useToast();
 
-  const [activeTab, setActiveTab] = useState<TabType>('home');
-
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'logs',
-    defaultTab: 'requests',
-    onNavigate: (tab) => setActiveTab(tab as TabType),
-  });
+  const [activeTab, setActiveTab] = useState<TabType>('requests');
 
   // Request logs state
   const [logs, setLogs] = useState<RequestLog[]>([]);
@@ -176,16 +169,13 @@ export function LogsPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            Logs
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
-            Request and debug log viewer
-          </p>
-        </div>
-
+      <PageHeader
+        page="/logs"
+        guide={{
+          open: activeTab === 'home',
+          onToggle: () => setActiveTab(activeTab === 'home' ? 'requests' : 'home'),
+        }}
+      >
         <div className="flex items-center gap-2">
           {activeTab === 'requests' ? (
             <>
@@ -228,11 +218,11 @@ export function LogsPage() {
             </>
           ) : null}
         </div>
-      </header>
+      </PageHeader>
 
       {/* Tab bar */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
-        {(['home', 'requests', 'debug'] as TabType[]).map((tab) => (
+      <div className="flex flex-wrap border-b border-border dark:border-dark-border px-6">
+        {(['requests', 'debug'] as TabType[]).map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
@@ -242,8 +232,7 @@ export function LogsPage() {
                 : 'border-transparent text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary hover:border-border dark:hover:border-dark-border'
             }`}
           >
-            {tab === 'home' && <Home className="w-3.5 h-3.5" />}
-            {tab === 'home' ? 'Home' : tab === 'requests' ? 'Request Logs' : 'Debug Logs'}
+            {tab === 'requests' ? 'Request Logs' : 'Debug Logs'}
             {tab === 'debug' && debugInfo && debugInfo.summary.toolCalls > 0 && (
               <span className="px-1.5 py-0.5 text-xs bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 rounded-full">
                 {debugInfo.summary.toolCalls}
@@ -256,11 +245,6 @@ export function LogsPage() {
       {activeTab === 'home' && (
         <div className="flex-1 overflow-auto p-4">
           <PageHomeTab
-            heroIcons={[
-              { icon: FileText, color: 'text-primary bg-primary/10' },
-              { icon: Activity, color: 'text-orange-500 bg-orange-500/10' },
-              { icon: Search, color: 'text-violet-500 bg-violet-500/10' },
-            ]}
             title="Monitor Every Request"
             subtitle="Full visibility into AI requests, responses, and system events — with search, filtering, and debug tools."
             cta={{
@@ -268,34 +252,27 @@ export function LogsPage() {
               icon: FileText,
               onClick: () => setActiveTab('requests'),
             }}
-            skipHomeChecked={skipHome}
-            onSkipHomeChange={onSkipHomeChange}
-            skipHomeLabel="Skip this screen and go directly to Logs"
             features={[
               {
                 icon: FileText,
-                color: 'text-primary bg-primary/10',
                 title: 'Request Logs',
                 description:
                   'Browse every AI request with details on tokens, cost, latency, and response status.',
               },
               {
                 icon: Terminal,
-                color: 'text-emerald-500 bg-emerald-500/10',
                 title: 'Debug Console',
                 description:
                   'Inspect tool calls, retries, and errors in a developer-friendly debug view.',
               },
               {
                 icon: Search,
-                color: 'text-orange-500 bg-orange-500/10',
                 title: 'Search & Filter',
                 description:
                   'Filter logs by type, status, date range, and more to find exactly what you need.',
               },
               {
                 icon: Activity,
-                color: 'text-violet-500 bg-violet-500/10',
                 title: 'Real-time Stream',
                 description:
                   'Watch requests flow through the system in real time as your agents work.',

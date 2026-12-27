@@ -5,6 +5,7 @@
  * HeartbeatLogPage into a single unified hub.
  */
 
+import { PageHeader } from '../../components/frame/PageHeader';
 import { useState, useCallback, useEffect } from 'react';
 import { useSearchParams } from 'react-router';
 import {
@@ -18,8 +19,6 @@ import {
   Search,
   Info,
   ListChecks,
-  Home,
-  Brain,
   DollarSign,
   Activity,
 } from '../../components/icons';
@@ -32,7 +31,6 @@ import { useAgentStatus } from './hooks/useAgentStatus';
 import type { HubTab } from './types';
 import { useToast } from '../../components/ToastProvider';
 import { useDialog } from '../../components/ConfirmDialog';
-import { useSkipHome } from '../../hooks/useSkipHome';
 
 // Tab components
 import { PlansTab } from './components/PlansTab';
@@ -46,7 +44,6 @@ import { AIChatCreator } from './components/AIChatCreator';
 import { HelpPanel } from './components/HelpPanel';
 
 const TABS: { key: HubTab; label: string; icon: typeof Bot }[] = [
-  { key: 'home', label: 'Home', icon: Home },
   { key: 'agents', label: 'Agents', icon: Bot },
   { key: 'crews', label: 'Crews', icon: Users },
   { key: 'plans', label: 'Plans', icon: ListChecks },
@@ -57,7 +54,7 @@ const TABS: { key: HubTab; label: string; icon: typeof Bot }[] = [
 export function AutonomousHubPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const tabParam = searchParams.get('tab') as HubTab | null;
-  const [activeTab, setActiveTab] = useState<HubTab>(tabParam || 'home');
+  const [activeTab, setActiveTab] = useState<HubTab>(tabParam || 'agents');
   const [showWizard, setShowWizard] = useState(false);
   const [wizardInitialStep, setWizardInitialStep] = useState<'type' | 'templates'>('type');
   const [showAICreator, setShowAICreator] = useState(false);
@@ -74,7 +71,7 @@ export function AutonomousHubPage() {
 
   // Sync tab state with URL on back/forward navigation
   useEffect(() => {
-    const urlTab = (searchParams.get('tab') as HubTab | null) || 'home';
+    const urlTab = (searchParams.get('tab') as HubTab | null) || 'agents';
     setActiveTab(urlTab);
   }, [searchParams]);
 
@@ -100,17 +97,10 @@ export function AutonomousHubPage() {
   const handleTabChange = useCallback(
     (tab: HubTab) => {
       setActiveTab(tab);
-      setSearchParams(tab === 'home' ? {} : { tab });
+      setSearchParams(tab === 'agents' ? {} : { tab });
     },
     [setSearchParams]
   );
-
-  // Skip home screen preference
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'autonomous',
-    defaultTab: 'agents',
-    onNavigate: (tab) => handleTabChange(tab as HubTab),
-  });
 
   // Agent actions
   const handlePause = useCallback(
@@ -207,7 +197,13 @@ export function AutonomousHubPage() {
     return true;
   });
 
-  if (isLoading) return <LoadingSpinner message="Loading autonomous agents..." />;
+  if (isLoading)
+    return (
+      <>
+        <PageHeader page="/autonomous" />
+        <LoadingSpinner message="Loading your team..." />
+      </>
+    );
 
   return (
     <div className="flex flex-col h-full">
@@ -225,23 +221,16 @@ export function AutonomousHubPage() {
       )}
 
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            Autonomous Agents
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
-            Your agents work on your behalf — monitoring, researching, and completing tasks around
-            the clock.
-          </p>
-          <div className="mt-1">
-            <GlobalStatusBar
-              agents={agents}
-              isRefreshing={isRefreshing}
-              isConnected={isConnected}
-            />
-          </div>
-        </div>
+      <PageHeader
+        page="/autonomous"
+        note={
+          <GlobalStatusBar agents={agents} isRefreshing={isRefreshing} isConnected={isConnected} />
+        }
+        guide={{
+          open: activeTab === 'home',
+          onToggle: () => handleTabChange(activeTab === 'home' ? 'agents' : 'home'),
+        }}
+      >
         <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={() => setShowHelp(true)}
@@ -265,10 +254,10 @@ export function AutonomousHubPage() {
             New Agent
           </button>
         </div>
-      </header>
+      </PageHeader>
 
       {/* Tab bar */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
+      <div className="flex flex-wrap border-b border-border dark:border-dark-border px-6">
         {TABS.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.key;
@@ -303,42 +292,30 @@ export function AutonomousHubPage() {
       <div className="flex-1 min-h-0 overflow-y-auto">
         {activeTab === 'home' && (
           <PageHomeTab
-            heroIcons={[
-              { icon: Bot, color: 'text-primary bg-primary/10' },
-              { icon: Brain, color: 'text-violet-500 bg-violet-500/10' },
-              { icon: Users, color: 'text-emerald-500 bg-emerald-500/10' },
-            ]}
             title="Command Your Autonomous Agents"
             subtitle="Create AI agents that work independently — with their own goals, tools, budgets, and crew coordination."
             cta={{ label: 'View Agents', icon: Bot, onClick: () => handleTabChange('agents') }}
-            skipHomeChecked={skipHome}
-            onSkipHomeChange={onSkipHomeChange}
-            skipHomeLabel="Skip this screen and go directly to Agents"
             features={[
               {
                 icon: Bot,
-                color: 'text-primary bg-primary/10',
                 title: 'Independent Agents',
                 description:
                   'Create agents that run on their own schedule — monitoring, researching, and completing tasks autonomously.',
               },
               {
                 icon: Users,
-                color: 'text-emerald-500 bg-emerald-500/10',
                 title: 'Crew Collaboration',
                 description:
                   'Organize agents into crews for coordinated multi-agent workflows and task delegation.',
               },
               {
                 icon: DollarSign,
-                color: 'text-amber-500 bg-amber-500/10',
                 title: 'Budget Control',
                 description:
                   'Set spending limits per agent and monitor API costs to keep your autonomous operations within budget.',
               },
               {
                 icon: Activity,
-                color: 'text-violet-500 bg-violet-500/10',
                 title: 'Activity Monitoring',
                 description:
                   'Track every heartbeat, message, and action across all your agents in real time.',
@@ -398,7 +375,7 @@ export function AutonomousHubPage() {
         )}
 
         {activeTab === 'agents' && (
-          <div className="p-6 max-w-6xl mx-auto space-y-4 min-w-[800px]">
+          <div className="p-6 max-w-6xl space-y-4 md:min-w-[800px]">
             {/* Search + Filters */}
             <div className="flex items-center gap-3">
               <div className="relative">
@@ -431,7 +408,7 @@ export function AutonomousHubPage() {
                 className="text-xs rounded-lg border border-border dark:border-dark-border bg-bg-primary dark:bg-dark-bg-primary text-text-primary dark:text-dark-text-primary px-2 py-1.5"
               >
                 <option value="all">All Types</option>
-                <option value="soul">Soul Agents</option>
+                <option value="soul">Team members</option>
               </select>
               <span className="text-xs text-text-muted dark:text-dark-text-muted ml-auto">
                 {filteredAgents.length} agent{filteredAgents.length !== 1 ? 's' : ''}
@@ -525,25 +502,25 @@ export function AutonomousHubPage() {
         )}
 
         {activeTab === 'crews' && (
-          <div className="p-6 max-w-6xl mx-auto w-full min-h-[400px] min-w-[800px]">
+          <div className="p-6 max-w-6xl w-full min-h-[400px] md:min-w-[800px]">
             <CrewSection crews={crews} templates={templates} onRefresh={refresh} />
           </div>
         )}
 
         {activeTab === 'plans' && (
-          <div className="p-6 max-w-6xl mx-auto w-full min-h-[400px] min-w-[800px]">
+          <div className="p-6 max-w-6xl w-full min-h-[400px] md:min-w-[800px]">
             <PlansTab />
           </div>
         )}
 
         {activeTab === 'messages' && (
-          <div className="p-6 max-w-6xl mx-auto w-full min-h-[400px] min-w-[800px]">
+          <div className="p-6 max-w-6xl w-full min-h-[400px] md:min-w-[800px]">
             <CommsPanel agents={agents} />
           </div>
         )}
 
         {activeTab === 'activity' && (
-          <div className="p-6 max-w-6xl mx-auto w-full min-h-[400px] min-w-[800px]">
+          <div className="p-6 max-w-6xl w-full min-h-[400px] md:min-w-[800px]">
             <ActivityFeed agents={agents} refreshTrigger={activityRefreshTrigger} />
           </div>
         )}

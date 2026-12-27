@@ -216,7 +216,7 @@ function ToolNodeComponent({ data, selected }: NodeProps<ToolNodeType>) {
           {/* Source badge + server/plugin name */}
           <div className="flex items-center gap-1 mt-1.5">
             <span
-              className={`inline-block px-1.5 py-0.5 text-[8px] font-bold rounded uppercase tracking-wider ${cfg.badge}`}
+              className={`inline-block px-1.5 py-0.5 text-[8px] font-bold rounded ${cfg.badge}`}
             >
               {cfg.label}
             </span>

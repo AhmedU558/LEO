@@ -7,6 +7,7 @@
  * multiple named canvases, drag-to-move, resize, inline edit, add and delete.
  */
 
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { EmptyState } from '../components/EmptyState';
 import { MarkdownContent } from '../components/MarkdownContent';
@@ -361,14 +362,14 @@ export function CanvasPage() {
 
   return (
     <div className="flex flex-col h-full">
-      <div className="flex items-center justify-between px-4 py-3 border-b border-border gap-2 flex-wrap">
+      <PageHeader page="/canvas" />
+      <div className="flex items-center justify-between px-6 pb-3 border-b border-border gap-2 flex-wrap">
         <div className="flex items-center gap-2">
-          <LayoutTemplate className="w-5 h-5 text-primary" />
-          <h1 className="text-lg font-semibold">Live Canvas</h1>
           <select
             value={canvasId}
             onChange={(e) => setCanvasId(e.target.value)}
-            className="ml-2 text-sm rounded-md border border-border bg-background px-2 py-1"
+            aria-label="Canvas"
+            className="text-sm rounded-md border border-border bg-bg-primary px-2 py-1"
           >
             {canvases.map((c) => (
               <option key={c.canvasId} value={c.canvasId}>
@@ -381,7 +382,7 @@ export function CanvasPage() {
           </select>
           <button
             onClick={newCanvas}
-            className="inline-flex items-center gap-1 px-2 py-1 text-sm rounded-md border border-border hover:bg-muted"
+            className="inline-flex items-center gap-1 px-2 py-1 text-sm rounded-md border border-border hover:bg-bg-tertiary"
             title="New canvas"
           >
             <Plus className="w-4 h-4" />
@@ -392,7 +393,7 @@ export function CanvasPage() {
             <button
               key={b.type}
               onClick={() => addElement(b.type)}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-sm rounded-md border border-border hover:bg-muted"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-sm rounded-md border border-border hover:bg-bg-tertiary"
             >
               <Plus className="w-3.5 h-3.5" />
               {b.label}
@@ -400,7 +401,7 @@ export function CanvasPage() {
           ))}
           <button
             onClick={load}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm rounded-md border border-border hover:bg-muted"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm rounded-md border border-border hover:bg-bg-tertiary"
           >
             <RotateCcw className="w-4 h-4" />
             Refresh
@@ -416,9 +417,9 @@ export function CanvasPage() {
         </div>
       </div>
 
-      <div className="relative flex-1 overflow-auto bg-muted/30">
+      <div className="relative flex-1 overflow-auto bg-bg-tertiary/30">
         {isLoading ? (
-          <div className="p-8 text-sm text-muted-foreground">Loading canvas…</div>
+          <div className="p-8 text-sm text-text-muted">Loading canvas…</div>
         ) : elements.length === 0 ? (
           <div className="flex items-center justify-center h-full">
             <EmptyState
@@ -432,7 +433,7 @@ export function CanvasPage() {
             {elements.map((el) => (
               <div
                 key={el.id}
-                className={`absolute rounded-md border bg-card shadow-sm overflow-hidden ${
+                className={`absolute rounded-md border bg-bg-secondary shadow-sm overflow-hidden ${
                   draggingId === el.id || resizingId === el.id
                     ? 'border-primary shadow-lg ring-1 ring-primary/40 select-none'
                     : 'border-border'
@@ -446,10 +447,10 @@ export function CanvasPage() {
                   ...(el.style as React.CSSProperties),
                 }}
               >
-                <div className="flex items-center justify-between gap-1 border-b border-border/60 bg-muted/40">
+                <div className="flex items-center justify-between gap-1 border-b border-border/60 bg-bg-tertiary/40">
                   <div
                     onPointerDown={(e) => startDrag(e, el)}
-                    className="flex items-center gap-1 px-2 py-1 text-[10px] uppercase tracking-wide text-muted-foreground cursor-grab active:cursor-grabbing flex-1"
+                    className="flex items-center gap-1 px-2 py-1 text-[10px] text-text-muted cursor-grab active:cursor-grabbing flex-1"
                     title="Drag to move"
                   >
                     {elementIcon(el.type)}
@@ -457,7 +458,7 @@ export function CanvasPage() {
                   </div>
                   <button
                     onClick={() => removeElement(el.id)}
-                    className="px-1.5 py-1 text-muted-foreground hover:text-destructive"
+                    className="px-1.5 py-1 text-text-muted hover:text-destructive"
                     title="Delete element"
                   >
                     <X className="w-3.5 h-3.5" />

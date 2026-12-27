@@ -5,6 +5,7 @@
  * Lists conversations with search/filter, and shows full message threads.
  */
 
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import {
   History,
@@ -22,7 +23,6 @@ import {
   RefreshCw,
   Check,
   X,
-  Home,
   Download,
   Brain,
   FileText,
@@ -39,7 +39,6 @@ import { MarkdownContent } from '../components/MarkdownContent';
 import { TraceDisplay } from '../components/TraceDisplay';
 import type { MessageAttachment, TraceInfo } from '../types';
 import { stripChatInternalTags } from '../utils/chat-content';
-import { useSkipHome } from '../hooks/useSkipHome';
 
 function formatAttachmentSize(size: number | undefined): string | null {
   if (!size || size <= 0) return null;
@@ -164,18 +163,8 @@ function SourceBadge({ source }: { source: ConvSource }) {
 
 type TabId = 'home' | 'history';
 
-const TAB_LABELS: Record<TabId, string> = {
-  home: 'Home',
-  history: 'History',
-};
-
 export function ChatHistoryPage() {
-  const [activeTab, setActiveTab] = useState<TabId>('home');
-
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'chathistory',
-    defaultTab: 'history',
-  });
+  const [activeTab, setActiveTab] = useState<TabId>('history');
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [messages, setMessages] = useState<(HistoryMessage | UnifiedMessage)[]>([]);
@@ -509,23 +498,30 @@ export function ChatHistoryPage() {
   }, [confirm, toast, exitSelectMode]);
 
   if (isLoading) {
-    return <LoadingSpinner message="Loading chat history..." />;
+    return (
+      <>
+        <PageHeader page="/history" />
+        <LoadingSpinner message="Loading chat history..." />
+      </>
+    );
   }
 
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            Chat History
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
+      <PageHeader
+        page="/history"
+        note={
+          <>
             {conversations.length} conversation{conversations.length !== 1 ? 's' : ''}
             {showArchived ? ' (archived)' : ''}
-          </p>
-        </div>
-
+          </>
+        }
+        guide={{
+          open: activeTab === 'home',
+          onToggle: () => setActiveTab(activeTab === 'home' ? 'history' : 'home'),
+        }}
+      >
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5 text-xs text-text-muted dark:text-dark-text-muted">
             <span
@@ -603,36 +599,14 @@ export function ChatHistoryPage() {
             />
           </button>
         </div>
-      </header>
+      </PageHeader>
 
       {/* Tabs */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
-        {(['home', 'history'] as TabId[]).map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setActiveTab(tab)}
-            className={`flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors -mb-px ${
-              activeTab === tab
-                ? 'border-primary text-primary'
-                : 'border-transparent text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary hover:border-border dark:hover:border-dark-border'
-            }`}
-          >
-            {tab === 'home' && <Home className="w-3.5 h-3.5" />}
-            {tab === 'history' && <History className="w-3.5 h-3.5" />}
-            {TAB_LABELS[tab]}
-          </button>
-        ))}
-      </div>
 
       {/* Home Tab */}
       {activeTab === 'home' && (
         <div className="flex-1 overflow-y-auto p-6">
           <PageHomeTab
-            heroIcons={[
-              { icon: History, color: 'text-primary bg-primary/10' },
-              { icon: MessageSquare, color: 'text-emerald-500 bg-emerald-500/10' },
-              { icon: Search, color: 'text-violet-500 bg-violet-500/10' },
-            ]}
             title="Your Conversation Archive"
             subtitle="Browse, search, and revisit past conversations. Every interaction is preserved for context and reference."
             cta={{
@@ -640,31 +614,24 @@ export function ChatHistoryPage() {
               icon: History,
               onClick: () => setActiveTab('history'),
             }}
-            skipHomeChecked={skipHome}
-            onSkipHomeChange={onSkipHomeChange}
-            skipHomeLabel="Skip this screen and go directly to History"
             features={[
               {
                 icon: History,
-                color: 'text-primary bg-primary/10',
                 title: 'Full History',
                 description: 'Complete archive of all your conversations.',
               },
               {
                 icon: Search,
-                color: 'text-orange-500 bg-orange-500/10',
                 title: 'Search & Filter',
                 description: 'Find conversations by keyword or date.',
               },
               {
                 icon: Download,
-                color: 'text-emerald-500 bg-emerald-500/10',
                 title: 'Conversation Export',
                 description: 'Export conversations for backup or analysis.',
               },
               {
                 icon: Brain,
-                color: 'text-violet-500 bg-violet-500/10',
                 title: 'Context Recall',
                 description: 'Revisit past context for continuity.',
               },

@@ -56,7 +56,7 @@ function ApprovalNodeComponent({ data, selected }: NodeProps<ApprovalNodeType>) 
         ${selected ? 'ring-2 ring-amber-500 ring-offset-1' : ''}
         ${status === 'running' ? 'animate-pulse' : ''}
         transition-all duration-200
-      `}
+`}
     >
       {/* Input Handle */}
       <Handle
@@ -93,7 +93,7 @@ function ApprovalNodeComponent({ data, selected }: NodeProps<ApprovalNodeType>) 
         {/* "Requires Approval" large badge */}
         <div className="flex items-center justify-center">
           <span
-            className={`inline-flex items-center gap-1.5 px-3 py-1 text-[10px] font-bold rounded-full uppercase tracking-wider ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1 text-[10px] font-bold rounded-full ${
               status === 'running'
                 ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 animate-pulse ring-2 ring-amber-300 dark:ring-amber-600'
                 : status === 'success'

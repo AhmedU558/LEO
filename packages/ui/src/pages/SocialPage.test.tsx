@@ -88,7 +88,7 @@ describe('SocialPage', () => {
     expect(urls.some((u) => u.includes('/api/v1/social/accounts'))).toBe(true);
     expect(urls.some((u) => u.includes('/api/v1/social/campaigns'))).toBe(true);
 
-    expect(hasText(container, 'Social Publishing')).toBe(true);
+    expect(hasText(container, 'Social posts')).toBe(true);
     expect(hasText(container, 'LEO Channel')).toBe(true);
     expect(hasText(container, 'publishing')).toBe(true);
   });
@@ -118,7 +118,7 @@ describe('SocialPage', () => {
     const container = mount();
     await flushAsyncUpdates();
 
-    expect(hasText(container, 'Social Publishing')).toBe(true);
+    expect(hasText(container, 'Social posts')).toBe(true);
   });
 
   it('offers LinkedIn alongside the other platforms', async () => {

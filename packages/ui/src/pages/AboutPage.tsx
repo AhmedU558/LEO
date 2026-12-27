@@ -1,3 +1,4 @@
+import { PageHeader } from '../components/frame/PageHeader';
 import { Heart, Github, Twitter, ExternalLink } from '../components/icons';
 
 const VERSION = __APP_VERSION__;
@@ -15,14 +16,7 @@ export function AboutPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <header className="px-6 py-4 border-b border-border dark:border-dark-border">
-        <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-          About
-        </h2>
-        <p className="text-sm text-text-muted dark:text-dark-text-muted">
-          About LEO and the project it is built on
-        </p>
-      </header>
+      <PageHeader page="/about" />
 
       {/* Content */}
       <div className="flex-1 overflow-y-auto p-6">
@@ -35,9 +29,9 @@ export function AboutPage() {
               className="w-28 h-28 rounded-2xl shadow-lg object-cover"
             />
             <div>
-              <h1 className="text-3xl font-bold text-text-primary dark:text-dark-text-primary">
+              <h2 className="text-3xl font-bold text-text-primary dark:text-dark-text-primary">
                 LEO
-              </h1>
+              </h2>
               <p className="text-text-muted dark:text-dark-text-muted mt-1">
                 Logical Execution &amp; Orchestration
               </p>

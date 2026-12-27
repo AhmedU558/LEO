@@ -1,3 +1,4 @@
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useEffect, useCallback } from 'react';
 import { useSearchParams } from 'react-router';
 import {
@@ -11,8 +12,6 @@ import {
   Lock,
   Filter,
   Download,
-  Sparkles,
-  Home,
 } from '../components/icons';
 import { PageHomeTab } from '../components/PageHomeTab';
 import { useDialog } from '../components/ConfirmDialog';
@@ -20,36 +19,25 @@ import { useToast } from '../components/ToastProvider';
 import { LoadingSpinner } from '../components/LoadingSpinner';
 import { EmptyState } from '../components/EmptyState';
 import { useDebouncedValue, useModalClose } from '../hooks';
-import { useSkipHome } from '../hooks/useSkipHome';
 import { customDataApi } from '../api';
 import type { ColumnDefinition, CustomTable, CustomRecord } from '../api';
 
 type TabId = 'home' | 'data';
 
-const TAB_LABELS: Record<TabId, string> = {
-  home: 'Home',
-  data: 'Data',
-};
-
 export function CustomDataPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const tabParam = searchParams.get('tab') as TabId | null;
-  const [activeTab, setActiveTab] = useState<TabId>(tabParam || 'home');
-
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'customdata',
-    defaultTab: 'data',
-  });
+  const [activeTab, setActiveTab] = useState<TabId>(tabParam || 'data');
 
   useEffect(() => {
-    const urlTab = (searchParams.get('tab') as TabId | null) || 'home';
+    const urlTab = (searchParams.get('tab') as TabId | null) || 'data';
     setActiveTab(urlTab);
   }, [searchParams]);
 
   const setTab = useCallback(
     (tab: TabId) => {
       setActiveTab(tab);
-      setSearchParams(tab === 'home' ? {} : { tab });
+      setSearchParams(tab === 'data' ? {} : { tab });
     },
     [setSearchParams]
   );
@@ -170,15 +158,18 @@ export function CustomDataPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            Custom Data
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
+      <PageHeader
+        page="/custom-data"
+        note={
+          <>
             {tables.length} table{tables.length !== 1 ? 's' : ''} created by AI
-          </p>
-        </div>
+          </>
+        }
+        guide={{
+          open: activeTab === 'home',
+          onToggle: () => setTab(activeTab === 'home' ? 'data' : 'home'),
+        }}
+      >
         <button
           onClick={() => setShowCreateTableModal(true)}
           className="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary-dark text-white rounded-lg transition-colors"
@@ -186,33 +177,10 @@ export function CustomDataPage() {
           <Plus className="w-4 h-4" />
           New Table
         </button>
-      </header>
-
-      {/* Tab Bar */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
-        {(['home', 'data'] as TabId[]).map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setTab(tab)}
-            className={`flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors -mb-px ${
-              activeTab === tab
-                ? 'border-primary text-primary'
-                : 'border-transparent text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary hover:border-border dark:hover:border-dark-border'
-            }`}
-          >
-            {tab === 'home' && <Home className="w-3.5 h-3.5" />}
-            {TAB_LABELS[tab]}
-          </button>
-        ))}
-      </div>
+      </PageHeader>
 
       {activeTab === 'home' && (
         <PageHomeTab
-          heroIcons={[
-            { icon: Database, color: 'text-primary bg-primary/10' },
-            { icon: Table, color: 'text-emerald-500 bg-emerald-500/10' },
-            { icon: Sparkles, color: 'text-violet-500 bg-violet-500/10' },
-          ]}
           title="Your Personal Data Store"
           subtitle="Store structured data entries your AI can query — personal info, work details, memories, and any custom key-value data."
           cta={{
@@ -223,31 +191,24 @@ export function CustomDataPage() {
               setShowCreateTableModal(true);
             },
           }}
-          skipHomeChecked={skipHome}
-          onSkipHomeChange={onSkipHomeChange}
-          skipHomeLabel="Skip this screen and go directly to Data"
           features={[
             {
               icon: Database,
-              color: 'text-primary bg-primary/10',
               title: 'Structured Storage',
               description: 'Store data in organized tables with typed columns.',
             },
             {
               icon: Filter,
-              color: 'text-emerald-500 bg-emerald-500/10',
               title: 'Category Filters',
               description: 'Filter and browse data by table and column type.',
             },
             {
               icon: Search,
-              color: 'text-violet-500 bg-violet-500/10',
               title: 'AI Queryable',
               description: 'Your AI can search and query all stored data.',
             },
             {
               icon: Download,
-              color: 'text-amber-500 bg-amber-500/10',
               title: 'Import/Export',
               description: 'Import and export your data for backup or migration.',
             },
@@ -272,7 +233,7 @@ export function CustomDataPage() {
           {/* Sidebar - Table List */}
           <aside className="w-64 border-r border-border dark:border-dark-border overflow-y-auto">
             <div className="p-3">
-              <h3 className="text-xs font-medium text-text-muted dark:text-dark-text-muted uppercase tracking-wide mb-2">
+              <h3 className="text-xs font-medium text-text-muted dark:text-dark-text-muted mb-2">
                 Tables
               </h3>
               {isLoading ? (

@@ -67,7 +67,7 @@ export function ApprovalConfigPanel({
       <div className="p-3 space-y-3">
         {/* Label */}
         <div className="space-y-1">
-          <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary uppercase tracking-wide">
+          <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary">
             Label
           </label>
           <input
@@ -82,7 +82,7 @@ export function ApprovalConfigPanel({
 
         {/* Description */}
         <div className="space-y-1">
-          <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary uppercase tracking-wide">
+          <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary">
             Description
           </label>
           <input
@@ -98,7 +98,7 @@ export function ApprovalConfigPanel({
 
         {/* Approval Message */}
         <div className="space-y-1">
-          <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary uppercase tracking-wide">
+          <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary">
             Approval Message
           </label>
           <textarea
@@ -121,7 +121,7 @@ export function ApprovalConfigPanel({
 
         {/* Timeout */}
         <div className="space-y-1">
-          <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary uppercase tracking-wide">
+          <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary">
             Timeout (minutes)
           </label>
           <input

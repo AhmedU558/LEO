@@ -330,7 +330,7 @@ export function SoulEditor({ agentId }: Props) {
       {activeTab === 'autonomy' && (
         <div className="space-y-3">
           <FieldGroup
-            label={`Autonomy Level: ${edited.autonomy.level}${edited.autonomy.level === 5 ? ' (Claw)' : ''}`}
+            label={`Autonomy Level: ${edited.autonomy.level}${edited.autonomy.level === 5 ? ' (full access)' : ''}`}
           >
             <input
               type="range"
@@ -354,7 +354,7 @@ export function SoulEditor({ agentId }: Props) {
             />
             <div className="flex justify-between text-xs text-text-muted dark:text-dark-text-muted mt-1">
               <span>0 - Manual</span>
-              <span>5 - Claw</span>
+              <span>5 - Full access</span>
             </div>
           </FieldGroup>
           {/* Claw mode settings — visible when level === 5 */}
@@ -382,7 +382,7 @@ export function SoulEditor({ agentId }: Props) {
                     })
                   }
                 />
-                Enable Claw Mode
+                Give full access
               </label>
               <label className="flex items-center gap-2 cursor-pointer text-sm">
                 <input

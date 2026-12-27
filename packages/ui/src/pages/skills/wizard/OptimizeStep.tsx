@@ -179,9 +179,7 @@ export function OptimizeStep({ pkg, onNext, onSkip, onBack }: OptimizeStepProps)
               <div className="flex items-start justify-between gap-3 mb-2">
                 <div className="flex-1">
                   {idx === bestIdx && appliedIdx === null && (
-                    <div className="text-[10px] font-bold text-primary uppercase tracking-wide mb-1">
-                      Best
-                    </div>
+                    <div className="text-[10px] font-bold text-primary mb-1">Best</div>
                   )}
                   <p className="text-sm text-text-primary dark:text-dark-text-primary">
                     {iter.description}

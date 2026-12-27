@@ -26,7 +26,7 @@ async function composioSearchExecutor(args: Record<string, unknown>) {
   if (!composioService.isConfigured()) {
     return {
       content:
-        'Composio API key not configured. Set it in Config Center → Composio, or set COMPOSIO_API_KEY environment variable.',
+        'Composio API key not configured. Set it in Settings → Service settings → Composio, or set COMPOSIO_API_KEY environment variable.',
       isError: true,
     };
   }
@@ -77,7 +77,7 @@ async function composioExecuteExecutor(args: Record<string, unknown>) {
   if (!composioService.isConfigured()) {
     return {
       content:
-        'Composio API key not configured. Set it in Config Center → Composio, or set COMPOSIO_API_KEY environment variable.',
+        'Composio API key not configured. Set it in Settings → Service settings → Composio, or set COMPOSIO_API_KEY environment variable.',
       isError: true,
     };
   }
@@ -134,7 +134,7 @@ async function composioConnectExecutor(args: Record<string, unknown>) {
   if (!composioService.isConfigured()) {
     return {
       content:
-        'Composio API key not configured. Set it in Config Center → Composio, or set COMPOSIO_API_KEY environment variable.',
+        'Composio API key not configured. Set it in Settings → Service settings → Composio, or set COMPOSIO_API_KEY environment variable.',
       isError: true,
     };
   }
@@ -207,7 +207,7 @@ async function composioStatusExecutor(args: Record<string, unknown>) {
   if (!composioService.isConfigured()) {
     return {
       content:
-        'Composio API key not configured. Set it in Config Center → Composio, or set COMPOSIO_API_KEY environment variable.',
+        'Composio API key not configured. Set it in Settings → Service settings → Composio, or set COMPOSIO_API_KEY environment variable.',
       isError: true,
     };
   }

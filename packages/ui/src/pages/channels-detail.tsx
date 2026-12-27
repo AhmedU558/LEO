@@ -144,7 +144,7 @@ export function ChannelDetail({
           )}
         </div>
         <span
-          className={`px-2 py-1 text-[10px] font-bold uppercase rounded ${getStatusBg(channel.status)} ${getStatusColor(channel.status)}`}
+          className={`px-2 py-1 text-[10px] font-bold rounded ${getStatusBg(channel.status)} ${getStatusColor(channel.status)}`}
         >
           {channel.type}
         </span>
@@ -390,7 +390,7 @@ export function ChannelDetail({
             {/* Chat ID — hidden for WhatsApp when own number is known, visible for others */}
             {!chatIdAutoResolved ? (
               <div className="space-y-1">
-                <label className="text-[10px] text-text-muted dark:text-dark-text-muted uppercase tracking-wide">
+                <label className="text-[10px] text-text-muted dark:text-dark-text-muted">
                   Chat ID
                 </label>
                 <input
@@ -407,7 +407,7 @@ export function ChannelDetail({
               </p>
             )}
             <div className="space-y-1">
-              <label className="text-[10px] text-text-muted dark:text-dark-text-muted uppercase tracking-wide">
+              <label className="text-[10px] text-text-muted dark:text-dark-text-muted">
                 Message
               </label>
               <textarea
@@ -468,9 +468,7 @@ function StatCard({
     <div className="px-4 py-3 bg-bg-tertiary dark:bg-dark-bg-tertiary rounded-lg">
       <div className="flex items-center gap-2 mb-1">
         <Icon className="w-3.5 h-3.5 text-text-muted dark:text-dark-text-muted" />
-        <span className="text-[10px] text-text-muted dark:text-dark-text-muted uppercase tracking-wide">
-          {label}
-        </span>
+        <span className="text-[10px] text-text-muted dark:text-dark-text-muted">{label}</span>
       </div>
       <p className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
         {value.toLocaleString()}

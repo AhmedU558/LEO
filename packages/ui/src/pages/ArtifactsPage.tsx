@@ -5,13 +5,13 @@
  * grid layout, and WS-driven refresh.
  */
 
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useCallback, useEffect } from 'react';
 import { useSearchParams, useNavigate } from 'react-router';
 import { ArtifactCard } from '../components/ArtifactCard';
 import { ArtifactDetailModal } from '../components/ArtifactDetailModal';
 import { EmptyState } from '../components/EmptyState';
 import { SkeletonCard } from '../components/Skeleton';
-import { useSkipHome } from '../hooks/useSkipHome';
 import { usePageData } from '../hooks/usePageData';
 import {
   LayoutTemplate,
@@ -23,11 +23,9 @@ import {
   Pin,
   Search,
   RefreshCw,
-  Image,
   Layers,
   Eye,
   Download,
-  Home,
 } from '../components/icons';
 import { artifactsApi } from '../api/endpoints/artifacts';
 import type { Artifact, ArtifactType } from '../api/endpoints/artifacts';
@@ -65,18 +63,12 @@ export function ArtifactsPage() {
   const { subscribe } = useGateway();
 
   type PageTabId = 'home' | 'artifacts';
-  const PAGE_TAB_LABELS: Record<PageTabId, string> = { home: 'Home', artifacts: 'Artifacts' };
-
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'artifacts',
-    defaultTab: 'artifacts',
-  });
 
   const pageTabParam = searchParams.get('tab') as PageTabId | null;
   const activePageTab: PageTabId =
     pageTabParam && (['home', 'artifacts'] as string[]).includes(pageTabParam)
       ? pageTabParam
-      : 'home';
+      : 'artifacts';
 
   const setPageTab = (tab: PageTabId) => {
     const params = new URLSearchParams(searchParams);
@@ -151,15 +143,14 @@ export function ArtifactsPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            Artifacts
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
-            AI-generated interactive content ({total} total)
-          </p>
-        </div>
+      <PageHeader
+        page="/artifacts"
+        note={<>AI-generated interactive content ({total} total)</>}
+        guide={{
+          open: activePageTab === 'home',
+          onToggle: () => setPageTab(activePageTab === 'home' ? 'artifacts' : 'home'),
+        }}
+      >
         <button
           onClick={() => void refetch()}
           className="p-2 rounded-lg hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary transition-colors"
@@ -167,33 +158,10 @@ export function ArtifactsPage() {
         >
           <RefreshCw className="w-4 h-4 text-text-muted" />
         </button>
-      </header>
-
-      {/* Tab Bar */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
-        {(['home', 'artifacts'] as PageTabId[]).map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setPageTab(tab)}
-            className={`flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors -mb-px ${
-              activePageTab === tab
-                ? 'border-primary text-primary'
-                : 'border-transparent text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary hover:border-border dark:hover:border-dark-border'
-            }`}
-          >
-            {tab === 'home' && <Home className="w-3.5 h-3.5" />}
-            {PAGE_TAB_LABELS[tab]}
-          </button>
-        ))}
-      </div>
+      </PageHeader>
 
       {activePageTab === 'home' && (
         <PageHomeTab
-          heroIcons={[
-            { icon: Code2, color: 'text-primary bg-primary/10' },
-            { icon: Image, color: 'text-violet-500 bg-violet-500/10' },
-            { icon: FileText, color: 'text-emerald-500 bg-emerald-500/10' },
-          ]}
           title="AI-Generated Artifacts"
           subtitle="Browse and manage code snippets, visualizations, forms, and other artifacts created during AI conversations."
           cta={{
@@ -204,25 +172,21 @@ export function ArtifactsPage() {
           features={[
             {
               icon: Layers,
-              color: 'text-primary bg-primary/10',
               title: 'Multiple Formats',
               description: 'HTML, SVG, Markdown, forms, charts, and more artifact types.',
             },
             {
               icon: Pin,
-              color: 'text-emerald-500 bg-emerald-500/10',
               title: 'Pin Favorites',
               description: 'Pin your most useful artifacts for quick access later.',
             },
             {
               icon: Eye,
-              color: 'text-violet-500 bg-violet-500/10',
               title: 'Live Preview',
               description: 'Preview HTML, SVG, and chart artifacts right in the browser.',
             },
             {
               icon: Download,
-              color: 'text-amber-500 bg-amber-500/10',
               title: 'Export & Share',
               description: 'Download artifacts or copy their content for use elsewhere.',
             },
@@ -245,9 +209,6 @@ export function ArtifactsPage() {
               detail: 'Download, copy, or reference artifacts in future chats.',
             },
           ]}
-          skipHomeChecked={skipHome}
-          onSkipHomeChange={onSkipHomeChange}
-          skipHomeLabel="Skip this screen and go directly to Artifacts"
         />
       )}
 

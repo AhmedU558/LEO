@@ -1,3 +1,4 @@
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router';
 import {
@@ -8,16 +9,13 @@ import {
   ChevronRight,
   Key,
   Lock,
-  Shield,
   BarChart,
   RefreshCw,
   Gauge,
-  Home,
 } from '../components/icons';
 import { useDialog } from '../components/ConfirmDialog';
 import { useToast } from '../components/ToastProvider';
 import { LoadingSpinner } from '../components/LoadingSpinner';
-import { useSkipHome } from '../hooks/useSkipHome';
 import { settingsApi, providersApi, modelsApi, localProvidersApi } from '../api';
 import type { ProviderConfig, LocalProviderInfo, ModelInfo } from '../types';
 import { PageHomeTab } from '../components/PageHomeTab';
@@ -41,15 +39,8 @@ const FALLBACK_PROVIDERS: ProviderConfig[] = [];
 
 export function ApiKeysPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const activeTab = (searchParams.get('tab') as TabId) || 'home';
-  const setActiveTab = (t: TabId) => setSearchParams(t === 'home' ? {} : { tab: t });
-
-  // Skip home preference (via useSkipHome hook)
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'apikeys',
-    defaultTab: 'keys',
-    onNavigate: (tab) => setActiveTab(tab as TabId),
-  });
+  const activeTab = (searchParams.get('tab') as TabId) || 'keys';
+  const setActiveTab = (t: TabId) => setSearchParams(t === 'keys' ? {} : { tab: t });
 
   const { confirm } = useDialog();
   const toast = useToast();
@@ -429,20 +420,17 @@ export function ApiKeysPage() {
 
   return (
     <div className="flex flex-col h-full">
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            API Keys
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
-            Configure API keys for 80+ AI providers
-          </p>
-        </div>
-      </header>
+      <PageHeader
+        page="/settings/api-keys"
+        guide={{
+          open: activeTab === 'home',
+          onToggle: () => setActiveTab(activeTab === 'home' ? 'keys' : 'home'),
+        }}
+      />
 
       {/* URL-based tabs */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
-        {(['home', 'keys', 'oauth'] as TabId[]).map((t) => (
+      <div className="flex flex-wrap border-b border-border dark:border-dark-border px-6">
+        {(['keys', 'oauth'] as TabId[]).map((t) => (
           <button
             key={t}
             onClick={() => setActiveTab(t)}
@@ -452,7 +440,6 @@ export function ApiKeysPage() {
                 : 'border-transparent text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary hover:border-border dark:hover:border-dark-border'
             }`}
           >
-            {t === 'home' && <Home className="w-3.5 h-3.5" />}
             {TAB_LABELS[t]}
           </button>
         ))}
@@ -462,39 +449,27 @@ export function ApiKeysPage() {
       {activeTab === 'home' && (
         <div className="flex-1 overflow-y-auto p-6">
           <PageHomeTab
-            heroIcons={[
-              { icon: Key, color: 'text-primary bg-primary/10' },
-              { icon: Lock, color: 'text-violet-500 bg-violet-500/10' },
-              { icon: Shield, color: 'text-emerald-500 bg-emerald-500/10' },
-            ]}
             title="Manage API Keys"
             subtitle="Create and manage API keys for programmatic access to your LEO instance. Each key has scoped permissions and usage tracking."
             cta={{ label: 'Manage Keys', icon: Key, onClick: () => setActiveTab('keys') }}
-            skipHomeChecked={skipHome}
-            onSkipHomeChange={onSkipHomeChange}
-            skipHomeLabel="Skip this screen and go directly to API Keys"
             features={[
               {
                 icon: Lock,
-                color: 'text-violet-500 bg-violet-500/10',
                 title: 'Scoped Permissions',
                 description: 'Each API key can be restricted to specific actions and resources.',
               },
               {
                 icon: BarChart,
-                color: 'text-blue-500 bg-blue-500/10',
                 title: 'Usage Tracking',
                 description: 'Monitor how each key is being used with detailed analytics.',
               },
               {
                 icon: RefreshCw,
-                color: 'text-green-500 bg-green-500/10',
                 title: 'Key Rotation',
                 description: 'Rotate keys regularly to maintain security best practices.',
               },
               {
                 icon: Gauge,
-                color: 'text-amber-500 bg-amber-500/10',
                 title: 'Rate Limiting',
                 description: 'Set per-key rate limits to prevent abuse and control costs.',
               },

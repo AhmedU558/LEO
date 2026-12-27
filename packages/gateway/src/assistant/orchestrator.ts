@@ -234,7 +234,7 @@ export async function checkToolCallApproval(
         return {
           approved: false,
           requiresApproval: true,
-          reason: `CLI tool "${cliToolName}" is blocked by policy. Update it in Settings → CLI Tools.`,
+          reason: `CLI tool "${cliToolName}" is blocked by policy. Update it in Connect → Programs.`,
           risk,
         };
       }

@@ -73,7 +73,7 @@ function DataStoreNodeComponent({ data, selected }: NodeProps<DataStoreNodeType>
         ${selected ? 'ring-2 ring-cyan-500 ring-offset-1' : ''}
         ${status === 'running' ? 'animate-pulse' : ''}
         transition-all duration-200
-      `}
+`}
     >
       {/* Input Handle */}
       <Handle
@@ -123,7 +123,7 @@ function DataStoreNodeComponent({ data, selected }: NodeProps<DataStoreNodeType>
           </svg>
           {operation && (
             <span
-              className={`px-2 py-0.5 text-[10px] font-extrabold rounded uppercase tracking-wider ${opStyle.bg} ${opStyle.text}`}
+              className={`px-2 py-0.5 text-[10px] font-extrabold rounded ${opStyle.bg} ${opStyle.text}`}
             >
               {operation}
             </span>

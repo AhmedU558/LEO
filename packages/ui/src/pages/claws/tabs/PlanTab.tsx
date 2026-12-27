@@ -188,7 +188,7 @@ export function PlanTab({ claw, onPlanChanged }: { claw: ClawConfig; onPlanChang
           renders it, so when visible the next cycle has not started yet. */}
       {session?.nextIntent && (
         <div className="p-3 rounded-lg border border-purple-500/30 bg-purple-500/10">
-          <p className="text-[11px] uppercase tracking-wide text-purple-500 font-semibold mb-1">
+          <p className="text-[11px] text-purple-500 font-semibold mb-1">
             {session.nextIntent.startsWith('[OPERATOR] ')
               ? '↳ Operator directive (next cycle)'
               : '↻ Next cycle intent'}
@@ -270,7 +270,7 @@ export function PlanTab({ claw, onPlanChanged }: { claw: ClawConfig; onPlanChang
               {counts.completed} / {counts.total} completed ({progressPct}%)
             </p>
           </div>
-          <div className="w-full bg-[#1a1a1a] rounded-full h-2 overflow-hidden">
+          <div className="w-full bg-gray-800 rounded-full h-2 overflow-hidden">
             <div
               className="h-full rounded-full bg-green-500 transition-all"
               style={{ width: `${progressPct}%` }}
@@ -843,7 +843,7 @@ function NextIntentForm({
 
   return (
     <div className="p-2.5 rounded-md border border-purple-500/30 bg-purple-500/5">
-      <p className="text-[11px] uppercase tracking-wide text-purple-500 font-semibold mb-1.5">
+      <p className="text-[11px] text-purple-500 font-semibold mb-1.5">
         ↳ Queue next-cycle directive
       </p>
       <textarea

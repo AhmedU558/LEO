@@ -291,7 +291,7 @@ export function PulseEngineSection({
 
           <div className="space-y-1">
             {/* Header row */}
-            <div className="grid grid-cols-[1fr_70px_50px_70px_70px_32px] gap-2 px-3 py-1.5 text-xs font-medium text-text-muted dark:text-dark-text-muted uppercase">
+            <div className="grid grid-cols-[1fr_70px_50px_70px_70px_32px] gap-2 px-3 py-1.5 text-xs font-medium text-text-muted dark:text-dark-text-muted">
               <span>Time</span>
               <span className="text-right">Signals</span>
               <span className="text-center">LLM</span>

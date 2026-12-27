@@ -1,5 +1,6 @@
+import { PageHeader } from '../components/frame/PageHeader';
 import { useEffect, useState } from 'react';
-import { LineChart, Brain, Activity, TrendingUp, AlertTriangle, CheckCircle } from 'lucide-react';
+import { Brain, Activity, TrendingUp, AlertTriangle, CheckCircle } from 'lucide-react';
 import { useToast } from '../components/ToastProvider';
 import type { UsageStats, LearningRecommendation } from '../types/leo';
 
@@ -56,19 +57,7 @@ export function LearningPage() {
 
   return (
     <div className="flex flex-col h-full bg-bg-primary dark:bg-dark-bg-primary text-text-primary dark:text-dark-text-primary">
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border bg-bg-secondary dark:bg-dark-bg-secondary">
-        <div className="flex items-center gap-3">
-          <LineChart className="w-5 h-5 text-accent" />
-          <div>
-            <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-              Analytics & Learning
-            </h2>
-            <p className="text-sm text-text-muted dark:text-dark-text-muted">
-              Unified telemetry, cost tracking, and observational learning recommendations.
-            </p>
-          </div>
-        </div>
-      </header>
+      <PageHeader page="/learning" />
 
       <div className="flex-1 overflow-auto p-6">
         {isLoading ? (
