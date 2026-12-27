@@ -95,6 +95,7 @@ export {
   Search,
   Send,
   Server,
+  SlidersHorizontal,
   Settings,
   Share2,
   Settings2,

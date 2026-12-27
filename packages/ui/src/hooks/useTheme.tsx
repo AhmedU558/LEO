@@ -1,10 +1,11 @@
 import { createContext, useContext, useEffect, useState, useCallback, type ReactNode } from 'react';
 import { STORAGE_KEYS } from '../constants/storage-keys';
 
-export type Theme = 'system' | 'light' | 'dark' | 'claude' | 'leo';
+/** LEO's look at night (`leo`) or by day (`light`). */
+export type Theme = 'system' | 'light' | 'leo';
 type ResolvedTheme = Exclude<Theme, 'system'>;
 
-/** LEO's signature look; used until the user picks another theme. */
+/** Used until the user picks another, and for looks that no longer exist. */
 export const DEFAULT_THEME: Theme = 'leo';
 
 interface ThemeContextType {
@@ -15,28 +16,18 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | null>(null);
 
-const THEME_CLASSES = ['dark', 'claude', 'leo'] as const;
-
-function getSystemTheme(): 'light' | 'dark' {
+function getSystemTheme(): ResolvedTheme {
   if (typeof window === 'undefined') return 'light';
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'leo' : 'light';
 }
 
 function readSavedTheme(): Theme {
   const saved = localStorage.getItem(STORAGE_KEYS.THEME);
-  return saved === 'system' ||
-    saved === 'light' ||
-    saved === 'dark' ||
-    saved === 'claude' ||
-    saved === 'leo'
-    ? saved
-    : DEFAULT_THEME;
+  return saved === 'system' || saved === 'light' ? saved : DEFAULT_THEME;
 }
 
 function applyTheme(theme: ResolvedTheme) {
-  const root = document.documentElement;
-  root.classList.remove(...THEME_CLASSES);
-  if (theme !== 'light') root.classList.add(theme);
+  document.documentElement.classList.toggle('leo', theme === 'leo');
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
@@ -64,7 +55,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
     const handleChange = (e: MediaQueryListEvent) => {
-      const resolved = e.matches ? 'dark' : 'light';
+      const resolved = e.matches ? 'leo' : 'light';
       setResolvedTheme(resolved);
       applyTheme(resolved);
     };

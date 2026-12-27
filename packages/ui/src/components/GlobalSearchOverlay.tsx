@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router';
 import { Search, GitBranch, MessageSquare } from './icons';
-import { ALL_NAV_ITEMS, type NavItem } from '../constants/nav-items';
+import { ALL_NAV_ITEMS, PLACES, placeFor, type NavItem } from '../constants/nav-items';
 import { NAV_DESCRIPTIONS } from '../constants/nav-descriptions';
 import { workflowsApi } from '../api/endpoints/workflows';
 import { chatApi } from '../api/endpoints/chat';
@@ -107,6 +107,12 @@ export function GlobalSearchOverlay({ onClose }: Props) {
   };
 
   const trimmed = query.trim();
+  const firstResult =
+    trimmed &&
+    (results.pages[0]?.to ??
+      (results.workflows[0]
+        ? `/workflows?id=${results.workflows[0].id}`
+        : results.conversations[0] && `/history/${results.conversations[0].id}`));
   const hasResults =
     results.pages.length > 0 || results.workflows.length > 0 || results.conversations.length > 0;
 
@@ -117,7 +123,7 @@ export function GlobalSearchOverlay({ onClose }: Props) {
       onKeyDown={handleKeyDown}
       role="dialog"
       aria-modal="true"
-      aria-label="Global search"
+      aria-label="Find"
     >
       <div className="w-full max-w-[580px] max-h-[500px] mx-4 bg-bg-secondary dark:bg-dark-bg-secondary rounded-xl border border-border dark:border-dark-border shadow-2xl flex flex-col overflow-hidden">
         {/* Search input */}
@@ -128,8 +134,12 @@ export function GlobalSearchOverlay({ onClose }: Props) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search pages, workflows, conversations..."
-            className="flex-1 bg-transparent border-none outline-none text-base text-text-primary dark:text-dark-text-primary placeholder:text-text-secondary/50 dark:placeholder:text-dark-text-secondary/50"
+            placeholder="Find a page, workflow or chat"
+            aria-label="Find a page, workflow or chat"
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && firstResult) handleSelect(firstResult);
+            }}
+            className="flex-1 bg-transparent border-none outline-none! text-base text-text-primary dark:text-dark-text-primary placeholder:text-text-secondary/50 dark:placeholder:text-dark-text-secondary/50"
           />
           <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-bg-tertiary dark:bg-dark-bg-tertiary border border-border dark:border-dark-border text-text-secondary dark:text-dark-text-secondary font-mono shrink-0">
             ESC
@@ -138,11 +148,26 @@ export function GlobalSearchOverlay({ onClose }: Props) {
 
         {/* Results area */}
         <div className="flex-1 overflow-y-auto p-2">
-          {!trimmed && (
-            <p className="py-6 text-center text-sm text-text-secondary dark:text-dark-text-secondary">
-              Start typing to search...
-            </p>
-          )}
+          {!trimmed &&
+            PLACES.map((place) => {
+              const items = [
+                ...(ALL_NAV_ITEMS.some((i) => i.to === place.to) ? [] : [place]),
+                ...ALL_NAV_ITEMS.filter((i) => placeFor(i.to).id === place.id),
+              ];
+              return (
+                <ResultGroup key={place.id} label={place.label}>
+                  {items.map((item) => (
+                    <ResultItem
+                      key={item.to}
+                      icon={<item.icon className="w-4 h-4" />}
+                      label={item.label}
+                      hint=""
+                      onClick={() => handleSelect(item.to)}
+                    />
+                  ))}
+                </ResultGroup>
+              );
+            })}
 
           {trimmed && !hasResults && (
             <p className="py-6 text-center text-sm text-text-secondary dark:text-dark-text-secondary">
@@ -158,7 +183,7 @@ export function GlobalSearchOverlay({ onClose }: Props) {
                   key={item.to}
                   icon={<item.icon className="w-4 h-4" />}
                   label={item.label}
-                  hint={item.to}
+                  hint={placeFor(item.to).label}
                   onClick={() => handleSelect(item.to)}
                 />
               ))}
@@ -173,7 +198,7 @@ export function GlobalSearchOverlay({ onClose }: Props) {
                   key={wf.id}
                   icon={<GitBranch className="w-4 h-4" />}
                   label={wf.name}
-                  hint={`/workflows`}
+                  hint="Work"
                   onClick={() => handleSelect(`/workflows?id=${wf.id}`)}
                 />
               ))}
@@ -182,12 +207,12 @@ export function GlobalSearchOverlay({ onClose }: Props) {
 
           {/* Conversations */}
           {results.conversations.length > 0 && (
-            <ResultGroup label="Conversations">
+            <ResultGroup label="Chats">
               {results.conversations.map((conv) => (
                 <ResultItem
                   key={conv.id}
                   icon={<MessageSquare className="w-4 h-4" />}
-                  label={conv.title || 'Untitled conversation'}
+                  label={conv.title || 'Untitled chat'}
                   hint={new Date(conv.updatedAt).toLocaleDateString()}
                   onClick={() => handleSelect(`/history/${conv.id}`)}
                 />
@@ -203,7 +228,7 @@ export function GlobalSearchOverlay({ onClose }: Props) {
 function ResultGroup({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="mb-1">
-      <div className="px-2.5 py-1.5 text-sm font-semibold text-text-secondary dark:text-dark-text-secondary uppercase tracking-wider">
+      <div className="px-2.5 py-1.5 text-sm font-semibold text-text-secondary dark:text-dark-text-secondary">
         {label}
       </div>
       {children}
@@ -229,9 +254,7 @@ function ResultItem({
     >
       <span className="w-5 text-center shrink-0 opacity-70">{icon}</span>
       <span className="flex-1 truncate">{label}</span>
-      <span className="text-[10px] text-text-secondary/50 dark:text-dark-text-secondary/50 font-mono shrink-0">
-        {hint}
-      </span>
+      <span className="text-xs text-text-muted shrink-0">{hint}</span>
     </button>
   );
 }

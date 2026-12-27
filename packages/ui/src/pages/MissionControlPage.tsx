@@ -23,7 +23,7 @@ import { clawsApi, type ClawConfig } from '../api';
 import { codingAgentsApi, type CodingAgentSession } from '../api/endpoints/coding-agents';
 import { useGateway } from '../hooks/useWebSocket';
 import { useToast } from '../components/ToastProvider';
-import { summarizeFleetAttention, listFleetAttention } from '../components/FleetStatusIndicator';
+import { summarizeFleetAttention, listFleetAttention } from '../utils/fleet-attention';
 import { CreateClawModal } from './claws/CreateClawModal';
 import { ClawMissionCard } from './mission-control/ClawMissionCard';
 import {

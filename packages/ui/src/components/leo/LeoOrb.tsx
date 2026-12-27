@@ -1,4 +1,4 @@
-import type { KeyboardEvent } from 'react';
+import type { CSSProperties, KeyboardEvent } from 'react';
 import type { VoiceSessionStatus } from '../../types/leo';
 
 export type OrbState = 'offline' | 'idle' | 'listening' | 'thinking' | 'speaking' | 'error';
@@ -133,7 +133,11 @@ export function LeoOrb({
           <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_34%_28%,rgb(255_250_235/0.8),transparent_34%)] shadow-[inset_0_-14px_30px_rgb(60_20_0/0.45)]" />
         </span>
       </button>
-      <p className="text-sm font-semibold" style={{ color }} aria-live="polite">
+      <p
+        className="text-sm font-semibold text-text-secondary dark:text-(--orb)"
+        style={{ '--orb': color } as CSSProperties}
+        aria-live="polite"
+      >
         {LABEL[state]}
       </p>
     </div>

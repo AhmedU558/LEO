@@ -65,6 +65,27 @@ describe('ExecutionApprovalDialog', () => {
     expect(await press('execute_shell')).toHaveBeenCalledWith(true);
   });
 
+  it('takes no answer from keys pressed in another field or on Reject', async () => {
+    const onResolve = vi.fn();
+    const root = render(
+      <>
+        <input />
+        <ExecutionApprovalDialog
+          approval={{ approvalId: 'a4', category: 'publish_social_post', description: 'Post?' }}
+          onResolve={onResolve}
+        />
+      </>
+    );
+    await act(async () => {
+      for (const target of [root.querySelector('input')!, button(root, 'Reject')]) {
+        for (const key of ['Enter', 'Escape']) {
+          target.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+        }
+      }
+    });
+    expect(onResolve).not.toHaveBeenCalled();
+  });
+
   it('shows a Chrome action as readable text', () => {
     const root = render(
       <ExecutionApprovalDialog

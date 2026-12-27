@@ -77,7 +77,7 @@ export function SystemTabContent({
               Theme
             </label>
             <div className="flex gap-2">
-              {(['leo', 'system', 'light', 'dark', 'claude'] as const).map((option) => (
+              {(['leo', 'light', 'system'] as const).map((option) => (
                 <button
                   key={option}
                   onClick={() => setTheme(option)}
@@ -87,7 +87,7 @@ export function SystemTabContent({
                       : 'bg-bg-tertiary dark:bg-dark-bg-tertiary text-text-secondary dark:text-dark-text-secondary hover:bg-bg-secondary dark:hover:bg-dark-bg-secondary'
                   }`}
                 >
-                  {option}
+                  {{ leo: 'Night', light: 'Light', system: 'Match Windows' }[option]}
                 </button>
               ))}
             </div>

@@ -9,6 +9,7 @@
  * child components render for real so the test exercises the actual wiring.
  */
 
+import { act, useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, flushAsyncUpdates, render } from '../test-harness';
 import { ChatPage } from './ChatPage';
@@ -110,10 +111,41 @@ vi.mock('../hooks/useWebSocket', () => ({
   useGateway: () => ({ subscribe: mockSubscribe }),
 }));
 
+const talk = vi.hoisted(() => ({
+  state: 'idle',
+  error: null as string | null,
+  clearError: vi.fn(),
+  start: vi.fn(),
+  finish: vi.fn(),
+  cancel: vi.fn(),
+  speak: vi.fn(),
+  stopSpeaking: vi.fn(),
+  speakReplies: true,
+  toggleSpeakReplies: vi.fn(),
+  wakeOn: false,
+  toggleWake: vi.fn(),
+  voice: 'local',
+  chooseVoice: vi.fn(),
+  onHeard: (_text: string) => {},
+}));
+const mockFindSite = vi.hoisted(() => vi.fn());
+vi.mock('../hooks/useTalk', () => ({
+  findSite: mockFindSite,
+  useTalk: (options: { onHeard: (text: string) => void }) => {
+    talk.onHeard = options.onHeard;
+    return talk;
+  },
+}));
+
 vi.mock('react-router', async () => {
   const { createElement } = await import('react');
   return {
     useSearchParams: () => [new URLSearchParams(), () => {}],
+    useOutletContext: () => null,
+    useLocation: () => ({ pathname: '/', search: '' }),
+    useNavigate: () => () => {},
+    NavLink: ({ children, to }: { children?: unknown; to?: string }) =>
+      createElement('a', { href: to }, children as never),
     Link: ({ children, to }: { children?: unknown; to?: string }) =>
       createElement('a', { href: to }, children as never),
   };
@@ -131,6 +163,7 @@ describe('ChatPage', () => {
     vi.clearAllMocks();
     for (const key of Object.keys(storeOverrides)) delete storeOverrides[key];
     mockSubscribe.mockReturnValue(() => {});
+    mockFindSite.mockResolvedValue(null);
     // modelsApi.list() supplies both the model list and the configured-provider
     // id list, which the page spreads — it must be an array, not undefined.
     mockModelsList.mockResolvedValue({ models: [], configuredProviders: [] });
@@ -193,6 +226,92 @@ describe('ChatPage', () => {
     await flushAsyncUpdates();
 
     expect(container.querySelectorAll('*').length).toBeGreaterThan(10);
+  });
+
+  const say = async (text: string) => {
+    act(() => talk.onHeard(text));
+    await flushAsyncUpdates();
+  };
+  const again = async () => {
+    // The store is a stub, so a changed store is shown by rendering again.
+    act(() => rerender());
+    await flushAsyncUpdates();
+  };
+  let rerender = () => {};
+  function Live() {
+    const [, tick] = useState(0);
+    rerender = () => tick((n) => n + 1);
+    return <ChatPage />;
+  }
+
+  it('sends what was said, and reads the answer aloud once', async () => {
+    const sendMessage = vi.fn();
+    storeOverrides.sendMessage = sendMessage;
+    render(<Live />);
+    await flushAsyncUpdates();
+    await say('What is due today?');
+    expect(sendMessage).toHaveBeenCalledWith('What is due today?', undefined, undefined);
+
+    storeOverrides.isLoading = true;
+    await again();
+    expect(talk.speak).not.toHaveBeenCalled();
+
+    storeOverrides.isLoading = false;
+    storeOverrides.messages = [
+      { id: 'm1', role: 'user', content: 'What is due today?', timestamp: '2026-12-27T10:00:00Z' },
+      { id: 'm2', role: 'assistant', content: 'Two tasks.', timestamp: '2026-12-27T10:00:01Z' },
+    ];
+    await again();
+    await again();
+    expect(talk.speak).toHaveBeenCalledOnce();
+    expect(talk.speak).toHaveBeenCalledWith('Two tasks.');
+  });
+
+  it('stays silent for a conversation that is only opened', async () => {
+    storeOverrides.messages = [
+      { id: 'm2', role: 'assistant', content: 'Old answer', timestamp: '2026-12-27T10:00:01Z' },
+    ];
+    render(<Live />);
+    await flushAsyncUpdates();
+    await again();
+    expect(talk.speak).not.toHaveBeenCalled();
+  });
+
+  it('opens a site in a new tab, and gives a link when the browser blocks it', async () => {
+    const sendMessage = vi.fn();
+    storeOverrides.sendMessage = sendMessage;
+    mockFindSite.mockResolvedValue({ url: 'https://www.youtube.com/', say: 'Opening YouTube.' });
+    const open = vi.spyOn(window, 'open').mockReturnValueOnce({} as Window);
+    const container = render(<ChatPage />);
+    await flushAsyncUpdates();
+    await say('open YouTube');
+    expect(open).toHaveBeenCalledWith('https://www.youtube.com/', '_blank');
+    expect(container.textContent).toContain('Opening YouTube.');
+
+    open.mockReturnValueOnce(null);
+    await say('open YouTube');
+    expect(container.querySelector('a[href="https://www.youtube.com/"]')).toBeTruthy();
+    expect(sendMessage).not.toHaveBeenCalled();
+    open.mockRestore();
+  });
+
+  it('starts listening from the microphone', async () => {
+    const container = render(<ChatPage />);
+    await flushAsyncUpdates();
+    act(() => container.querySelector<HTMLElement>('form [aria-label="Talk to LEO"]')!.click());
+    expect(talk.start).toHaveBeenCalledOnce();
+  });
+
+  it('counts one tap on the orb once, though a touch screen reports it twice', async () => {
+    const container = render(<ChatPage />);
+    await flushAsyncUpdates();
+    const orb = container.querySelector('[aria-pressed][aria-label="Talk to LEO"]')!;
+    act(() => {
+      orb.dispatchEvent(new Event('touchstart', { bubbles: true }));
+      orb.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+    });
+    expect(talk.start).toHaveBeenCalledOnce();
+    expect(talk.finish).not.toHaveBeenCalled();
   });
 
   it('unsubscribes from gateway events on unmount', async () => {

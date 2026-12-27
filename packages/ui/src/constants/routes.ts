@@ -1,2 +1,2 @@
-/** Chat lives here; `/` is the Command Center. */
-export const CHAT_PATH = '/chat';
+/** LEO: the conversation. The old `/chat` address leads here too. */
+export const CHAT_PATH = '/';
