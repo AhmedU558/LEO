@@ -1,5 +1,5 @@
 import { useRef, useEffect, useState, useCallback, lazy, Suspense } from 'react';
-import { useSearchParams } from 'react-router';
+import { useOutletContext, useSearchParams } from 'react-router';
 import { ChatInput, type ChatInputHandle } from '../components/ChatInput';
 import { MessageList } from '../components/MessageList';
 import { SuggestionChips } from '../components/SuggestionChips';
@@ -12,6 +12,15 @@ import { ExecutionSecurityPanel } from '../components/ExecutionSecurityPanel';
 import { ToolCallLimitPanel } from '../components/ToolCallLimitPanel';
 import { ThinkingToggle } from '../components/ThinkingToggle';
 import { ChatStarterPrompts } from '../components/ChatStarterPrompts';
+import { ChatList } from '../components/frame/ChatList';
+import { LeoPanel } from '../components/frame/LeoPanel';
+import { TalkMenu } from '../components/frame/TalkMenu';
+import { LeoOrb, type OrbState } from '../components/leo/LeoOrb';
+import { ModelMenu } from '../components/ModelMenu';
+import { STORAGE_KEYS } from '../constants/storage-keys';
+import type { NeedItem } from '../hooks/useNeedsYou';
+import { findSite, useTalk } from '../hooks/useTalk';
+import { useIsMobile } from '../hooks/useMediaQuery';
 import { useGateway } from '../hooks/useWebSocket';
 import { ChatTimeline } from '../components/ChatTimeline';
 import { StreamingResponseArea } from '../components/StreamingResponseArea';
@@ -24,10 +33,26 @@ const ExecutionApprovalDialog = lazy(() =>
     default: m.ExecutionApprovalDialog,
   }))
 );
-import { Settings, Bot, Telegram, WhatsApp, MessageSquare } from '../components/icons';
+import {
+  Bot,
+  History,
+  MessageSquare,
+  Mic,
+  PanelRight,
+  Plus,
+  SlidersHorizontal,
+  Telegram,
+  WhatsApp,
+  X,
+} from '../components/icons';
 import { modelsApi, providersApi, settingsApi, agentsApi, chatApi } from '../api';
 import { ignoreError } from '../utils/ignore-error';
-import type { ModelInfo, AgentDetail } from '../types';
+import type { ModelInfo, AgentDetail, MessageAttachment } from '../types';
+
+const NO_NEEDS: NeedItem[] = [];
+
+const isWide = () =>
+  typeof window.matchMedia === 'function' && window.matchMedia('(min-width: 1280px)').matches;
 
 export function ChatPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -76,7 +101,6 @@ export function ChatPage() {
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const chatInputRef = useRef<ChatInputHandle>(null);
-  const [showProviderMenu, setShowProviderMenu] = useState(false);
   const [models, setModels] = useState<ModelInfo[]>([]);
   const [configuredProviders, setConfiguredProviders] = useState<string[]>([]);
   const [providerNames, setProviderNames] = useState<Record<string, string>>({});
@@ -84,6 +108,16 @@ export function ChatPage() {
   const [currentAgent, setCurrentAgent] = useState<AgentDetail | null>(null);
   const [showContextDetail, setShowContextDetail] = useState(false);
   const [timelineMode, setTimelineMode] = useState(false);
+
+  const [showOptions, setShowOptions] = useState(false);
+  const [panelOpen, setPanelOpen] = useState(isWide);
+  const [listOpen, setListOpen] = useState(
+    () => isWide() && localStorage.getItem(STORAGE_KEYS.CHAT_LIST_OPEN) === '1'
+  );
+  /** Something LEO did without the model, such as opening a site. */
+  const [notice, setNotice] = useState<{ text: string; link?: string } | null>(null);
+  const isMobile = useIsMobile();
+  const needs = useOutletContext<NeedItem[] | null>() ?? NO_NEEDS;
 
   // Channel mode state
   const [activeConv, setActiveConv] = useState<Conversation | null>(null);
@@ -100,18 +134,6 @@ export function ChatPage() {
   const [channelInfo, setChannelInfo] = useState<ChannelInfo | null>(null);
   const [isChannelMode, setIsChannelMode] = useState(false);
   const { subscribe } = useGateway();
-
-  // Personal starters moved to ChatStarterPrompts
-
-  // Close dropdowns on Escape key
-  useEffect(() => {
-    if (!showProviderMenu) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setShowProviderMenu(false);
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [showProviderMenu]);
 
   // WS subscription for real-time channel message updates in channel mode
   useEffect(() => {
@@ -354,10 +376,66 @@ export function ChatPage() {
         setModel(recommended?.id ?? providerModels[0]!.id);
       }
     }
-    setShowProviderMenu(false);
   };
 
+  const toggleList = () => {
+    localStorage.setItem(STORAGE_KEYS.CHAT_LIST_OPEN, listOpen ? '0' : '1');
+    setListOpen(!listOpen);
+  };
+
+  // --- Talking: speech becomes a message, and the answer to it is read aloud ---
+
+  /** Set while an answer is on its way: the last message there was before asking. */
+  const askedRef = useRef<{ after: string | undefined } | null>(null);
+
+  const handleSend = async (text: string, tools?: string[], images?: MessageAttachment[]) => {
+    setNotice(null);
+    talk.clearError();
+    talk.stopSpeaking();
+    const site = tools || images ? null : await findSite(text);
+    if (site) {
+      const tab = window.open(site.url, '_blank');
+      if (tab) tab.opener = null;
+      setNotice(
+        tab
+          ? { text: site.say }
+          : {
+              text: 'Your browser blocked the new tab. Allow pop-ups for LEO, or use this link:',
+              link: site.url,
+            }
+      );
+      if (tab && talk.speakReplies) void talk.speak(site.say);
+      return;
+    }
+    askedRef.current = { after: messages[messages.length - 1]?.id };
+    void sendMessage(text, tools, images);
+  };
+
+  const talk = useTalk({ onHeard: (text) => void handleSend(text), busy: isLoading });
+
+  useEffect(() => {
+    if (isLoading || !askedRef.current) return;
+    const answer = messages[messages.length - 1];
+    if (answer?.role !== 'assistant' || answer.id === askedRef.current.after) return;
+    askedRef.current = null;
+    if (talk.speakReplies && !answer.isError) void talk.speak(answer.content);
+  }, [isLoading, messages, talk]);
+
+  const lastPressRef = useRef(0);
+  const pressToTalk = () => {
+    // One tap on a touch screen arrives twice: as a touch, then as a mouse press.
+    const now = Date.now();
+    if (now - lastPressRef.current < 600) return;
+    lastPressRef.current = now;
+    if (talk.state === 'listening') void talk.finish();
+    else void talk.start();
+  };
+
+  const orbState: OrbState = talk.state !== 'idle' ? talk.state : isLoading ? 'thinking' : 'idle';
+
   const handleNewChat = () => {
+    askedRef.current = null;
+    talk.stopSpeaking();
     // Create a new session — saves current conversation to session map
     createSession();
     setCurrentAgent(null);
@@ -378,6 +456,8 @@ export function ChatPage() {
   };
 
   const handleLoadConversation = async (id: string) => {
+    askedRef.current = null;
+    talk.stopSpeaking();
     try {
       const {
         conversation: conv,
@@ -512,395 +592,182 @@ export function ChatPage() {
     }
   };
 
-  const currentProviderName = providerNames[provider] ?? provider;
-  const isProviderConfigured = configuredProviders.includes(provider);
+  const contextWindow = models.find(
+    (m) => m.id === model && m.provider === provider
+  )?.contextWindow;
 
   // Extract agent display name (remove emoji if present)
   const agentDisplayName =
     currentAgent?.name?.match(/^(\p{Emoji})\s*(.+)$/u)?.[2] ?? currentAgent?.name;
 
   return (
-    <div className="flex h-full overflow-hidden">
-      {/* Main chat area — ConversationSidebar moved to left Sidebar */}
-      <div className="flex flex-col flex-1 min-w-0">
-        {/* Header */}
-        <header className="flex flex-wrap items-center justify-between gap-3 px-6 py-3 border-b border-border dark:border-dark-border">
-          <div className="flex flex-wrap items-center gap-3 min-w-0">
-            <div className="mr-2 whitespace-nowrap">
-              <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary flex items-center gap-2">
-                {isChannelMode ? (
-                  <>
-                    {activeConv?.channelPlatform === 'telegram' ? (
-                      <Telegram className="w-5 h-5 text-primary" />
-                    ) : activeConv?.channelPlatform === 'whatsapp' ? (
-                      <WhatsApp className="w-5 h-5 text-primary" />
-                    ) : (
-                      <MessageSquare className="w-5 h-5 text-primary" />
-                    )}
-                    {activeConv?.title ?? activeConv?.channelSenderName ?? 'Channel Chat'}
-                    <span className="px-1.5 py-0.5 text-xs font-medium bg-primary/10 text-primary rounded-full capitalize">
-                      {activeConv?.channelPlatform ?? 'channel'}
-                    </span>
-                  </>
-                ) : currentAgent ? (
-                  <>
-                    <Bot className="w-5 h-5 text-primary" />
-                    {agentDisplayName}
-                  </>
-                ) : (
-                  'Chat'
-                )}
-              </h2>
-              <p className="text-sm text-text-muted dark:text-dark-text-muted">
-                {isChannelMode ? (
-                  `${activeConv?.channelSenderName ? `with ${activeConv.channelSenderName} · ` : ''}Messages go to ${activeConv?.channelPlatform ?? 'channel'}`
-                ) : currentAgent ? (
-                  `Using ${currentProviderName} / ${model}`
-                ) : !isLoadingModels && configuredProviders.length > 0 && !isProviderConfigured ? (
-                  <span className="text-warning">Provider not configured</span>
-                ) : (
-                  'Talk to your AI assistant'
-                )}
-              </p>
-            </div>
+    <div className="relative flex h-full overflow-hidden">
+      {listOpen && (
+        <aside
+          aria-label="Past chats"
+          className="absolute inset-y-0 left-0 z-30 w-72 border-r border-border bg-bg-secondary shadow-2xl lg:static lg:shadow-none"
+        >
+          <ChatList
+            activeId={searchParams.get('conversationId') || sessionId}
+            onChosen={() => {
+              if (!window.matchMedia('(min-width: 1024px)').matches) setListOpen(false);
+            }}
+          />
+        </aside>
+      )}
 
-            {/* Workspace Selector */}
-            <WorkspaceSelector
-              selectedWorkspaceId={workspaceId}
-              onWorkspaceChange={setWorkspaceId}
-            />
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="flex items-center gap-1 px-3 py-2">
+          <button
+            type="button"
+            onClick={toggleList}
+            aria-expanded={listOpen}
+            className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm text-text-secondary transition-colors hover:bg-bg-tertiary hover:text-text-primary"
+          >
+            <History className="size-4" />
+            Chats
+          </button>
 
-            {/* Provider/Model Selector */}
-            <div className="relative">
-              <button
-                onClick={() => setShowProviderMenu(!showProviderMenu)}
-                disabled={isLoadingModels}
-                className="flex items-center gap-2 px-3 py-1.5 text-sm whitespace-nowrap bg-bg-tertiary dark:bg-dark-bg-tertiary border border-border dark:border-dark-border rounded-lg hover:bg-bg-secondary dark:hover:bg-dark-bg-secondary transition-colors disabled:opacity-50"
-              >
-                {isLoadingModels ? (
-                  <span className="text-text-muted dark:text-dark-text-muted animate-pulse">
-                    Loading...
-                  </span>
-                ) : (
-                  <>
-                    <span className="font-medium text-text-primary dark:text-dark-text-primary">
-                      {currentProviderName}
-                    </span>
-                    {/* CLI and bridge providers don't have model selection */}
-                    {!provider.startsWith('cli-') && !provider.startsWith('bridge-') && (
-                      <span className="text-text-muted dark:text-dark-text-muted">/ {model}</span>
-                    )}
-                    {provider.startsWith('bridge-') && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium rounded-full bg-accent/10 text-accent">
-                        <Bot className="w-3 h-3" />
-                        {provider.replace('bridge-', '').toUpperCase()}
-                      </span>
-                    )}
-                  </>
-                )}
-                <svg
-                  className={`w-4 h-4 text-text-muted transition-transform ${showProviderMenu ? 'rotate-180' : ''}`}
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M19 9l-7 7-7-7"
-                  />
-                </svg>
-              </button>
-
-              {/* Dropdown Menu — API / Bridge grouped */}
-              {showProviderMenu &&
-                (() => {
-                  const isBridgeProv = (pid: string) => {
-                    const name = providerNames[pid] ?? pid;
-                    return (
-                      pid.startsWith('bridge-') ||
-                      pid.startsWith('cli-') ||
-                      name.toLowerCase().startsWith('bridge-')
-                    );
-                  };
-                  const apiEntries = Object.entries(modelsByProvider).filter(
-                    ([pid]) => !isBridgeProv(pid)
-                  );
-                  const bridgeEntries = Object.entries(modelsByProvider).filter(([pid]) =>
-                    isBridgeProv(pid)
-                  );
-
-                  return (
-                    <div className="absolute top-full left-0 mt-1 w-full sm:w-80 max-w-[90vw] bg-bg-primary dark:bg-dark-bg-primary border border-border dark:border-dark-border rounded-lg shadow-lg dark:shadow-black/50 z-50 max-h-96 overflow-y-auto">
-                      {configuredProviders.length === 0 ? (
-                        <div className="p-4 text-center">
-                          <p className="text-sm text-text-muted dark:text-dark-text-muted mb-2">
-                            No providers configured
-                          </p>
-                          <a
-                            href="/settings"
-                            className="text-sm text-primary hover:underline flex items-center justify-center gap-1"
-                          >
-                            <Settings className="w-4 h-4" /> Configure API Keys
-                          </a>
-                        </div>
-                      ) : (
-                        <>
-                          {/* API Section */}
-                          <div className="border-b border-border dark:border-dark-border">
-                            <div className="px-3 py-1.5 text-[10px] font-semibold text-text-muted dark:text-dark-text-muted uppercase tracking-wider bg-bg-secondary/50 dark:bg-dark-bg-secondary/50">
-                              API — Context Inject
-                            </div>
-                            {apiEntries.length > 0 ? (
-                              apiEntries.map(([providerId, providerModels]) => (
-                                <div key={providerId}>
-                                  <div
-                                    className={`px-3 py-2 text-sm font-medium cursor-pointer hover:bg-bg-secondary dark:hover:bg-dark-bg-secondary ${
-                                      provider === providerId
-                                        ? 'bg-primary/10 text-primary'
-                                        : 'text-text-primary dark:text-dark-text-primary'
-                                    }`}
-                                    onClick={() => handleProviderChange(providerId)}
-                                  >
-                                    {providerNames[providerId] ?? providerId}
-                                  </div>
-                                  {provider === providerId && providerModels.length > 0 && (
-                                    <div className="px-2 pb-2">
-                                      {providerModels.map((m) => (
-                                        <button
-                                          key={m.id}
-                                          onClick={() => {
-                                            setModel(m.id);
-                                            setShowProviderMenu(false);
-                                          }}
-                                          className={`w-full text-left px-2 py-1.5 text-xs rounded ${
-                                            model === m.id
-                                              ? 'bg-primary text-white'
-                                              : 'text-text-secondary dark:text-dark-text-secondary hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary'
-                                          }`}
-                                        >
-                                          <div className="flex items-center justify-between">
-                                            <span>{m.name}</span>
-                                            {m.recommended && (
-                                              <span className="text-[10px] opacity-70">
-                                                Recommended
-                                              </span>
-                                            )}
-                                          </div>
-                                          {m.description && (
-                                            <p className="text-[10px] opacity-60 mt-0.5 line-clamp-1">
-                                              {m.description}
-                                            </p>
-                                          )}
-                                        </button>
-                                      ))}
-                                    </div>
-                                  )}
-                                </div>
-                              ))
-                            ) : (
-                              <div className="px-3 py-2.5 text-xs text-text-muted dark:text-dark-text-muted">
-                                No API providers configured —{' '}
-                                <a
-                                  href="/models?tab=models"
-                                  className="text-primary hover:underline not-italic font-medium"
-                                  onClick={() => setShowProviderMenu(false)}
-                                >
-                                  add in Settings
-                                </a>
-                              </div>
-                            )}
-                          </div>
-
-                          {/* Bridge Section */}
-                          {bridgeEntries.length > 0 && (
-                            <div>
-                              <div className="px-3 py-1.5 text-[10px] font-semibold text-text-muted dark:text-dark-text-muted uppercase tracking-wider bg-bg-secondary/50 dark:bg-dark-bg-secondary/50">
-                                Bridge — CLI Spawn
-                              </div>
-                              {bridgeEntries.map(([providerId, providerModels]) => (
-                                <div key={providerId}>
-                                  <div
-                                    className={`px-3 py-2 text-sm font-medium cursor-pointer hover:bg-bg-secondary dark:hover:bg-dark-bg-secondary ${
-                                      provider === providerId
-                                        ? 'bg-primary/10 text-primary'
-                                        : 'text-text-primary dark:text-dark-text-primary'
-                                    }`}
-                                    onClick={() => handleProviderChange(providerId)}
-                                  >
-                                    {providerNames[providerId] ?? providerId}
-                                  </div>
-                                  {provider === providerId && providerModels.length > 0 && (
-                                    <div className="px-2 pb-2">
-                                      {providerModels.map((m) => (
-                                        <button
-                                          key={m.id}
-                                          onClick={() => {
-                                            setModel(m.id);
-                                            setShowProviderMenu(false);
-                                          }}
-                                          className={`w-full text-left px-2 py-1.5 text-xs rounded ${
-                                            model === m.id
-                                              ? 'bg-primary text-white'
-                                              : 'text-text-secondary dark:text-dark-text-secondary hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary'
-                                          }`}
-                                        >
-                                          <div className="flex items-center justify-between">
-                                            <span>{m.name}</span>
-                                          </div>
-                                        </button>
-                                      ))}
-                                    </div>
-                                  )}
-                                </div>
-                              ))}
-                            </div>
-                          )}
-                        </>
-                      )}
-                    </div>
-                  );
-                })()}
-            </div>
-          </div>
-
-          {/* Right-side actions */}
-          <div className="flex items-center gap-2">
-            {/* Timeline toggle */}
-            <button
-              onClick={() => setTimelineMode(!timelineMode)}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 text-xs rounded-lg border transition-colors ${
-                timelineMode
-                  ? 'bg-primary/10 border-primary/30 text-primary'
-                  : 'border-border dark:border-dark-border text-text-muted dark:text-dark-text-muted hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary'
-              }`}
-              title="Toggle timeline view"
-            >
-              <span
-                className={`w-8 h-4 rounded-full relative transition-colors ${
-                  timelineMode ? 'bg-primary' : 'bg-bg-tertiary dark:bg-dark-bg-tertiary'
-                }`}
-              >
-                <span
-                  className={`absolute top-0.5 w-3 h-3 rounded-full bg-white dark:bg-dark-text-secondary shadow transition-transform ${
-                    timelineMode ? 'left-4' : 'left-0.5'
-                  }`}
-                />
+          {isChannelMode ? (
+            <h1 className="flex min-w-0 items-center gap-2 px-2 text-sm font-semibold">
+              {activeConv?.channelPlatform === 'telegram' ? (
+                <Telegram className="size-4 shrink-0" />
+              ) : activeConv?.channelPlatform === 'whatsapp' ? (
+                <WhatsApp className="size-4 shrink-0" />
+              ) : (
+                <MessageSquare className="size-4 shrink-0" />
+              )}
+              <span className="truncate">
+                {activeConv?.title ?? activeConv?.channelSenderName ?? 'Channel chat'}
               </span>
-              <span>Timeline</span>
-            </button>
+              <span className="shrink-0 font-normal text-text-muted">
+                Messages go to {activeConv?.channelPlatform ?? 'the channel'}
+              </span>
+            </h1>
+          ) : (
+            <>
+              <h1 className="sr-only">LEO</h1>
+              {agentDisplayName && (
+                <span className="flex min-w-0 items-center gap-1.5 px-2 text-sm font-semibold">
+                  <Bot className="size-4 shrink-0" />
+                  <span className="truncate">{agentDisplayName}</span>
+                </span>
+              )}
+              <ModelMenu
+                provider={provider}
+                model={model}
+                providerNames={providerNames}
+                modelsByProvider={modelsByProvider}
+                isLoading={isLoadingModels}
+                onProvider={handleProviderChange}
+                onModel={setModel}
+              />
+            </>
+          )}
 
-            {/* New Chat button */}
+          <div className="ml-auto flex items-center gap-1">
             <button
+              type="button"
               onClick={handleNewChat}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium whitespace-nowrap text-white bg-primary hover:bg-primary-dark rounded-lg transition-colors"
-              title="Start a new chat"
+              className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium whitespace-nowrap transition-colors hover:bg-bg-tertiary"
             >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M12 4v16m8-8H4"
-                />
-              </svg>
-              New Chat
+              <Plus className="size-4" />
+              New chat
+            </button>
+            <button
+              type="button"
+              onClick={() => setPanelOpen(!panelOpen)}
+              aria-expanded={panelOpen}
+              aria-label={needs.length > 0 ? `Status, ${needs.length} waiting for you` : 'Status'}
+              title="What LEO is doing, needs and can use"
+              className="relative rounded-lg p-2 text-text-secondary transition-colors hover:bg-bg-tertiary hover:text-text-primary"
+            >
+              <PanelRight className="size-4" />
+              {needs.length > 0 && !panelOpen && (
+                <span aria-hidden className="absolute top-1 right-1 size-2 rounded-full bg-heart" />
+              )}
             </button>
           </div>
         </header>
 
-        {/* Session tabs — visible when multiple sessions are open */}
+        {/* Open chats, when there is more than one */}
         {sessionTabs.length > 0 && (
-          <div className="flex items-center gap-1 px-3 py-1.5 border-b border-border dark:border-dark-border bg-bg-secondary/50 dark:bg-dark-bg-secondary/50 overflow-x-auto">
+          <div className="flex items-center gap-1 overflow-x-auto border-b border-border px-3 pb-1.5">
             {sessionTabs.map((tab) => (
-              <button
+              <span
                 key={tab.id}
-                onClick={() => switchSession(tab.id)}
-                className={`group flex items-center gap-1.5 px-3 py-1 rounded-md text-xs transition-colors whitespace-nowrap ${
+                className={`flex shrink-0 items-center rounded-lg text-xs transition-colors ${
                   tab.id === activeSessionId
-                    ? 'bg-primary/10 text-primary font-medium'
-                    : 'text-text-secondary dark:text-dark-text-secondary hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary'
+                    ? 'bg-bg-tertiary font-medium text-text-primary'
+                    : 'text-text-secondary hover:bg-bg-tertiary/60'
                 }`}
               >
-                <span className="max-w-[140px] truncate">{tab.title}</span>
-                <span
-                  role="button"
-                  tabIndex={0}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    closeSession(tab.id);
+                <button
+                  type="button"
+                  onClick={() => {
+                    askedRef.current = null;
+                    switchSession(tab.id);
                   }}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') {
-                      e.stopPropagation();
-                      closeSession(tab.id);
-                    }
-                  }}
-                  className="opacity-0 group-hover:opacity-100 ml-0.5 hover:text-red-500 transition-opacity"
+                  className="max-w-40 truncate py-1.5 pl-3"
+                >
+                  {tab.title}
+                </button>
+                <button
+                  type="button"
+                  aria-label={`Close ${tab.title}`}
+                  onClick={() => closeSession(tab.id)}
+                  className="px-2 py-1.5 text-text-muted hover:text-error"
                 >
                   ×
-                </span>
-              </button>
+                </button>
+              </span>
             ))}
-            <button
-              onClick={handleNewChat}
-              className="px-2 py-1 text-xs text-text-secondary dark:text-dark-text-secondary hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary rounded-md transition-colors"
-              title="New session"
-            >
-              +
-            </button>
           </div>
         )}
 
-        {/* Session context bar — visible only in web mode */}
-        {!isChannelMode && (
+        {!isChannelMode && sessionInfo && (
           <ContextBar
             sessionInfo={sessionInfo}
-            defaultMaxTokens={
-              models.find((m) => m.id === model && m.provider === provider)?.contextWindow
-            }
+            defaultMaxTokens={contextWindow}
             isCompacting={isCompacting}
             onNewSession={handleNewChat}
             onShowDetail={() => setShowContextDetail(true)}
           />
         )}
 
-        {/* Auto-compact suggestion — appears once when context crosses 85% */}
+        {/* Appears once when the conversation is nearly too long for the model */}
         {!isChannelMode && autoCompactPrompt && (
-          <div className="flex items-center gap-3 px-4 py-2 bg-yellow-50 dark:bg-yellow-900/20 border-b border-yellow-200 dark:border-yellow-800/40 text-xs">
-            <span className="text-yellow-800 dark:text-yellow-200 font-medium">
-              Context {autoCompactPrompt.fillPercent}% full
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-heart/40 bg-heart/10 px-4 py-2 text-sm">
+            <span className="min-w-0 flex-1">
+              This chat is {autoCompactPrompt.fillPercent}% full. Shorten the older messages into a
+              summary to make room?
             </span>
-            <span className="text-yellow-700 dark:text-yellow-300/80 truncate">
-              Compact older messages into a summary to free up room without losing the thread?
-            </span>
-            <div className="ml-auto flex items-center gap-2 shrink-0">
-              <button
-                onClick={handleAcceptAutoCompact}
-                disabled={isCompacting}
-                className="px-2.5 py-1 rounded-md bg-yellow-600 text-white text-xs hover:bg-yellow-700 disabled:opacity-50"
-              >
-                {isCompacting ? 'Compacting…' : 'Compact now'}
-              </button>
-              <button
-                onClick={dismissAutoCompactPrompt}
-                className="px-2 py-1 rounded-md text-yellow-800 dark:text-yellow-200 hover:bg-yellow-100 dark:hover:bg-yellow-900/40"
-              >
-                Not now
-              </button>
-              <button
-                onClick={disableAutoCompactPrompt}
-                className="px-2 py-1 rounded-md text-yellow-700/80 dark:text-yellow-300/70 hover:bg-yellow-100 dark:hover:bg-yellow-900/40"
-                title="Stop showing this banner. You can still compact manually from the context bar."
-              >
-                Don't ask again
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={handleAcceptAutoCompact}
+              disabled={isCompacting}
+              className="rounded-lg bg-heart px-3 py-1 font-medium text-[#2a1c00] disabled:opacity-50"
+            >
+              {isCompacting ? 'Shortening…' : 'Shorten'}
+            </button>
+            <button
+              type="button"
+              onClick={dismissAutoCompactPrompt}
+              className="px-1 py-1 text-text-secondary hover:text-text-primary"
+            >
+              Not now
+            </button>
+            <button
+              type="button"
+              onClick={disableAutoCompactPrompt}
+              title="You can still shorten a chat from the context bar."
+              className="px-1 py-1 text-text-muted hover:text-text-primary"
+            >
+              Don't ask again
+            </button>
           </div>
         )}
 
-        {/* Context detail modal */}
         {!isChannelMode && showContextDetail && (
           <ContextDetailModal
             sessionInfo={
@@ -908,9 +775,7 @@ export function ChatPage() {
                 sessionId: '',
                 messageCount: 0,
                 estimatedTokens: 0,
-                maxContextTokens:
-                  models.find((m) => m.id === model && m.provider === provider)?.contextWindow ??
-                  128_000,
+                maxContextTokens: contextWindow ?? 128_000,
                 contextFillPercent: 0,
               }
             }
@@ -924,76 +789,80 @@ export function ChatPage() {
           />
         )}
 
-        {/* Click outside to close menu */}
-        {showProviderMenu && (
-          <div className="fixed inset-0 z-40" onClick={() => setShowProviderMenu(false)} />
-        )}
-
-        {/* Channel mode message list */}
-        {isChannelMode && <ChannelMessageList messages={channelMessages} ref={messagesEndRef} />}
-
-        {/* Messages */}
-        {!isChannelMode && (
-          <div className="flex-1 overflow-y-auto px-6 py-4">
-            {messages.length === 0 ? (
-              <ChatStarterPrompts
-                show
-                onSend={sendMessage}
-                onDraftQuestions={(text) => chatInputRef.current?.setValue(text)}
-                isLoadingModels={isLoadingModels}
-                configuredProviders={configuredProviders}
-                currentProviderName={currentProviderName}
-                model={model}
-              />
-            ) : (
-              <>
-                <MessageList
-                  messages={messages}
-                  onRetry={retryLastMessage}
-                  canRetry={!!lastFailedMessage && !isLoading}
-                  workspaceId={workspaceId || sessionId}
-                  onSuggestionSelect={(_title, detail) => {
-                    clearSuggestions();
-                    chatInputRef.current?.setValue(detail);
-                  }}
+        {isChannelMode ? (
+          <ChannelMessageList messages={channelMessages} ref={messagesEndRef} />
+        ) : (
+          <div className="flex-1 overflow-y-auto px-4 md:px-6">
+            <div className="mx-auto flex min-h-full max-w-3xl flex-col py-4">
+              {messages.length === 0 ? (
+                <ChatStarterPrompts
+                  show
+                  hero={
+                    <LeoOrb
+                      state={orbState}
+                      label={talk.state === 'listening' ? 'Send what I said' : 'Talk to LEO'}
+                      disabled={talk.state === 'thinking' || isLoading}
+                      onPress={pressToTalk}
+                      onRelease={() => undefined}
+                      onKeyDown={(e) => {
+                        if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) {
+                          e.preventDefault();
+                          pressToTalk();
+                        }
+                      }}
+                      onKeyUp={() => undefined}
+                    />
+                  }
+                  onSend={(prompt) => void handleSend(prompt)}
+                  onDraftQuestions={(text) => chatInputRef.current?.setValue(text)}
+                  isLoadingModels={isLoadingModels}
+                  configuredProviders={configuredProviders}
                 />
-
-                {/* Streaming content and progress */}
-                {!timelineMode && (
-                  <StreamingResponseArea
-                    isLoading={isLoading}
-                    streamingContent={streamingContent}
-                    thinkingContent={thinkingContent}
-                    isThinking={isThinking}
-                    progressEvents={progressEvents}
+              ) : (
+                <>
+                  <MessageList
+                    messages={messages}
+                    onRetry={retryLastMessage}
+                    canRetry={!!lastFailedMessage && !isLoading}
+                    workspaceId={workspaceId || sessionId}
+                    onSuggestionSelect={(_title, detail) => {
+                      clearSuggestions();
+                      chatInputRef.current?.setValue(detail);
+                    }}
                   />
-                )}
 
-                {/* Timeline mode — full chronological event stream */}
-                {timelineMode && isLoading && (
-                  <div className="mt-4 p-4 bg-bg-secondary dark:bg-dark-bg-secondary rounded-lg border border-border dark:border-dark-border">
-                    <ChatTimeline
-                      events={progressEvents}
+                  {!timelineMode && (
+                    <StreamingResponseArea
                       isLoading={isLoading}
                       streamingContent={streamingContent}
-                      isThinking={isThinking}
                       thinkingContent={thinkingContent}
+                      isThinking={isThinking}
+                      progressEvents={progressEvents}
                     />
-                  </div>
-                )}
+                  )}
 
-                {!isLoading && extractedMemories.length > 0 && messages.length > 0 && (
-                  <div className="px-4">
+                  {/* Every step as it happens */}
+                  {timelineMode && isLoading && (
+                    <div className="mt-4 rounded-xl border border-border bg-bg-secondary p-4">
+                      <ChatTimeline
+                        events={progressEvents}
+                        isLoading={isLoading}
+                        streamingContent={streamingContent}
+                        isThinking={isThinking}
+                        thinkingContent={thinkingContent}
+                      />
+                    </div>
+                  )}
+
+                  {!isLoading && extractedMemories.length > 0 && (
                     <MemoryCards
                       memories={extractedMemories}
                       onAccept={acceptMemory}
                       onReject={rejectMemory}
                     />
-                  </div>
-                )}
+                  )}
 
-                {!isLoading && suggestions.length > 0 && messages.length > 0 && (
-                  <div className="px-4">
+                  {!isLoading && suggestions.length > 0 && (
                     <SuggestionChips
                       suggestions={suggestions}
                       onSelect={(s) => {
@@ -1001,50 +870,173 @@ export function ChatPage() {
                         chatInputRef.current?.setValue(s.detail);
                       }}
                     />
-                  </div>
-                )}
+                  )}
 
-                <div ref={messagesEndRef} />
-              </>
-            )}
+                  <div ref={messagesEndRef} />
+                </>
+              )}
+            </div>
           </div>
         )}
 
-        {/* Error display (web mode only) */}
-        {!isChannelMode && error && (
-          <div className="mx-6 mb-4 px-4 py-2 bg-error/10 border border-error/20 rounded-lg text-error text-sm">
-            {error}
-          </div>
-        )}
-
-        {/* Input */}
-        <div className="px-6 py-4 border-t border-border dark:border-dark-border">
+        {/* Ask bar */}
+        <div className="mx-auto w-full max-w-[calc(48rem+3rem)] space-y-2 px-4 pb-4 md:px-6">
+          {!isChannelMode && error && (
+            <p
+              role="alert"
+              className="rounded-xl border border-error/30 bg-error/10 px-4 py-2 text-sm text-error"
+            >
+              {error}
+            </p>
+          )}
+          {pendingApproval && (
+            <Suspense fallback={null}>
+              <ExecutionApprovalDialog approval={pendingApproval} onResolve={resolveApproval} />
+            </Suspense>
+          )}
           {!isChannelMode && (
             <>
-              <ExecutionSecurityPanel />
-              <ToolCallLimitPanel />
-              <ThinkingToggle />
+              {(notice || talk.error) && (
+                <p
+                  role="status"
+                  className="flex items-start gap-3 rounded-xl border border-border bg-bg-secondary px-4 py-2 text-sm"
+                >
+                  <span className="flex-1">
+                    {talk.error ?? notice?.text}
+                    {!talk.error && notice?.link && (
+                      <>
+                        {' '}
+                        <a
+                          href={notice.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => setNotice(null)}
+                          className="font-semibold text-primary underline"
+                        >
+                          Open {new URL(notice.link).hostname}
+                        </a>
+                      </>
+                    )}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label="Dismiss"
+                    onClick={() => {
+                      talk.clearError();
+                      setNotice(null);
+                    }}
+                    className="text-text-muted hover:text-text-primary"
+                  >
+                    <X className="size-4" />
+                  </button>
+                </p>
+              )}
+
+              {talk.state !== 'idle' && (
+                <div role="status" className="flex items-center gap-3 px-1 text-sm">
+                  <span aria-hidden className="size-2 animate-pulse rounded-full bg-heart" />
+                  {talk.state === 'listening' && 'Listening. I send it when you stop talking.'}
+                  {talk.state === 'thinking' && 'Writing down what you said…'}
+                  {talk.state === 'speaking' && 'Speaking'}
+                  {talk.state === 'listening' && (
+                    <button type="button" onClick={talk.cancel} className="text-primary underline">
+                      Cancel
+                    </button>
+                  )}
+                  {talk.state === 'speaking' && (
+                    <button
+                      type="button"
+                      onClick={talk.stopSpeaking}
+                      className="text-primary underline"
+                    >
+                      Stop
+                    </button>
+                  )}
+                </div>
+              )}
+
+              {/* Kept mounted: the thinking mode is applied from here */}
+              <div
+                hidden={!showOptions}
+                className="space-y-3 rounded-2xl border border-border bg-bg-secondary p-4"
+              >
+                <TalkMenu talk={talk} />
+                <div className="flex flex-wrap items-center gap-3 border-t border-border pt-3">
+                  <WorkspaceSelector
+                    selectedWorkspaceId={workspaceId}
+                    onWorkspaceChange={setWorkspaceId}
+                  />
+                  <label className="flex items-center gap-2 text-sm">
+                    <input
+                      type="checkbox"
+                      checked={timelineMode}
+                      onChange={(e) => setTimelineMode(e.target.checked)}
+                    />
+                    Show every step while LEO works
+                  </label>
+                </div>
+                <ExecutionSecurityPanel />
+                <ToolCallLimitPanel />
+                <ThinkingToggle />
+              </div>
             </>
           )}
+
           <ChatInput
             ref={chatInputRef}
-            onSend={isChannelMode ? handleSendChannelMessage : sendMessage}
+            onSend={
+              isChannelMode
+                ? handleSendChannelMessage
+                : (text, tools, images) => void handleSend(text, tools, images)
+            }
             onStop={cancelRequest}
             isLoading={isLoading}
             placeholder={
-              isChannelMode ? `Message ${activeConv?.channelPlatform ?? 'channel'}…` : undefined
+              isChannelMode
+                ? `Message ${activeConv?.channelPlatform ?? 'channel'}…`
+                : isMobile
+                  ? 'Ask LEO'
+                  : 'Ask LEO, or say “open YouTube”'
+            }
+            voiceControl={
+              isChannelMode ? undefined : (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setShowOptions(!showOptions)}
+                    aria-expanded={showOptions}
+                    aria-label="Voice and chat options"
+                    title="Voice and chat options"
+                    className={`rounded-lg p-2.5 transition-colors hover:bg-bg-tertiary ${
+                      showOptions ? 'text-primary' : 'text-text-muted hover:text-text-primary'
+                    }`}
+                  >
+                    <SlidersHorizontal className="size-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={pressToTalk}
+                    disabled={isLoading || talk.state === 'thinking'}
+                    aria-label={talk.state === 'listening' ? 'Send what I said' : 'Talk to LEO'}
+                    title={talk.state === 'listening' ? 'Send what I said' : 'Talk to LEO'}
+                    className={`rounded-lg p-2.5 transition-colors disabled:opacity-40 ${
+                      talk.state === 'listening'
+                        ? 'bg-heart text-[#2a1c00]'
+                        : 'text-text-muted hover:bg-bg-tertiary hover:text-text-primary'
+                    }`}
+                  >
+                    <Mic className="size-5" />
+                  </button>
+                </>
+              )
             }
           />
         </div>
+      </div>
 
-        {/* Execution Approval Dialog */}
-        {pendingApproval && (
-          <Suspense fallback={null}>
-            <ExecutionApprovalDialog approval={pendingApproval} onResolve={resolveApproval} />
-          </Suspense>
-        )}
-      </div>{' '}
-      {/* end main chat area */}
+      {panelOpen && !isChannelMode && (
+        <LeoPanel needs={needs} onClose={() => setPanelOpen(false)} />
+      )}
     </div>
   );
 }

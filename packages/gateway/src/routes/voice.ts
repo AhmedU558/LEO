@@ -11,6 +11,7 @@
 
 import { getUserId, getWorkspaceId } from './helpers.js';
 import { Hono } from 'hono';
+import { bodyLimit } from 'hono/body-limit';
 import { getVoiceService } from '../services/voice-service.js';
 import { apiResponse, apiError, ERROR_CODES, getErrorMessage } from './helpers.js';
 import { validateBody, synthesizeVoiceSchema } from '../middleware/validation.js';
@@ -437,8 +438,12 @@ import { getVoiceSessionManager } from '../services/voice/session-manager.js';
 import {
   defaultLocalModel,
   listOllamaModels,
+  forSpeech,
+  speakLocally,
   transcribeLocally,
 } from '../services/voice/providers/local-provider.js';
+import { gradiumSpeech, GRADIUM_MAX_CHARS } from '../services/voice/gradium-tts.js';
+import { parseSiteCommand } from '../services/voice/site-commands.js';
 import { heardWakeWord, WAKE_PROMPT } from '../services/voice/wake-word.js';
 import { streamSSE } from 'hono/streaming';
 
@@ -507,6 +512,129 @@ voiceRoutes.post('/wake', async (c) => {
   } finally {
     wakeInFlight.delete(userId);
   }
+});
+
+// =============================================================================
+// Talking in the normal chat: speech in, speech out, and "open <site>"
+// =============================================================================
+
+const LISTEN_RATE = 16000;
+const LISTEN_MAX_SECONDS = 90;
+
+/** 24 kHz PCM16 mono with the 44-byte header browsers need to play it. */
+function toWav(pcm: Buffer): Buffer {
+  const header = Buffer.alloc(44);
+  header.write('RIFF', 0);
+  header.writeUInt32LE(36 + pcm.length, 4);
+  header.write('WAVEfmt ', 8);
+  header.writeUInt32LE(16, 16);
+  header.writeUInt16LE(1, 20);
+  header.writeUInt16LE(1, 22);
+  header.writeUInt32LE(24000, 24);
+  header.writeUInt32LE(48000, 28);
+  header.writeUInt16LE(2, 32);
+  header.writeUInt16LE(16, 34);
+  header.write('data', 36);
+  header.writeUInt32LE(pcm.length, 40);
+  return Buffer.concat([header, pcm]);
+}
+
+/** POST /listen: one spoken message (base64 PCM16 mono, 16 kHz) to text, on this PC only. */
+voiceRoutes.post(
+  '/listen',
+  async (c, next) =>
+    getUserId(c) === 'default' && !c.get('sessionAuthenticated')
+      ? apiError(c, { code: ERROR_CODES.UNAUTHORIZED, message: 'Authentication required' }, 401)
+      : next(),
+  bodyLimit({
+    maxSize: Math.ceil((LISTEN_RATE * 2 * LISTEN_MAX_SECONDS * 4) / 3) + 1024,
+    onError: (c) =>
+      apiError(
+        c,
+        {
+          code: ERROR_CODES.VALIDATION_ERROR,
+          message: `Speak for up to ${LISTEN_MAX_SECONDS} seconds at a time.`,
+        },
+        413
+      ),
+  }),
+  async (c) => {
+    const body = (await c.req.json().catch(() => ({}))) as { audio?: unknown };
+    if (typeof body.audio !== 'string' || !body.audio) {
+      return apiError(
+        c,
+        { code: ERROR_CODES.VALIDATION_ERROR, message: 'audio (base64 PCM16 mono) is required' },
+        400
+      );
+    }
+    try {
+      const signal = AbortSignal.any([c.req.raw.signal, AbortSignal.timeout(30_000)]);
+      return apiResponse(c, { text: await transcribeLocally(body.audio, LISTEN_RATE, signal) });
+    } catch (err) {
+      return apiError(
+        c,
+        { code: ERROR_CODES.SERVICE_UNAVAILABLE, message: getErrorMessage(err) },
+        503
+      );
+    }
+  }
+);
+
+/** The reply being turned into speech for each user; a newer one replaces it. */
+const speaking = new Map<string, AbortController>();
+
+/** POST /speak: reads a reply aloud. `output` is the voice the user chose; there is no fallback. */
+voiceRoutes.post('/speak', async (c) => {
+  const userId = getUserId(c);
+  if (userId === 'default' && !c.get('sessionAuthenticated')) {
+    return apiError(c, { code: ERROR_CODES.UNAUTHORIZED, message: 'Authentication required' }, 401);
+  }
+  const body = (await c.req.json().catch(() => ({}))) as { text?: unknown; output?: unknown };
+  const text = typeof body.text === 'string' ? forSpeech(body.text) : '';
+  if (!text || text.length > GRADIUM_MAX_CHARS) {
+    return apiError(
+      c,
+      {
+        code: ERROR_CODES.VALIDATION_ERROR,
+        message: `text of 1 to ${GRADIUM_MAX_CHARS} characters is required`,
+      },
+      400
+    );
+  }
+
+  speaking.get(userId)?.abort();
+  const request = new AbortController();
+  speaking.set(userId, request);
+  const signal = AbortSignal.any([request.signal, c.req.raw.signal, AbortSignal.timeout(40_000)]);
+  try {
+    let pcm: Buffer;
+    if (body.output === 'local-gradium') {
+      gradiumSpeech.check();
+      const parts: Buffer[] = [];
+      await gradiumSpeech.stream(text, signal, (part) => parts.push(part));
+      pcm = Buffer.concat(parts);
+    } else {
+      pcm = await speakLocally(text, signal);
+    }
+    return new Response(Uint8Array.from(toWav(pcm)), {
+      headers: { 'Content-Type': 'audio/wav' },
+    });
+  } catch (err) {
+    return apiError(
+      c,
+      { code: ERROR_CODES.SERVICE_UNAVAILABLE, message: getErrorMessage(err) },
+      503
+    );
+  } finally {
+    if (speaking.get(userId) === request) speaking.delete(userId);
+  }
+});
+
+/** POST /site: the site a message asks to open, or null when it is for LEO to answer. */
+voiceRoutes.post('/site', async (c) => {
+  const body = (await c.req.json().catch(() => ({}))) as { text?: unknown };
+  const text = typeof body.text === 'string' ? body.text.slice(0, 300) : '';
+  return apiResponse(c, { site: parseSiteCommand(text) });
 });
 
 // =============================================================================

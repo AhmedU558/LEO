@@ -6,6 +6,7 @@ import {
   forwardRef,
   type KeyboardEvent,
   type FormEvent,
+  type ReactNode,
 } from 'react';
 import { Send, StopCircle, X, Image } from './icons';
 import { ToolPicker, type ResourceAttachment, type ResourceType } from './ToolPicker';
@@ -25,6 +26,8 @@ interface ChatInputProps {
   onStop?: () => void;
   isLoading?: boolean;
   placeholder?: string;
+  /** Replaces the plain dictation button, e.g. with LEO's own microphone. */
+  voiceControl?: ReactNode;
 }
 
 const MAX_IMAGE_ATTACHMENTS = 5;
@@ -120,7 +123,7 @@ function buildContextBlock(attachments: ResourceAttachment[]): string {
 }
 
 export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function ChatInput(
-  { onSend, onStop, isLoading, placeholder = 'Type a message...' },
+  { onSend, onStop, isLoading, placeholder = 'Type a message...', voiceControl },
   ref
 ) {
   const [value, setValue] = useState('');
@@ -280,7 +283,10 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex gap-3 items-end">
+    <form
+      onSubmit={handleSubmit}
+      className="flex items-end gap-1 rounded-2xl border border-border bg-bg-secondary p-1.5 transition-colors focus-within:border-primary"
+    >
       {/* Hidden file input */}
       <input
         ref={fileInputRef}
@@ -292,7 +298,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
         aria-hidden="true"
       />
 
-      <div className="flex-1 relative">
+      <div className="relative min-w-0 flex-1">
         {/* Image previews */}
         {imagePreviews.length > 0 && (
           <div className="flex gap-2 mb-2 px-1">
@@ -364,15 +370,6 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
             <Image className="w-5 h-5" />
           </button>
 
-          {/* Voice Input Button */}
-          <VoiceButton
-            onTranscription={(text) => {
-              setValue((prev) => (prev ? `${prev} ${text}` : text));
-              setTimeout(() => textareaRef.current?.focus(), 0);
-            }}
-            disabled={isLoading}
-          />
-
           {/* Textarea */}
           <div className="flex-1 min-w-0">
             <textarea
@@ -389,9 +386,19 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
               }
               disabled={isLoading}
               rows={1}
-              className="w-full px-4 py-3 bg-bg-tertiary dark:bg-dark-bg-tertiary text-text-primary dark:text-dark-text-primary placeholder:text-text-muted dark:placeholder:text-dark-text-muted placeholder:whitespace-nowrap placeholder-shown:overflow-hidden border border-border dark:border-dark-border rounded-xl resize-none focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+              className="block w-full resize-none bg-transparent px-2 py-2.5 text-text-primary outline-none! placeholder:whitespace-nowrap placeholder:text-text-muted placeholder-shown:overflow-hidden disabled:cursor-not-allowed disabled:opacity-60"
             />
           </div>
+
+          {voiceControl ?? (
+            <VoiceButton
+              onTranscription={(text) => {
+                setValue((prev) => (prev ? `${prev} ${text}` : text));
+                setTimeout(() => textareaRef.current?.focus(), 0);
+              }}
+              disabled={isLoading}
+            />
+          )}
         </div>
       </div>
 
@@ -400,7 +407,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
         <button
           type="button"
           onClick={handleStop}
-          className="px-4 py-3 bg-error hover:bg-error/90 text-white rounded-xl transition-colors flex items-center justify-center"
+          className="grid size-10 shrink-0 place-items-center rounded-xl bg-error text-white transition-colors hover:bg-error/90"
           aria-label="Stop generation"
           title="Stop generation"
         >
@@ -410,7 +417,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
         <button
           type="submit"
           disabled={!value.trim() && imagePreviews.length === 0}
-          className="px-4 py-3 bg-primary hover:bg-primary-dark text-white rounded-xl disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center"
+          className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary text-white transition-colors hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-40"
           aria-label="Send message"
         >
           <Send className="w-5 h-5" />

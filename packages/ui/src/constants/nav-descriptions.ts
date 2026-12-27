@@ -1,10 +1,19 @@
 /**
- * Short descriptions for every nav item -- displayed in the Customize page grid.
+ * Short descriptions for every nav item -- shown on the place pages and searched by Find.
  * Keys are route paths (matching nav-items.ts). One sentence, 10 words each max.
  */
 export const NAV_DESCRIPTIONS: Record<string, string> = {
   // Main items
-  '/': 'Start or continue an AI conversation',
+  '/': 'Talk or type to LEO',
+  '/today': 'What is due today, in one place',
+  '/learning': 'What LEO has picked up from how you use it',
+  '/agentic': 'Give a job to any kind of helper and follow it',
+  '/social': 'Write, schedule and publish posts',
+  '/computer': 'Let LEO work on this computer',
+  '/voice': 'Check the microphone and voice connection',
+  '/command-center': 'Voice sessions with live system panels',
+  '/data-browser': 'Look through everything LEO has stored',
+  '/event-monitor': 'Every event inside LEO, live',
   '/dashboard': 'Overview of your tasks, notes, and agents',
   '/analytics': 'Usage costs, token counts, and model stats',
   '/channels': 'Connected messaging channels and integrations',
@@ -69,7 +78,7 @@ export const NAV_DESCRIPTIONS: Record<string, string> = {
   '/settings/connected-apps': 'Link external apps and services',
   '/settings/workflow-tools': 'Tools available inside workflow nodes',
   '/settings/config-center': 'Global LEO configuration',
-  '/settings/layout': 'Customize sidebar layout and dashboard widgets',
+  '/settings/layout': 'Night, light, or the same as Windows',
   '/settings/system': 'System info, storage, and diagnostics',
 
   // Bottom items

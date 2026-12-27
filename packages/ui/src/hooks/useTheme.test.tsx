@@ -35,24 +35,22 @@ describe('useTheme', () => {
   });
 
   it('keeps an explicit saved choice', () => {
-    localStorage.setItem('theme', 'claude');
+    localStorage.setItem('theme', 'light');
     mount();
-    expect(api.theme).toBe('claude');
-    expect(classes()).toEqual(['claude']);
+    expect(api.theme).toBe('light');
+    expect(classes()).toEqual([]);
   });
 
-  it('ignores an unknown saved value', () => {
-    localStorage.setItem('theme', 'neon');
+  it.each(['dark', 'claude', 'neon'])('uses the LEO look when the saved one is %s', (saved) => {
+    localStorage.setItem('theme', saved);
     mount();
     expect(api.theme).toBe('leo');
   });
 
   it.each<[Theme, string[]]>([
     ['light', []],
-    ['dark', ['dark']],
     ['leo', ['leo']],
   ])('switching to %s applies exactly its class and persists it', (theme, expected) => {
-    localStorage.setItem('theme', 'claude');
     mount();
     act(() => api.setTheme(theme));
     expect(classes()).toEqual(expected);

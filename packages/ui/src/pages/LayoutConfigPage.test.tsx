@@ -1,50 +1,59 @@
 // @vitest-environment happy-dom
 
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act } from 'react';
-import { render, cleanup, hasText } from '../test-harness';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { ThemeProvider } from '../hooks/useTheme';
-import { DEFAULT_LAYOUT_CONFIG } from '../types/layout-config';
+import { cleanup, render } from '../test-harness';
 import { LayoutConfigPage } from './LayoutConfigPage';
+import { SystemTabContent } from './SystemTabContent';
 
-vi.mock('../components/icons', async () => {
-  const { createIconStubs } = await import('../test-harness');
-  return createIconStubs();
+beforeEach(() => {
+  localStorage.clear();
+  document.documentElement.className = '';
 });
-vi.mock('../components/LayoutWireframe', () => ({ LayoutWireframe: () => null }));
-vi.mock('../components/ZoneEditor', () => ({ ZoneEditor: () => null }));
-vi.mock('../hooks/useLayoutConfig', () => ({
-  useLayoutConfig: () => ({
-    config: DEFAULT_LAYOUT_CONFIG,
-    setConfig: vi.fn(),
-    addCustomGroup: vi.fn(),
-    removeCustomGroup: vi.fn(),
-  }),
-}));
+afterEach(cleanup);
 
-describe('LayoutConfigPage theme selector', () => {
-  beforeEach(() => {
-    localStorage.clear();
-    document.documentElement.className = '';
-  });
-  afterEach(cleanup);
+const night = () => document.documentElement.classList.contains('leo');
 
-  it('offers LEO first, selected by default, and switches themes', () => {
+describe('Appearance', () => {
+  it('starts at night, and switches to light and back', () => {
     const container = render(
       <ThemeProvider>
         <LayoutConfigPage />
       </ThemeProvider>
     );
-    expect(hasText(container, 'Layout Configuration')).toBe(true);
+    const [leo, light, system] = [...container.querySelectorAll<HTMLElement>('[role="radio"]')];
+    expect(system!.textContent).toContain('Match Windows');
+    expect(leo!.getAttribute('aria-checked')).toBe('true');
 
-    const buttons = [...container.querySelectorAll('button')];
-    const leo = buttons.find((b) => b.textContent === 'LEO')!;
-    const light = buttons.find((b) => b.textContent === 'Light')!;
-    expect(leo.className).toContain('bg-primary');
+    act(() => light!.click());
+    expect(night()).toBe(false);
+    expect(light!.getAttribute('aria-checked')).toBe('true');
+    act(() => leo!.click());
+    expect(night()).toBe(true);
+  });
 
-    act(() => light.click());
-    expect(document.documentElement.classList.contains('leo')).toBe(false);
-    act(() => leo.click());
-    expect(document.documentElement.classList.contains('leo')).toBe(true);
+  it('offers the same three looks on the System page', () => {
+    const container = render(
+      <ThemeProvider>
+        <SystemTabContent
+          sandboxStatus={null}
+          toolDeps={null}
+          systemVersion="1.0.0"
+          systemUptime={60}
+          isLoadingSystem={false}
+          isLoadingDeps={false}
+          onLoadSystemStatus={() => {}}
+          onLoadToolDependencies={() => {}}
+          depsByCategory={[]}
+        />
+      </ThemeProvider>
+    );
+    const button = (text: string) =>
+      [...container.querySelectorAll('button')].find((b) => b.textContent?.trim() === text)!;
+    expect(button('Night')).toBeTruthy();
+    expect(button('Match Windows')).toBeTruthy();
+    act(() => button('Light').click());
+    expect(night()).toBe(false);
   });
 });

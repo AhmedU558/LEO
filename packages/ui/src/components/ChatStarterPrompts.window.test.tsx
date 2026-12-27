@@ -119,8 +119,6 @@ async function mount(events: ReturnType<typeof event>[] = [IN_WINDOW, OUT_FUTURE
           onDraftQuestions: vi.fn(),
           isLoadingModels: false,
           configuredProviders: ['anthropic'],
-          currentProviderName: 'Anthropic',
-          model: 'claude',
         },
         undefined
       )

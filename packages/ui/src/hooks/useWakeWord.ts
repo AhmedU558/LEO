@@ -52,9 +52,14 @@ export function encodeBurst(frames: Float32Array[], inputRate: number): string {
 
 /**
  * Ends a hands-free turn: calls `onStop` after 1.2 s of silence once speech has
- * started, after 6 s if speech never starts, or at 15 s regardless.
+ * started, after 6 s if speech never starts, or at `maxMs` regardless.
  */
-export function useSilenceStop(stream: MediaStream | null, active: boolean, onStop: () => void) {
+export function useSilenceStop(
+  stream: MediaStream | null,
+  active: boolean,
+  onStop: () => void,
+  maxMs = 15_000
+) {
   const onStopRef = useRef(onStop);
   useEffect(() => {
     onStopRef.current = onStop;
@@ -82,7 +87,7 @@ export function useSilenceStop(stream: MediaStream | null, active: boolean, onSt
       const done =
         (heardSpeech && now - lastVoice > 1200) ||
         (!heardSpeech && now - started > 6000) ||
-        now - started > 15000;
+        now - started > maxMs;
       if (done && !stopped) {
         stopped = true;
         onStopRef.current();
@@ -93,7 +98,7 @@ export function useSilenceStop(stream: MediaStream | null, active: boolean, onSt
       clearInterval(timer);
       void ctx.close().catch(() => undefined);
     };
-  }, [stream, active]);
+  }, [stream, active, maxMs]);
 }
 
 interface WakeWordOptions {

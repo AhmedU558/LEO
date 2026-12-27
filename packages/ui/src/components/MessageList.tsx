@@ -1,7 +1,5 @@
 import { useState } from 'react';
 import {
-  User,
-  Bot,
   Copy,
   Check,
   RefreshCw,
@@ -165,20 +163,11 @@ function MessageBubble({
   };
 
   return (
-    <div className={`flex gap-4 ${isUser ? 'flex-row-reverse' : ''}`}>
-      {/* Avatar */}
-      <div
-        className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center ${
-          isUser
-            ? 'bg-gradient-to-br from-primary to-primary-dark text-white'
-            : 'bg-gradient-to-br from-purple-500 to-indigo-600 text-white'
-        }`}
-      >
-        {isUser ? <User className="w-5 h-5" /> : <Bot className="w-5 h-5" />}
-      </div>
+    <div className={`flex gap-3 ${isUser ? 'justify-end' : ''}`}>
+      {!isUser && <img src="/logo.svg" alt="LEO" className="mt-0.5 size-8 shrink-0 rounded-lg" />}
 
       {/* Content */}
-      <div className={`group flex-1 max-w-[85%] ${isUser ? 'text-right' : 'text-left'}`}>
+      <div className={`group min-w-0 ${isUser ? 'max-w-[85%] text-right' : 'flex-1 text-left'}`}>
         {/* User attachments */}
         {isUser && message.attachments && message.attachments.length > 0 && (
           <div className={`flex gap-2 mb-2 ${isUser ? 'justify-end' : ''} flex-wrap`}>
@@ -214,12 +203,12 @@ function MessageBubble({
           const hasCodeBlock = /```[\s\S]*?```/.test(displayContent);
           return (
             <div
-              className={`${hasCodeBlock ? 'block w-full' : 'inline-block'} px-4 py-3 rounded-2xl ${
+              className={`${hasCodeBlock ? 'block w-full' : 'inline-block'} ${isUser || isError ? 'px-4 py-2.5 rounded-2xl' : 'py-1'} ${
                 isUser
-                  ? 'bg-primary/20 text-text-primary dark:text-dark-text-primary rounded-tr-md'
+                  ? 'bg-bg-tertiary text-left text-text-primary rounded-br-md'
                   : isError
                     ? 'bg-error/10 text-error border border-error/30 rounded-tl-md'
-                    : 'bg-bg-secondary dark:bg-dark-bg-secondary text-text-primary dark:text-dark-text-primary rounded-tl-md border border-border dark:border-dark-border'
+                    : 'text-text-primary'
               }`}
             >
               <MarkdownContent content={displayContent} workspaceId={workspaceId} />

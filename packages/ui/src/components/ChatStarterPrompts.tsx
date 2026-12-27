@@ -6,8 +6,7 @@
  * above the chat input when no messages have been sent yet.
  */
 
-import { Constellation } from './leo/Constellation';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type ReactNode } from 'react';
 import { AlertCircle, Settings } from './icons';
 import { STORAGE_KEYS } from '../constants/storage-keys';
 import {
@@ -25,31 +24,26 @@ import { localDayString } from '../utils/formatters';
 interface ChatStarterPromptsProps {
   /** Whether to show the starter prompts (true when messages is empty) */
   show: boolean;
+  /** LEO itself, above the greeting. */
+  hero?: ReactNode;
   onSend: (prompt: string) => void;
   onDraftQuestions: (text: string) => void;
   isLoadingModels: boolean;
   configuredProviders: string[];
-  currentProviderName: string;
-  model: string;
 }
 
 export function ChatStarterPrompts({
   show,
+  hero,
   onSend,
   onDraftQuestions,
   isLoadingModels,
   configuredProviders,
-  currentProviderName,
-  model,
 }: ChatStarterPromptsProps) {
   const [starterTab, setStarterTab] = useState<'personal' | 'examples'>('personal');
   const [personalStarters, setPersonalStarters] = useState<StarterPrompt[]>(() => {
     const cached = readStarterMenuCache();
     return cached?.personalPrompts ?? [];
-  });
-  const [starterMenuCachedAt, setStarterMenuCachedAt] = useState<number | null>(() => {
-    const cached = readStarterMenuCache();
-    return cached?.createdAt ?? null;
   });
 
   // Load personal starters on mount
@@ -59,7 +53,6 @@ export function ChatStarterPrompts({
     const cached = readStarterMenuCache();
     if (cached) {
       setPersonalStarters(cached.personalPrompts);
-      setStarterMenuCachedAt(cached.createdAt);
       refreshTimer = setTimeout(
         () => ignoreError(loadPersonalStarters(), 'chat:refreshPersonalStarters'),
         Math.max(cached.expiresAt - Date.now(), 1_000)
@@ -177,7 +170,6 @@ export function ChatStarterPrompts({
       const nextPrompts = prompts.slice(0, 6);
       writeStarterMenuCache(nextPrompts);
       setPersonalStarters(nextPrompts);
-      setStarterMenuCachedAt(Date.now());
       if (!cancelled) {
         if (refreshTimer) clearTimeout(refreshTimer);
         refreshTimer = setTimeout(
@@ -208,34 +200,24 @@ export function ChatStarterPrompts({
   if (!show) return null;
 
   return (
-    <div className="flex-1 overflow-y-auto px-6 py-4">
-      <div className="h-full flex items-center justify-center">
-        <div className="text-center max-w-md">
-          <Constellation stars className="mx-auto mb-4 w-56 text-text-muted" />
-          <h3 className="text-2xl font-bold font-stretch-115% text-text-primary dark:text-dark-text-primary mb-2">
-            Welcome to LEO
-          </h3>
-
-          {showSetupWizard ? (
-            <SetupWizardPlaceholder />
-          ) : showNoProviders ? (
-            <NoProvidersMessage />
-          ) : (
-            <DefaultWelcome currentProviderName={currentProviderName} model={model} />
-          )}
-
-          <StarterGrid
-            starterTab={starterTab}
-            personalStarters={personalStarters}
-            starterMenuCachedAt={starterMenuCachedAt}
-            onSend={onSend}
-            onDraftQuestions={onDraftQuestions}
-            onTabChange={setStarterTab}
-          />
-        </div>
-      </div>
+    <div className="my-auto flex flex-col items-center gap-6 py-6 text-center">
+      {hero}
+      <h2 className="text-3xl font-bold">{greeting()}</h2>
+      {showSetupWizard ? <SetupWizardPlaceholder /> : showNoProviders && <NoProvidersMessage />}
+      <StarterGrid
+        starterTab={starterTab}
+        personalStarters={personalStarters}
+        onSend={onSend}
+        onDraftQuestions={onDraftQuestions}
+        onTabChange={setStarterTab}
+      />
     </div>
   );
+}
+
+function greeting(hour = new Date().getHours()): string {
+  const part = hour < 5 || hour >= 18 ? 'evening' : hour < 12 ? 'morning' : 'afternoon';
+  return `Good ${part}. What shall we do?`;
 }
 
 // ---- Sub-components ----
@@ -277,30 +259,9 @@ function NoProvidersMessage() {
   );
 }
 
-function DefaultWelcome({
-  currentProviderName,
-  model,
-}: {
-  currentProviderName: string;
-  model: string;
-}) {
-  return (
-    <>
-      <p className="text-text-muted dark:text-dark-text-muted mb-2">
-        Start a conversation by typing a message below.
-      </p>
-      <p className="text-sm text-text-muted dark:text-dark-text-muted mb-4">
-        Currently using: <span className="font-medium text-primary">{currentProviderName}</span> /{' '}
-        <span className="font-mono">{model}</span>
-      </p>
-    </>
-  );
-}
-
 interface StarterGridProps {
   starterTab: 'personal' | 'examples';
   personalStarters: StarterPrompt[];
-  starterMenuCachedAt: number | null;
   onSend: (prompt: string) => void;
   onDraftQuestions: (text: string) => void;
   onTabChange: (tab: 'personal' | 'examples') => void;
@@ -309,7 +270,6 @@ interface StarterGridProps {
 function StarterGrid({
   starterTab,
   personalStarters,
-  starterMenuCachedAt,
   onSend,
   onDraftQuestions,
   onTabChange,
@@ -317,7 +277,7 @@ function StarterGrid({
   return (
     <div className="max-w-2xl mx-auto">
       {/* Tab bar */}
-      <div className="inline-flex items-center gap-1 p-1 mb-3 rounded-lg bg-bg-secondary dark:bg-dark-bg-secondary border border-border dark:border-dark-border">
+      <div className="mb-3 inline-flex items-center gap-1 rounded-lg bg-bg-secondary p-1">
         {[
           { id: 'personal' as const, label: 'For you', count: personalStarters.length },
           { id: 'examples' as const, label: 'Examples', count: EXAMPLE_STARTERS.length },
@@ -337,21 +297,13 @@ function StarterGrid({
         ))}
       </div>
 
-      {starterTab === 'personal' && personalStarters.length === 0 && (
-        <div className="mb-3 rounded-lg border border-border dark:border-dark-border bg-bg-secondary/60 dark:bg-dark-bg-secondary/60 px-4 py-3 text-sm text-text-muted dark:text-dark-text-muted">
-          Add tasks, goals, notes, calendar events, memories, or habits and this area will turn into
-          personalized starter questions. The menu is cached for at least 1 hour, so New Chat keeps
-          the same suggestions.
-        </div>
-      )}
-
       {/* Starter chips */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
         {(starterTab === 'personal' && personalStarters.length > 0
           ? personalStarters
           : EXAMPLE_STARTERS
         )
-          .slice(0, starterTab === 'personal' ? 4 : 6)
+          .slice(0, 4)
           .map((item) => (
             <button
               key={`${item.source}-${item.label}`}
@@ -372,12 +324,6 @@ function StarterGrid({
       </div>
 
       <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs text-text-muted dark:text-dark-text-muted">
-        <span>
-          {starterTab === 'personal' && starterMenuCachedAt
-            ? `Personalized menu cached at ${new Date(starterMenuCachedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
-            : 'Personalized suggestions refresh hourly when data is available'}
-        </span>
-        <span className="hidden sm:inline">•</span>
         <button
           type="button"
           onClick={() =>
@@ -387,7 +333,7 @@ function StarterGrid({
           }
           className="text-primary hover:underline"
         >
-          Draft custom questions
+          Let LEO ask you something useful
         </button>
       </div>
     </div>

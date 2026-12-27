@@ -1,15 +1,15 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Global Search Overlay', () => {
+test.describe('Find', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
-    await page.waitForSelector('[data-testid="sidebar"]', { timeout: 10000 });
+    await page.waitForSelector('[data-testid="rail"]', { timeout: 10000 });
   });
 
   // === OPENING SEARCH ===
 
-  test('clicking search button in sidebar opens overlay', async ({ page }) => {
-    const searchBtn = page.locator('[data-testid="sidebar-search-btn"]');
+  test('Find opens the overlay', async ({ page }) => {
+    const searchBtn = page.locator('[data-testid="rail"] button:has-text("Find")');
     await searchBtn.click();
 
     const dialog = page.locator('[role="dialog"][aria-modal="true"]');
@@ -79,14 +79,12 @@ test.describe('Global Search Overlay', () => {
     expect(resultCount).toBeGreaterThan(0);
   });
 
-  test('empty state shows hint text before typing', async ({ page }) => {
+  test('every page is listed before typing', async ({ page }) => {
     await page.keyboard.press('Control+k');
     const dialog = page.locator('[role="dialog"][aria-modal="true"]');
     await expect(dialog).toBeVisible({ timeout: 3000 });
 
-    // Before typing, should show hint
-    const hintText = dialog.locator('text=Start typing');
-    await expect(hintText).toBeVisible();
+    await expect(dialog.locator('button:has-text("Tasks")').first()).toBeVisible();
   });
 
   test('no results message for nonsense query', async ({ page }) => {

@@ -1,11 +1,15 @@
 import { lazy, Suspense, type ReactNode } from 'react';
-import { Routes, Route, Navigate } from 'react-router';
+import { Routes, Route, Navigate, useLocation } from 'react-router';
 import { Layout } from './components/Layout';
 import { PageErrorBoundary } from './components/PageErrorBoundary';
+import { CHAT_PATH } from './constants/routes';
 import { useAuth } from './hooks/useAuth';
 
 // Lazy-load ChatPage like all other pages — keeps main bundle under 500 KB
 const ChatPage = lazy(() => import('./pages/ChatPage').then((m) => ({ default: m.ChatPage })));
+
+const TodayPage = lazy(() => import('./pages/TodayPage').then((m) => ({ default: m.TodayPage })));
+const PlacePage = lazy(() => import('./pages/PlacePage').then((m) => ({ default: m.PlacePage })));
 
 // Lazy-load all other pages for code splitting
 // InboxPage removed — /inbox redirects to /history (unified conversations)
@@ -17,9 +21,6 @@ const AgentsPage = lazy(() =>
 );
 const ToolsPage = lazy(() => import('./pages/tools').then((m) => ({ default: m.ToolsPage })));
 const CostsPage = lazy(() => import('./pages/CostsPage').then((m) => ({ default: m.CostsPage })));
-const SettingsPage = lazy(() =>
-  import('./pages/SettingsPage').then((m) => ({ default: m.SettingsPage }))
-);
 const ProfilePage = lazy(() =>
   import('./pages/ProfilePage').then((m) => ({ default: m.ProfilePage }))
 );
@@ -247,6 +248,11 @@ function AuthGuard({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
 
+/** The conversation used to live at /chat; its links keep working. */
+function OldChatAddress() {
+  return <Navigate to={`${CHAT_PATH}${useLocation().search}`} replace />;
+}
+
 export function App() {
   return (
     <Routes>
@@ -259,8 +265,13 @@ export function App() {
           </AuthGuard>
         }
       >
-        <Route index element={page(<LeoConsolePage />)} />
-        <Route path="chat" element={page(<ChatPage />)} />
+        <Route index element={page(<ChatPage />)} />
+        <Route path="chat" element={<OldChatAddress />} />
+        <Route path="customize" element={<Navigate to="/settings/layout" replace />} />
+        <Route path="today" element={page(<TodayPage />)} />
+        <Route path="work" element={page(<PlacePage id="work" />)} />
+        <Route path="connect" element={page(<PlacePage id="connect" />)} />
+        <Route path="command-center" element={page(<LeoConsolePage />)} />
         <Route path="dashboard" element={page(<DashboardPage />)} />
         <Route path="analytics" element={page(<AnalyticsPage />)} />
         <Route path="autonomy" element={page(<AutonomyPage />)} />
@@ -299,7 +310,6 @@ export function App() {
         <Route path="agentic" element={page(<AgenticPage />)} />
         <Route path="mission-control" element={page(<MissionControlPage />)} />
         <Route path="agent-observability" element={page(<AgentsObservabilityPage />)} />
-        {/* /customize removed — CustomizePage is now a persistent panel in Layout */}
         {/* Old autonomous routes → redirect to unified hub */}
         <Route path="background-agents" element={<Navigate to="/autonomous" replace />} />
         <Route path="crews" element={<Navigate to="/autonomous?tab=crews" replace />} />
@@ -328,7 +338,7 @@ export function App() {
         <Route path="models" element={<Navigate to="/settings/ai-models" replace />} />
         <Route path="costs" element={page(<CostsPage />)} />
         <Route path="logs" element={page(<LogsPage />)} />
-        <Route path="settings" element={page(<SettingsPage />)} />
+        <Route path="settings" element={page(<PlacePage id="settings" />)} />
         <Route path="settings/config-center" element={page(<ConfigCenterPage />)} />
         <Route path="settings/api-keys" element={page(<ApiKeysPage />)} />
         <Route path="settings/providers" element={page(<ProvidersPage />)} />

@@ -98,6 +98,18 @@ export function transcribeLocally(
   return runProcess('python', ['-c', WHISPER, String(sampleRate), prompt], audioBase64, signal);
 }
 
+/** Windows speech for `text`, as 24 kHz PCM16 mono. Never leaves this machine. */
+export async function speakLocally(text: string, signal: AbortSignal): Promise<Buffer> {
+  const pcm = await runProcess(
+    'powershell.exe',
+    ['-NoProfile', '-NonInteractive', '-Command', SPEAK],
+    text,
+    signal
+  );
+  if (!pcm) throw new Error('Windows speech returned no audio.');
+  return Buffer.from(pcm, 'base64');
+}
+
 /** Emoji are read aloud by name ("smiling face"); keep them in the text reply only. */
 export function forSpeech(text: string): string {
   return text
