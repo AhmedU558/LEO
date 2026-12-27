@@ -10,9 +10,12 @@ export function adoptLegacyStorage(storage: Storage): void {
   }
 }
 
-try {
-  adoptLegacyStorage(localStorage);
-  adoptLegacyStorage(sessionStorage);
-} catch {
-  // Storage can be blocked by the browser; LEO then starts with its defaults.
+/** Called once, before the page is drawn. */
+export function adoptLegacyBrowserSettings(): void {
+  try {
+    adoptLegacyStorage(localStorage);
+    adoptLegacyStorage(sessionStorage);
+  } catch {
+    // Storage can be blocked by the browser; LEO then starts with its defaults.
+  }
 }

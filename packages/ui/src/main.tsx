@@ -13,7 +13,6 @@ if (typeof crypto !== 'undefined' && typeof crypto.randomUUID !== 'function') {
   });
 }
 
-import './utils/legacy-storage';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
@@ -27,7 +26,10 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { DialogProvider } from './components/ConfirmDialog';
 import { ToastProvider } from './components/ToastProvider';
 import { reloadStalePages } from './utils/reload-stale-page';
+import { adoptLegacyBrowserSettings } from './utils/legacy-storage';
 import './index.css';
+
+adoptLegacyBrowserSettings();
 
 reloadStalePages();
 
