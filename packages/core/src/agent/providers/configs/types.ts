@@ -218,6 +218,8 @@ export interface ResolvedProviderConfig extends Omit<ProviderConfig, 'apiKeyEnv'
    * for callers that only set the legacy `apiKey` field.
    */
   resolvedAuth?: ResolvedAuth;
+  /** Report a usage limit at once instead of waiting, because another model can take over */
+  failFastOnLimit?: boolean;
 }
 
 /**

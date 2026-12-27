@@ -444,6 +444,8 @@ export interface ProviderConfig {
   readonly timeout?: number;
   /** Maximum retries */
   readonly maxRetries?: number;
+  /** Report a usage limit at once instead of waiting, because another model can take over */
+  readonly failFastOnLimit?: boolean;
   /** Custom headers to include in API requests */
   readonly headers?: Record<string, string>;
   /** Custom endpoint path (defaults to /chat/completions for openai-compatible) */
@@ -480,6 +482,8 @@ export interface CompletionRequest {
   readonly user?: string;
   /** Extended thinking configuration (Anthropic) */
   readonly thinking?: ThinkingConfig;
+  /** Told, in words for the user, when another model takes over (`model`) or LEO waits for one */
+  readonly onSwitch?: (message: string, model?: string) => void;
   /** Request metadata — passed through to provider for session tracking */
   readonly metadata?: {
     /** Conversation ID for session resume (sent as X-Conversation-Id header) */

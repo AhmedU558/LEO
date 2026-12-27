@@ -17,7 +17,7 @@ import type {
   Message,
   AIProvider,
 } from '../types.js';
-import { BaseProvider, DEFAULT_RETRY_CONFIG } from '../base-provider.js';
+import { BaseProvider } from '../base-provider.js';
 import type { ProviderHealthResult } from '../provider-types.js';
 import { withRetry } from '../retry.js';
 import {
@@ -290,7 +290,7 @@ export class AnthropicProvider extends BaseProvider {
         logError('anthropic', internalError, 'Request exception');
         return err(internalError);
       }
-    }, DEFAULT_RETRY_CONFIG);
+    }, this.retryConfig());
 
     // Cast result to expected type (withRetry only returns our specific error types)
     return result as Result<CompletionResponse, InternalError | TimeoutError | ValidationError>;

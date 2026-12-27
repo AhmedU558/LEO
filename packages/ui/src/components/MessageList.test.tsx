@@ -16,6 +16,14 @@ function message(overrides: Partial<Message> = {}): Message {
 }
 
 describe('MessageList', () => {
+  it('says under the answer when another model took over', () => {
+    const note = 'qwen is at its usage limit, so LEO switched to gemma.';
+    expect(
+      renderToStaticMarkup(<MessageList messages={[message({ switchNote: note })]} />)
+    ).toContain(note);
+    expect(renderToStaticMarkup(<MessageList messages={[message()]} />)).not.toContain('switched');
+  });
+
   it('renders metadata-only user image attachments as chips', () => {
     const html = renderToStaticMarkup(
       <MessageList

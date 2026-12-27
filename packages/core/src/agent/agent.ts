@@ -342,6 +342,8 @@ export class Agent {
         toolChoice: 'auto' as const,
         stream: options?.stream ?? false,
         thinking: options?.thinking,
+        onSwitch: (message: string, model?: string) =>
+          options?.onProgress?.(message, model ? { switchedTo: model } : undefined),
         metadata: {
           conversationId: this.state.bridgeConversationId ?? this.state.conversation.id,
         },
@@ -532,6 +534,7 @@ export class Agent {
       toolChoice: 'auto';
       stream: boolean;
       thinking?: CompletionRequest['thinking'];
+      onSwitch?: CompletionRequest['onSwitch'];
     },
     onChunk: (chunk: StreamChunk) => void
   ): Promise<Result<CompletionResponse, InternalError | TimeoutError>> {

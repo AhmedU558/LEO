@@ -21,6 +21,8 @@ import type {
 } from '../types.js';
 import { type IProvider, createProvider, type ProviderHealthResult } from '../provider.js';
 import { logError, logRetry } from '../debug.js';
+import { isLimitError, limitOf, noteLimit } from '../model-limits.js';
+import { sleep } from '../retry.js';
 
 /**
  * Circuit breaker states
@@ -33,6 +35,15 @@ interface CircuitBreakerEntry {
   lastFailureTime: number;
   lastSuccessTime: number;
 }
+
+/** A provider with its place in [primary, ...fallbacks]. */
+interface Entry {
+  provider: IProvider;
+  origIndex: number;
+}
+
+/** Longest wait for a limit to pass when every model is at one. */
+const MAX_LIMIT_WAIT_MS = 60_000;
 
 /** Circuit breaker defaults */
 const CIRCUIT_FAILURE_THRESHOLD = 5;
@@ -67,9 +78,11 @@ export class FallbackProvider implements IProvider {
   /** Provider configs in invocation order: [primary, ...fallbacks]. */
   private readonly orderedConfigs: ProviderConfig[];
   private currentProviderIndex: number = 0;
-  private readonly circuits = new Map<string, CircuitBreakerEntry>();
+  private readonly circuits = new Map<number, CircuitBreakerEntry>();
   private readonly failureThreshold: number;
   private readonly cooldownMs: number;
+  /** Ends the current request, so a stopped one is not handed to the next model. */
+  private stop = new AbortController();
 
   constructor(config: FallbackProviderConfig) {
     this.config = {
@@ -77,9 +90,14 @@ export class FallbackProvider implements IProvider {
       ...config,
     };
 
-    this.primary = createProvider(config.primary);
+    // With a backup at hand, switching beats waiting for a limit to pass.
+    const create = (c: ProviderConfig) =>
+      createProvider(
+        this.config.enableFallback && config.fallbacks.length ? { ...c, failFastOnLimit: true } : c
+      );
+    this.primary = create(config.primary);
     this.type = config.primary.provider;
-    this.fallbacks = config.fallbacks.map((fc) => createProvider(fc));
+    this.fallbacks = config.fallbacks.map(create);
     this.orderedConfigs = [config.primary, ...config.fallbacks];
     this.failureThreshold = config.circuitBreakerThreshold ?? CIRCUIT_FAILURE_THRESHOLD;
     this.cooldownMs = config.circuitBreakerCooldown ?? CIRCUIT_COOLDOWN_MS;
@@ -102,18 +120,18 @@ export class FallbackProvider implements IProvider {
 
   // ── Circuit Breaker ─────────────────────────────────────────────
 
-  private getCircuit(providerType: string): CircuitBreakerEntry {
-    let entry = this.circuits.get(providerType);
+  private getCircuit(index: number): CircuitBreakerEntry {
+    let entry = this.circuits.get(index);
     if (!entry) {
       entry = { state: 'closed', failureCount: 0, lastFailureTime: 0, lastSuccessTime: 0 };
-      this.circuits.set(providerType, entry);
+      this.circuits.set(index, entry);
     }
     return entry;
   }
 
   /** Returns true if the provider should be skipped */
-  private isCircuitOpen(provider: IProvider): boolean {
-    const circuit = this.getCircuit(provider.type);
+  private isCircuitOpen({ provider, origIndex }: Entry): boolean {
+    const circuit = this.getCircuit(origIndex);
     if (circuit.state === 'closed') return false;
     if (circuit.state === 'open') {
       // Check if cooldown has elapsed → transition to half-open
@@ -128,8 +146,8 @@ export class FallbackProvider implements IProvider {
     return false;
   }
 
-  private recordSuccess(provider: IProvider): void {
-    const circuit = this.getCircuit(provider.type);
+  private recordSuccess({ provider, origIndex }: Entry): void {
+    const circuit = this.getCircuit(origIndex);
     if (circuit.state !== 'closed') {
       log.info(`CircuitBreaker ${provider.type}: ${circuit.state} → closed`);
     }
@@ -138,8 +156,8 @@ export class FallbackProvider implements IProvider {
     circuit.lastSuccessTime = Date.now();
   }
 
-  private recordFailure(provider: IProvider): void {
-    const circuit = this.getCircuit(provider.type);
+  private recordFailure({ provider, origIndex }: Entry): void {
+    const circuit = this.getCircuit(origIndex);
     circuit.failureCount++;
     circuit.lastFailureTime = Date.now();
 
@@ -153,6 +171,82 @@ export class FallbackProvider implements IProvider {
         `CircuitBreaker ${provider.type}: closed → open (${circuit.failureCount} consecutive failures)`
       );
     }
+  }
+
+  // ── Usage limits ────────────────────────────────────────────────
+
+  private place(index: number): string {
+    const config = this.orderedConfigs[index]!;
+    return config.baseUrl ?? config.provider;
+  }
+
+  private modelAt(index: number, request: CompletionRequest): string {
+    return this.requestForProvider(request, index).model?.model ?? '';
+  }
+
+  private limitAt(index: number, request: CompletionRequest) {
+    return limitOf(this.place(index), this.modelAt(index, request));
+  }
+
+  private noteFailure(index: number, request: CompletionRequest, error: Error): void {
+    if (isLimitError(error.message)) {
+      noteLimit(this.place(index), this.modelAt(index, request), error.message);
+    }
+  }
+
+  /** Backups that can take this request: not at a limit, and able to see its pictures. */
+  private usable(entries: Entry[], request: CompletionRequest): Entry[] {
+    const hasPicture = request.messages.some(
+      (m) => Array.isArray(m.content) && m.content.some((part) => part.type === 'image')
+    );
+    return entries.filter(
+      ({ origIndex }) =>
+        !this.limitAt(origIndex, request) &&
+        (origIndex === 0 ||
+          !hasPicture ||
+          this.orderedConfigs[origIndex]?.features?.vision !== false)
+    );
+  }
+
+  /** When no model is left: waits for the first limit to pass, if that is soon. */
+  private async waitForLimit(entries: Entry[], request: CompletionRequest): Promise<Entry[]> {
+    const next = entries
+      .map((entry) => ({ entry, limit: this.limitAt(entry.origIndex, request) }))
+      .filter(({ limit }) => limit?.known && limit.until - Date.now() <= MAX_LIMIT_WAIT_MS)
+      .sort((a, b) => a.limit!.until - b.limit!.until)[0];
+    if (!next) return [];
+    const wait = Math.max(0, next.limit!.until - Date.now());
+    const model = this.modelAt(next.entry.origIndex, request);
+    request.onSwitch?.(
+      `Every available model is at its limit. Waiting ${Math.ceil(wait / 1000)} seconds for ${model}.`
+    );
+    // Timers can end a moment early.
+    await sleep(wait + 20, this.stop.signal);
+    return this.stop.signal.aborted ? [] : [next.entry];
+  }
+
+  private announce(index: number, request: CompletionRequest): void {
+    if (index === 0) return;
+    const picked = this.modelAt(0, request);
+    const model = this.modelAt(index, request);
+    const why = this.limitAt(0, request) ? 'is at its usage limit' : 'could not answer';
+    request.onSwitch?.(`${picked} ${why}, so LEO switched to ${model}.`, model);
+  }
+
+  /** The error for the user when nothing answered. */
+  private failure<E extends Error>(request: CompletionRequest, last: E | null): E | InternalError {
+    const limit = this.limitAt(0, request);
+    if (!limit) return last ?? new InternalError('All providers failed');
+    const minutes = Math.ceil((limit.until - Date.now()) / 60_000);
+    const when = !limit.known
+      ? ''
+      : minutes < 120
+        ? ` It should work again in about ${minutes} minute${minutes === 1 ? '' : 's'}.`
+        : ` It should work again in about ${Math.round(minutes / 60)} hours.`;
+    return new InternalError(
+      `${this.modelAt(0, request)} is at its usage limit, and no other model could answer.${when} ` +
+        `Details: ${limit.message}`
+    );
   }
 
   // ── Provider Access ───────────────────────────────────────────
@@ -195,26 +289,37 @@ export class FallbackProvider implements IProvider {
 
     let lastError: InternalError | TimeoutError | ValidationError | null = null;
 
-    for (let i = 0; i < providers.length; i++) {
-      const entry = providers[i];
-      if (!entry) continue;
+    this.stop = new AbortController();
+    let queue = this.usable(providers, request);
+    let waited = false;
+
+    for (let i = 0; ; i++) {
+      if (i >= queue.length && !waited) {
+        waited = true;
+        queue = [...queue, ...(await this.waitForLimit(providers, request))];
+      }
+      const entry = queue[i];
+      if (!entry || this.stop.signal.aborted) break;
+      // A limit reported a moment ago can cover more models of the same account.
+      if (this.limitAt(entry.origIndex, request)) continue;
       const provider = entry.provider;
 
       // Circuit breaker: skip providers whose circuit is open
-      if (this.isCircuitOpen(provider)) {
+      if (this.isCircuitOpen(entry)) {
         log.info(`Skipping ${provider.type} (circuit open)`);
         continue;
       }
 
-      this.currentProviderIndex = i;
+      this.currentProviderIndex = entry.origIndex;
+      this.announce(entry.origIndex, request);
 
       try {
-        log.info(`Trying provider ${i + 1}/${providers.length}: ${provider.type}`);
+        log.info(`Trying provider ${i + 1}/${queue.length}: ${provider.type}`);
 
         const result = await provider.complete(this.requestForProvider(request, entry.origIndex));
 
         if (result.ok) {
-          this.recordSuccess(provider);
+          this.recordSuccess(entry);
           if (i > 0) {
             log.info(`Success with fallback provider: ${provider.type}`);
           }
@@ -227,11 +332,12 @@ export class FallbackProvider implements IProvider {
 
         log.warn(`Provider ${provider.type} failed: ${errorMessage}`);
         logError(provider.type, result.error, 'Fallback triggered');
-        this.recordFailure(provider);
+        this.recordFailure(entry);
+        this.noteFailure(entry.origIndex, request, result.error);
 
         // Check if we should try next provider
-        if (i < providers.length - 1 && this.shouldFallback(result.error)) {
-          const nextProvider = providers[i + 1]?.provider;
+        if (i < queue.length - 1 && this.shouldFallback(result.error)) {
+          const nextProvider = queue[i + 1]?.provider;
           if (nextProvider) {
             log.info(`Switching to next provider: ${nextProvider.type}`);
 
@@ -239,7 +345,7 @@ export class FallbackProvider implements IProvider {
               this.config.onFallback(provider.type, result.error, nextProvider.type);
             }
 
-            logRetry(i + 1, providers.length, result.error, 0);
+            logRetry(i + 1, queue.length, result.error, 0);
           }
         }
       } catch (error) {
@@ -247,13 +353,13 @@ export class FallbackProvider implements IProvider {
         lastError = new InternalError(errorObj.message);
         log.error(`Provider ${provider.type} threw exception: ${errorObj.message}`);
         logError(provider.type, errorObj, 'Exception during fallback');
-        this.recordFailure(provider);
+        this.recordFailure(entry);
       }
     }
 
     // All providers failed
     log.error(`All ${providers.length} providers failed`);
-    return err(lastError ?? new InternalError('All providers failed'));
+    return err(this.failure(request, lastError));
   }
 
   /**
@@ -277,21 +383,33 @@ export class FallbackProvider implements IProvider {
       return;
     }
 
-    for (let i = 0; i < providers.length; i++) {
-      const entry = providers[i];
-      if (!entry) continue;
+    this.stop = new AbortController();
+    let queue = this.usable(providers, request);
+    let waited = false;
+    let failed: InternalError | null = null;
+
+    for (let i = 0; ; i++) {
+      if (i >= queue.length && !waited) {
+        waited = true;
+        queue = [...queue, ...(await this.waitForLimit(providers, request))];
+      }
+      const entry = queue[i];
+      if (!entry || this.stop.signal.aborted) break;
+      // A limit reported a moment ago can cover more models of the same account.
+      if (this.limitAt(entry.origIndex, request)) continue;
       const provider = entry.provider;
 
       // Circuit breaker: skip providers whose circuit is open
-      if (this.isCircuitOpen(provider)) {
+      if (this.isCircuitOpen(entry)) {
         log.info(`Stream: Skipping ${provider.type} (circuit open)`);
         continue;
       }
 
-      this.currentProviderIndex = i;
+      this.currentProviderIndex = entry.origIndex;
+      this.announce(entry.origIndex, request);
 
       try {
-        log.info(`Stream: Trying provider ${i + 1}/${providers.length}: ${provider.type}`);
+        log.info(`Stream: Trying provider ${i + 1}/${queue.length}: ${provider.type}`);
 
         let hasYielded = false;
         let hasError = false;
@@ -310,21 +428,23 @@ export class FallbackProvider implements IProvider {
           yield result;
 
           if (result.value.done) {
-            this.recordSuccess(provider);
+            this.recordSuccess(entry);
             return;
           }
         }
 
         // If we yielded data and finished without error, we're done
         if (hasYielded && !hasError) {
-          this.recordSuccess(provider);
+          this.recordSuccess(entry);
           return;
         }
 
         // If error occurred, try next provider
         if (hasError && lastError) {
           log.warn(`Stream: Provider ${provider.type} failed: ${lastError.message}`);
-          this.recordFailure(provider);
+          this.recordFailure(entry);
+          this.noteFailure(entry.origIndex, request, lastError);
+          failed = lastError;
 
           // If we already sent chunks to the client, do NOT retry with another
           // provider — the client would see duplicate/overlapping content.
@@ -337,8 +457,9 @@ export class FallbackProvider implements IProvider {
             return;
           }
 
-          if (i < providers.length - 1 && this.shouldFallback(lastError)) {
-            const nextProvider = providers[i + 1]?.provider;
+          // One broken backup must not end the search for a working one.
+          if (entry.origIndex > 0 || this.shouldFallback(lastError)) {
+            const nextProvider = queue[i + 1]?.provider;
             if (nextProvider) {
               log.info(`Stream: Switching to next provider: ${nextProvider.type}`);
 
@@ -355,18 +476,13 @@ export class FallbackProvider implements IProvider {
       } catch (error) {
         const errorObj = error instanceof Error ? error : new Error(String(error));
         log.error(`Stream: Provider ${provider.type} threw exception: ${errorObj.message}`);
-        this.recordFailure(provider);
+        this.recordFailure(entry);
 
-        if (i < providers.length - 1) {
-          continue;
-        }
-
-        yield err(new InternalError(errorObj.message));
-        return;
+        failed = new InternalError(errorObj.message);
       }
     }
 
-    yield err(new InternalError('All providers failed'));
+    yield err(this.failure(request, failed));
   }
 
   /**
@@ -516,6 +632,7 @@ export class FallbackProvider implements IProvider {
    * Cancel request on all providers
    */
   cancel(): void {
+    this.stop.abort();
     const providers = this.getAllProviders();
     for (const provider of providers) {
       if ('cancel' in provider && typeof provider.cancel === 'function') {

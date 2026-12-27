@@ -17,7 +17,8 @@ import type {
   AIProvider,
 } from './types.js';
 import type { IProvider, ProviderHealthResult } from './provider-types.js';
-import type { RetryConfig } from './retry.js';
+import { isRetryableError, type RetryConfig } from './retry.js';
+import { isLimitError } from './model-limits.js';
 import { logRetry } from './debug.js';
 import { sanitizeToolName, desanitizeToolName, normalizeToolArguments } from './tool-namespace.js';
 import { approximateTokenCount } from './providers/shared.js';
@@ -104,6 +105,19 @@ export abstract class BaseProvider implements IProvider {
       this.abortController.abort();
       this.abortController = null;
     }
+  }
+
+  /** How this provider retries */
+  protected retryConfig(signal?: AbortSignal | null): RetryConfig {
+    return {
+      ...DEFAULT_RETRY_CONFIG,
+      signal: signal ?? undefined,
+      ...(this.config.failFastOnLimit && {
+        retryableErrors: (error: unknown) =>
+          isRetryableError(error) &&
+          !isLimitError(error instanceof Error ? error.message : String(error)),
+      }),
+    };
   }
 
   /**
