@@ -508,7 +508,7 @@ chatRoutes.post('/', async (c) => {
     log.warn('[ExecSecurity] Failed to load permissions, using all-blocked defaults:', err);
     execPermissions = { ...DEFAULT_EXECUTION_PERMISSIONS };
   }
-  agent.setExecutionPermissions(execPermissions);
+  agent.setExecutionPermissions(execPermissions, chatUserId);
 
   // Apply per-request tool call limit (0 = unlimited)
   if (body.maxToolCalls !== undefined) {

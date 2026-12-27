@@ -31,6 +31,7 @@ import {
 } from '../../config/defaults.js';
 import { getLog } from '../log.js';
 import { safeStringArray } from '../../tools/agent-tool-registry.js';
+import { CHROME_CATEGORY } from '../mcp/chrome-guard.js';
 
 const log = getLog('AgentCache');
 
@@ -115,6 +116,8 @@ export function generateAgentId(): string {
  */
 export function createApprovalCallback(): AgentConfig['requestApproval'] {
   return async (category, actionType, description, params) => {
+    // The user's own Chrome needs a person's yes; nothing here may answer for them.
+    if (category === CHROME_CATEGORY) return false;
     const approvalMgr = getApprovalManager();
     const result = await approvalMgr.requestApproval(
       'default',
@@ -153,6 +156,8 @@ export function createSoulAwareApprovalCallback(
   autonomy: SoulAutonomy
 ): AgentConfig['requestApproval'] {
   return async (category, actionType, description, params) => {
+    // The user's own Chrome needs a person's yes; nothing here may answer for them.
+    if (category === CHROME_CATEGORY) return false;
     // First check: blocked actions always block
     if (autonomy.blockedActions.includes(actionType)) {
       log.warn(`Action blocked by soul configuration`, {

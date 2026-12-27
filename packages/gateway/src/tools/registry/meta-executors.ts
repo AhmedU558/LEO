@@ -124,6 +124,8 @@ export async function executeUseTool(
         source: execSource,
         parentContext: context as unknown as Record<string, unknown>,
         registry: tools,
+        // Without this, Stop never reaches a tool started through use_tool.
+        signal: context.signal,
       }
     );
     if (result.success) {
@@ -242,6 +244,8 @@ export async function executeBatchUseTool(
             source: execSource,
             parentContext: context as unknown as Record<string, unknown>,
             registry: tools,
+            // Without this, Stop never reaches a tool started through batch_use_tool.
+            signal: context.signal,
           }
         );
         if (result.success) {
@@ -346,6 +350,11 @@ export async function executeSearchTools(
     ].join(' ');
     return queryWords.every((word) => searchBlob.includes(word));
   });
+  // Models tend to take the first hit, so a tool named for the query comes
+  // before one that only mentions it.
+  const named = (d: ToolDefinition) =>
+    queryWords.every((word) => d.name.toLowerCase().includes(word));
+  if (!showAll) keywordMatches.sort((a, b) => Number(named(b)) - Number(named(a)));
 
   let matches = keywordMatches;
   let usedMode: SearchMode = 'keyword';

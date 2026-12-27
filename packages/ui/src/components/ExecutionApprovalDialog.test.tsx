@@ -45,4 +45,21 @@ describe('ExecutionApprovalDialog', () => {
     expect(hasText(root, 'Code Execution Approval')).toBe(true);
     expect(root.querySelector('pre')?.textContent).toBe('ls');
   });
+
+  it('shows a Chrome action as readable text', () => {
+    const root = render(
+      <ExecutionApprovalDialog
+        approval={{
+          approvalId: 'a3',
+          category: 'chrome_action',
+          description: 'Click “Send” on mail.google.com?',
+          code: 'To: sam@example.com',
+        }}
+        onResolve={vi.fn()}
+      />
+    );
+    expect(hasText(root, 'Approve action in Chrome')).toBe(true);
+    expect(root.querySelector('pre')).toBeNull();
+    expect(root.querySelector('p.whitespace-pre-wrap')?.textContent).toBe('To: sam@example.com');
+  });
 });

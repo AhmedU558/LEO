@@ -119,9 +119,13 @@ export async function processViaBus(
   const telegramApi = getApprovalApi(deps.getChannel(message.channelPluginId));
   if (telegramApi) {
     agent.setRequestApproval(async (_category, _actionType, description, params) => {
+      const code = typeof params.code === 'string' ? params.code : '';
       return telegramApi.requestApproval(message.platformChatId, {
         toolName: (params.toolName as string) ?? 'unknown',
-        description,
+        // Show exactly what will be sent, not only the question. Telegram allows 4,096 characters.
+        description: code
+          ? `${description}\n\n${code.length > 3000 ? `${code.slice(0, 3000)}\n(cut here)` : code}`
+          : description,
         riskLevel: params.riskLevel as string | undefined,
       });
     });

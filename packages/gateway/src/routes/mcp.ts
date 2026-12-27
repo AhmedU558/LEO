@@ -13,6 +13,7 @@ import { getMcpServersRepo } from '../db/repositories/mcp-servers.js';
 import { handleMcpRequest } from '../services/mcp/server.js';
 import { getSharedToolRegistry } from '../services/tool/executor.js';
 import { wsGateway } from '../ws/server.js';
+import { invalidateAgentCache } from '../services/agent/cache.js';
 import { getLog } from '../services/log.js';
 import { apiResponse, apiError, ERROR_CODES, getErrorMessage, sanitizeId } from './helpers.js';
 import {
@@ -312,6 +313,23 @@ mcpRoutes.post('/presets/:id/install', async (c) => {
     });
 
     wsGateway.broadcast('data:changed', { entity: 'mcp_server', action: 'created', id: server.id });
+
+    // Usable right away, not only after the next restart. In the background: the
+    // first run may download the add-on, and a failure is saved on the server row.
+    if (server.enabled && server.autoConnect) {
+      getMcpClientService()
+        .connect(server)
+        .then(() => invalidateAgentCache())
+        .catch((err) => log.warn('MCP preset installed but not connected:', err))
+        .finally(() =>
+          wsGateway.broadcast('data:changed', {
+            entity: 'mcp_server',
+            action: 'updated',
+            id: server.id,
+          })
+        );
+    }
+
     return apiResponse(
       c,
       { server, preset: { id: preset.id, displayName: preset.displayName } },
@@ -533,6 +551,8 @@ mcpRoutes.post('/:id/connect', async (c) => {
     }
 
     const tools = await getMcpClientService().connect(server);
+    // Chats already open would otherwise keep the old tool list.
+    invalidateAgentCache();
 
     wsGateway.broadcast('data:changed', { entity: 'mcp_server', action: 'updated', id });
     return apiResponse(c, { connected: true, tools, toolCount: tools.length });
@@ -561,6 +581,7 @@ mcpRoutes.post('/:id/disconnect', async (c) => {
     }
 
     await getMcpClientService().disconnect(server.name);
+    invalidateAgentCache();
 
     wsGateway.broadcast('data:changed', { entity: 'mcp_server', action: 'updated', id });
     return apiResponse(c, { disconnected: true });

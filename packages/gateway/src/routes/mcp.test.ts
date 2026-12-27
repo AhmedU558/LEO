@@ -1273,6 +1273,7 @@ describe('MCP Routes', () => {
       expect(createArgs.args).toEqual(['--from', 'browser-use[cli]', 'browser-use', '--mcp']);
       expect(createArgs.enabled).toBe(true);
       expect(createArgs.autoConnect).toBe(true);
+      expect(mockMcpClientService.connect).toHaveBeenCalledOnce();
     });
 
     it('appends extraArgs and applies declared env overrides', async () => {

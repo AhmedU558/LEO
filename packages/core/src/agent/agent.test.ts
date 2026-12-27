@@ -641,6 +641,34 @@ describe('Agent processConversation (via chat)', () => {
     expect(completeFn).toHaveBeenCalledTimes(2);
   });
 
+  it('tells tools who is asking, and forgets it when permissions are cleared', async () => {
+    const { agent, provider } = createAgentWithMockProvider();
+    const completeFn = provider.complete as ReturnType<typeof vi.fn>;
+    const reply = (id: string, toolCalls?: unknown[]) =>
+      ok({
+        id,
+        content: 'x',
+        ...(toolCalls ? { toolCalls } : {}),
+        finishReason: toolCalls ? ('tool_calls' as const) : ('stop' as const),
+        model: 'gpt-4o',
+        createdAt: new Date(),
+      });
+    const call = [{ id: 'tc-1', name: 'test_tool', arguments: '{"input":"hello"}' }];
+    const execute = vi.spyOn(
+      (agent as unknown as { tools: { executeToolCall: () => unknown } }).tools,
+      'executeToolCall'
+    );
+    completeFn.mockResolvedValueOnce(reply('1', call)).mockResolvedValueOnce(reply('2'));
+    completeFn.mockResolvedValueOnce(reply('3', call)).mockResolvedValueOnce(reply('4'));
+
+    agent.setExecutionPermissions(undefined, 'user-1');
+    await agent.chat('Go');
+    agent.setExecutionPermissions(undefined);
+    await agent.chat('Go again');
+
+    expect(execute.mock.calls.map((c) => (c as unknown[])[2])).toEqual(['user-1', undefined]);
+  });
+
   it('returns error when tool call limit is exceeded', async () => {
     const { agent, provider } = createAgentWithMockProvider({}, { maxToolCalls: 1 });
     const completeFn = provider.complete as ReturnType<typeof vi.fn>;

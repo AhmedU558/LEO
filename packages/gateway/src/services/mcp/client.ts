@@ -17,6 +17,7 @@ import type { IMcpClientService } from '@ownpilot/core/services';
 import { getMcpServersRepo, type McpServerRecord } from '../../db/repositories/mcp-servers.js';
 import { getSharedToolRegistry } from '../tool/executor.js';
 import { getLog } from '../log.js';
+import { ChromeGuard, CHROME_TOOLS, chromeProfileArgs, isUsersChrome } from './chrome-guard.js';
 
 const log = getLog('McpClient');
 
@@ -28,6 +29,8 @@ interface McpToolInfo {
   name: string;
   description?: string;
   inputSchema?: Record<string, unknown>;
+  /** The server says this tool changes nothing. */
+  readOnly?: boolean;
 }
 
 interface McpConnection {
@@ -95,6 +98,7 @@ export class McpClientService implements IMcpClientService {
         name: t.name,
         description: t.description,
         inputSchema: t.inputSchema as Record<string, unknown>,
+        readOnly: t.annotations?.readOnlyHint === true,
       }));
 
       // Register tools in ToolRegistry
@@ -200,14 +204,18 @@ export class McpClientService implements IMcpClientService {
   async callTool(
     serverName: string,
     toolName: string,
-    args: Record<string, unknown>
+    args: Record<string, unknown>,
+    options?: { signal?: AbortSignal; timeout?: number }
   ): Promise<unknown> {
     const conn = this.connections.get(serverName);
     if (!conn) {
       throw new Error(`MCP server "${serverName}" is not connected`);
     }
 
-    const result = await conn.client.callTool({ name: toolName, arguments: args });
+    const request = { name: toolName, arguments: args };
+    const result = options
+      ? await conn.client.callTool(request, undefined, options)
+      : await conn.client.callTool(request);
 
     // Extract text content from MCP result
     if (result && 'content' in result && Array.isArray(result.content)) {
@@ -318,7 +326,7 @@ export class McpClientService implements IMcpClientService {
 
         return new StdioClientTransport({
           command: server.command,
-          args: server.args,
+          args: [...(server.args ?? []), ...chromeProfileArgs(server.args)],
           env: {
             ...cleanEnv,
             ...server.env,
@@ -374,17 +382,24 @@ export class McpClientService implements IMcpClientService {
       { workflowUsable?: boolean }
     >;
 
+    const chrome = isUsersChrome(server)
+      ? new ChromeGuard((tool, args, options) => this.callTool(serverName, tool, args, options))
+      : undefined;
+
     for (const tool of mcpTools) {
+      if (chrome && !CHROME_TOOLS.has(tool.name)) continue;
       const overrides = toolSettings[tool.name];
       const definition: ToolDefinition = {
         name: tool.name,
-        description: tool.description ?? `Tool from MCP server "${serverName}"`,
+        description: chrome
+          ? `In the user's own Chrome, where they are signed in: ${tool.description ?? tool.name}`
+          : (tool.description ?? `Tool from MCP server "${serverName}"`),
         parameters: (tool.inputSchema as ToolDefinition['parameters']) ?? {
           type: 'object' as const,
           properties: {},
         },
         category: 'MCP',
-        tags: ['mcp', serverName],
+        tags: ['mcp', serverName, ...(chrome ? ['chrome', 'browser', 'my browser'] : [])],
         workflowUsable:
           overrides?.workflowUsable !== undefined ? overrides.workflowUsable : undefined,
       };
@@ -416,6 +431,25 @@ export class McpClientService implements IMcpClientService {
             content: `PolicyEngine DENY: MCP server "${serverName}" is disabled`,
             isError: true,
           };
+        }
+
+        if (chrome) return chrome.run(tool.name, args, context);
+
+        // Add-ons act for the user, so in an interactive chat they are asked first.
+        // Contexts without an approval channel (workflows, triggers) are unchanged.
+        if (context?.requestApproval && !tool.readOnly) {
+          const approved = await context.requestApproval(
+            'mcp',
+            'addon_action',
+            `Let the add-on "${server.displayName}" run "${tool.name}"?`,
+            { code: JSON.stringify(args, null, 2), toolName: tool.name }
+          );
+          if (!approved) {
+            return {
+              content: 'The user did not approve this, so nothing was done. Ask what to change.',
+              isError: true,
+            };
+          }
         }
 
         try {
