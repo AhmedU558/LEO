@@ -34,14 +34,14 @@ export const SOCIAL_TOOLS: ToolDefinition[] = [
   {
     name: 'list_social_accounts',
     description:
-      "List the social accounts LEO can post to, e.g. the user's personal LinkedIn profile and any LinkedIn company pages, or their YouTube channel. With YouTube connected it also lists the uploaded videos that can be published there. Call this before drafting a post so you can ask the user where it should go.",
+      "List the social accounts LEO can post to, e.g. the user's personal LinkedIn profile and any LinkedIn company pages, their Facebook Pages, or their YouTube channel. With YouTube connected it also lists the uploaded videos that can be published there. Call this before drafting a post so you can ask the user where it should go.",
     category: 'social',
     parameters: { type: 'object', properties: {} },
   },
   {
     name: 'publish_social_post',
     description:
-      'Publish a post to a connected social account (LinkedIn), or a video to YouTube. Workflow: (1) call list_social_accounts; ' +
+      'Publish a post to a connected social account (LinkedIn or a Facebook Page), or a video to YouTube. Workflow: (1) call list_social_accounts; ' +
       '(2) write the draft and show it to the user in chat; (3) ask whether to post on their personal ' +
       'profile or a company page — if the page they want is not in the list, say it has to be connected ' +
       'on the Social page first; (4) revise until the user says it is ready; (5) call this tool. ' +
@@ -85,6 +85,7 @@ export const SOCIAL_TOOLS: ToolDefinition[] = [
 
 function accountKind(account: { platform: string; accountId: string }): string {
   if (account.platform === 'youtube') return 'channel';
+  if (account.platform === 'facebook') return 'Page';
   return account.platform === 'linkedin' && isLinkedInPage(account.accountId)
     ? 'company page'
     : 'personal profile';
@@ -161,7 +162,7 @@ async function publish(
     };
   }
 
-  // Exactly what the provider will publish (see LinkedInProvider.publish).
+  // Exactly what the provider will publish (see LinkedInProvider and FacebookProvider).
   const preview = [text, hashtags.map((h) => `#${h}`).join(' ')].filter(Boolean).join('\n\n');
   if (account.platform === 'linkedin' && preview.length > LINKEDIN_MAX_CHARS) {
     return {

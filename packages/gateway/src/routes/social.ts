@@ -12,6 +12,11 @@ import {
   LINKEDIN_SCOPES,
   type LinkedInProvider,
 } from '../services/social/providers/linkedin.js';
+import {
+  FACEBOOK_LOGIN_URL,
+  FACEBOOK_SCOPES,
+  type FacebookProvider,
+} from '../services/social/providers/facebook.js';
 import { YOUTUBE_SCOPES } from '../services/social/providers/youtube.js';
 
 export const socialRoutes = new Hono();
@@ -234,68 +239,53 @@ socialRoutes.get('/instagram/callback', async (c) => {
 });
 
 socialRoutes.get('/facebook/connect', async (c) => {
-  const clientId = process.env.META_CLIENT_ID || '';
-  const redirectUri = `${new URL(c.req.url).origin}/api/v1/social/facebook/callback`;
-  const state = randomUUID();
-
-  const authUrl =
-    `https://www.facebook.com/v19.0/dialog/oauth?` +
-    new URLSearchParams({
-      client_id: clientId,
-      redirect_uri: redirectUri,
-      response_type: 'code',
-      scope: 'pages_manage_posts,pages_read_engagement,pages_show_list',
-      state,
-    }).toString();
-
-  return c.redirect(authUrl);
+  const clientId = process.env.META_CLIENT_ID;
+  if (!clientId || !process.env.META_CLIENT_SECRET) {
+    return backToSocialPage(c, {
+      error: 'Facebook is not set up: add META_CLIENT_ID and META_CLIENT_SECRET to .env',
+    });
+  }
+  return c.redirect(
+    `${FACEBOOK_LOGIN_URL}?` +
+      new URLSearchParams({
+        client_id: clientId,
+        redirect_uri: callbackUrl(c, 'facebook'),
+        response_type: 'code',
+        scope: FACEBOOK_SCOPES,
+        state: startOAuth(c, 'facebook'),
+      }).toString()
+  );
 });
 
 socialRoutes.get('/facebook/callback', async (c) => {
-  const code = c.req.query('code');
-  if (!code) return apiError(c, { code: ERROR_CODES.INVALID_INPUT, message: 'Missing code' }, 400);
-
-  const redirectUri = `${new URL(c.req.url).origin}/api/v1/social/facebook/callback`;
+  const oauth = finishOAuth(c, 'facebook', 'Facebook');
+  if ('error' in oauth) return backToSocialPage(c, oauth);
 
   try {
-    // 1. Exchange code
-    const tokenRes = await fetch(
-      `https://graph.facebook.com/v19.0/oauth/access_token?client_id=${process.env.META_CLIENT_ID}&client_secret=${process.env.META_CLIENT_SECRET}&redirect_uri=${encodeURIComponent(redirectUri)}&code=${code}`
-    );
-    if (!tokenRes.ok) throw new Error('Failed to exchange code');
-    const tokenData = await tokenRes.json();
-
-    // 2. Fetch pages
-    const pagesRes = await fetch(
-      `https://graph.facebook.com/v19.0/me/accounts?fields=id,name,access_token&access_token=${(tokenData as { access_token?: string }).access_token}`
-    );
-    if (!pagesRes.ok) throw new Error('Failed to fetch pages');
-    const pagesData = await pagesRes.json();
-
+    const facebook = socialProviderRegistry.get('facebook') as FacebookProvider;
+    const pages = await facebook.connectPages(oauth.code, callbackUrl(c, 'facebook'));
+    if (pages.length === 0) {
+      return backToSocialPage(c, {
+        error: 'Facebook shared no Pages with LEO. Connect again and tick the Page to post to.',
+      });
+    }
     const repo = new SocialRepository(getUserId(c), getWorkspaceId(c));
-
-    const pages =
-      (pagesData as { data?: Array<{ id?: string; name?: string; access_token?: string }> }).data ||
-      [];
     for (const page of pages) {
-      if (!page.id || !page.access_token) continue;
       await repo.createAccount({
         id: `acc_${randomUUID()}`,
         platform: 'facebook',
         accountId: page.id,
         userId: getUserId(c),
         workspaceId: getWorkspaceId(c),
-        // account_name is NOT NULL: a nameless page must not abort the batch.
-        accountName: page.name ?? page.id,
-        profileUrl: `https://facebook.com/${page.id}`,
+        accountName: page.name,
+        profileUrl: `https://www.facebook.com/${page.id}`,
         status: 'active',
-        accessToken: page.access_token,
+        accessToken: page.accessToken,
       });
     }
-
-    return apiResponse(c, { success: true, message: `Connected ${pages.length} Facebook pages` });
+    return backToSocialPage(c, { connected: 'facebook' });
   } catch (err: unknown) {
-    return apiError(c, { code: ERROR_CODES.INTERNAL_ERROR, message: (err as Error).message }, 500);
+    return backToSocialPage(c, { error: (err as Error).message });
   }
 });
 

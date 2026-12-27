@@ -19,7 +19,7 @@ const m = vi.hoisted(() => ({
     reconcilePublish: vi.fn(),
   },
   repo: { listPublishRequests: vi.fn(), createAccount: vi.fn(), storeCredentials: vi.fn() },
-  provider: { connect: vi.fn(), listAdminPages: vi.fn() },
+  provider: { connect: vi.fn(), listAdminPages: vi.fn(), connectPages: vi.fn() },
   registryGet: vi.fn(),
   media: { getMedia: vi.fn() },
   campaign: {
@@ -183,7 +183,6 @@ describe('social routes', () => {
   describe('OAuth connect', () => {
     it.each([
       ['instagram', 'www.facebook.com'],
-      ['facebook', 'www.facebook.com'],
       ['tiktok', 'tiktok.com'],
     ])('%s redirects to the provider with a callback and state', async (platform, host) => {
       const res = await app.request(`http://leo.test${BASE}/${platform}/connect`);
@@ -198,14 +197,11 @@ describe('social routes', () => {
   });
 
   describe('OAuth callbacks', () => {
-    it.each(['instagram', 'facebook', 'tiktok'])(
-      '%s rejects a callback without a code',
-      async (platform) => {
-        const res = await app.request(`${BASE}/${platform}/callback`);
-        expect(res.status).toBe(400);
-        expect(m.repo.createAccount).not.toHaveBeenCalled();
-      }
-    );
+    it.each(['instagram', 'tiktok'])('%s rejects a callback without a code', async (platform) => {
+      const res = await app.request(`${BASE}/${platform}/callback`);
+      expect(res.status).toBe(400);
+      expect(m.repo.createAccount).not.toHaveBeenCalled();
+    });
 
     it.each(['instagram', 'tiktok'])(
       '%s stores the tokens with the account in one upsert',
@@ -243,83 +239,6 @@ describe('social routes', () => {
       const res = await app.request(`${BASE}/${platform}/callback?code=abc`);
       expect(res.status).toBe(500);
       expect((await res.json()).error.message).toBe('invalid_grant');
-    });
-
-    describe('facebook', () => {
-      const ok = (body: unknown) => new Response(JSON.stringify(body), { status: 200 });
-
-      it('connects every page that has a token, storing each token with its account', async () => {
-        const fetch = vi
-          .fn()
-          .mockResolvedValueOnce(ok({ access_token: 'user-token' }))
-          .mockResolvedValueOnce(
-            ok({
-              data: [
-                { id: 'p1', name: 'Page One', access_token: 'tok-1' },
-                { id: 'p2', name: 'No token' },
-                { id: 'p3', name: 'Page Three', access_token: 'tok-3' },
-              ],
-            })
-          );
-        vi.stubGlobal('fetch', fetch);
-        const res = await app.request(`${BASE}/facebook/callback?code=abc`);
-        expect(res.status).toBe(200);
-        expect(m.repo.createAccount).toHaveBeenCalledTimes(2);
-        expect(m.repo.createAccount).toHaveBeenNthCalledWith(
-          1,
-          expect.objectContaining({ platform: 'facebook', accountId: 'p1', accessToken: 'tok-1' })
-        );
-        expect(m.repo.createAccount).toHaveBeenNthCalledWith(
-          2,
-          expect.objectContaining({ accountId: 'p3', accessToken: 'tok-3' })
-        );
-        expect(m.repo.storeCredentials).not.toHaveBeenCalled();
-        expect(fetch.mock.calls[1]![0]).toContain('access_token=user-token');
-      });
-
-      it('names a page by its id when Facebook omits the name, instead of failing the batch', async () => {
-        vi.stubGlobal(
-          'fetch',
-          vi
-            .fn()
-            .mockResolvedValueOnce(ok({ access_token: 't' }))
-            .mockResolvedValueOnce(ok({ data: [{ id: 'p9', access_token: 'tok-9' }] }))
-        );
-        const res = await app.request(`${BASE}/facebook/callback?code=abc`);
-        expect(res.status).toBe(200);
-        expect(m.repo.createAccount).toHaveBeenCalledWith(
-          expect.objectContaining({ accountId: 'p9', accountName: 'p9', accessToken: 'tok-9' })
-        );
-      });
-
-      it('handles an account with no pages', async () => {
-        vi.stubGlobal(
-          'fetch',
-          vi
-            .fn()
-            .mockResolvedValueOnce(ok({ access_token: 't' }))
-            .mockResolvedValueOnce(ok({}))
-        );
-        const res = await app.request(`${BASE}/facebook/callback?code=abc`);
-        expect(res.status).toBe(200);
-        expect(m.repo.createAccount).not.toHaveBeenCalled();
-      });
-
-      it.each([
-        ['the code exchange', [new Response('', { status: 400 })], 'Failed to exchange code'],
-        [
-          'the page lookup',
-          [ok({ access_token: 't' }), new Response('', { status: 500 })],
-          'Failed to fetch pages',
-        ],
-      ])('reports a failure in %s', async (_step, responses, message) => {
-        const fetch = vi.fn();
-        for (const r of responses) fetch.mockResolvedValueOnce(r);
-        vi.stubGlobal('fetch', fetch);
-        const res = await app.request(`${BASE}/facebook/callback?code=abc`);
-        expect(res.status).toBe(500);
-        expect((await res.json()).error.message).toBe(message);
-      });
     });
   });
 
@@ -556,6 +475,83 @@ describe('social routes', () => {
       const location = new URL(res.headers.get('location')!, 'http://localhost');
       expect(location.pathname).toBe('/social');
       expect(location.searchParams.get('error')).toBe('LinkedIn: The user cancelled');
+    });
+  });
+
+  describe('facebook', () => {
+    beforeEach(() => {
+      vi.stubEnv('META_CLIENT_ID', 'app-1');
+      vi.stubEnv('META_CLIENT_SECRET', 'secret');
+    });
+    afterEach(() => vi.unstubAllEnvs());
+
+    const connect = () => app.request(`http://localhost:8199${BASE}/facebook/connect`);
+    const finish = (query: string, cookie = '') =>
+      app.request(`http://localhost:8199${BASE}/facebook/callback?${query}`, {
+        headers: { Cookie: cookie },
+      });
+    const started = async () => {
+      const res = await connect();
+      const cookie = res.headers.get('set-cookie')!.split(';')[0]!;
+      return { cookie, state: cookie.split('=')[1]! };
+    };
+    const errorOf = (res: Response) =>
+      new URL(res.headers.get('location')!, 'http://x').searchParams.get('error');
+
+    it('says what is missing when Facebook is not set up', async () => {
+      vi.stubEnv('META_CLIENT_SECRET', '');
+      expect(errorOf(await connect())).toContain('META_CLIENT_ID');
+    });
+
+    it('asks Facebook for Page posting access, with a state cookie', async () => {
+      const res = await connect();
+      const location = new URL(res.headers.get('location')!);
+      expect(location.host).toBe('www.facebook.com');
+      expect(location.searchParams.get('client_id')).toBe('app-1');
+      expect(location.searchParams.get('scope')).toContain('pages_manage_posts');
+      expect(location.searchParams.get('redirect_uri')).toBe(
+        `http://localhost:8199${BASE}/facebook/callback`
+      );
+      expect(res.headers.get('set-cookie')).toContain(
+        `leo_facebook_oauth_state=${location.searchParams.get('state')}`
+      );
+    });
+
+    it('stores every shared Page with its own token and returns to the Social page', async () => {
+      const { cookie, state } = await started();
+      m.provider.connectPages.mockResolvedValueOnce([
+        { id: 'p1', name: 'Page One', accessToken: 'tok-1' },
+        { id: 'p3', name: 'Page Three', accessToken: 'tok-3' },
+      ]);
+      const res = await finish(`code=abc&state=${state}`, cookie);
+      expect(res.headers.get('location')).toBe('/social?connected=facebook');
+      expect(m.provider.connectPages).toHaveBeenCalledWith(
+        'abc',
+        `http://localhost:8199${BASE}/facebook/callback`
+      );
+      expect(m.repo.createAccount.mock.calls.map(([a]) => a)).toEqual([
+        expect.objectContaining({ platform: 'facebook', accountId: 'p1', accessToken: 'tok-1' }),
+        expect.objectContaining({
+          accountId: 'p3',
+          accountName: 'Page Three',
+          accessToken: 'tok-3',
+        }),
+      ]);
+    });
+
+    it('rejects a callback LEO did not start, a refusal, no Pages, and a failed exchange', async () => {
+      expect(errorOf(await finish('code=c1&state=forged'))).toMatch(/not started here/);
+      expect(errorOf(await finish('error=access_denied'))).toBe('Facebook: access_denied');
+      expect(m.provider.connectPages).not.toHaveBeenCalled();
+
+      let { cookie, state } = await started();
+      m.provider.connectPages.mockResolvedValueOnce([]);
+      expect(errorOf(await finish(`code=c&state=${state}`, cookie))).toMatch(/no Pages/);
+
+      ({ cookie, state } = await started());
+      m.provider.connectPages.mockRejectedValueOnce(new Error('bad code'));
+      expect(errorOf(await finish(`code=c&state=${state}`, cookie))).toBe('bad code');
+      expect(m.repo.createAccount).not.toHaveBeenCalled();
     });
   });
 
