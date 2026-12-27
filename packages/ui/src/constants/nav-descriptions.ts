@@ -62,6 +62,7 @@ export const NAV_DESCRIPTIONS: Record<string, string> = {
   '/settings/security-scanner': 'Scan platform for security vulnerabilities',
   '/settings/action-ledger': 'Immutable audit trail of all agent and workflow executions',
   '/settings/tool-groups': 'Organize tools into permission groups',
+  '/settings/pc-folders': 'Choose the folders on your PC that LEO may use',
   '/settings/cli-tools': 'Register CLI tools for AI use',
   '/settings/coding-agents': 'Configure coding agent environments',
   '/settings/mcp-servers': 'Connect Model Context Protocol servers',

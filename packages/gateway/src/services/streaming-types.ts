@@ -32,6 +32,7 @@ export interface StreamState {
     | { promptTokens: number; completionTokens: number; totalTokens: number; cachedTokens?: number }
     | undefined;
   traceToolCalls: Array<{
+    id?: string;
     name: string;
     arguments?: Record<string, unknown>;
     result?: string;

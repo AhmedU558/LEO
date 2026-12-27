@@ -48,6 +48,7 @@ import {
   LayoutTemplate,
   Lock,
   Wifi,
+  FolderOpen,
 } from '../components/icons';
 
 export interface NavItem {
@@ -159,6 +160,7 @@ export const navGroups: NavGroup[] = [
       { to: '/settings/action-ledger', icon: Activity, label: 'Action Ledger' },
       { to: '/settings/tool-groups', icon: Wrench, label: 'Tool Groups' },
       // Tools & integrations
+      { to: '/settings/pc-folders', icon: FolderOpen, label: 'PC Folders' },
       { to: '/settings/cli-tools', icon: Code, label: 'CLI Tools' },
       { to: '/settings/coding-agents', icon: Terminal, label: 'Coding Agents' },
       { to: '/settings/mcp-servers', icon: Zap, label: 'MCP Servers' },

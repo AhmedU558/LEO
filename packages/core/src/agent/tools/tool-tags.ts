@@ -439,6 +439,24 @@ export const TOOL_SEARCH_TAGS: Record<string, readonly string[]> = {
   canvas_clear: ['canvas', 'clear', 'reset', 'empty', 'wipe', 'board', 'whiteboard'],
 
   // ─────────────────────────────────────────────
+  // THE USER'S PC (folders they chose, commands they approve)
+  // ─────────────────────────────────────────────
+  list_pc_folders: ['pc', 'computer', 'laptop', 'folder', 'folders', 'documents', 'my files'],
+  run_command: [
+    'run',
+    'command',
+    'terminal',
+    'powershell',
+    'cmd',
+    'shell',
+    'script',
+    'npm',
+    'install',
+    'build',
+    'pc',
+  ],
+
+  // ─────────────────────────────────────────────
   // BROWSER AUTOMATION (puppeteer-driven)
   // ─────────────────────────────────────────────
   browse_web: [

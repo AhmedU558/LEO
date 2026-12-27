@@ -46,6 +46,25 @@ describe('ExecutionApprovalDialog', () => {
     expect(root.querySelector('pre')?.textContent).toBe('ls');
   });
 
+  it('does not approve a command because the user pressed Enter while typing', async () => {
+    const press = async (category: string) => {
+      const onResolve = vi.fn();
+      render(
+        <ExecutionApprovalDialog
+          approval={{ approvalId: category, category, description: 'Run this?', code: 'npm test' }}
+          onResolve={onResolve}
+        />
+      );
+      await act(async () => {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+      });
+      cleanup();
+      return onResolve;
+    };
+    expect(await press('pc_command')).not.toHaveBeenCalled();
+    expect(await press('execute_shell')).toHaveBeenCalledWith(true);
+  });
+
   it('shows a Chrome action as readable text', () => {
     const root = render(
       <ExecutionApprovalDialog

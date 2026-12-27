@@ -97,6 +97,9 @@ async function buildRelevantMemorySection(
   }
 }
 
+/** Starts the part of the prompt that changes; everything before it can be cached. */
+const CACHE_SPLIT_MARKER = '\n\n---\n\n## Current Context';
+
 /**
  * Create middleware that injects memories/goals and relevant extension sections
  * into the agent's system prompt.
@@ -214,7 +217,6 @@ export function createContextInjectionMiddleware(): MessageMiddleware {
       // time by PromptComposer), we regenerate it with the current hour so the
       // AI always sees the correct date/time.
 
-      const CACHE_SPLIT_MARKER = '\n\n---\n\n## Current Context';
       const splitIdx = basePrompt.indexOf(CACHE_SPLIT_MARKER);
 
       const finalPrompt =
@@ -239,12 +241,11 @@ export function createContextInjectionMiddleware(): MessageMiddleware {
                 `\n- User's timezone: ${tc.timezone ?? 'Unknown'}`;
 
               // Preserve sections after ## Current Context in base prompt
-              // (## Code Execution, ## File Operations added by the chat route)
-              const oldTimeEnd = basePrompt.indexOf(
-                '\n\n---\n\n',
-                splitIdx + CACHE_SPLIT_MARKER.length
-              );
-              const afterTimeContext = oldTimeEnd >= 0 ? basePrompt.slice(oldTimeEnd) : '';
+              // (## Code Execution, ## File Operations and PC folders added by the
+              // chat route, without a --- divider)
+              const afterMarker = basePrompt.slice(splitIdx + CACHE_SPLIT_MARKER.length);
+              const oldTimeEnd = afterMarker.search(/\n\n(?:---\n\n)?## /);
+              const afterTimeContext = oldTimeEnd >= 0 ? afterMarker.slice(oldTimeEnd) : '';
 
               return (
                 // Static (cached) block: base content + extensions + skills + orchestrator
@@ -460,14 +461,26 @@ function buildDataHintSection(routing: RequestRouting | undefined): string {
  * Strip previously injected sections from a system prompt.
  * Strips: extension sections, tool suggestions, data hints, request focus,
  * orchestrator sections (memories, goals, resources, autonomy).
+ *
+ * Injected sections end up both before and after ## Current Context, so each side
+ * is stripped by itself. Otherwise the time and what the chat route adds after it
+ * would be lost from the second message on.
  */
 function stripInjectedSections(prompt: string): string {
+  const splitIdx = prompt.indexOf(CACHE_SPLIT_MARKER);
+  if (splitIdx < 0) return cutAtFirstInjected(prompt);
+  return cutAtFirstInjected(prompt.slice(0, splitIdx)) + cutAtFirstInjected(prompt.slice(splitIdx));
+}
+
+function cutAtFirstInjected(prompt: string): string {
   const markers = [
     // Extension sections (injected by context-injection or agent-service at creation)
     '\n\n## Extension:',
     '\n\n## Skill:',
     // Soul skills section (injected by context-injection)
     '\n\n## Your Available Skills',
+    // Page context (per-message)
+    '\n\n## Page Context',
     // Tool suggestions and data hints (from preprocessor routing)
     '\n\n## Suggested Tools',
     '\n\n## Available Data',

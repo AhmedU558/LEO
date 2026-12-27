@@ -1090,6 +1090,44 @@ describe('createContextInjectionMiddleware', () => {
       // The ## Code Execution section should be preserved in the final prompt
       expect(finalPrompt).toContain('## Code Execution');
     });
+
+    it('keeps the sections the chat route adds, on the first message and later ones', async () => {
+      // The route adds these without a --- divider.
+      const ROUTE_SECTIONS =
+        '\n\n## File Operations\nWorkspace: `/ws`.' +
+        "\n\n## The user's PC folders\n- `C:\\Invoices`" +
+        '\n\n## Code Execution\nCode execution is DISABLED.';
+      let systemPrompt = PROMPT_WITH_TC + ROUTE_SECTIONS;
+      const agent = createAgent({
+        getConversation: vi.fn(() => ({ systemPrompt })),
+        updateSystemPrompt: vi.fn((next: string) => void (systemPrompt = next)),
+      });
+      mockBuildEnhancedSystemPrompt.mockImplementation(async (base: string) => ({
+        prompt: base + ORCHESTRATOR,
+        stats: { memoriesUsed: 1, goalsUsed: 0 },
+      }));
+
+      const pageContext = { pageType: 'workflow', entityId: 'w1' };
+      for (let turn = 1; turn <= 3; turn++) {
+        const store = { agent, pageContext, routing: { intentHint: `Hint ${turn}` } };
+        const next = vi.fn().mockResolvedValue(createNextResult());
+        await middleware(createMessage(), createContext({ store }), next);
+
+        const count = (text: string) => systemPrompt.split(text).length - 1;
+        for (const heading of [
+          '## Current Context',
+          '## File Operations',
+          "## The user's PC folders",
+          '## Code Execution',
+          '## User Context (from memory)',
+          `Hint ${turn}`,
+        ]) {
+          expect(count(heading), `${heading} on message ${turn}`).toBe(1);
+        }
+        expect(count('Hint ')).toBe(1);
+        expect(count('Entity: w1')).toBe(1);
+      }
+    });
   });
 
   // =========================================================================

@@ -78,6 +78,7 @@ const {
   processStreamingViaBus,
   stripThinkOrRecover,
 } = await import('./streaming.js');
+const { userIsHere } = await import('../pc/ask.js');
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -356,6 +357,13 @@ describe('wireStreamApproval', () => {
     wireStreamApproval(agent, stream, TEST_USER);
     expect(agent.setRequestApproval).toHaveBeenCalledOnce();
     expect(typeof agent.setRequestApproval.mock.calls[0]![0]).toBe('function');
+  });
+
+  it('counts as the user being in the chat window, which PC folders need', () => {
+    const agent = makeAgent();
+    wireStreamApproval(agent, makeSSEStream(), TEST_USER);
+    expect(userIsHere({ requestApproval: agent.setRequestApproval.mock.calls[0]![0] })).toBe(true);
+    expect(userIsHere({ requestApproval: async () => true })).toBe(false);
   });
 
   it('generates an approvalId when approval callback fires', async () => {
@@ -1302,6 +1310,20 @@ describe('createStreamCallbacks', () => {
   });
 
   describe('onToolEnd', () => {
+    it('gives each result to its own call when the same tool runs in parallel', () => {
+      const { callbacks, state } = createStreamCallbacks(makeStreamingConfig() as never);
+      const a = makeToolCall({ id: 'a', name: 'read_file', arguments: '{"path":"a.md"}' });
+      const b = makeToolCall({ id: 'b', name: 'read_file', arguments: '{"path":"b.md"}' });
+      callbacks.onToolStart!(a);
+      callbacks.onToolStart!(b);
+      callbacks.onToolEnd!(b, { content: 'text of b' });
+      callbacks.onToolEnd!(a, { content: 'text of a' });
+      expect(state.traceToolCalls.map((t) => [t.arguments?.path, t.result])).toEqual([
+        ['a.md', 'text of a'],
+        ['b.md', 'text of b'],
+      ]);
+    });
+
     it('updates matching trace entry with result', () => {
       const config = makeStreamingConfig();
       const { callbacks, state } = createStreamCallbacks(config as never);

@@ -22,6 +22,7 @@ import {
   normalizeChatWidgets,
 } from '../../utils/index.js';
 import { generateApprovalId, createApprovalRequest } from '../permission/execution-approval.js';
+import { asChatWindow } from '../pc/ask.js';
 import type { getAgent } from '../agent/service.js';
 import {
   ConversationService,
@@ -77,12 +78,7 @@ export function wireStreamApproval(
   userId: string
 ) {
   agent.setRequestApproval(
-    async (
-      _category: string,
-      actionType: string,
-      description: string,
-      params: Record<string, unknown>
-    ) => {
+    asChatWindow(async (_category, actionType, description, params) => {
       const approvalId = generateApprovalId();
       await stream.writeSSE({
         data: JSON.stringify({
@@ -96,7 +92,7 @@ export function wireStreamApproval(
         event: 'approval',
       });
       return createApprovalRequest(approvalId, userId);
-    }
+    })
   );
 }
 
@@ -106,6 +102,12 @@ export function wireStreamApproval(
 // back into the routes/ layer. Re-exported here for legacy route callers.
 export type { StreamingConfig, StreamState } from '../streaming-types.js';
 import type { StreamingConfig, StreamState } from '../streaming-types.js';
+
+/** The unfinished call a result belongs to. By id, because the same tool can run in parallel. */
+function findOpenTrace(state: StreamState, id: string, name: string) {
+  const open = state.traceToolCalls.filter((tc) => tc.result === undefined && tc.name === name);
+  return open.find((tc) => tc.id === id) ?? open[0];
+}
 
 // Matches both <think>...</think> and <thinking>...</thinking> blocks (completed)
 const THINK_TAG_REGEX = /<(?:think|thinking)>[\s\S]*?<\/(?:think|thinking)>\s*/g;
@@ -194,6 +196,7 @@ export function createStreamCallbacks(config: StreamingConfig): {
         if (phase === 'tool_start') {
           const { displayName, displayArgs, reason } = extractToolDisplay(toolCall);
           state.traceToolCalls.push({
+            id: toolCall.id,
             name: displayName,
             arguments: displayArgs,
             success: true,
@@ -214,9 +217,7 @@ export function createStreamCallbacks(config: StreamingConfig): {
         if (phase === 'tool_end') {
           const { displayName } = extractToolDisplay(toolCall);
           const result = (chunk.metadata?.result ?? {}) as Record<string, unknown>;
-          const traceEntry = state.traceToolCalls.find(
-            (tc) => tc.name === displayName && tc.result === undefined
-          );
+          const traceEntry = findOpenTrace(state, toolCall.id, displayName);
 
           if (traceEntry) {
             traceEntry.result = String(result.preview ?? '');
@@ -508,6 +509,7 @@ export function createStreamCallbacks(config: StreamingConfig): {
       const { displayName, displayArgs, reason } = extractToolDisplay(toolCall);
 
       state.traceToolCalls.push({
+        id: toolCall.id,
         name: displayName,
         arguments: displayArgs,
         success: true,
@@ -533,9 +535,7 @@ export function createStreamCallbacks(config: StreamingConfig): {
     onToolEnd(toolCall: ToolCall, result: ToolEndResult) {
       const { displayName } = extractToolDisplay(toolCall);
 
-      const traceEntry = state.traceToolCalls.find(
-        (tc) => tc.name === displayName && tc.result === undefined
-      );
+      const traceEntry = findOpenTrace(state, toolCall.id, displayName);
       if (traceEntry) {
         traceEntry.result = result.content;
         traceEntry.success = !(result.isError ?? false);

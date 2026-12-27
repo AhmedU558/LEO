@@ -109,6 +109,9 @@ const ModelRoutingPage = lazy(() =>
 const McpServersPage = lazy(() =>
   import('./pages/McpServersPage').then((m) => ({ default: m.McpServersPage }))
 );
+const PcFoldersPage = lazy(() =>
+  import('./pages/PcFoldersPage').then((m) => ({ default: m.PcFoldersPage }))
+);
 const ConnectedAppsPage = lazy(() =>
   import('./pages/ConnectedAppsPage').then((m) => ({ default: m.ConnectedAppsPage }))
 );
@@ -334,6 +337,7 @@ export function App() {
         <Route path="settings/cli-tools" element={page(<CliToolsSettingsPage />)} />
         <Route path="settings/model-routing" element={page(<ModelRoutingPage />)} />
         <Route path="settings/mcp-servers" element={page(<McpServersPage />)} />
+        <Route path="settings/pc-folders" element={page(<PcFoldersPage />)} />
         <Route path="settings/connected-apps" element={page(<ConnectedAppsPage />)} />
         <Route path="settings/tool-groups" element={page(<ToolGroupsPage />)} />
         <Route path="settings/workflow-tools" element={page(<WorkflowToolSettingsPage />)} />
