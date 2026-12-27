@@ -3,6 +3,7 @@
  *
  *   - list_pc_folders — which folders on the PC LEO may use
  *   - run_command     — runs ONLY after the user approves that exact command
+ *   - ask_antigravity — gives a big job to Google Antigravity ONLY after they approve it
  *
  * Files in those folders use the normal file tools; see services/pc/files.ts.
  * There is deliberately no tool to add a folder: only the settings page can.
@@ -10,6 +11,7 @@
 
 import type { ToolContext, ToolDefinition } from '@leo/core/tools';
 import { NOT_IN_CHAT, userIsHere } from '../services/pc/ask.js';
+import { askAntigravity } from '../services/pc/antigravity.js';
 import { runPcCommand } from '../services/pc/command.js';
 import { listPcFolders } from '../services/pc/folders.js';
 import type { ToolExecutionResult } from '../services/tool/executor.js';
@@ -54,6 +56,51 @@ export const PC_TOOLS: ToolDefinition[] = [
       required: ['command', 'folder'],
     },
   },
+  {
+    name: 'ask_antigravity',
+    brief: 'Give a big job (a full blog, code, long research) to Antigravity on the user plan',
+    description:
+      "Give one big job to Google Antigravity, a stronger AI on the user's own paid plan: a full " +
+      'blog post, a coding task, long research. Use it when the user asks for Antigravity, or offer ' +
+      'it when a job is too big for you. Never use it for normal chat: every job takes minutes and ' +
+      'uses a lot of the plan. The user sees the job and must approve it, so call this directly ' +
+      'instead of asking in chat first. It knows nothing about this chat, so put everything it needs ' +
+      'in `task`. It can search the web but not open pages, so read the sources yourself first and ' +
+      'include the facts with their links. It can write files in `folder`, but not run commands or ' +
+      'publish; do that yourself afterwards.',
+    category: 'PC',
+    parameters: {
+      type: 'object',
+      properties: {
+        task: {
+          type: 'string',
+          description: 'The whole job: goal, facts, files to write, and how to tell it is done.',
+        },
+        folder: {
+          type: 'string',
+          description:
+            'Full path of a chosen PC folder to work in. Leave out when you only want text back.',
+        },
+        skill: {
+          type: 'string',
+          description: 'Name of a LEO skill it must follow, such as company-blog.',
+        },
+        model: {
+          type: 'string',
+          description: 'Only if the user names one, such as claude-opus-5-5-high.',
+        },
+        conversationId: {
+          type: 'string',
+          description: 'From an earlier answer, to change or continue that same job.',
+        },
+        minutes: {
+          type: 'number',
+          description: 'End the job after this many minutes (default 15, at most 30).',
+        },
+      },
+      required: ['task'],
+    },
+  },
 ];
 
 export async function executePcTool(
@@ -73,8 +120,9 @@ export async function executePcTool(
         : { folders, note: 'None yet. The user can add one in Settings → PC Folders.' },
     };
   }
-  if (toolName === 'run_command') {
-    const result = await runPcCommand(args, userId, context);
+  if (toolName === 'run_command' || toolName === 'ask_antigravity') {
+    const start = toolName === 'run_command' ? runPcCommand : askAntigravity;
+    const result = await start(args, userId, context);
     return result.isError
       ? { success: false, error: String(result.content) }
       : { success: true, result: result.content };

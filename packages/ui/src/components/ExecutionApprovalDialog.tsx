@@ -25,6 +25,7 @@ const PLAIN_TITLES: Record<string, string> = {
   pc_command: 'Approve command on your PC',
   pc_app: 'Let LEO use an app',
   pc_app_action: 'Approve action in an app',
+  pc_helper: 'Give this job to Antigravity',
 };
 
 const RISK_COLORS: Record<string, string> = {

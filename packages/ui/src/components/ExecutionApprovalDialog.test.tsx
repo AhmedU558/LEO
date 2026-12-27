@@ -62,6 +62,7 @@ describe('ExecutionApprovalDialog', () => {
       return onResolve;
     };
     expect(await press('pc_command')).not.toHaveBeenCalled();
+    expect(await press('pc_helper')).not.toHaveBeenCalled();
     expect(await press('execute_shell')).toHaveBeenCalledWith(true);
   });
 
