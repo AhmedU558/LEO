@@ -123,6 +123,15 @@ describe('findBackupModels', () => {
   });
 });
 
+describe('when the settings cannot be read', () => {
+  it("still uses the user's own backup", async () => {
+    repo.getDisabledModelIds.mockRejectedValueOnce(new Error('database is down'));
+    expect(
+      await names({ provider: 'groq', model: 'qwen' }, { provider: 'google', model: 'gemini-pro' })
+    ).toEqual(['google/gemini-pro']);
+  });
+});
+
 describe('createSwitchingProvider', () => {
   const primary = { provider: 'openai', apiKey: 'mine', baseUrl: 'https://groq' } as const;
 

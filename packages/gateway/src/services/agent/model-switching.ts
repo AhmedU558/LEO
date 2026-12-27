@@ -47,8 +47,24 @@ const ON_THIS_PC = /\/\/(localhost|127\.|0\.0\.0\.0|\[::1\])/;
 const sees = (m: Model) => m.capabilities.includes('vision');
 
 export async function findBackupModels(picked: ModelRef, backup?: ModelRef): Promise<ModelRef[]> {
+  const found = [
+    ...(backup ? [backup] : []),
+    // The user's own backup must work even when these can't be looked up.
+    ...(await findOthers(picked, backup).catch((error) => {
+      log.warn(`Cannot look up more models: ${String(error)}`);
+      return [];
+    })),
+  ];
+  const seen = new Set([`${picked.provider}/${picked.model}`]);
+  return found.filter(({ provider, model }) => {
+    const id = `${provider}/${model}`;
+    return !seen.has(id) && !!seen.add(id);
+  });
+}
+
+async function findOthers(picked: ModelRef, backup?: ModelRef): Promise<ModelRef[]> {
   const known = getProviderConfig(picked.provider);
-  const found: ModelRef[] = backup ? [backup] : [];
+  const found: ModelRef[] = [];
 
   if (known && !ON_THIS_PC.test(known.baseUrl ?? '')) {
     // Choosing a model means agreeing to its price at that provider.
@@ -96,11 +112,7 @@ export async function findBackupModels(picked: ModelRef, backup?: ModelRef): Pro
     }
   }
 
-  const seen = new Set([`${picked.provider}/${picked.model}`]);
-  return found.filter(({ provider, model }) => {
-    const id = `${provider}/${model}`;
-    return !seen.has(id) && !!seen.add(id);
-  });
+  return found;
 }
 
 /** A provider that switches by itself, or undefined when there is nothing to switch to. */
