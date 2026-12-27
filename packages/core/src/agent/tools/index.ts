@@ -162,7 +162,8 @@ export const TOOL_SETS = {
  * Core tool sets (with built-in executors)
  */
 export { FILE_SYSTEM_TOOLS };
-export { isPathAllowedAsync } from './file-system.js';
+export { isPathAllowedAsync, resolveFilePath } from './file-system.js';
+export { realpathNearestExistingAncestor } from './file-security.js';
 export { CODE_EXECUTION_TOOLS };
 export { WEB_FETCH_TOOLS };
 export { EXPENSE_TRACKER_TOOLS };

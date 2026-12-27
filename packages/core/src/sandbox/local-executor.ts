@@ -72,7 +72,7 @@ const SENSITIVE_ENV_PREFIXES = [
  * Create a sanitized environment for child processes.
  * Strips sensitive variables while preserving PATH and system essentials.
  */
-function createSanitizedEnv(extra?: Record<string, string>): Record<string, string> {
+export function createSanitizedEnv(extra?: Record<string, string>): Record<string, string> {
   const env: Record<string, string> = {};
   const processEnv = process.env;
 

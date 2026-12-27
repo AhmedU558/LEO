@@ -60,6 +60,7 @@ import {
   plansRoutes,
   workflowRoutes,
   executionPermissionsRoutes,
+  pcFoldersRoutes,
   // Integration
   channelRoutes,
   channelAuthRoutes,
@@ -196,6 +197,7 @@ export function registerV2Routes(app: Hono): void {
   app.route('/api/v2/plans', plansRoutes);
   app.route('/api/v2/workflows', workflowRoutes);
   app.route('/api/v2/execution-permissions', executionPermissionsRoutes);
+  app.route('/api/v2/pc-folders', pcFoldersRoutes);
 
   // ── Integration Domain ──────────────────────────────────────────────────────
 

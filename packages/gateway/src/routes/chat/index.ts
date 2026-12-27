@@ -98,6 +98,7 @@ import {
   generateDemoResponse,
   tryGetMessageBus,
 } from '../../services/chat/prompt.js';
+import { withPcFoldersPrompt } from '../../services/pc/folders.js';
 import {
   ConversationService,
   runPostChatProcessing,
@@ -530,6 +531,11 @@ chatRoutes.post('/', async (c) => {
       log.info(`[ExecSecurity] Updated execution context (enabled=${execPermissions.enabled})`);
     }
   }
+
+  // The user can add or remove folders between messages, so check every time.
+  const promptNow = agent.getConversation().systemPrompt || '';
+  const promptWithFolders = withPcFoldersPrompt(promptNow, chatUserId);
+  if (promptWithFolders !== promptNow) agent.updateSystemPrompt(promptWithFolders);
 
   // Tool catalog — system prompt, first message only
   const chatMessage = body.message;

@@ -29,4 +29,5 @@ export { CLAW_MANAGEMENT_TOOLS, executeClawManagementTool } from './claw/managem
 export { INTERACTIVE_TOOLS, executeInteractiveTool } from './interactive-tools.js';
 export { CHANNEL_TOOLS, executeChannelTool } from './channel-tools.js';
 export { SOCIAL_TOOLS, executeSocialTool } from './social-tools.js';
+export { PC_TOOLS, executePcTool } from './pc-tools.js';
 export { CANVAS_TOOLS, executeCanvasTool } from './canvas-tools.js';

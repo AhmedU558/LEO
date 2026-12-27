@@ -65,6 +65,8 @@ import {
   executeChannelTool,
   SOCIAL_TOOLS,
   executeSocialTool,
+  PC_TOOLS,
+  executePcTool,
   CANVAS_TOOLS,
   executeCanvasTool,
   BROWSER_TOOLS,
@@ -76,6 +78,7 @@ import {
 } from '../index.js';
 import { CONFIG_TOOLS, executeConfigTool } from '../config-tools.js';
 import { applyImageOverrides } from '../overrides/image.js';
+import { applyPcFolders } from '../../services/pc/files.js';
 import {
   traceToolCallStart,
   traceToolCallEnd,
@@ -159,6 +162,12 @@ export function registerGatewayTools(tools: ToolRegistry, userId: string, trace:
       // Drafted in chat, published only after the user approves the exact text.
       definitions: SOCIAL_TOOLS,
       executor: executeSocialTool,
+      needsUserId: true,
+    },
+    {
+      // Commands on the user's PC, each one approved in the chat window.
+      definitions: PC_TOOLS,
+      executor: executePcTool as ToolExecutor,
       needsUserId: true,
     },
     {
@@ -276,6 +285,9 @@ export function registerGatewayTools(tools: ToolRegistry, userId: string, trace:
   // registerAllTools() on this registry installed the core image placeholders;
   // replace them here so per-agent registries match the shared one.
   applyImageOverrides(tools);
+
+  // Only here, not in the shared registry: these folders are for the user's own chats.
+  applyPcFolders(tools, userId);
 }
 
 /** Names of meta-tools that have dedicated executors (registered separately) */

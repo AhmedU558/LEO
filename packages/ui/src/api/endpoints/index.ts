@@ -26,6 +26,7 @@ export { toolsApi } from './tools';
 export { chatApi } from './chat';
 
 export { executionPermissionsApi } from './execution-permissions';
+export { pcFoldersApi } from './pc-folders';
 export type {
   ExecutionPermissions,
   ExecutionMode,

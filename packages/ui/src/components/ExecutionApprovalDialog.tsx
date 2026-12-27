@@ -21,6 +21,8 @@ const PLAIN_TITLES: Record<string, string> = {
   publish_social_post: 'Approve post',
   chrome_action: 'Approve action in Chrome',
   addon_action: 'Approve add-on action',
+  pc_file: 'Approve change on your PC',
+  pc_command: 'Approve command on your PC',
 };
 
 const RISK_COLORS: Record<string, string> = {
@@ -75,10 +77,12 @@ export function ExecutionApprovalDialog({ approval, onResolve }: ExecutionApprov
     return () => clearInterval(interval);
   }, [approval.approvalId]);
 
-  // Keyboard: Enter = approve, Escape = reject
+  // Keyboard: Enter = approve, Escape = reject. Changes to the user's PC need a click:
+  // they may be typing in the chat when the dialog opens.
+  const needsClick = approval.category.startsWith('pc_');
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Enter') {
+      if (e.key === 'Enter' && !needsClick) {
         e.preventDefault();
         onResolve(true);
       } else if (e.key === 'Escape') {
@@ -87,7 +91,7 @@ export function ExecutionApprovalDialog({ approval, onResolve }: ExecutionApprov
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onResolve]);
+  }, [onResolve, needsClick]);
 
   const handleBackdropClick = useCallback(
     (e: React.MouseEvent) => {
@@ -147,7 +151,9 @@ export function ExecutionApprovalDialog({ approval, onResolve }: ExecutionApprov
         {/* Code Preview */}
         {approval.code && plainTitle && (
           <div className="mx-6 mb-3 rounded-lg border border-border dark:border-dark-border bg-bg-secondary dark:bg-dark-bg-secondary">
-            <p className="p-3 text-sm text-text-primary dark:text-dark-text-primary whitespace-pre-wrap break-words max-h-80 overflow-y-auto leading-relaxed">
+            <p
+              className={`p-3 text-text-primary dark:text-dark-text-primary whitespace-pre-wrap break-words max-h-80 overflow-y-auto leading-relaxed ${needsClick ? 'text-xs font-mono' : 'text-sm'}`}
+            >
               {approval.code}
             </p>
           </div>

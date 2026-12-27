@@ -219,6 +219,8 @@ vi.mock('./index.js', () => ({
   executeChannelTool: vi.fn(),
   SOCIAL_TOOLS: [],
   executeSocialTool: vi.fn(),
+  PC_TOOLS: [],
+  executePcTool: vi.fn(),
   CANVAS_TOOLS: [],
   executeCanvasTool: vi.fn(),
   BROWSER_TOOLS: [],
@@ -233,6 +235,7 @@ vi.mock('./config-tools.js', () => ({
   executeConfigTool: vi.fn(),
 }));
 vi.mock('./overrides/image.js', () => ({ applyImageOverrides: vi.fn() }));
+vi.mock('../services/pc/files.js', () => ({ applyPcFolders: vi.fn() }));
 vi.mock('../services/extension/service.js', () => ({
   getExtensionService: vi.fn(),
 }));

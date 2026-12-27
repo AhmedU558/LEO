@@ -276,6 +276,12 @@ export interface CriticalPattern {
  * Critical patterns that are ALWAYS blocked regardless of permission settings.
  * Regex-based for robust matching (no simple substring bypass).
  */
+/** Piping, substitution and redirection: not harmful alone, but banned where nobody reviews the command. */
+const SHELL_METACHARACTERS: CriticalPattern = {
+  pattern: /\||\$\(|>{1,2}(?:\s|$)|<(?:\s|$)/,
+  description: 'Shell metacharacter injection (piping, substitution, redirection)',
+};
+
 export const CRITICAL_PATTERNS: readonly CriticalPattern[] = [
   // Filesystem destruction
   {
@@ -320,10 +326,7 @@ export const CRITICAL_PATTERNS: readonly CriticalPattern[] = [
   // Note: && and ; are excluded — chaining is not catastrophic on its own;
   //       the existing curl|wget piped-to-shell pattern covers the real danger.
   // Note: & alone is allowed (appears in URLs: curl?foo=bar&baz=qux)
-  {
-    pattern: /\||\$\(|>{1,2}(?:\s|$)|<(?:\s|$)/,
-    description: 'Shell metacharacter injection (piping, substitution, redirection)',
-  },
+  SHELL_METACHARACTERS,
 ];
 
 /**
@@ -347,9 +350,18 @@ export function isCommandBlocked(command: string): boolean {
   return checkCriticalPatterns(command).blocked;
 }
 
+/**
+ * The critical patterns without the ban on pipes and redirection, for commands a
+ * person reads and approves in full before they run.
+ */
+export function isDestructiveCommand(command: string): boolean {
+  return CRITICAL_PATTERNS.some((p) => p !== SHELL_METACHARACTERS && p.pattern.test(command));
+}
+
 // Safe math expression evaluator (replaces new Function() usage)
 export { evaluateMathExpression } from './safe-math.js';
 
+export { getOwnPilotRoot } from './self-protection.js';
 export * from './identity.js';
 export * from './capabilities.js';
 export * from './approvals.js';

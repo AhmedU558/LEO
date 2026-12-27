@@ -81,6 +81,7 @@ vi.mock('./routes/index.js', async (importOriginal) => {
     channelAuthRoutes: createMockRoutes(),
     debugRoutes: createMockRoutes(),
     executionPermissionsRoutes: createMockRoutes(),
+    pcFoldersRoutes: createMockRoutes(),
     heartbeatsRoutes: createMockRoutes(),
     extensionsRoutes: createMockRoutes(),
     mcpRoutes: createMockRoutes(),

@@ -66,6 +66,7 @@ export {
   executeJavaScriptLocal,
   executePythonLocal,
   executeShellLocal,
+  createSanitizedEnv,
   type LocalExecOptions,
 } from './local-executor.js';
 
