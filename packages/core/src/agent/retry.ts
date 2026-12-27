@@ -65,10 +65,10 @@ const DEFAULT_CONFIG: Required<Omit<RetryConfig, 'signal'>> = {
  * / "<name> stream error: <status>…", so the status sits right after the
  * keyword and wins over any later number in the body.
  */
-function extractHttpStatus(message: string): number | null {
-  const match = message.match(
-    /(?:api error|stream error|http|status(?:\s*code)?)\s*:?\s*(\d{3})\b/
-  );
+export function httpStatusOf(message: string): number | null {
+  const match = message
+    .toLowerCase()
+    .match(/(?:api error|stream error|http|status(?:\s*code)?)\s*:?\s*(\d{3})\b/);
   return match ? Number(match[1]) : null;
 }
 
@@ -102,7 +102,7 @@ export function isRetryableError(error: unknown): boolean {
   // HTTP status: gate on the status the provider embedded, not a bare number
   // anywhere in the message. Only request-timeout / rate-limit / 5xx are safe
   // to retry; other 4xx are permanent and must NOT be retried (non-idempotent).
-  const status = extractHttpStatus(message);
+  const status = httpStatusOf(message);
   if (status !== null) {
     return status === 408 || status === 429 || status >= 500;
   }
@@ -144,7 +144,7 @@ function calculateDelay(
 const MAX_ASKED_WAIT_MS = 60_000;
 
 /** The wait a rate limit error asks for, such as "try again in 1m2.5s" or "retry in 23s". */
-function askedWait(error: unknown): number | null {
+export function askedWait(error: unknown): number | null {
   const match = /\b(?:try again|retry) in (?:(\d+)h)?(?:(\d+)m(?!s))?(?:([\d.]+)(ms|s))?/i.exec(
     getErrorMessage(error)
   );
@@ -158,7 +158,7 @@ function askedWait(error: unknown): number | null {
 /**
  * Sleep for specified milliseconds, or until the signal aborts
  */
-function sleep(ms: number, signal?: AbortSignal): Promise<void> {
+export function sleep(ms: number, signal?: AbortSignal): Promise<void> {
   return new Promise((resolve) => {
     if (signal?.aborted) return resolve();
     const done = () => {

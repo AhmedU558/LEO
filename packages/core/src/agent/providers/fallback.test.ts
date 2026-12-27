@@ -21,6 +21,7 @@ const { FallbackProvider, createFallbackProvider, createProviderWithFallbacks } 
   await import('./fallback.js');
 const { InternalError, TimeoutError, ValidationError } = await import('../../types/errors.js');
 const { ok, err } = await import('../../types/result.js');
+const { clearLimits } = await import('../model-limits.js');
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -54,6 +55,7 @@ let savedDateNow: typeof Date.now;
 
 beforeEach(() => {
   vi.clearAllMocks();
+  clearLimits();
   savedDateNow = Date.now;
 });
 
@@ -668,5 +670,172 @@ describe('createProviderWithFallbacks', () => {
       fallbacks: [fallbackConfig1],
     });
     expect(result).toBeInstanceOf(FallbackProvider);
+  });
+});
+
+// ===========================================================================
+// Usage limits
+// ===========================================================================
+
+describe('usage limits', () => {
+  const groqDaily =
+    'OpenAI stream error: 429 - {"error":{"message":"Rate limit reached for model `qwen` on tokens ' +
+    'per day (TPD): Limit 200000, Used 195063, Requested 6770. Please try again in 13m11.856s."}}';
+  const soon = 'OpenAI stream error: 429 - {"error":{"message":"Please try again in 40ms."}}';
+  const openRouterDaily = (reset: number) =>
+    'openrouter stream error: 429 - {"error":{"message":"Rate limit exceeded: free-models-per-day.",' +
+    `"metadata":{"headers":{"X-RateLimit-Reset":"${reset}"}}}}`;
+
+  /** Each model answers with its name, or with the error given for it. */
+  function setup(
+    models: { place: string; model: string; vision?: boolean }[],
+    errors: Record<string, string | undefined>
+  ) {
+    const asked: string[] = [];
+    mockCreateProvider.mockImplementation((config: { baseUrl: string }) =>
+      makeMockProvider('openai', {
+        stream: vi.fn(async function* (request: { model: { model: string } }) {
+          const name = request.model.model;
+          asked.push(`${config.baseUrl}/${name}`);
+          const error = errors[name];
+          yield error ? err(new InternalError(error)) : ok({ id: '1', content: name, done: true });
+        }),
+      })
+    );
+    const [primary, ...fallbacks] = models.map(({ place, model, vision }) => ({
+      provider: 'openai' as const,
+      apiKey: 'k',
+      baseUrl: place,
+      defaultModel: { model },
+      features: { vision },
+    }));
+    const provider = new FallbackProvider({ primary: primary!, fallbacks });
+    const notes: string[] = [];
+    const ask = async (content: unknown = 'hi') => {
+      let answer = '';
+      const request = {
+        messages: [{ role: 'user', content }],
+        model: { model: models[0]!.model },
+        onSwitch: (note: string) => notes.push(note),
+      };
+      for await (const r of provider.stream(request as never)) {
+        answer += r.ok ? r.value.content : `ERROR ${r.error.message}`;
+      }
+      return answer;
+    };
+    return { provider, ask, asked, notes };
+  }
+
+  it('switches, says so, and does not ask the limited model again', async () => {
+    const { ask, asked, notes } = setup(
+      [
+        { place: 'groq', model: 'qwen' },
+        { place: 'groq', model: 'gpt-oss' },
+      ],
+      { qwen: groqDaily }
+    );
+    expect(await ask()).toBe('gpt-oss');
+    expect(notes).toEqual(['qwen is at its usage limit, so LEO switched to gpt-oss.']);
+    expect(await ask()).toBe('gpt-oss');
+    expect(asked).toEqual(['groq/qwen', 'groq/gpt-oss', 'groq/gpt-oss']);
+  });
+
+  it('goes back to the picked model once its limit has passed', async () => {
+    const errors: Record<string, string | undefined> = { qwen: groqDaily };
+    const { ask } = setup(
+      [
+        { place: 'groq', model: 'qwen' },
+        { place: 'groq', model: 'gpt-oss' },
+      ],
+      errors
+    );
+    await ask();
+    errors.qwen = undefined;
+    const later = savedDateNow() + 14 * 60_000;
+    Date.now = () => later;
+    expect(await ask()).toBe('qwen');
+  });
+
+  it('skips every free OpenRouter model when the account limit is reached', async () => {
+    const { ask, asked } = setup(
+      [
+        { place: 'or', model: 'a:free' },
+        { place: 'or', model: 'b:free' },
+        { place: 'google', model: 'gemma' },
+      ],
+      { 'a:free': openRouterDaily(savedDateNow() + 3_600_000), 'b:free': 'unused' }
+    );
+    expect(await ask()).toBe('gemma');
+    expect(await ask()).toBe('gemma');
+    expect(asked).toEqual(['or/a:free', 'google/gemma', 'google/gemma']);
+  });
+
+  it('keeps looking when a backup is broken', async () => {
+    const { ask } = setup(
+      [
+        { place: 'groq', model: 'qwen' },
+        { place: 'x', model: 'broken' },
+        { place: 'y', model: 'good' },
+      ],
+      { qwen: groqDaily, broken: 'OpenAI stream error: 401 - invalid api key' }
+    );
+    expect(await ask()).toBe('good');
+  });
+
+  it('sends pictures only to models that see them', async () => {
+    const { ask } = setup(
+      [
+        { place: 'groq', model: 'qwen' },
+        { place: 'groq', model: 'text', vision: false },
+        { place: 'google', model: 'gemma', vision: true },
+      ],
+      { qwen: groqDaily }
+    );
+    expect(await ask([{ type: 'image', data: 'x', mediaType: 'image/png' }])).toBe('gemma');
+    expect(await ask('words')).toBe('text');
+  });
+
+  it('waits when every model is at a limit that passes soon', async () => {
+    const errors: Record<string, string | undefined> = { qwen: soon, 'gpt-oss': groqDaily };
+    const { ask, notes } = setup(
+      [
+        { place: 'groq', model: 'qwen' },
+        { place: 'groq', model: 'gpt-oss' },
+      ],
+      errors
+    );
+    const answer = ask();
+    setTimeout(() => (errors.qwen = undefined), 100);
+    expect(await answer).toBe('qwen');
+    expect(notes.at(-1)).toBe('Every available model is at its limit. Waiting 1 seconds for qwen.');
+  });
+
+  it('says when it will work again if nothing can answer', async () => {
+    const { ask } = setup(
+      [
+        { place: 'groq', model: 'qwen' },
+        { place: 'groq', model: 'gpt-oss' },
+      ],
+      { qwen: groqDaily, 'gpt-oss': 'OpenAI stream error: 500' }
+    );
+    expect(await ask()).toContain(
+      'qwen is at its usage limit, and no other model could answer. ' +
+        'It should work again in about 14 minutes.'
+    );
+  });
+
+  it('does not hand a stopped request to another model', async () => {
+    const { provider, ask, asked } = setup(
+      [
+        { place: 'groq', model: 'qwen' },
+        { place: 'groq', model: 'gpt-oss' },
+      ],
+      { qwen: soon, 'gpt-oss': soon }
+    );
+    const answer = ask();
+    await new Promise((r) => setTimeout(r, 50));
+    provider.cancel();
+    expect(await answer).toContain('ERROR');
+    expect(asked).toEqual(['groq/qwen', 'groq/gpt-oss']);
   });
 });

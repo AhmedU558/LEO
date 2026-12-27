@@ -258,6 +258,12 @@ function MessageBubble({
           </div>
         )}
 
+        {message.switchNote && (
+          <p className="mt-1 text-xs text-text-muted dark:text-dark-text-muted">
+            {message.switchNote}
+          </p>
+        )}
+
         {/* Retry Button - only for error messages */}
         {showRetry && onRetry && (
           <div className="mt-3">

@@ -191,6 +191,12 @@ const mockResolveForProcess = vi.hoisted(() =>
 
 vi.mock('../../services/llm/model-routing.js', () => ({
   resolveForProcess: mockResolveForProcess,
+  getProcessRouting: vi.fn(() => ({
+    provider: null,
+    model: null,
+    fallbackProvider: null,
+    fallbackModel: null,
+  })),
 }));
 
 vi.mock('../settings.js', () => ({
@@ -472,7 +478,7 @@ import {
 } from '../agents/index.js';
 import { tryGetMessageBus } from '../../services/chat/prompt.js';
 import { promptInitializedConversations } from '../../services/chat/state.js';
-import { resolveForProcess } from '../../services/llm/model-routing.js';
+import { getProcessRouting, resolveForProcess } from '../../services/llm/model-routing.js';
 
 // ─── Helpers ─────────────────────────────────────────────────────
 
@@ -1402,6 +1408,28 @@ describe('Chat Routes', () => {
       expect(res.status).toBe(200);
       const data = await res.json();
       expect(data.data.model).toBe('claude-3');
+    });
+
+    it('keeps the backup from Model Routing for a model picked in the chat', async () => {
+      vi.mocked(isDemoMode).mockResolvedValue(false);
+      vi.mocked(getProcessRouting).mockReturnValueOnce({
+        provider: null,
+        model: null,
+        fallbackProvider: 'groq',
+        fallbackModel: 'qwen',
+      });
+
+      await app.request('/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: 'Hello', provider: 'openrouter', model: 'gemma:free' }),
+      });
+
+      expect(vi.mocked(getOrCreateChatAgent).mock.calls.at(-1)!.slice(0, 3)).toEqual([
+        'openrouter',
+        'gemma:free',
+        { provider: 'groq', model: 'qwen' },
+      ]);
     });
 
     it('should default to openai provider when not specified', async () => {

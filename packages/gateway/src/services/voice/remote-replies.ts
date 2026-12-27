@@ -5,6 +5,7 @@
  */
 import { createProvider, type Message, type ProviderConfig } from '@ownpilot/core/agent';
 import { getProviderApiKey, loadProviderConfig, NATIVE_PROVIDERS } from '../agent/cache.js';
+import { createSwitchingProvider } from '../agent/model-switching.js';
 
 export type ChatTurn = { role: string; content: string };
 
@@ -24,12 +25,14 @@ export async function remoteReply(
   const apiKey = await getProviderApiKey(provider);
   if (!apiKey) throw new Error(`No API key is set for ${provider}.`);
   const config = loadProviderConfig(provider);
-  const client = createProvider({
+  const primary: ProviderConfig = {
     provider: (NATIVE_PROVIDERS.has(provider) ? provider : 'openai') as ProviderConfig['provider'],
     apiKey,
     baseUrl: config?.baseUrl,
     headers: config?.headers,
-  });
+  };
+  const client =
+    (await createSwitchingProvider(primary, { provider, model })) ?? createProvider(primary);
   const result = await client.complete({
     messages: history.map((t) => ({ role: t.role, content: t.content }) as Message),
     model: { model, maxTokens, temperature: 0.7 },

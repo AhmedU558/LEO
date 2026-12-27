@@ -15,7 +15,7 @@ import type {
   TokenUsage,
   AIProvider,
 } from '../types.js';
-import { BaseProvider, DEFAULT_RETRY_CONFIG } from '../base-provider.js';
+import { BaseProvider } from '../base-provider.js';
 import type { ProviderHealthResult } from '../provider-types.js';
 import { withRetry } from '../retry.js';
 import {
@@ -243,7 +243,7 @@ export class OpenAIProvider extends BaseProvider {
         logError('openai', internalError, 'Request exception');
         return err(internalError);
       }
-    }, DEFAULT_RETRY_CONFIG);
+    }, this.retryConfig());
 
     // Cast result to expected type (withRetry only returns our specific error types)
     return result as Result<CompletionResponse, InternalError | TimeoutError | ValidationError>;
@@ -371,24 +371,21 @@ export class OpenAIProvider extends BaseProvider {
       // Retry the initial fetch for transient errors (429, 5xx, network).
       // Once streaming begins (first chunk yielded), no more retries.
       // Uses withRetry (same as complete()) — mocked in tests to skip delays.
-      const fetchResult = await withRetry(
-        async () => {
-          const resp = await fetch(`${this.config.baseUrl}/chat/completions`, streamFetchOpts);
-          this.clearRequestTimeout();
+      const fetchResult = await withRetry(async () => {
+        const resp = await fetch(`${this.config.baseUrl}/chat/completions`, streamFetchOpts);
+        this.clearRequestTimeout();
 
-          if (!resp.ok || !resp.body) {
-            const errorText = await resp.text().catch(() => '');
-            return err(
-              new InternalError(
-                `OpenAI stream error: ${resp.status}${errorText ? ` - ${errorText}` : ''}`
-              )
-            );
-          }
+        if (!resp.ok || !resp.body) {
+          const errorText = await resp.text().catch(() => '');
+          return err(
+            new InternalError(
+              `OpenAI stream error: ${resp.status}${errorText ? ` - ${errorText}` : ''}`
+            )
+          );
+        }
 
-          return ok(resp as unknown);
-        },
-        { ...DEFAULT_RETRY_CONFIG, signal: streamFetchOpts.signal ?? undefined }
-      );
+        return ok(resp as unknown);
+      }, this.retryConfig(streamFetchOpts.signal));
 
       if (!fetchResult.ok) {
         const fetchError =

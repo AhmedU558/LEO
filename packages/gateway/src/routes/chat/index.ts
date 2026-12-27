@@ -38,6 +38,7 @@ import {
 import { runInSessionLane } from '../../services/agent/session-lane.js';
 import { onMcpToolEvents } from '../../mcp/mcp-events.js';
 import { getLLMRouter } from '@ownpilot/core/services';
+import { getProcessRouting } from '../../services/llm/model-routing.js';
 import { ChatRepository } from '../../db/repositories/index.js';
 import { modelConfigsRepo } from '../../db/repositories/model-configs.js';
 import { validateBody, chatMessageSchema } from '../../middleware/validation.js';
@@ -279,6 +280,11 @@ chatRoutes.post('/', async (c) => {
     provider = body.provider ?? 'openai';
     requestedModel = body.model ?? (await getDefaultModel(provider));
     model = requestedModel ?? 'gpt-4o';
+    // The backup set in Model Routing also counts for a model picked in the chat.
+    const chat = getProcessRouting('chat');
+    if (chat.fallbackProvider && chat.fallbackModel) {
+      routingFallback = { provider: chat.fallbackProvider, model: chat.fallbackModel };
+    }
   } else {
     // Use per-process model routing with waterfall to global default
     const resolved = await getLLMRouter().pick({ process: 'chat' });

@@ -13,7 +13,6 @@ import {
   type IProvider,
   type WorkspaceContext,
   injectMemoryIntoPrompt,
-  createFallbackProvider,
   type ResolvedAuth,
   buildSoulPrompt,
 } from '@ownpilot/core/agent';
@@ -30,6 +29,7 @@ import {
   getEnabledToolGroupIds,
 } from '../app-settings.js';
 import { resolveAuthForRequest } from '../auth/oauth-flow.js';
+import { createSwitchingProvider } from './model-switching.js';
 import { localProvidersRepo } from '../../db/repositories/local-providers.js';
 import { getSoulsRepository } from '../../db/repositories/souls.js';
 import { getAgentMessagesRepository } from '../../db/repositories/agents/messages.js';
@@ -474,8 +474,8 @@ export async function getOrCreateChatAgent(
 
 /**
  * Internal: Create a chat agent instance.
- * When a fallback is provided, wraps the provider in a FallbackProvider
- * so the agent automatically retries with the backup on failure.
+ * When the model reaches its limit or fails, the agent goes on with a backup
+ * (see model-switching.ts).
  */
 async function createChatAgentInstance(
   provider: string,
@@ -674,39 +674,12 @@ async function createChatAgentInstance(
     log.info(
       `Created CLI chat provider: ${provider} (${cliBinary}) model=${model} correlationId=${correlationId}`
     );
-  } else if (fallback) {
-    // Build FallbackProvider if a backup model is configured
-    try {
-      const fbResolvedAuth = await resolveAuthForRequest(fallback.provider);
-      const fbApiKey = fbResolvedAuth?.value ?? (await getProviderApiKey(fallback.provider));
-      if (fbApiKey) {
-        const fbConfig = loadProviderConfig(fallback.provider);
-        const fbType = NATIVE_PROVIDERS.has(fallback.provider) ? fallback.provider : 'openai';
-        providerInstance = createFallbackProvider({
-          primary: {
-            provider: providerType as AIProvider,
-            apiKey: apiKey!,
-            resolvedAuth,
-            baseUrl,
-            headers: providerConfig?.headers,
-          },
-          fallbacks: [
-            {
-              provider: fbType as AIProvider,
-              apiKey: fbApiKey,
-              resolvedAuth: fbResolvedAuth,
-              baseUrl: fbConfig?.baseUrl,
-              headers: fbConfig?.headers,
-            },
-          ],
-          onFallback: (failed, error, next) => {
-            log.warn(`Fallback triggered: ${String(failed)} -> ${String(next)}: ${error.message}`);
-          },
-        });
-      }
-    } catch (fbErr) {
-      log.warn(`Failed to build fallback provider: ${String(fbErr)}`);
-    }
+  } else {
+    providerInstance = await createSwitchingProvider(
+      config.provider,
+      { provider, model },
+      fallback
+    );
   }
 
   if (chatAgentCache.size >= MAX_CHAT_AGENT_CACHE_SIZE) {

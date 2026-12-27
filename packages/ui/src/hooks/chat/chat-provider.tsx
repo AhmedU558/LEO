@@ -373,6 +373,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
           const decoder = new TextDecoder();
           let accumulatedContent = '';
           let accumulatedThinking = '';
+          let switchNote: string | undefined;
           let buffer = '';
           let finalResponse: ChatResponse | null = null;
           let routingData: TraceInfo['routing'] | undefined;
@@ -404,6 +405,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
                     const progressEvent = parseProgressEvent(event.data);
                     if (progressEvent) {
                       setProgressEvents((prev) => [...prev, progressEvent]);
+                      if (progressEvent.data?.switchedTo) switchNote = progressEvent.message;
                     }
                     break;
                   }
@@ -493,6 +495,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
             model: finalResponse?.model ?? model,
             trace,
             ...(finalThinking && { thinkingContent: finalThinking }),
+            ...(switchNote && { switchNote }),
           };
           setMessages((prev) => [...prev, assistantMessage]);
 

@@ -38,6 +38,7 @@ import {
   buildResponseDebugInfo,
   calculatePayloadBreakdown,
 } from '../debug.js';
+import { isLimitError } from '../model-limits.js';
 import { readSseData, runProviderHealthCheck, approximateTokenCount } from './shared.js';
 
 /**
@@ -195,14 +196,14 @@ export class GoogleProvider implements IProvider {
   /**
    * Create provider with explicit API key
    */
-  static withApiKey(apiKey: string): GoogleProvider | null {
+  static withApiKey(apiKey: string, failFastOnLimit?: boolean): GoogleProvider | null {
     const config = loadProviderConfig('google');
     if (!config) {
       return null;
     }
 
     const { apiKeyEnv: _apiKeyEnv, ...rest } = config;
-    return new GoogleProvider({ ...rest, apiKey });
+    return new GoogleProvider({ ...rest, apiKey, ...(failFastOnLimit && { failFastOnLimit }) });
   }
 
   /**
@@ -262,7 +263,9 @@ export class GoogleProvider implements IProvider {
 
       // Check if error is retryable
       const error = result.error;
-      const isRetryable = this.isRetryableError(error);
+      const isRetryable =
+        this.isRetryableError(error) &&
+        !(this.config.failFastOnLimit && isLimitError(error.message));
 
       if (!isRetryable || attempt === RETRY_CONFIG.maxRetries) {
         return result;

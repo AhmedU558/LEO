@@ -45,6 +45,8 @@ export interface Message {
   attachments?: MessageAttachment[];
   /** Thinking/reasoning content from extended thinking models */
   thinkingContent?: string;
+  /** Set when another model took over, e.g. because of a usage limit */
+  switchNote?: string;
 }
 
 export interface ToolCall {
