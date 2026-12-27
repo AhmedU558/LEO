@@ -54,7 +54,7 @@ const mockEventBusUnsub = vi.fn();
 const mockEventBusOnPattern = vi.fn().mockReturnValue(mockEventBusUnsub);
 const mockEventBusEmit = vi.fn();
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -70,12 +70,12 @@ vi.mock('@ownpilot/core/services', async (importOriginal) => {
   };
 });
 
-vi.mock('@ownpilot/core/scheduler', async (importOriginal) => ({
+vi.mock('@leo/core/scheduler', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   getNextRunTime: vi.fn(),
 }));
 
-vi.mock('@ownpilot/core/events', async (importOriginal) => ({
+vi.mock('@leo/core/events', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   getEventSystem: () => ({
     onPattern: mockEventBusOnPattern,
@@ -84,7 +84,7 @@ vi.mock('@ownpilot/core/events', async (importOriginal) => ({
   }),
 }));
 
-vi.mock('@ownpilot/core/agent', async (importOriginal) => ({
+vi.mock('@leo/core/agent', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   createDynamicToolRegistry: vi.fn(() => ({ register: vi.fn(), execute: vi.fn() })),
   ALL_TOOLS: [],
@@ -116,7 +116,7 @@ vi.mock('../db/repositories/execution-permissions.js', () => ({
 
 // Must import after mocks are declared
 import { TriggerEngine } from './engine.js';
-import { getNextRunTime } from '@ownpilot/core/scheduler';
+import { getNextRunTime } from '@leo/core/scheduler';
 
 // ---------------------------------------------------------------------------
 // Helpers

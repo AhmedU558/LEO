@@ -23,7 +23,7 @@ const {
   mockExecAsync,
 } = vi.hoisted(() => ({
   mockHttpsGet: vi.fn(),
-  mockMkdtempSync: vi.fn(() => '/tmp/ownpilot-skill-test'),
+  mockMkdtempSync: vi.fn(() => '/tmp/leo-skill-test'),
   mockRmSync: vi.fn(),
   mockExistsSync: vi.fn(() => false),
   mockReaddirSync: vi.fn(() => []),
@@ -79,7 +79,7 @@ vi.mock('../log.js', () => ({
   }),
 }));
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const actual = (await importOriginal()) as Record<string, unknown>;
   return {
     ...actual,
@@ -241,7 +241,7 @@ describe('NpmSkillInstaller', () => {
     installer = new NpmSkillInstaller();
 
     // Re-establish default return values after resetAllMocks
-    mockMkdtempSync.mockReturnValue('/tmp/ownpilot-skill-test');
+    mockMkdtempSync.mockReturnValue('/tmp/leo-skill-test');
     mockRmSync.mockReturnValue(undefined);
     mockExistsSync.mockReturnValue(false);
     mockReaddirSync.mockReturnValue([]);
@@ -264,7 +264,7 @@ describe('NpmSkillInstaller', () => {
               version: '1.2.3',
               description: 'A useful skill',
               author: 'Jane Doe',
-              keywords: ['ownpilot-skill', 'productivity'],
+              keywords: ['leo-skill', 'productivity'],
               date: '2024-01-01T00:00:00.000Z',
               links: { npm: 'https://npmjs.com/package/my-skill' },
             },
@@ -283,19 +283,19 @@ describe('NpmSkillInstaller', () => {
       expect(pkg.version).toBe('1.2.3');
       expect(pkg.description).toBe('A useful skill');
       expect(pkg.author).toBe('Jane Doe');
-      expect(pkg.keywords).toEqual(['ownpilot-skill', 'productivity']);
+      expect(pkg.keywords).toEqual(['leo-skill', 'productivity']);
       expect(pkg.date).toBe('2024-01-01T00:00:00.000Z');
       expect(pkg.links).toEqual({ npm: 'https://npmjs.com/package/my-skill' });
     });
 
-    it('includes ownpilot-skill keyword in the search URL', async () => {
+    it('includes leo-skill keyword in the search URL', async () => {
       setupFetchJsonResponse(200, { objects: [], total: 0 });
 
       await installer.search('my query');
 
       const calledUrl = mockHttpsGet.mock.calls[0]![0] as string;
       const params = new URL(calledUrl).searchParams;
-      expect(params.get('text')).toBe('keywords:ownpilot-skill my query');
+      expect(params.get('text')).toBe('keywords:leo-skill my query');
     });
 
     it('uses provided limit in the search URL', async () => {
@@ -434,7 +434,7 @@ describe('NpmSkillInstaller', () => {
         license: 'MIT',
         homepage: 'https://example.com',
         repository: { url: 'https://github.com/example/test-skill' },
-        keywords: ['ownpilot-skill'],
+        keywords: ['leo-skill'],
         ...overrides,
       };
     }
@@ -451,7 +451,7 @@ describe('NpmSkillInstaller', () => {
       expect(info.license).toBe('MIT');
       expect(info.homepage).toBe('https://example.com');
       expect(info.repository).toBe('https://github.com/example/test-skill');
-      expect(info.keywords).toEqual(['ownpilot-skill']);
+      expect(info.keywords).toEqual(['leo-skill']);
       expect(info.dist?.tarball).toBe(
         'https://registry.npmjs.org/test-skill/-/test-skill-2.0.0.tgz'
       );
@@ -680,7 +680,7 @@ describe('NpmSkillInstaller', () => {
 
       await installer.install('my-skill', 'user-1', extSvc);
 
-      expect(mockRmSync).toHaveBeenCalledWith('/tmp/ownpilot-skill-test', {
+      expect(mockRmSync).toHaveBeenCalledWith('/tmp/leo-skill-test', {
         recursive: true,
         force: true,
       });
@@ -723,7 +723,7 @@ describe('NpmSkillInstaller', () => {
 
       await installer.install('fail-pkg', 'user-1', extSvc);
 
-      expect(mockRmSync).toHaveBeenCalledWith('/tmp/ownpilot-skill-test', {
+      expect(mockRmSync).toHaveBeenCalledWith('/tmp/leo-skill-test', {
         recursive: true,
         force: true,
       });
@@ -771,7 +771,7 @@ describe('NpmSkillInstaller', () => {
       const extSvc = makeExtensionService();
       await installer.install('not-found-pkg', 'user-1', extSvc);
 
-      expect(mockRmSync).toHaveBeenCalledWith('/tmp/ownpilot-skill-test', {
+      expect(mockRmSync).toHaveBeenCalledWith('/tmp/leo-skill-test', {
         recursive: true,
         force: true,
       });
@@ -805,7 +805,7 @@ describe('NpmSkillInstaller', () => {
       const extSvc = makeExtensionService();
       await installer.install('tar-fail-pkg', 'user-1', extSvc);
 
-      expect(mockRmSync).toHaveBeenCalledWith('/tmp/ownpilot-skill-test', {
+      expect(mockRmSync).toHaveBeenCalledWith('/tmp/leo-skill-test', {
         recursive: true,
         force: true,
       });
@@ -943,7 +943,7 @@ describe('NpmSkillInstaller', () => {
         'xzf',
         expect.stringContaining('package.tgz'),
         '-C',
-        expect.stringContaining('ownpilot-skill-test'),
+        expect.stringContaining('leo-skill-test'),
       ]);
     });
 

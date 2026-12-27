@@ -16,10 +16,10 @@
  * current agent's ID and crew ID without requiring interface changes.
  */
 
-import { generateId, getErrorMessage } from '@ownpilot/core/services';
-import { getEventSystem } from '@ownpilot/core/events';
-import type { ToolDefinition } from '@ownpilot/core/tools';
-import type { AgentMessage } from '@ownpilot/core/agent';
+import { generateId, getErrorMessage } from '@leo/core/services';
+import { getEventSystem } from '@leo/core/events';
+import type { ToolDefinition } from '@leo/core/tools';
+import type { AgentMessage } from '@leo/core/agent';
 import { getCrewsRepository } from '../db/repositories/crew/index.js';
 import { getSoulsRepository } from '../db/repositories/souls.js';
 import { getAgentMessagesRepository } from '../db/repositories/agents/messages.js';

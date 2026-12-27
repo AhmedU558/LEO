@@ -35,12 +35,12 @@
 import { randomUUID } from 'node:crypto';
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { AGGREGATOR_PROVIDERS } from '@ownpilot/core';
+import { AGGREGATOR_PROVIDERS } from '@leo/core';
 import { PostgresAdapter } from '../../db/adapters/postgres-adapter.js';
 import { initializeSchema } from '../../db/schema/index.js';
 import { EXECUTION_TASKS_SQL } from '../../db/schema/execution-tasks.js';
-import { ActionLedger, PolicyEngine } from '@ownpilot/core/security';
-import type { ComputerRedactionControl } from '@ownpilot/core/computer';
+import { ActionLedger, PolicyEngine } from '@leo/core/security';
+import type { ComputerRedactionControl } from '@leo/core/computer';
 import { ActionLedgerRepository } from '../../db/repositories/action-ledger.js';
 import { JobsRepository } from '../../db/repositories/jobs.js';
 import {
@@ -52,8 +52,8 @@ import { JobQueueService } from '../job-queue-service.js';
 import { PuppeteerComputerUseProvider } from './computer-use-provider.js';
 import { getBrowserService } from '../browser-service.js';
 import { StructuralScreenshotRedactor } from './screenshot-redactor.js';
-import { setToolService, type IToolService } from '@ownpilot/core/services';
-import { EXECUTION_TASK_TERMINAL } from '@ownpilot/core/services';
+import { setToolService, type IToolService } from '@leo/core/services';
+import { EXECUTION_TASK_TERMINAL } from '@leo/core/services';
 
 // ---------------------------------------------------------------------------
 // Live configuration — resolved at module scope so the gate can see the switch,
@@ -113,7 +113,7 @@ vi.mock('../app-settings.js', async (original) => ({
 const fixture = vi.hoisted(() => ({ adapter: null as unknown as PostgresAdapter }));
 vi.mock('../../db/adapters/index.js', () => ({ getAdapter: async () => fixture.adapter }));
 
-// NOTE: @ownpilot/core/computer is deliberately NOT mocked. The real
+// NOTE: @leo/core/computer is deliberately NOT mocked. The real
 // OpenAIComputerActionProposer must run, and global fetch must reach the network.
 
 // ---------------------------------------------------------------------------
@@ -476,7 +476,7 @@ describe.skipIf(!LIVE)('LIVE external vision model through the Phase 6.6 pipelin
     // The response satisfied the strict closed proposal schema, and carried
     // no capability of its own.
     // ---------------------------------------------------------------------
-    const { parseComputerProposal } = await import('@ownpilot/core/computer');
+    const { parseComputerProposal } = await import('@leo/core/computer');
     const content = (
       JSON.parse(call.responseText) as {
         choices: { message: { content: string } }[];
@@ -549,7 +549,7 @@ describe.skipIf(!LIVE)('LIVE external vision model through the Phase 6.6 pipelin
       // Two 200s and a failed task means the second STEP was refused, not the
       // provider. Say which response the parser rejected, and why, so this is
       // attributable to the model rather than to the pipeline.
-      const { parseComputerProposal } = await import('@ownpilot/core/computer');
+      const { parseComputerProposal } = await import('@leo/core/computer');
       calls.forEach((call, i) => {
         const content = (() => {
           try {
@@ -705,7 +705,7 @@ describe.skipIf(!LIVE)('LIVE external vision model through the Phase 6.6 pipelin
         // The parser's own verdict on the model's output shape. This is what
         // distinguishes model non-compliance from a pipeline defect, and it
         // reports the rejected SHAPE, never the page or the response text.
-        const { parseComputerProposal } = await import('@ownpilot/core/computer');
+        const { parseComputerProposal } = await import('@leo/core/computer');
         const verdict = (content: string) => {
           try {
             parseComputerProposal(content);

@@ -15,7 +15,7 @@ import {
   type StepType,
 } from '../db/repositories/plans.js';
 import { getPlanExecutor } from '../plans/index.js';
-import { getPlanService, Services } from '@ownpilot/core/services';
+import { getPlanService, Services } from '@leo/core/services';
 import {
   apiResponse,
   apiError,

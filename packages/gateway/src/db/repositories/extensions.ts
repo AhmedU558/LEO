@@ -56,7 +56,7 @@ export interface ExtensionRecord {
   version: string;
   description?: string;
   category: string;
-  /** Package format: 'ownpilot' (native tool bundles) or 'agentskills' (open standard SKILL.md) */
+  /** Package format: 'leo' (native tool bundles) or 'agentskills' (open standard SKILL.md) */
   format: ExtensionFormat;
   icon?: string;
   authorName?: string;
@@ -111,7 +111,7 @@ function rowToRecord(row: ExtensionRow): ExtensionRecord {
     version: row.version,
     description: row.description ?? undefined,
     category: row.category,
-    format: (row.format ?? 'ownpilot') as ExtensionRecord['format'],
+    format: (row.format ?? 'leo') as ExtensionRecord['format'],
     icon: row.icon ?? undefined,
     authorName: row.author_name ?? undefined,
     manifest: parseJsonField<ExtensionManifest>(row.manifest, {
@@ -239,7 +239,7 @@ export class ExtensionsRepository extends BaseRepository {
         input.version,
         input.description ?? null,
         input.category ?? 'other',
-        input.format ?? 'ownpilot',
+        input.format ?? 'leo',
         input.icon ?? null,
         input.authorName ?? null,
         JSON.stringify(input.manifest),

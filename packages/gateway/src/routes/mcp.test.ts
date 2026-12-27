@@ -56,7 +56,7 @@ vi.mock('../ws/server.js', () => ({
   wsGateway: { broadcast: vi.fn() },
 }));
 
-vi.mock('@ownpilot/core/tools', async (importOriginal) => {
+vi.mock('@leo/core/tools', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -64,7 +64,7 @@ vi.mock('@ownpilot/core/tools', async (importOriginal) => {
   };
 });
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -160,7 +160,7 @@ describe('MCP Routes', () => {
       const json = (await res.json()) as { success: boolean; data: Record<string, unknown> };
       expect(json.success).toBe(true);
       expect(json.data.server).toBeDefined();
-      expect((json.data.server as Record<string, unknown>).name).toBe('OwnPilot');
+      expect((json.data.server as Record<string, unknown>).name).toBe('LEO');
       expect((json.data.server as Record<string, unknown>).protocol).toBe('Streamable HTTP (MCP)');
       expect((json.data.server as Record<string, unknown>).transport).toBe('streamable-http');
       expect((json.data.server as Record<string, unknown>).endpoint).toContain('/api/v1/mcp/serve');

@@ -1,7 +1,7 @@
 {
-  "name": "@ownpilot/gateway",
+  "name": "@leo/gateway",
   "version": "0.8.3",
-  "description": "HTTP API gateway for OwnPilot",
+  "description": "HTTP API gateway for LEO",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -59,7 +59,7 @@
     "@hapi/boom": "^10.0.1",
     "@hono/node-server": "^2.0.10",
     "@modelcontextprotocol/sdk": "^1.32.0",
-    "@ownpilot/core": "workspace:*",
+    "@leo/core": "workspace:*",
     "@slack/socket-mode": "^2.0.6",
     "@slack/web-api": "^7.15.0",
     "@whiskeysockets/baileys": "7.0.0-rc13",

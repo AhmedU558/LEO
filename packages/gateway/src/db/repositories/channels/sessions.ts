@@ -2,7 +2,7 @@
  * Channel Sessions Repository (PostgreSQL)
  *
  * Tracks per-channel conversation state. Each session links
- * a channel user + plugin + chat to an OwnPilot conversation.
+ * a channel user + plugin + chat to a LEO conversation.
  */
 
 import { randomUUID } from 'node:crypto';

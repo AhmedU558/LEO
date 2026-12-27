@@ -1,8 +1,8 @@
 /**
  * Wire types for the LEO autonomy / computer / voice / social / analytics APIs.
  *
- * These pages originally imported them from `@ownpilot/core/autonomy`,
- * `/computer`, `/voice`, `/social` and `/analytics`. `@ownpilot/core` is a Node
+ * These pages originally imported them from `@leo/core/autonomy`,
+ * `/computer`, `/voice`, `/social` and `/analytics`. `@leo/core` is a Node
  * package and is not — and should not become — a dependency of the browser
  * bundle: it is not in `packages/ui/package.json`, no other UI file imports it,
  * and those five imports were the whole reason `tsc -b` and `vite build` failed

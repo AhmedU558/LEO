@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
 import { apiResponse, apiError, ERROR_CODES, parseJsonBody } from './helpers.js';
 import { AnalyticsService } from '../services/analytics/service.js';
-import type { MetricData, LearningRecommendation } from '@ownpilot/core/analytics';
+import type { MetricData, LearningRecommendation } from '@leo/core/analytics';
 
 export const analyticsRoutes = new Hono();
 const analyticsService = new AnalyticsService();

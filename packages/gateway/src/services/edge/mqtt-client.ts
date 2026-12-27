@@ -31,7 +31,7 @@ type MqttMessageHandler = (topic: string, payload: unknown) => void;
 // Topic Helpers
 // =============================================================================
 
-const BASE_PREFIX = 'ownpilot';
+const BASE_PREFIX = 'leo';
 
 export function telemetryTopic(userId: string, deviceId: string): string {
   return `${BASE_PREFIX}/${userId}/devices/${deviceId}/telemetry`;
@@ -57,7 +57,7 @@ export function statusWildcard(): string {
 
 /**
  * Parse userId and deviceId from a topic matching the pattern:
- * ownpilot/{userId}/devices/{deviceId}/{suffix}
+ * leo/{userId}/devices/{deviceId}/{suffix}
  */
 export function parseTopicIds(topic: string): { userId: string; deviceId: string } | null {
   const parts = topic.split('/');

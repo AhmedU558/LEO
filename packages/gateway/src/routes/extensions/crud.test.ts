@@ -31,7 +31,7 @@ const mockExtService = {
   reload: vi.fn(),
 };
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -78,10 +78,10 @@ const makeExt = (overrides: Record<string, unknown> = {}) => ({
   version: '1.0.0',
   status: 'enabled',
   category: 'utilities',
-  format: 'ownpilot',
+  format: 'leo',
   icon: null,
   authorName: null,
-  manifest: { format: 'ownpilot', name: 'My Extension', tools: [] },
+  manifest: { format: 'leo', name: 'My Extension', tools: [] },
   sourcePath: null,
   settings: {},
   toolCount: 0,
@@ -135,7 +135,7 @@ describe('Extensions CRUD Routes', () => {
 
     it('filters by format query param', async () => {
       mockExtService.getAll.mockReturnValue([
-        makeExt({ format: 'ownpilot', manifest: { format: 'ownpilot', tools: [] } }),
+        makeExt({ format: 'leo', manifest: { format: 'leo', tools: [] } }),
         makeExt({
           id: 'ext-2',
           format: 'agentskills',

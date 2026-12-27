@@ -8,10 +8,10 @@
  * dependency back to the manager class.
  */
 
-import { getEventSystem } from '@ownpilot/core/events';
-import { getErrorMessage } from '@ownpilot/core/services';
-import type { EventHandler } from '@ownpilot/core/events';
-import type { ClawSession } from '@ownpilot/core/services/claw';
+import { getEventSystem } from '@leo/core/events';
+import { getErrorMessage } from '@leo/core/services';
+import type { EventHandler } from '@leo/core/events';
+import type { ClawSession } from '@leo/core/services/claw';
 import type { ManagedClaw } from './manager-types.js';
 import { PRIORITY_DELAY_MULTIPLIER } from './manager-task-plan.js';
 import { getLog } from '../log.js';

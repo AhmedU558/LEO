@@ -24,7 +24,7 @@ import {
 } from '../helpers.js';
 import { wsGateway } from '../../ws/server.js';
 import { extensionsRepo } from '../../db/repositories/extensions.js';
-import { getEventSystem } from '@ownpilot/core/events';
+import { getEventSystem } from '@leo/core/events';
 import { getClientIp } from '../../utils/client-ip.js';
 
 export const crudRoutes = new Hono();
@@ -78,13 +78,13 @@ crudRoutes.get('/', async (c) => {
   const userId = getUserId(c);
   const status = c.req.query('status');
   const category = c.req.query('category');
-  const format = c.req.query('format'); // 'ownpilot' | 'agentskills'
+  const format = c.req.query('format'); // 'leo' | 'agentskills'
 
   const service = getExtService();
   let packages = service.getAll().filter((p) => p.userId === userId);
 
   if (format) {
-    packages = packages.filter((p) => (p.manifest.format ?? 'ownpilot') === format);
+    packages = packages.filter((p) => (p.manifest.format ?? 'leo') === format);
   }
   if (status) {
     packages = packages.filter((p) => p.status === status);

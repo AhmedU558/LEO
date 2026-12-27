@@ -19,9 +19,9 @@ import {
   type ChannelIncomingMessage,
   type ChannelMessageReceivedData,
   type ChannelConnectionEventData,
-} from '@ownpilot/core/channels';
-import { getEventBus, createEvent } from '@ownpilot/core/events';
-import { ChannelEvents } from '@ownpilot/core/channels';
+} from '@leo/core/channels';
+import { getEventBus, createEvent } from '@leo/core/events';
+import { ChannelEvents } from '@leo/core/channels';
 import { getLog } from '../../../services/log.js';
 import { getErrorMessage } from '../../../utils/common.js';
 import { splitMessage } from '../../utils/message-utils.js';

@@ -13,9 +13,9 @@
  * 5. Custom tool requiresApproval (blocks in non-interactive contexts)
  */
 
-import type { ExecutionPermissions } from '@ownpilot/core/tools';
-import { PolicyEngine, RiskEngine } from '@ownpilot/core/security';
-import type { Capability } from '@ownpilot/core/security';
+import type { ExecutionPermissions } from '@leo/core/tools';
+import { PolicyEngine, RiskEngine } from '@leo/core/security';
+import type { Capability } from '@leo/core/security';
 
 export function determineCapabilityForTool(toolName: string): Capability {
   switch (toolName) {
@@ -59,7 +59,7 @@ export function determineCapabilityForTool(toolName: string): Capability {
   }
 }
 
-import { getGroupForTool, getBaseName as coreGetBaseName } from '@ownpilot/core/tools';
+import { getGroupForTool, getBaseName as coreGetBaseName } from '@leo/core/tools';
 import { getLog } from '../log.js';
 import type { ToolExecContext } from '../permission/utils.js';
 import { isNonInteractiveContext, downgradePromptToBlocked } from '../permission/utils.js';

@@ -3,7 +3,7 @@ import type {
   ClawConfig,
   ClawMissionContract,
   UpdateClawInput,
-} from '@ownpilot/core/services/claw';
+} from '@leo/core/services/claw';
 
 export interface ClawPresetRecommendationDefaults {
   id: string;

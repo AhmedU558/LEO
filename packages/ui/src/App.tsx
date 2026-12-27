@@ -320,7 +320,7 @@ export function App() {
         <Route path="plugins" element={page(<PluginsPage />)} />
         <Route
           path="extensions"
-          element={<Navigate to="/skills?tab=installed&format=ownpilot" replace />}
+          element={<Navigate to="/skills?tab=installed&format=leo" replace />}
         />
         <Route path="skills" element={page(<SkillsHubPage />)} />
         <Route path="skills/:id/edit" element={page(<SkillEditorPage />)} />

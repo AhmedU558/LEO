@@ -2,7 +2,7 @@ import * as fs from 'node:fs/promises';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ToolContext } from '@ownpilot/core/tools';
+import type { ToolContext } from '@leo/core/tools';
 
 const saved = new Map<string, unknown>();
 vi.mock('../../db/repositories/settings/index.js', () => ({
@@ -15,7 +15,7 @@ vi.mock('../../paths/index.js', () => ({
   getDataPaths: () => ({ root: path.join(os.homedir(), 'leo-data-for-tests') }),
 }));
 
-const { FILE_SYSTEM_TOOLS } = await import('@ownpilot/core/tools');
+const { FILE_SYSTEM_TOOLS } = await import('@leo/core/tools');
 const { asChatWindow, showHidden } = await import('./ask.js');
 const { addPcFolder, isSecretPath, removePcFolder, withPcFoldersPrompt } =
   await import('./folders.js');

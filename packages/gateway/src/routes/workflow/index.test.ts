@@ -68,8 +68,8 @@ vi.mock('../../services/workflow/dag-utils.js', () => ({
   detectCycle: vi.fn(), // default: no cycle detected
 }));
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@ownpilot/core')>()),
+vi.mock('@leo/core/services', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@leo/core')>()),
   getServiceRegistry: () => ({
     get: (token: { name: string }) => {
       if (token.name === 'workflow') return mockService;

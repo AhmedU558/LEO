@@ -1,10 +1,10 @@
 /**
- * ACP Server — exposes OwnPilot as an Agent Client Protocol agent.
+ * ACP Server — exposes LEO as an Agent Client Protocol agent.
  *
- * Mirror of {@link AcpClient}: that file lets OwnPilot DRIVE an external
+ * Mirror of {@link AcpClient}: that file lets LEO DRIVE an external
  * ACP agent (Claude Code, Codex CLI) as a client. This one lets external
- * tools (Zed IDE, custom integrations) DRIVE OwnPilot as if it were
- * any other ACP agent. With both halves OwnPilot is a peer on the
+ * tools (Zed IDE, custom integrations) DRIVE LEO as if it were
+ * any other ACP agent. With both halves LEO is a peer on the
  * protocol — competitively at parity with Hermes Agents / OpenClaw
  * which is the explicit goal of this work.
  *
@@ -20,7 +20,7 @@
  *     back as `agent_message_chunk` / `tool_call` / `tool_call_update`
  *     notifications
  *   - `cancel` → aborts the in-flight prompt for a session
- *   - `authenticate` → no-op (OwnPilot owns its own credentials)
+ *   - `authenticate` → no-op (LEO owns its own credentials)
  *
  * Out of scope for this MVP (TODOs):
  *   - `loadSession` / session listing — would require mapping our
@@ -55,15 +55,15 @@ import {
 import { getOrCreateChatAgent } from '../services/agent/service.js';
 import { resolveDefaultProviderAndModel } from '../services/app-settings.js';
 import { getLog } from '../services/log.js';
-import type { Agent as OwnPilotAgent, StreamChunk } from '@ownpilot/core/agent';
-import type { ToolCall } from '@ownpilot/core/tools';
+import type { Agent as LeoAgent, StreamChunk } from '@leo/core/agent';
+import type { ToolCall } from '@leo/core/tools';
 
 const log = getLog('AcpServer');
 
 interface ServerSession {
   sessionId: string;
   cwd: string;
-  ownpilotAgent: OwnPilotAgent;
+  leoAgent: LeoAgent;
   /** Aborts the in-flight prompt when the client cancels. */
   abortController: AbortController | null;
 }
@@ -93,7 +93,7 @@ export class AcpServerAgent implements Agent {
           embeddedContext: true,
         },
       },
-      // Auth methods: none. OwnPilot manages provider credentials itself,
+      // Auth methods: none. LEO manages provider credentials itself,
       // so the calling client doesn't need to drive an auth dance with us.
       authMethods: [],
     };
@@ -114,7 +114,7 @@ export class AcpServerAgent implements Agent {
       );
     }
 
-    const ownpilotAgent = await getOrCreateChatAgent(
+    const leoAgent = await getOrCreateChatAgent(
       resolved.provider,
       resolved.model,
       undefined,
@@ -126,7 +126,7 @@ export class AcpServerAgent implements Agent {
     this.sessions.set(sessionId, {
       sessionId,
       cwd: params.cwd,
-      ownpilotAgent,
+      leoAgent,
       abortController: null,
     });
 
@@ -137,7 +137,7 @@ export class AcpServerAgent implements Agent {
   }
 
   async loadSession(_params: LoadSessionRequest): Promise<LoadSessionResponse> {
-    throw new Error('loadSession not implemented — OwnPilot ACP server only supports new sessions');
+    throw new Error('loadSession not implemented — LEO ACP server only supports new sessions');
   }
 
   async setSessionMode(_params: SetSessionModeRequest): Promise<SetSessionModeResponse> {
@@ -164,7 +164,7 @@ export class AcpServerAgent implements Agent {
     }
 
     try {
-      const result = await session.ownpilotAgent.chat(text, {
+      const result = await session.leoAgent.chat(text, {
         stream: true,
         onChunk: (chunk: StreamChunk) => {
           if (signal.aborted) return;

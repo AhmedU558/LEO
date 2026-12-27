@@ -19,7 +19,7 @@ import type {
   ConfigEntry,
   ConfigFieldDefinition,
   ConfigServiceRequiredBy,
-} from '@ownpilot/core/services';
+} from '@leo/core/services';
 import {
   apiResponse,
   apiError,

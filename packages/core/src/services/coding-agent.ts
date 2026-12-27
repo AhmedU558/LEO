@@ -1,7 +1,7 @@
 /**
  * Coding agent service — sub-barrel for narrow imports.
  *
- * Consumers can import from @ownpilot/core/services/coding-agent instead
+ * Consumers can import from @leo/core/services/coding-agent instead
  * of the full services barrel when they only need coding agent types.
  */
 

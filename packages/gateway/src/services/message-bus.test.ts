@@ -12,7 +12,7 @@ import type {
   MessageProcessingResult,
   PipelineContext,
   StreamCallbacks,
-} from '@ownpilot/core/services';
+} from '@leo/core/services';
 
 // ============================================================================
 // Test Fixtures

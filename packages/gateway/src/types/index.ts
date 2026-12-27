@@ -2,7 +2,7 @@
  * Gateway types
  */
 
-import type { ToolDefinition } from '@ownpilot/core/tools';
+import type { ToolDefinition } from '@leo/core/tools';
 
 /**
  * API response wrapper

@@ -6,10 +6,10 @@
  * No Meta Business account needed — works with personal WhatsApp accounts.
  */
 
-import { createChannelPlugin } from '@ownpilot/core/channels';
-import type { PluginCapability, PluginPermission } from '@ownpilot/core/plugins';
-import { getConfigCenter } from '@ownpilot/core/services';
-import { getChannelService } from '@ownpilot/core/channels';
+import { createChannelPlugin } from '@leo/core/channels';
+import type { PluginCapability, PluginPermission } from '@leo/core/plugins';
+import { getConfigCenter } from '@leo/core/services';
+import { getChannelService } from '@leo/core/channels';
 import { WhatsAppChannelAPI } from './whatsapp-api.js';
 
 export function buildWhatsAppChannelPlugin() {
@@ -19,7 +19,7 @@ export function buildWhatsAppChannelPlugin() {
       name: 'WhatsApp',
       version: '2.0.0',
       description: 'Connect to WhatsApp via QR code scan — no Meta Business account needed',
-      author: { name: 'OwnPilot' },
+      author: { name: 'LEO' },
       capabilities: ['events'] as PluginCapability[],
       permissions: ['network'] as PluginPermission[],
       icon: '💬',

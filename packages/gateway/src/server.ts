@@ -9,6 +9,7 @@
 
 // Load .env file FIRST before any other imports
 // Use explicit path to find .env in monorepo root (2 levels up from packages/gateway/src)
+import { adoptLegacyEnv } from '@leo/core/legacy-names';
 import { config } from 'dotenv';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
@@ -27,6 +28,7 @@ const envPaths = [
 for (const envPath of envPaths) {
   if (existsSync(envPath)) {
     config({ path: envPath, quiet: true });
+    adoptLegacyEnv();
     // Use getLog after dotenv is loaded but before heavy imports
     const { getLog } = await import('./services/log.js');
     getLog('Config').info(`Loaded .env from: ${envPath}`);
@@ -60,10 +62,10 @@ import {
 } from './triggers/index.js';
 import { seedExamplePlans } from './db/seeds/plans-seed.js';
 import { createChannelServiceImpl } from './channels/service-impl.js';
-import { initServiceRegistry, Services } from '@ownpilot/core/services';
-import { setModuleResolver } from '@ownpilot/core/tools';
-import { enforceSecurityConfig } from '@ownpilot/core/security';
-import { getEventSystem } from '@ownpilot/core/events';
+import { initServiceRegistry, Services } from '@leo/core/services';
+import { setModuleResolver } from '@leo/core/tools';
+import { enforceSecurityConfig } from '@leo/core/security';
+import { getEventSystem } from '@leo/core/events';
 import { createLogService } from './services/log-service.js';
 import { RATE_LIMIT_WINDOW_MS, RATE_LIMIT_MAX_REQUESTS } from './config/defaults.js';
 import { createSessionService } from './services/session-service.js';
@@ -177,7 +179,7 @@ async function main() {
   //   {
   //     const memory = getMemoryService();
   //     registry.register(Services.Memory, memory);
-  //     const { setMemoryService } = await import('@ownpilot/core');
+  //     const { setMemoryService } = await import('@leo/core');
   //     setMemoryService(memory);
   //   }
   // — repeated 14+ times. `installService` collapses this to one line per
@@ -207,7 +209,7 @@ async function main() {
     setArtifactService,
     setSessionService,
     setMessageBus,
-  } = await import('@ownpilot/core');
+  } = await import('@leo/core');
 
   /**
    * Register a service in the ServiceRegistry AND install it on the core
@@ -217,7 +219,7 @@ async function main() {
    * keeps them from drifting out of sync.
    */
   function installService<T>(
-    token: import('@ownpilot/core').ServiceToken<T>,
+    token: import('@leo/core').ServiceToken<T>,
     instance: T,
     setter: (instance: T) => void
   ): void {
@@ -250,7 +252,7 @@ async function main() {
   log.info('Database: PostgreSQL');
   log.info(`POSTGRES_HOST=${process.env.POSTGRES_HOST || 'localhost'}`);
   log.info(`POSTGRES_PORT=${process.env.POSTGRES_PORT || '25432'}`);
-  log.info(`POSTGRES_DB=${process.env.POSTGRES_DB || 'ownpilot'}`);
+  log.info(`POSTGRES_DB=${process.env.POSTGRES_DB || 'leo'}`);
 
   // Initialize data directories (creates platform-specific directories)
   initializeDataDirectories();
@@ -277,7 +279,7 @@ async function main() {
       process.env.NODE_ENV !== 'production'
     ) {
       log.warn(
-        'POSTGRES_PASSWORD is set to the documented default ("ownpilot_secret"). ' +
+        'POSTGRES_PASSWORD is set to the documented default ("leo_secret"). ' +
           'Change it before deploying with NODE_ENV=production.'
       );
     }
@@ -335,7 +337,7 @@ async function main() {
   await seedConfigServices();
 
   // 5. Config Center — also installed on the core capability singleton so
-  // callers can use getConfigCenter() from @ownpilot/core without going
+  // callers can use getConfigCenter() from @leo/core without going
   // through the registry on every call.
   installService(Services.Config, gatewayConfigCenter, setConfigCenter);
 
@@ -502,7 +504,7 @@ async function main() {
   installService(Services.Memory, getMemoryService(), setMemoryService);
 
   // 11. Goal Service — also installed on the core capability singleton so
-  // runtimes can consume it via `getGoalService()` from @ownpilot/core
+  // runtimes can consume it via `getGoalService()` from @leo/core
   // without going through the registry.
   installService(Services.Goal, getGoalService(), setGoalService);
 
@@ -602,7 +604,7 @@ async function main() {
   // 24b. Canvas Service (Live Canvas — agent-driven spatial workspace)
   {
     const { getCanvasServiceImpl } = await import('./services/canvas/service.js');
-    const { setCanvasService } = await import('@ownpilot/core');
+    const { setCanvasService } = await import('@leo/core');
     setCanvasService(getCanvasServiceImpl());
   }
 
@@ -613,7 +615,7 @@ async function main() {
   {
     const { getCliToolService: getLocalCliToolService } =
       await import('./services/cli/tool-service.js');
-    const { setCliToolService } = await import('@ownpilot/core');
+    const { setCliToolService } = await import('@leo/core');
     setCliToolService(getLocalCliToolService());
   }
 
@@ -622,7 +624,7 @@ async function main() {
   // but exposed through the core accessor for cross-package consumers.
   {
     const { getEdgeService: getLocalEdgeService } = await import('./services/edge/service.js');
-    const { setEdgeService } = await import('@ownpilot/core');
+    const { setEdgeService } = await import('@leo/core');
     setEdgeService(getLocalEdgeService());
   }
 
@@ -656,7 +658,7 @@ async function main() {
 
     const pulse = createPulseServiceAdapter(pulseEngine);
     registry.register(Services.Pulse, pulse);
-    const { setPulseService } = await import('@ownpilot/core');
+    const { setPulseService } = await import('@leo/core');
     setPulseService(pulse);
     pulseEngine.start();
     log.info('Autonomy Engine started.');
@@ -738,7 +740,7 @@ async function main() {
     log.warn('Set CORS_ORIGINS=http://localhost:3000 to restrict access.');
   }
 
-  log.info('Starting OwnPilot...', {
+  log.info('Starting LEO...', {
     port,
     host,
     auth: config.auth?.type ?? 'none',
@@ -780,7 +782,7 @@ async function main() {
   }
 
   // Wire debug log entries to WebSocket broadcast
-  const { debugLog } = await import('@ownpilot/core');
+  const { debugLog } = await import('@leo/core');
   debugLog.onEntry = (entry) => {
     wsGateway.broadcast(
       'debug:entry',
@@ -1006,7 +1008,7 @@ async function main() {
 
     // 7. Dispose session service (cleanup intervals)
     try {
-      const { hasSessionService, getSessionService } = await import('@ownpilot/core');
+      const { hasSessionService, getSessionService } = await import('@leo/core');
       if (hasSessionService()) {
         await getSessionService().dispose?.();
       }

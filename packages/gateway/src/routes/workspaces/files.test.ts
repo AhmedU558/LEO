@@ -5,7 +5,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { Hono } from 'hono';
 
-vi.mock('@ownpilot/core/workspace', async (importOriginal) => ({
+vi.mock('@leo/core/workspace', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   getWorkspaceStorage: vi.fn(),
   StorageSecurityError: class StorageSecurityError extends Error {
@@ -20,7 +20,7 @@ vi.mock('../../db/repositories/workspaces.js', () => ({
   WorkspacesRepository: vi.fn(function () {}),
 }));
 
-import { getWorkspaceStorage, StorageSecurityError } from '@ownpilot/core/workspace';
+import { getWorkspaceStorage, StorageSecurityError } from '@leo/core/workspace';
 import { WorkspacesRepository } from '../../db/repositories/workspaces.js';
 import { workspaceFileRoutes } from './files.js';
 

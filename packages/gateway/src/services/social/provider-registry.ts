@@ -1,5 +1,5 @@
 import { getLog } from '../log.js';
-import type { SocialProvider, SocialPlatform } from '@ownpilot/core/social';
+import type { SocialProvider, SocialPlatform } from '@leo/core/social';
 import { YouTubeProvider } from './providers/youtube.js';
 import { InstagramProvider } from './providers/instagram.js';
 import { FacebookProvider } from './providers/facebook.js';

@@ -1,7 +1,7 @@
 ﻿import { vi } from 'vitest';
 
-vi.mock('@ownpilot/core/sandbox', async (importOriginal) => {
-  const original = await importOriginal<typeof import('@ownpilot/core/sandbox')>();
+vi.mock('@leo/core/sandbox', async (importOriginal) => {
+  const original = await importOriginal<typeof import('@leo/core/sandbox')>();
 
   const isIntegration = expect.getState().testPath?.includes('.integration.test.ts');
   if (isIntegration) {

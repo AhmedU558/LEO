@@ -3,12 +3,12 @@ import { getUserId } from './helpers.js';
  * MCP Routes
  *
  * REST endpoints for managing external MCP server connections,
- * plus the MCP protocol endpoint for exposing OwnPilot tools.
+ * plus the MCP protocol endpoint for exposing LEO tools.
  */
 
 import { Hono } from 'hono';
-import { getBaseName } from '@ownpilot/core/tools';
-import { getMcpClientService } from '@ownpilot/core/services';
+import { getBaseName } from '@leo/core/tools';
+import { getMcpClientService } from '@leo/core/services';
 import { getMcpServersRepo } from '../db/repositories/mcp-servers.js';
 import { handleMcpRequest } from '../services/mcp/server.js';
 import { getSharedToolRegistry } from '../services/tool/executor.js';
@@ -42,7 +42,7 @@ mcpRoutes.all('/serve', async (c) => {
 /**
  * GET /serve/info — MCP server metadata and exposed tools
  *
- * Returns the information needed to connect to OwnPilot as an MCP server,
+ * Returns the information needed to connect to LEO as an MCP server,
  * including the endpoint URL, protocol, exposed tools, and config snippets.
  */
 mcpRoutes.get('/serve/info', async (c) => {
@@ -66,7 +66,7 @@ mcpRoutes.get('/serve/info', async (c) => {
 
     return apiResponse(c, {
       server: {
-        name: 'OwnPilot',
+        name: 'LEO',
         version: '1.0.0',
         protocol: 'Streamable HTTP (MCP)',
         endpoint,
@@ -82,7 +82,7 @@ mcpRoutes.get('/serve/info', async (c) => {
           label: 'Claude Desktop',
           description: 'Add to claude_desktop_config.json under "mcpServers"',
           config: {
-            ownpilot: {
+            leo: {
               transport: 'streamable-http',
               url: endpoint,
             },
@@ -93,7 +93,7 @@ mcpRoutes.get('/serve/info', async (c) => {
           description: 'Add to .cursor/mcp.json in your project',
           config: {
             mcpServers: {
-              ownpilot: {
+              leo: {
                 transport: 'streamable-http',
                 url: endpoint,
               },
@@ -105,7 +105,7 @@ mcpRoutes.get('/serve/info', async (c) => {
           description: 'Use --mcp-config .mcp.json flag or add to project .mcp.json',
           config: {
             mcpServers: {
-              ownpilot: {
+              leo: {
                 type: 'http',
                 url: endpoint,
               },
@@ -117,7 +117,7 @@ mcpRoutes.get('/serve/info', async (c) => {
           description: 'Add to ~/.gemini/settings.json under "mcpServers"',
           config: {
             mcpServers: {
-              ownpilot: {
+              leo: {
                 type: 'streamable-http',
                 url: endpoint,
               },
@@ -129,7 +129,7 @@ mcpRoutes.get('/serve/info', async (c) => {
           description: 'Add to ~/.codex/mcp.json under "mcpServers"',
           config: {
             mcpServers: {
-              ownpilot: {
+              leo: {
                 type: 'streamable-http',
                 url: endpoint,
               },
@@ -157,7 +157,7 @@ mcpRoutes.get('/serve/info', async (c) => {
 // =============================================================================
 
 /**
- * POST /tool-call — Execute an OwnPilot meta-tool via HTTP.
+ * POST /tool-call — Execute a LEO meta-tool via HTTP.
  *
  * The standalone MCP stdio server (cli-mcp-server) proxies CLI tool calls here.
  * Accepts: { tool_name, arguments }

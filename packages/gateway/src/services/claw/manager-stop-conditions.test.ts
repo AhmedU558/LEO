@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { shouldStop } from './manager-stop-conditions.js';
 import type { ManagedClaw } from './manager-types.js';
-import type { ClawCycleResult } from '@ownpilot/core/services/claw';
+import type { ClawCycleResult } from '@leo/core/services/claw';
 
 const makeResult = (over: Partial<ClawCycleResult> = {}): ClawCycleResult =>
   ({

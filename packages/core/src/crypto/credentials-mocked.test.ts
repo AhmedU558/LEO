@@ -123,7 +123,7 @@ describe('CredentialStore - deriveKey failure paths', () => {
       const verifierCt = await webcrypto.subtle.encrypt(
         { name: 'AES-GCM', iv: verifierIv },
         realKey,
-        new TextEncoder().encode('OWNPILOT_VERIFIED')
+        new TextEncoder().encode('LEO_VERIFIED')
       );
       const verifierCombined = new Uint8Array(verifierIv.length + verifierCt.byteLength);
       verifierCombined.set(verifierIv, 0);

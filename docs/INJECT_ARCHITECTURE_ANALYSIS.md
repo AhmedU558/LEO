@@ -9,7 +9,7 @@
 ## Table of Contents
 
 1. [Context — OpenCode's 9-Layer Inject Architecture](#context--opencodes-9-layer-inject-architecture)
-2. [LEO Inject Pipeline — Real Layers](#ownpilot-inject-pipeline--real-layers)
+2. [LEO Inject Pipeline — Real Layers](#leo-inject-pipeline--real-layers)
 3. [The Live Bug We Caught](#the-live-bug-we-caught)
 4. [Production-Grade Solutions — 3 OpenCode Patents to Adapt](#production-grade-solutions--3-opencode-patents-to-adapt)
 5. [5 Immediate Optimizations](#5-immediate-optimizations)

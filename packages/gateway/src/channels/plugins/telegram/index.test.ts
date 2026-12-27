@@ -1,7 +1,7 @@
 /**
  * Comprehensive tests for buildTelegramChannelPlugin()
  *
- * Uses the REAL createChannelPlugin builder from @ownpilot/core (via importOriginal).
+ * Uses the REAL createChannelPlugin builder from @leo/core (via importOriginal).
  * Only getChannelService, TelegramChannelAPI, and configServicesRepo are mocked.
  *
  * Coverage:
@@ -65,12 +65,12 @@ const {
 // legacy `vi.mock('../../../db/repositories/config-services.js', ...)` below is
 // kept so existing assertions on mockGetFieldValue still pass — both paths
 // resolve to the same mock function.
-vi.mock('@ownpilot/core/channels', async (importOriginal) => {
+vi.mock('@leo/core/channels', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return { ...actual, getChannelService: mockGetChannelService };
 });
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return { ...actual, getConfigCenter: () => ({ getFieldValue: mockGetFieldValue }) };
 });
@@ -226,8 +226,8 @@ describe('buildTelegramChannelPlugin() — return structure', () => {
     expect(manifest.platform).toBe('telegram');
   });
 
-  it('manifest.author.name is "OwnPilot"', () => {
-    expect(build().manifest.author?.name).toBe('OwnPilot');
+  it('manifest.author.name is "LEO"', () => {
+    expect(build().manifest.author?.name).toBe('LEO');
   });
 
   it('manifest.capabilities includes "tools"', () => {
@@ -1144,7 +1144,7 @@ describe('buildTelegramChannelPlugin() voice tool executor', () => {
           expect.objectContaining({
             type: 'audio',
             mimeType: 'audio/opus',
-            filename: expect.stringMatching(/^ownpilot_voice_\d+\.opus$/),
+            filename: expect.stringMatching(/^leo_voice_\d+\.opus$/),
             data: expect.any(Buffer),
           }),
         ],

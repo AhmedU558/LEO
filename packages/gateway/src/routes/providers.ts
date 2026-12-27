@@ -7,7 +7,7 @@ import { getUserId } from './helpers.js';
  */
 
 import { Hono } from 'hono';
-import { loadProviderConfig, getAvailableProviders } from '@ownpilot/core/agent';
+import { loadProviderConfig, getAvailableProviders } from '@leo/core/agent';
 import {
   apiResponse,
   apiError,

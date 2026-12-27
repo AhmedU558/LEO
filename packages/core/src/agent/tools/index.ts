@@ -5,8 +5,8 @@
 
 // =============================================================================
 // RE-EXPORTS - Base tool types, classes, and namespace utilities
-// These let consumers import everything tool-related from '@ownpilot/core/tools'
-// without reaching into '@ownpilot/core/agent' for foundational types.
+// These let consumers import everything tool-related from '@leo/core/tools'
+// without reaching into '@leo/core/agent' for foundational types.
 // =============================================================================
 
 // Core tool types (from ../types.js)

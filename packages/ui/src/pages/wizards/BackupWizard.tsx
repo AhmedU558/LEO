@@ -153,7 +153,7 @@ export function BackupWizard({ onComplete, onCancel }: Props) {
           const a = document.createElement('a');
           const stamp = new Date().toISOString().replace(/[:.]/g, '-');
           a.href = url;
-          a.download = `ownpilot-export-${stamp}.json`;
+          a.download = `leo-export-${stamp}.json`;
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);

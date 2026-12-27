@@ -7,7 +7,7 @@
 **Version:** 1.0  
 **Status:** Implementation Handoff  
 **Implementation Agent:** Antigravity  
-**Architecture Foundation:** OwnPilot  
+**Architecture Foundation:** LEO  
 **Database:** PostgreSQL  
 **Primary Language:** TypeScript  
 **Date:** September 18, 2026
@@ -85,7 +85,7 @@ If code conflicts with these documents, stop and resolve the conflict rather tha
 LEO uses:
 
 ```text
-OwnPilot
+LEO
 
 ```
 
@@ -93,7 +93,7 @@ as its foundational agent platform.
 
 The goal is to **adapt and extend**, not unnecessarily rewrite it.
 
-Antigravity must first inspect the current OwnPilot implementation before modifying it.
+Antigravity must first inspect the current LEO implementation before modifying it.
 
 ---
 
@@ -123,7 +123,7 @@ Before writing LEO-specific code:
 Create an implementation map showing:
 
 ```text
-Existing OwnPilot component
+Existing LEO component
         ↓
 LEO usage
         ↓
@@ -133,7 +133,7 @@ Keep / Adapt / Replace
 
 ```
 
-Do not duplicate existing OwnPilot functionality unless there is a documented reason.
+Do not duplicate existing LEO functionality unless there is a documented reason.
 
 ---
 
@@ -143,7 +143,7 @@ The audited repositories have these roles:
 
 | Repository                      | Implementation Role                 |
 | ------------------------------- | ----------------------------------- |
-| OwnPilot                        | **Primary foundation**              |
+| LEO                             | **Primary foundation**              |
 | Qwen open-computer-use          | **Local computer provider**         |
 | E2B open-computer-use           | **Cloud computer provider**         |
 | OpenAI realtime voice component | **Voice UI/runtime reference**      |
@@ -177,7 +177,7 @@ LEO Product Layer
         ↓
 LEO Security Layer
         ↓
-OwnPilot Foundation
+LEO Foundation
         ↓
 Tools / MCP / Providers
 
@@ -321,7 +321,7 @@ Do not begin advanced autonomy before the underlying execution and security laye
 Antigravity must:
 
 ```text
-Inspect OwnPilot
+Inspect LEO
  ↓
 Create LEO branch/fork strategy
  ↓
@@ -387,7 +387,7 @@ Authorization
 
 ```
 
-Use the existing OwnPilot authentication/security primitives where they are safe and compatible.
+Use the existing LEO authentication/security primitives where they are safe and compatible.
 
 Do not preserve unsafe passwordless remote access behavior.
 
@@ -564,7 +564,7 @@ Audit event → CREATED
 
 # 20. Phase 2 — Agent Runtime
 
-Adapt OwnPilot's agent runtime.
+Adapt LEO's agent runtime.
 
 Implement LEO orchestration around:
 
@@ -1591,7 +1591,7 @@ Capability escalation
 
 CI must run dependency security checks.
 
-Use the security mechanisms already present in OwnPilot where applicable, including production dependency auditing and security overrides.
+Use the security mechanisms already present in LEO where applicable, including production dependency auditing and security overrides.
 
 Do not disable vulnerability checks merely to make CI pass.
 
@@ -2288,7 +2288,7 @@ AUDIT → MAP → PLAN → IMPLEMENT FOUNDATION
 Specifically:
 
 ```text
-1. Inspect OwnPilot repository.
+1. Inspect LEO repository.
 2. Confirm actual current version/commit.
 3. Map existing architecture.
 4. Identify reusable modules.

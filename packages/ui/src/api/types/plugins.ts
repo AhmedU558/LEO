@@ -110,7 +110,7 @@ export interface ExtensionInfo {
     name: string;
     version: string;
     description: string;
-    format?: 'ownpilot' | 'agentskills';
+    format?: 'leo' | 'agentskills';
     tools: ExtensionToolInfo[];
     triggers?: ExtensionTriggerInfo[];
     required_services?: ExtensionRequiredService[];

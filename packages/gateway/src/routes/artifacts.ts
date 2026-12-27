@@ -7,7 +7,7 @@ import { getUserId } from './helpers.js';
  */
 
 import { Hono } from 'hono';
-import type { ArtifactType, DataBinding, DashboardSize } from '@ownpilot/core/services';
+import type { ArtifactType, DataBinding, DashboardSize } from '@leo/core/services';
 import { getArtifactService } from '../services/artifact/service.js';
 import {
   apiResponse,

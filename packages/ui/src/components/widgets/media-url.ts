@@ -50,7 +50,7 @@ export function safeEmbedSrc(src: unknown): string | undefined {
   if (!remote) return undefined;
 
   try {
-    const parsed = new URL(remote, 'https://ownpilot.local');
+    const parsed = new URL(remote, 'https://leo.local');
     const windowOrigin = typeof window !== 'undefined' ? window.location.origin : '';
     if (windowOrigin && parsed.origin === windowOrigin) return undefined;
     return remote;

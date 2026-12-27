@@ -75,9 +75,9 @@ describe('CapabilityRegistry', () => {
 
   it('supports query by provider', () => {
     const registry = new CapabilityRegistry(true);
-    const results = registry.query({ providerId: 'ownpilot:claw' });
+    const results = registry.query({ providerId: 'leo:claw' });
     expect(results.entries.length).toBeGreaterThan(0);
-    expect(results.entries.every((e) => e.providerId === 'ownpilot:claw')).toBe(true);
+    expect(results.entries.every((e) => e.providerId === 'leo:claw')).toBe(true);
   });
 
   it('supports query with unattendedOnly filter', () => {
@@ -88,9 +88,9 @@ describe('CapabilityRegistry', () => {
 
   it('supports getByProvider', () => {
     const registry = new CapabilityRegistry(true);
-    const clawCaps = registry.getByProvider('ownpilot:claw');
+    const clawCaps = registry.getByProvider('leo:claw');
     expect(clawCaps.length).toBeGreaterThan(0);
-    expect(clawCaps.every((e) => e.providerId === 'ownpilot:claw')).toBe(true);
+    expect(clawCaps.every((e) => e.providerId === 'leo:claw')).toBe(true);
   });
 
   it('supports getByKind', () => {

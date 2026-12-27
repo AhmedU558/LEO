@@ -16,7 +16,7 @@
  * per-call filters* across runtimes.
  */
 
-import { getLog } from '@ownpilot/core/services';
+import { getLog } from '@leo/core/services';
 import type {
   IPermissionGate,
   PermissionRequest,
@@ -24,8 +24,8 @@ import type {
   ClawAutonomyPolicy,
   ActionCategory,
   AutonomyDisposition,
-} from '@ownpilot/core/services';
-import { setPermissionGate } from '@ownpilot/core/services';
+} from '@leo/core/services';
+import { setPermissionGate } from '@leo/core/services';
 
 const log = getLog('PermissionGate');
 

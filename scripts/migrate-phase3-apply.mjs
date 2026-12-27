@@ -28,7 +28,7 @@ for (const line of report.split('\n')) {
 
 console.log(`Files to process: ${brokenFiles.length}\n`);
 
-// Step 2: Build global symbol→subPath map from @ownpilot/core exports
+// Step 2: Build global symbol→subPath map from @leo/core exports
 const coreFiles = [
   ['agent', 'packages/core/src/agent/index.ts'],
   ['services', 'packages/core/src/services/index.ts'],
@@ -80,7 +80,7 @@ function getSourceImportMap(srcFile) {
     return null;
   }
   const map = new Map();
-  const re = /import\s+(?:type\s+)?\{([^}]+)\}\s+from\s+['"]@ownpilot\/core\/(\w+)['"]/g;
+  const re = /import\s+(?:type\s+)?\{([^}]+)\}\s+from\s+['"]@leo\/core\/(\w+)['"]/g;
   let m;
   while ((m = re.exec(content)) !== null) {
     const sp = m[2];
@@ -158,7 +158,7 @@ for (const { file } of brokenFiles) {
   // Find mock block start
   let start = -1;
   for (let i = 0; i < lines.length; i++) {
-    if (/vi\.mock\((['"])@ownpilot\/core['"],/.test(lines[i])) {
+    if (/vi\.mock\((['"])@leo\/core['"],/.test(lines[i])) {
       start = i;
       break;
     }
@@ -232,12 +232,9 @@ for (const { file } of brokenFiles) {
 
   // Check: if only one sub-path, just change the path
   if (subPathsUsed.length === 1) {
-    const newPath = `@ownpilot/core/${subPathsUsed[0]}`;
+    const newPath = `@leo/core/${subPathsUsed[0]}`;
     // Just replace the path in the mock line
-    lines[start] = lines[start].replace(
-      /vi\.mock\((['"])@ownpilot\/core['"],/,
-      `vi.mock('${newPath}',`
-    );
+    lines[start] = lines[start].replace(/vi\.mock\((['"])@leo\/core['"],/, `vi.mock('${newPath}',`);
     if (!dryRun) writeFileSync(testPath, lines.join('\n'), 'utf-8');
     console.log(`  FIX  ${file} → ${newPath} (single sub-path)`);
     fixed++;
@@ -307,14 +304,14 @@ for (const { file } of brokenFiles) {
   // Generate split mocks
   const newMocks = [];
   for (const sp of subPathsUsed) {
-    const path = `@ownpilot/core/${sp}`;
+    const path = `@leo/core/${sp}`;
     const spKeys = groups[sp];
     const entries = spKeys.map((k) => `    ${k}: ${pairs[k] || 'undefined'},`).join('\n');
 
     if (usesImportOriginal || usesImportActual) {
       if (usesImportActual) {
         newMocks.push(`vi.mock('${path}', async () => {
-  const actual = await vi.importActual<Record<string, unknown>>('@ownpilot/core');
+  const actual = await vi.importActual<Record<string, unknown>>('@leo/core');
   return {
     ...actual,
 ${entries}

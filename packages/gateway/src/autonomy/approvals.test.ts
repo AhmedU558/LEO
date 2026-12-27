@@ -2,7 +2,7 @@
  * Comprehensive unit tests for ApprovalManager (approvals.ts).
  *
  * Dependencies are mocked to isolate the approval flow logic:
- *   - @ownpilot/core (generateId)
+ *   - @leo/core (generateId)
  *   - ./risk.js (assessRisk)
  *   - ../config/defaults.js (MS_PER_DAY, SCHEDULER_DEFAULT_TIMEOUT_MS)
  *
@@ -17,7 +17,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 let idCounter = 0;
 
-vi.mock('@ownpilot/core/services', () => ({
+vi.mock('@leo/core/services', () => ({
   generateId: vi.fn((prefix: string) => `${prefix}_${String(++idCounter).padStart(4, '0')}`),
 }));
 
@@ -44,7 +44,7 @@ import {
   type ApprovalDecision,
 } from './types.js';
 import { assessRisk } from './risk.js';
-import { generateId } from '@ownpilot/core/services';
+import { generateId } from '@leo/core/services';
 
 const mockedAssessRisk = assessRisk as ReturnType<typeof vi.fn>;
 const mockedGenerateId = generateId as ReturnType<typeof vi.fn>;

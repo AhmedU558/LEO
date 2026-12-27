@@ -14,8 +14,8 @@
  * injected by the caller (trigger handler / tool) so this stays provider-agnostic.
  */
 
-import { getLog } from '@ownpilot/core/services';
-import type { CompleteFn } from '@ownpilot/core/memory';
+import { getLog } from '@leo/core/services';
+import type { CompleteFn } from '@leo/core/memory';
 import {
   buildMemoryExtractionPrompt,
   parseMemoryCandidates,
@@ -23,8 +23,8 @@ import {
   parseConsolidation,
   buildRecallSummaryPrompt,
   cosineSimilarity,
-} from '@ownpilot/core/memory';
-import { getMemoryService } from '@ownpilot/core/services';
+} from '@leo/core/memory';
+import { getMemoryService } from '@leo/core/services';
 import { createMemoriesRepository } from '../../db/repositories/memories.js';
 
 const log = getLog('MemoryEngine');

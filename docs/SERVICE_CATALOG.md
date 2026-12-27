@@ -197,7 +197,7 @@ Quality ratings:
 
 | Service                  | Lines | Responsibility                                                                           |
 | ------------------------ | ----- | ---------------------------------------------------------------------------------------- |
-| `log`                    | 10    | Re-export of `getLog()` from @ownpilot/core.                                             |
+| `log`                    | 10    | Re-export of `getLog()` from @leo/core.                                                  |
 | `log-service-impl`       | 114   | LogService implementation. JSON (production) or colored text (dev) output.               |
 | `audit-service-impl`     | 106   | Audit trail logger implementation.                                                       |
 | `session-service-impl`   | 218   | Session lifecycle: CRUD, channel index, auto-cleanup interval.                           |

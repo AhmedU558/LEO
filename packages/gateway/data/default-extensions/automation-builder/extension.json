@@ -5,7 +5,7 @@
   "description": "Create and manage automated triggers, schedules, and event-driven actions",
   "category": "productivity",
   "icon": "🤖",
-  "author": { "name": "OwnPilot" },
+  "author": { "name": "LEO" },
   "tags": ["automation", "triggers", "schedule", "cron", "events"],
   "keywords": ["automate", "schedule", "remind me", "every day", "trigger", "automation", "recurring"],
   "system_prompt": "You have automation tools. When the user wants to set up recurring tasks, scheduled reminders, or event-driven automations, use create_automation. Use list_automations to show existing automations. Automations are backed by the trigger system. For schedule triggers, use cron expressions. For event triggers, use event names like 'message.received' or 'goal.completed'.",

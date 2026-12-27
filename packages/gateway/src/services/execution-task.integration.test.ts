@@ -5,8 +5,8 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import { PostgresAdapter } from '../db/adapters/postgres-adapter.js';
 import { initializeSchema } from '../db/schema/index.js';
 import { EXECUTION_TASKS_SQL } from '../db/schema/execution-tasks.js';
-import { ActionLedger } from '@ownpilot/core/security';
-import { setToolService, type IToolService } from '@ownpilot/core/services';
+import { ActionLedger } from '@leo/core/security';
+import { setToolService, type IToolService } from '@leo/core/services';
 import { ActionLedgerRepository } from '../db/repositories/action-ledger.js';
 import { JobsRepository } from '../db/repositories/jobs.js';
 import {

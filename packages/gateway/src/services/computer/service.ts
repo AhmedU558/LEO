@@ -12,7 +12,7 @@ import type {
   ComputerModelObservation,
   ComputerScreenshot,
   ScreenshotRedactor,
-} from '@ownpilot/core/computer';
+} from '@leo/core/computer';
 import {
   COMPUTER_VIEWPORT,
   COMPUTER_MAX_SCREENSHOT_BYTES,
@@ -24,9 +24,9 @@ import {
   validateComputerObjective,
   parseComputerCompletion,
   COMPUTER_MODEL_LIMITS,
-} from '@ownpilot/core/computer';
-import { PolicyEngine, RiskEngine, ActionLedger } from '@ownpilot/core/security';
-import type { Capability } from '@ownpilot/core/security';
+} from '@leo/core/computer';
+import { PolicyEngine, RiskEngine, ActionLedger } from '@leo/core/security';
+import type { Capability } from '@leo/core/security';
 import {
   executionTaskContext,
   computerStepContext,

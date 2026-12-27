@@ -9,7 +9,7 @@
  * - single-shot: One execution, auto-stop on completion
  *
  * Usage:
- *   import { getClawService } from '@ownpilot/core';
+ *   import { getClawService } from '@leo/core';
  *   const clawService = getClawService();
  *   const config = await clawService.createClaw({ ... });
  *   await clawService.startClaw(config.id, userId);

@@ -1473,9 +1473,9 @@ All third-party components should undergo:
 
 ---
 
-# 64. OwnPilot Integration
+# 64. LEO Integration
 
-OwnPilot remains the primary foundation.
+LEO remains the primary foundation.
 
 LEO should reuse/adapt:
 
@@ -1879,9 +1879,9 @@ Modules can later become services if required.
 
 ---
 
-# 81. Architecture Decision — OwnPilot
+# 81. Architecture Decision — LEO
 
-**Decision:** Use OwnPilot as the foundation.
+**Decision:** Use LEO as the foundation.
 
 Reason:
 
@@ -2086,7 +2086,7 @@ The following decisions are now considered the baseline:
 
 ```text
 Foundation
-→ OwnPilot
+→ LEO
 
 Architecture
 → Modular Monolith + Workers
@@ -2095,7 +2095,7 @@ Database
 → PostgreSQL
 
 Agent
-→ OwnPilot Agent Runtime + LEO orchestration
+→ base platform Agent Runtime + LEO orchestration
 
 Security
 → LEO Policy Engine

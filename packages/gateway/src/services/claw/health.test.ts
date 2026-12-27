@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ClawConfig, ClawSession } from '@ownpilot/core/services/claw';
+import type { ClawConfig, ClawSession } from '@leo/core/services/claw';
 import {
   buildHealthStatus,
   getHealthForConfig,

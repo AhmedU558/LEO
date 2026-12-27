@@ -316,7 +316,7 @@ function InfoTab({
     }
   };
 
-  const mqttBase = `ownpilot/${device.userId}/devices/${device.id}`;
+  const mqttBase = `leo/${device.userId}/devices/${device.id}`;
 
   return (
     <div className="space-y-4">

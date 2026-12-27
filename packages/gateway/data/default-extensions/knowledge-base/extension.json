@@ -5,7 +5,7 @@
   "description": "Store and query structured knowledge using custom data tables and AI memory",
   "category": "data",
   "icon": "📚",
-  "author": { "name": "OwnPilot" },
+  "author": { "name": "LEO" },
   "tags": ["knowledge", "database", "reference", "wiki", "learn"],
   "keywords": ["save knowledge", "remember this", "store information", "knowledge base", "reference", "lookup"],
   "system_prompt": "You have knowledge base tools. When the user wants to save structured information (facts, references, how-tos, recipes, etc.), use save_knowledge with a clear topic and category. When they want to find something they saved, use query_knowledge. Use list_knowledge_topics to show what topics exist. The knowledge base uses Custom Data tables for persistence.",

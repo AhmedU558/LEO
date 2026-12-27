@@ -7,16 +7,16 @@
  * in agent-runner-utils). Those helpers stay in their homes because they
  * have other legitimate dependencies (cache, model-routing); this facade
  * binds them to the single `ILLMRouter` capability contract that runtimes
- * consume via `getLLMRouter()` from `@ownpilot/core` (or `ctx.llm`).
+ * consume via `getLLMRouter()` from `@leo/core` (or `ctx.llm`).
  *
- * Callers MUST import `getLLMRouter` from `@ownpilot/core`, never from
+ * Callers MUST import `getLLMRouter` from `@leo/core`, never from
  * this file — runtimes are not allowed to reach into gateway-internal
  * paths. The gateway's job is to *install* the impl at startup
  * (`installLLMRouter()`); after that the core singleton is canonical.
  */
 
-import type { ILLMRouter } from '@ownpilot/core/services';
-import { setLLMRouter } from '@ownpilot/core/services';
+import type { ILLMRouter } from '@leo/core/services';
+import { setLLMRouter } from '@leo/core/services';
 import { resolveProviderAndModel, calculateExecutionCost } from '../agent/runner-utils.js';
 import { resolveContextWindow, resolveMaxOutput, computeMemoryMaxTokens } from '../agent/cache.js';
 

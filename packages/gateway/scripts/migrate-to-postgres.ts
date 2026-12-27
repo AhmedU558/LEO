@@ -6,7 +6,7 @@
  *
  * Usage:
  *   # Set PostgreSQL connection info
- *   export DATABASE_URL=postgresql://ownpilot:ownpilot_secret@localhost:25432/ownpilot
+ *   export DATABASE_URL=postgresql://leo:leo_secret@localhost:25432/leo
  *
  *   # Run migration
  *   pnpm tsx scripts/migrate-to-postgres.ts
@@ -33,10 +33,10 @@ const TRUNCATE = args.includes('--truncate');
 const SKIP_SCHEMA = args.includes('--skip-schema');
 
 // Configuration
-const SQLITE_PATH = process.env.SQLITE_PATH || join(process.cwd(), 'data', 'ownpilot.db');
+const SQLITE_PATH = process.env.SQLITE_PATH || join(process.cwd(), 'data', 'leo.db');
 const PG_URL =
   process.env.DATABASE_URL ||
-  `postgresql://${process.env.POSTGRES_USER || 'ownpilot'}:${process.env.POSTGRES_PASSWORD || 'ownpilot_secret'}@${process.env.POSTGRES_HOST || 'localhost'}:${process.env.POSTGRES_PORT || '25432'}/${process.env.POSTGRES_DB || 'ownpilot'}`;
+  `postgresql://${process.env.POSTGRES_USER || 'leo'}:${process.env.POSTGRES_PASSWORD || 'leo_secret'}@${process.env.POSTGRES_HOST || 'localhost'}:${process.env.POSTGRES_PORT || '25432'}/${process.env.POSTGRES_DB || 'leo'}`;
 
 // Tables to migrate in order (respecting foreign key dependencies)
 const TABLES_ORDER = [

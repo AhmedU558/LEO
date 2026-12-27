@@ -6,7 +6,7 @@
  */
 
 import { type CreateTriggerInput } from '../db/repositories/triggers.js';
-import { getTriggerService } from '@ownpilot/core/services';
+import { getTriggerService } from '@leo/core/services';
 import { getLog } from '../services/log.js';
 
 const log = getLog('Proactive');

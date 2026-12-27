@@ -21,7 +21,7 @@ describe('generateOpenApiSpec', () => {
   it('produces a valid OpenAPI 3.1 shell', () => {
     const spec = generateOpenApiSpec(makeApp([makeRoute('GET', '/api/v1/health')]), '1.0.0');
     expect(spec.openapi).toBe('3.1.0');
-    expect(spec.info.title).toBe('OwnPilot Gateway API');
+    expect(spec.info.title).toBe('LEO Gateway API');
     expect(spec.info.version).toBe('1.0.0');
     expect(spec.components.schemas.ApiResponseEnvelope).toBeDefined();
     expect(spec.components.schemas.ApiErrorEnvelope).toBeDefined();

@@ -8,11 +8,11 @@
 
 import type { streamSSE } from 'hono/streaming';
 import type { StreamChunkResponse, SessionInfo } from '../../types/index.js';
-import type { StreamChunk } from '@ownpilot/core/agent';
-import type { ToolCall } from '@ownpilot/core/tools';
-import type { AIProvider } from '@ownpilot/core/costs';
-import type { StreamCallbacks, ToolEndResult } from '@ownpilot/core/services';
-import type { NormalizedMessage, IMessageBus } from '@ownpilot/core/services';
+import type { StreamChunk } from '@leo/core/agent';
+import type { ToolCall } from '@leo/core/tools';
+import type { AIProvider } from '@leo/core/costs';
+import type { StreamCallbacks, ToolEndResult } from '@leo/core/services';
+import type { NormalizedMessage, IMessageBus } from '@leo/core/services';
 import { checkToolCallApproval } from '../../assistant/index.js';
 import { getSessionInfo } from '../agent/service.js';
 import { usageTracker } from '../usage-tracking.js';

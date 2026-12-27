@@ -1,8 +1,9 @@
+export * from './legacy-names.js';
 export * from './media/index.js';
 export * from './content/index.js';
 export * from './storage/index.js';
 /**
- * @ownpilot/core
+ * @leo/core
  *
  * Secure AI agent engine and tool framework.
  * Core crypto/sandbox use only Node.js built-ins.
@@ -69,7 +70,7 @@ export * from './channels/index.js';
 export * from './edge/index.js';
 
 // Version — derived from package.json so it stays in sync
-// Re-exported from ./version.ts so consumers can use @ownpilot/core/version
+// Re-exported from ./version.ts so consumers can use @leo/core/version
 // sub-path instead of importing the full barrel just to read the version.
 export { VERSION } from './version.js';
 export * as social from './social/index.js';

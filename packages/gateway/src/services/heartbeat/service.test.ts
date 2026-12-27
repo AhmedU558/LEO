@@ -21,11 +21,11 @@ const mockEventBus = {
   emit: vi.fn(),
 };
 
-vi.mock('@ownpilot/core/events', () => ({
+vi.mock('@leo/core/events', () => ({
   getEventSystem: () => mockEventBus,
 }));
 
-vi.mock('@ownpilot/core/services', () => ({
+vi.mock('@leo/core/services', () => ({
   getServiceRegistry: () => ({
     get: () => mockTriggerService,
   }),

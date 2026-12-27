@@ -6,10 +6,10 @@
  * Provides IMAP/SMTP credential configuration via Config Center.
  */
 
-import { createChannelPlugin } from '@ownpilot/core/channels';
-import type { PluginCapability, PluginPermission } from '@ownpilot/core/plugins';
-import { getConfigCenter } from '@ownpilot/core/services';
-import { getChannelService } from '@ownpilot/core/channels';
+import { createChannelPlugin } from '@leo/core/channels';
+import type { PluginCapability, PluginPermission } from '@leo/core/plugins';
+import { getConfigCenter } from '@leo/core/services';
+import { getChannelService } from '@leo/core/channels';
 import { EmailChannelAPI } from './email-api.js';
 
 export function buildEmailChannelPlugin() {
@@ -19,7 +19,7 @@ export function buildEmailChannelPlugin() {
       name: 'Email',
       version: '1.0.0',
       description: 'Email messaging via IMAP/SMTP — receive and send emails',
-      author: { name: 'OwnPilot' },
+      author: { name: 'LEO' },
       capabilities: ['events'] as PluginCapability[],
       permissions: ['network'] as PluginPermission[],
       icon: '📧',

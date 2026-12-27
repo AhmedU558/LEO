@@ -58,12 +58,12 @@ const {
   const mockGetDatabaseConfig = vi.fn(() => ({
     type: 'postgres' as const,
     transaction: vi.fn().mockImplementation(async (cb) => cb()),
-    postgresUrl: 'postgresql://ownpilot:secret@localhost:25432/ownpilot',
+    postgresUrl: 'postgresql://leo:secret@localhost:25432/leo',
     postgresHost: 'localhost',
     postgresPort: 25432,
-    postgresUser: 'ownpilot',
+    postgresUser: 'leo',
     postgresPassword: 'secret',
-    postgresDatabase: 'ownpilot',
+    postgresDatabase: 'leo',
     postgresPoolSize: 10,
   }));
 
@@ -146,12 +146,12 @@ beforeEach(() => {
   mockGetDatabaseConfig.mockReturnValue({
     type: 'postgres' as const,
     transaction: vi.fn().mockImplementation(async (cb) => cb()),
-    postgresUrl: 'postgresql://ownpilot:secret@localhost:25432/ownpilot',
+    postgresUrl: 'postgresql://leo:secret@localhost:25432/leo',
     postgresHost: 'localhost',
     postgresPort: 25432,
-    postgresUser: 'ownpilot',
+    postgresUser: 'leo',
     postgresPassword: 'secret',
-    postgresDatabase: 'ownpilot',
+    postgresDatabase: 'leo',
     postgresPoolSize: 10,
   });
 });

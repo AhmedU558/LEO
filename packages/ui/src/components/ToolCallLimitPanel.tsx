@@ -13,7 +13,7 @@
 import { useState, useCallback } from 'react';
 import { ChevronDown, ChevronUp } from './icons';
 
-const STORAGE_KEY = 'ownpilot_maxToolCalls';
+const STORAGE_KEY = 'leo_maxToolCalls';
 const DEFAULT_LIMIT = 200;
 
 const PRESETS = [

@@ -1,16 +1,17 @@
-import type { StorageProvider } from '@ownpilot/core/storage';
+import type { StorageProvider } from '@leo/core/storage';
 import type { Readable } from 'node:stream';
 import { createWriteStream, createReadStream } from 'node:fs';
 import { mkdir, unlink } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { randomUUID } from 'node:crypto';
+import { leoFolderIn } from '@leo/core/legacy-names';
 
 export class LocalStorageProvider implements StorageProvider {
   private baseDir: string;
 
   constructor(baseDir?: string) {
-    this.baseDir = baseDir || join(process.cwd(), '.ownpilot', 'storage');
+    this.baseDir = baseDir || join(leoFolderIn(process.cwd()), 'storage');
   }
 
   async init(): Promise<void> {

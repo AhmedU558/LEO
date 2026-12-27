@@ -688,8 +688,8 @@ describe('SYSTEM_ACTOR', () => {
       expect(SYSTEM_ACTOR.id).toBe('system');
     });
 
-    it('name is "OwnPilot"', () => {
-      expect(SYSTEM_ACTOR.name).toBe('OwnPilot');
+    it('name is "LEO"', () => {
+      expect(SYSTEM_ACTOR.name).toBe('LEO');
     });
   });
 

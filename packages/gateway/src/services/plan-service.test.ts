@@ -14,7 +14,7 @@ import type { Plan, PlanStep, PlanHistory } from '../db/repositories/plans.js';
 // ---------------------------------------------------------------------------
 
 const mockEmit = vi.fn();
-vi.mock('@ownpilot/core/events', () => ({
+vi.mock('@leo/core/events', () => ({
   getEventSystem: () => ({ emit: mockEmit }),
 }));
 

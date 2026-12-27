@@ -20,7 +20,7 @@ import { getLog } from '../../services/log.js';
 import { operationStatus, setOperationStatus, getBackupDir } from './shared.js';
 import { attachmentDisposition } from '../../utils/file-safety.js';
 import { validateBody } from '../../middleware/validation.js';
-import { getEventSystem } from '@ownpilot/core/events';
+import { getEventSystem } from '@leo/core/events';
 import { getClientIp } from '../../utils/client-ip.js';
 
 const log = getLog('Database');
@@ -217,9 +217,9 @@ backupRoutes.post('/backup', async (c) => {
     '-p',
     String(config.postgresPort),
     '-U',
-    config.postgresUser || 'ownpilot',
+    config.postgresUser || 'leo',
     '-d',
-    config.postgresDatabase || 'ownpilot',
+    config.postgresDatabase || 'leo',
     '-w', // H-S6: never prompt for password — fail fast on auth instead of hanging on stdin
     '-f',
     backupPath,
@@ -353,9 +353,9 @@ backupRoutes.post('/restore', async (c) => {
         '-p',
         String(config.postgresPort),
         '-U',
-        config.postgresUser || 'ownpilot',
+        config.postgresUser || 'leo',
         '-d',
-        config.postgresDatabase || 'ownpilot',
+        config.postgresDatabase || 'leo',
         '-w', // H-S6: never prompt for password
         '--clean', // Drop objects before recreating
         '--if-exists',
@@ -367,9 +367,9 @@ backupRoutes.post('/restore', async (c) => {
         '-p',
         String(config.postgresPort),
         '-U',
-        config.postgresUser || 'ownpilot',
+        config.postgresUser || 'leo',
         '-d',
-        config.postgresDatabase || 'ownpilot',
+        config.postgresDatabase || 'leo',
         '-w', // H-S6: never prompt for password
         '-f',
         backupPath,

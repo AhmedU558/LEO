@@ -53,10 +53,10 @@ export default tseslint.config(
   },
   {
     // Gateway source files: prevent importing tool symbols from
-    // '@ownpilot/core/agent'. These are now re-exported from
-    // '@ownpilot/core/tools' and should be imported from there.
+    // '@leo/core/agent'. These are now re-exported from
+    // '@leo/core/tools' and should be imported from there.
     // Non-tool symbols (Message, Agent, createProvider, etc.) are still
-    // allowed from '@ownpilot/core/agent'.
+    // allowed from '@leo/core/agent'.
     files: ['packages/gateway/src/**/*.ts', 'packages/gateway/src/**/*.tsx'],
     rules: {
       'no-restricted-imports': [
@@ -64,7 +64,7 @@ export default tseslint.config(
         {
           paths: [
             {
-              name: '@ownpilot/core/agent',
+              name: '@leo/core/agent',
               importNames: [
                 'ToolDefinition',
                 'ToolExecutor',
@@ -123,10 +123,10 @@ export default tseslint.config(
                 'DYNAMIC_TOOL_DEFINITIONS',
               ],
               message:
-                "Import tool symbols from '@ownpilot/core/tools' instead of '@ownpilot/core/agent'. See packages/core/src/agent/tools/index.ts for the full export surface.",
+                "Import tool symbols from '@leo/core/tools' instead of '@leo/core/agent'. See packages/core/src/agent/tools/index.ts for the full export surface.",
             },
             {
-              name: '@ownpilot/core/services',
+              name: '@leo/core/services',
               importNames: [
                 'IClawService',
                 'ClawMode',
@@ -159,10 +159,10 @@ export default tseslint.config(
                 'ClawToken',
               ],
               message:
-                "Import claw symbols from '@ownpilot/core/services/claw' instead of '@ownpilot/core/services'. Run: node scripts/detect-mock-mismatch.mjs after migrating.",
+                "Import claw symbols from '@leo/core/services/claw' instead of '@leo/core/services'. Run: node scripts/detect-mock-mismatch.mjs after migrating.",
             },
             {
-              name: '@ownpilot/core/services',
+              name: '@leo/core/services',
               importNames: [
                 'ICodingAgentService',
                 'BuiltinCodingAgentProvider',
@@ -194,7 +194,7 @@ export default tseslint.config(
                 'CodingAgentToken',
               ],
               message:
-                "Import coding-agent symbols from '@ownpilot/core/services/coding-agent' instead of '@ownpilot/core/services'. Run: node scripts/detect-mock-mismatch.mjs after migrating.",
+                "Import coding-agent symbols from '@leo/core/services/coding-agent' instead of '@leo/core/services'. Run: node scripts/detect-mock-mismatch.mjs after migrating.",
             },
           ],
         },
@@ -208,8 +208,8 @@ export default tseslint.config(
     // ban is on production behaviour.
     //
     // no-restricted-syntax is overridden for tests with a narrower rule:
-    // flag `vi.mock('@ownpilot/core', ...)` without a sub-path. Source code
-    // imports from sub-paths (e.g. '@ownpilot/core/services'), so mocking the
+    // flag `vi.mock('@leo/core', ...)` without a sub-path. Source code
+    // imports from sub-paths (e.g. '@leo/core/services'), so mocking the
     // bare entry point silently fails — the mock factory is never applied.
     // See docs/ADR/vi-mock-sub-path-alignment.md for details.
     files: ['**/*.test.ts', '**/*.test.tsx', '**/*.spec.ts', '**/*.spec.tsx', '**/test-helpers.ts'],
@@ -219,9 +219,9 @@ export default tseslint.config(
         'warn',
         {
           selector:
-            "CallExpression[callee.object.name='vi'][callee.property.name='mock'][arguments.0.value='@ownpilot/core']",
+            "CallExpression[callee.object.name='vi'][callee.property.name='mock'][arguments.0.value='@leo/core']",
           message:
-            "vi.mock('@ownpilot/core') doesn't intercept sub-path imports (e.g. '@ownpilot/core/services'). Use vi.mock('@ownpilot/core/<sub-path>', ...) instead. Run: node scripts/detect-mock-mismatch.mjs",
+            "vi.mock('@leo/core') doesn't intercept sub-path imports (e.g. '@leo/core/services'). Use vi.mock('@leo/core/<sub-path>', ...) instead. Run: node scripts/detect-mock-mismatch.mjs",
         },
       ],
     },

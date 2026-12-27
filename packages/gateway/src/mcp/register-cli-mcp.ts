@@ -1,8 +1,8 @@
 /**
  * CLI MCP Registration Utility
  *
- * Registers the OwnPilot MCP server with CLI tools so they can use
- * OwnPilot's tools natively via MCP protocol.
+ * Registers the LEO MCP server with CLI tools so they can use
+ * LEO's tools natively via MCP protocol.
  *
  * Supported CLIs:
  * - Claude Code: ~/.claude/mcp.json
@@ -22,13 +22,14 @@ import { join } from 'node:path';
 import { homedir } from 'node:os';
 import { existsSync } from 'node:fs';
 import { isBinaryInstalled } from '../services/binary-utils.js';
+import { LEGACY_NAME } from '@leo/core/legacy-names';
 
 // =============================================================================
 // Types
 // =============================================================================
 
 interface McpRegistrationConfig {
-  /** OwnPilot gateway URL (default: http://localhost:8080) */
+  /** LEO gateway URL (default: http://localhost:8080) */
   gatewayUrl?: string;
   /** Path to the MCP server script */
   serverScript?: string;
@@ -75,7 +76,7 @@ function buildMcpEntry(cli: CliName, config: McpRegistrationConfig): Record<stri
       command: 'node',
       args: [config.serverScript],
       env: {
-        OWNPILOT_URL: gatewayUrl,
+        LEO_URL: gatewayUrl,
       },
     };
   }
@@ -94,7 +95,7 @@ function buildMcpEntry(cli: CliName, config: McpRegistrationConfig): Record<stri
       command: 'node',
       args: [config.serverScript || './cli-mcp-server.js'],
       env: {
-        OWNPILOT_URL: gatewayUrl,
+        LEO_URL: gatewayUrl,
       },
     };
   }
@@ -127,8 +128,8 @@ async function writeJsonFile(path: string, data: Record<string, unknown>): Promi
 }
 
 /**
- * Register OwnPilot MCP server with Claude Code.
- * Config: ~/.claude/mcp.json → { mcpServers: { ownpilot: { ... } } }
+ * Register LEO MCP server with Claude Code.
+ * Config: ~/.claude/mcp.json → { mcpServers: { leo: { ... } } }
  */
 async function registerClaude(config: McpRegistrationConfig): Promise<McpRegistrationResult> {
   const configPath = getConfigPath('claude');
@@ -137,7 +138,8 @@ async function registerClaude(config: McpRegistrationConfig): Promise<McpRegistr
     const existing = await readJsonFile(configPath);
     const servers = (existing.mcpServers ?? {}) as Record<string, unknown>;
 
-    servers.ownpilot = buildMcpEntry('claude', config);
+    delete servers[LEGACY_NAME];
+    servers.leo = buildMcpEntry('claude', config);
     existing.mcpServers = servers;
 
     await writeJsonFile(configPath, existing);
@@ -146,7 +148,7 @@ async function registerClaude(config: McpRegistrationConfig): Promise<McpRegistr
       cli: 'claude',
       success: true,
       configPath,
-      message: 'OwnPilot MCP registered with Claude Code',
+      message: 'LEO MCP registered with Claude Code',
     };
   } catch (error) {
     return {
@@ -159,8 +161,8 @@ async function registerClaude(config: McpRegistrationConfig): Promise<McpRegistr
 }
 
 /**
- * Register OwnPilot MCP server with Gemini CLI.
- * Config: ~/.gemini/settings.json → { mcpServers: { ownpilot: { ... } } }
+ * Register LEO MCP server with Gemini CLI.
+ * Config: ~/.gemini/settings.json → { mcpServers: { leo: { ... } } }
  */
 async function registerGemini(config: McpRegistrationConfig): Promise<McpRegistrationResult> {
   const configPath = getConfigPath('gemini');
@@ -169,7 +171,8 @@ async function registerGemini(config: McpRegistrationConfig): Promise<McpRegistr
     const existing = await readJsonFile(configPath);
     const servers = (existing.mcpServers ?? {}) as Record<string, unknown>;
 
-    servers.ownpilot = buildMcpEntry('gemini', config);
+    delete servers[LEGACY_NAME];
+    servers.leo = buildMcpEntry('gemini', config);
     existing.mcpServers = servers;
 
     await writeJsonFile(configPath, existing);
@@ -178,7 +181,7 @@ async function registerGemini(config: McpRegistrationConfig): Promise<McpRegistr
       cli: 'gemini',
       success: true,
       configPath,
-      message: 'OwnPilot MCP registered with Gemini CLI',
+      message: 'LEO MCP registered with Gemini CLI',
     };
   } catch (error) {
     return {
@@ -191,8 +194,8 @@ async function registerGemini(config: McpRegistrationConfig): Promise<McpRegistr
 }
 
 /**
- * Register OwnPilot MCP server with Codex CLI.
- * Config: ~/.codex/mcp.json → { mcpServers: { ownpilot: { ... } } }
+ * Register LEO MCP server with Codex CLI.
+ * Config: ~/.codex/mcp.json → { mcpServers: { leo: { ... } } }
  */
 async function registerCodex(config: McpRegistrationConfig): Promise<McpRegistrationResult> {
   const configPath = getConfigPath('codex');
@@ -201,7 +204,8 @@ async function registerCodex(config: McpRegistrationConfig): Promise<McpRegistra
     const existing = await readJsonFile(configPath);
     const servers = (existing.mcpServers ?? {}) as Record<string, unknown>;
 
-    servers.ownpilot = buildMcpEntry('codex', config);
+    delete servers[LEGACY_NAME];
+    servers.leo = buildMcpEntry('codex', config);
     existing.mcpServers = servers;
 
     await writeJsonFile(configPath, existing);
@@ -210,7 +214,7 @@ async function registerCodex(config: McpRegistrationConfig): Promise<McpRegistra
       cli: 'codex',
       success: true,
       configPath,
-      message: 'OwnPilot MCP registered with Codex CLI',
+      message: 'LEO MCP registered with Codex CLI',
     };
   } catch (error) {
     return {
@@ -232,7 +236,7 @@ const REGISTRARS: Record<
 };
 
 /**
- * Register OwnPilot MCP for a specific CLI.
+ * Register LEO MCP for a specific CLI.
  */
 export async function registerMcpForCli(
   cli: CliName,
@@ -251,7 +255,7 @@ export async function registerMcpForCli(
 }
 
 /**
- * Register OwnPilot MCP for all installed CLIs.
+ * Register LEO MCP for all installed CLIs.
  */
 export async function registerMcpForAllClis(
   config: McpRegistrationConfig = {}
@@ -267,7 +271,7 @@ export async function registerMcpForAllClis(
 }
 
 /**
- * Unregister OwnPilot MCP from a specific CLI.
+ * Unregister LEO MCP from a specific CLI.
  */
 export async function unregisterMcpForCli(cli: CliName): Promise<McpRegistrationResult> {
   const configPath = getConfigPath(cli);
@@ -276,16 +280,17 @@ export async function unregisterMcpForCli(cli: CliName): Promise<McpRegistration
     const existing = await readJsonFile(configPath);
     const servers = (existing.mcpServers ?? {}) as Record<string, unknown>;
 
-    if (!servers.ownpilot) {
-      return { cli, success: true, configPath, message: 'OwnPilot MCP was not registered' };
+    if (!servers.leo && !servers[LEGACY_NAME]) {
+      return { cli, success: true, configPath, message: 'LEO MCP was not registered' };
     }
 
-    delete servers.ownpilot;
+    delete servers.leo;
+    delete servers[LEGACY_NAME];
     existing.mcpServers = servers;
 
     await writeJsonFile(configPath, existing);
 
-    return { cli, success: true, configPath, message: `OwnPilot MCP unregistered from ${cli}` };
+    return { cli, success: true, configPath, message: `LEO MCP unregistered from ${cli}` };
   } catch (error) {
     return {
       cli,
@@ -307,7 +312,7 @@ export function getMcpConfigSnippet(
     configPath: getConfigPath(cli),
     snippet: {
       mcpServers: {
-        ownpilot: buildMcpEntry(cli, config),
+        leo: buildMcpEntry(cli, config),
       },
     },
   };

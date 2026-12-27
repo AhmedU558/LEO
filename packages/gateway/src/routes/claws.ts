@@ -12,7 +12,7 @@ import { getUserId } from './helpers.js';
 
 import { Hono } from 'hono';
 import { z } from 'zod';
-import type { ClawMode, UpdateClawInput } from '@ownpilot/core/services/claw';
+import type { ClawMode, UpdateClawInput } from '@leo/core/services/claw';
 import { getClawService } from '../services/claw/service.js';
 import {
   buildHealthStatus,

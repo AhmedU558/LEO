@@ -82,7 +82,7 @@ const FILE_BOOKMARKS: BookmarkEntry[] = [
   { id: 'projects', label: 'projects', icon: '\uD83D\uDCBB', path: '/home/user/projects' },
   { id: 'sep-custom', type: 'separator' },
   // Dev/work dirs
-  { id: 'ownpilot', label: 'LEO', icon: '\uD83E\uDD16', path: '/home/user/ownpilot' },
+  { id: 'leo', label: 'LEO', icon: '\uD83E\uDD16', path: '/home/user/leo' },
   { id: 'backups', label: 'Backups', icon: '\uD83D\uDCBE', path: '/home/user/backups' },
   { id: 'claude', label: '.claude', icon: '\uD83E\uDDE0', path: '/home/user/.claude' },
 ];
@@ -92,7 +92,7 @@ export const EDGE_DEVICES: EdgeDeviceEntry[] = [
   {
     id: 'local-machine',
     label: 'user@local',
-    sublabel: 'ownpilot',
+    sublabel: 'leo',
     icon: '\uD83D\uDDA5\uFE0F',
     status: 'online',
     type: 'machine',

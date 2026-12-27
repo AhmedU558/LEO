@@ -624,7 +624,7 @@ describe('fetchWebPageExecutor', () => {
     await fetchWebPageExecutor({ url: 'https://example.com' }, ctx);
     const callArgs = fetchMock.mock.calls[0][1] as RequestInit;
     const headers = callArgs.headers as Record<string, string>;
-    expect(headers['User-Agent']).toContain('OwnPilot');
+    expect(headers['User-Agent']).toContain('LEO');
     expect(headers['Accept']).toContain('text/html');
   });
 

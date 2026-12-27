@@ -6,7 +6,7 @@
  * lifecycle-aware container.
  *
  * Usage:
- *   import { getServiceRegistry, Services } from '@ownpilot/core';
+ *   import { getServiceRegistry, Services } from '@leo/core';
  *   const log = getServiceRegistry().get(Services.Log);
  *   const events = getServiceRegistry().get(Services.Event);
  */

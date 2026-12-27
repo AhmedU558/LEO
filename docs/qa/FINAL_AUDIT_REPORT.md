@@ -6,7 +6,7 @@
 - **Branch:** leo-phase-0
 - **Git Status:** 24 untracked scratch files, 15 deleted scratch files, 17 modified source files (including `auth.ts`, `qa005.integration.test.ts`, `agentic-executor.ts`, `voice.ts`).
 - **Production Gateway Boot:** Boots cleanly without mock test data. (Exits with `[Database] Running in production without explicit database credentials` when `DATABASE_URL` is omitted, successfully verifying fail-closed production boundary).
-- **Production Frontend Build:** `pnpm --filter @ownpilot/ui run build` succeeds (with a known `workbox-build` babel 8 dependency warning, but the Vite build itself completes in ~1.3s).
+- **Production Frontend Build:** `pnpm --filter @leo/ui run build` succeeds (with a known `workbox-build` babel 8 dependency warning, but the Vite build itself completes in ~1.3s).
 - **Typecheck & Lint:** `turbo typecheck --force` and `turbo lint` pass completely.
 - **Dependencies:** `pnpm audit --prod` reports **0 known vulnerabilities**.
 

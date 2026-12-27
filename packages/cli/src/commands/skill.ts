@@ -1,8 +1,8 @@
 /**
  * Skill Management Commands
  *
- * Install, search, and manage OwnPilot skills via the gateway REST API.
- * Skills can be installed from npm (keyword: ownpilot-skill) or local paths.
+ * Install, search, and manage LEO skills via the gateway REST API.
+ * Skills can be installed from npm (keyword: leo-skill) or local paths.
  */
 
 import { select, confirm, checkbox } from '@inquirer/prompts';
@@ -105,7 +105,7 @@ export async function skillList(): Promise<void> {
 
     if (!data || data.length === 0) {
       console.log('  No skills installed.');
-      console.log('  Use "ownpilot skill search <query>" to find skills.\n');
+      console.log('  Use "leo skill search <query>" to find skills.\n');
       return;
     }
 
@@ -130,11 +130,11 @@ export async function skillList(): Promise<void> {
 }
 
 /**
- * Search npm registry for OwnPilot skills.
+ * Search npm registry for LEO skills.
  */
 export async function skillSearch(query: string): Promise<void> {
   if (!query) {
-    console.error('\nUsage: ownpilot skill search <query>\n');
+    console.error('\nUsage: leo skill search <query>\n');
     return;
   }
 
@@ -147,7 +147,7 @@ export async function skillSearch(query: string): Promise<void> {
 
     if (data.packages.length === 0) {
       console.log('  No skills found matching your query.');
-      console.log('  Skills must have the "ownpilot-skill" keyword on npm.\n');
+      console.log('  Skills must have the "leo-skill" keyword on npm.\n');
       return;
     }
 
@@ -163,7 +163,7 @@ export async function skillSearch(query: string): Promise<void> {
 
     console.log('\u2500'.repeat(80));
     console.log(`  ${data.total} result(s)`);
-    console.log('\n  Install with: ownpilot skill install <package-name>\n');
+    console.log('\n  Install with: leo skill install <package-name>\n');
   } catch (error) {
     ensureGatewayError(error);
   }
@@ -175,7 +175,7 @@ export async function skillSearch(query: string): Promise<void> {
  */
 export async function skillInstall(nameOrPath: string): Promise<void> {
   if (!nameOrPath) {
-    console.error('\nUsage: ownpilot skill install <package-name-or-path>\n');
+    console.error('\nUsage: leo skill install <package-name-or-path>\n');
     return;
   }
 
@@ -436,7 +436,7 @@ export async function skillCheckUpdates(): Promise<void> {
 
     console.log('\u2500'.repeat(70));
     console.log(`\n  ${data.updates.length} update(s) available.`);
-    console.log('  Reinstall with: ownpilot skill install <package-name>\n');
+    console.log('  Reinstall with: leo skill install <package-name>\n');
   } catch (error) {
     ensureGatewayError(error);
   }

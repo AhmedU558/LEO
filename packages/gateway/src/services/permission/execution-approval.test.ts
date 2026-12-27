@@ -8,15 +8,15 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 // ---------------------------------------------------------------------------
-// Mock @ownpilot/core — provide a deterministic generateId
+// Mock @leo/core — provide a deterministic generateId
 // ---------------------------------------------------------------------------
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => ({
+vi.mock('@leo/core/services', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   generateId: vi.fn((prefix: string) => `${prefix}_test_123`),
 }));
 
-import { generateId } from '@ownpilot/core/services';
+import { generateId } from '@leo/core/services';
 import {
   createApprovalRequest,
   resolveApproval,

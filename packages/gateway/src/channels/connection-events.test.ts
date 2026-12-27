@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { ChannelEvents } from '@ownpilot/core/channels';
+import { ChannelEvents } from '@leo/core/channels';
 
 const { mockBroadcast, mockCreateEvent, mockEmit, mockGetEventBus, mockLog } = vi.hoisted(() => ({
   mockBroadcast: vi.fn(),
@@ -16,7 +16,7 @@ const { mockBroadcast, mockCreateEvent, mockEmit, mockGetEventBus, mockLog } = v
   mockLog: { warn: vi.fn() },
 }));
 
-vi.mock('@ownpilot/core/events', () => ({
+vi.mock('@leo/core/events', () => ({
   createEvent: mockCreateEvent,
   getEventBus: mockGetEventBus,
 }));

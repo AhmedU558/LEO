@@ -4,7 +4,7 @@
  * CRUD for edge devices, commands, and telemetry data.
  */
 
-import { generateId } from '@ownpilot/core/services';
+import { generateId } from '@leo/core/services';
 import type {
   EdgeDevice,
   EdgeCommand,
@@ -19,7 +19,7 @@ import type {
   UpdateDeviceInput,
   EdgeDeviceQuery,
   EdgeCommandInput,
-} from '@ownpilot/core/edge';
+} from '@leo/core/edge';
 import { BaseRepository, parseJsonField } from './base.js';
 import { buildUpdateStatement } from './query-helpers.js';
 

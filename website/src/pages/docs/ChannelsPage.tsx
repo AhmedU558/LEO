@@ -10,13 +10,13 @@ TELEGRAM_BOT_TOKEN=7123456789:AAGxyz...
 TELEGRAM_CHAT_ID=123456789       # Your personal Telegram user ID (optional)`;
 
 const TELEGRAM_CLI = `# Start the Telegram bot
-ownpilot bot start
+leo bot start
 
 # Check bot status
-ownpilot bot status
+leo bot status
 
 # Stop the bot
-ownpilot bot stop`;
+leo bot stop`;
 
 const TELEGRAM_CONFIG_API = `POST /api/v1/config/services
 Content-Type: application/json
@@ -171,8 +171,8 @@ export function ChannelsPage() {
 
       <Callout type="tip" title="Telegram bot in Docker">
         When running in Docker, the Telegram bot starts automatically if{' '}
-        <code>TELEGRAM_BOT_TOKEN</code> is set. You don't need to run{' '}
-        <code>ownpilot bot start</code> manually.
+        <code>TELEGRAM_BOT_TOKEN</code> is set. You don't need to run <code>leo bot start</code>{' '}
+        manually.
       </Callout>
 
       <h3>Telegram features</h3>
@@ -286,7 +286,7 @@ export function ChannelsPage() {
       <h2>Pairing keys</h2>
       <p>
         Pairing keys are rotating short codes used to verify channel ownership and link a
-        Telegram/WhatsApp user account to an LEO user account.
+        Telegram/WhatsApp user account to a LEO user account.
       </p>
       <CodeBlock code={PAIRING_KEY} language="http" filename="pairing-key.http" />
 

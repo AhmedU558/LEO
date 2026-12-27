@@ -4,8 +4,8 @@
  * Shared helpers for tool permission enforcement across execution contexts.
  */
 
-import type { ExecutionPermissions } from '@ownpilot/core/tools';
-import type { ToolRegistry } from '@ownpilot/core/tools';
+import type { ExecutionPermissions } from '@leo/core/tools';
+import type { ToolRegistry } from '@leo/core/tools';
 
 /**
  * Downgrade 'prompt' permissions to 'blocked' for non-interactive contexts.
@@ -70,7 +70,7 @@ export interface ToolExecContext {
 /** Whether the context is non-interactive (no UI to prompt the user) */
 export function isNonInteractiveContext(source: ToolExecContext['source']): boolean {
   // 'mcp' is non-interactive: an external MCP client (Claude Desktop, Cursor)
-  // has no OwnPilot UI to satisfy an approval prompt, so prompt-policy tools must
+  // has no LEO UI to satisfy an approval prompt, so prompt-policy tools must
   // downgrade to blocked rather than pass through as if a human could approve.
   return (
     source === 'trigger' ||

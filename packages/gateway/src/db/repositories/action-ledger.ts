@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { BaseRepository } from './base.js';
-import type { ActionLedgerEntry, ActionLedgerProvider } from '@ownpilot/core/security';
-import { generateId } from '@ownpilot/core/services';
+import type { ActionLedgerEntry, ActionLedgerProvider } from '@leo/core/security';
+import { generateId } from '@leo/core/services';
 
 interface LedgerRow {
   action_id: string;

@@ -1,7 +1,7 @@
 /**
  * API & integration workflow templates (15 entries).
  *
- * Webhooks, syncs, gateways, OAuth — workflows that bridge OwnPilot to
+ * Webhooks, syncs, gateways, OAuth — workflows that bridge LEO to
  * other systems over HTTP.
  */
 

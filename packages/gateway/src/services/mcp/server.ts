@@ -1,9 +1,9 @@
 /**
  * MCP Server Service
  *
- * Exposes OwnPilot's tool registry as an MCP server via Streamable HTTP.
+ * Exposes LEO's tool registry as an MCP server via Streamable HTTP.
  * External MCP clients (Claude Desktop, other agents) can connect to
- * discover and call OwnPilot's tools.
+ * discover and call LEO's tools.
  *
  * Uses the low-level Server class (not McpServer) because our tool definitions
  * use raw JSON schemas, not Zod schemas.
@@ -21,8 +21,8 @@ import {
   getToolHelpDefinition,
   useToolDefinition,
   batchUseToolDefinition,
-} from '@ownpilot/core/tools';
-import { debugLog } from '@ownpilot/core/agent';
+} from '@leo/core/tools';
+import { debugLog } from '@leo/core/agent';
 import { getSharedToolRegistry } from '../tool/executor.js';
 import { getLog } from '../log.js';
 import { emitMcpToolEvent } from '../../mcp/mcp-events.js';
@@ -138,7 +138,7 @@ function recordMcpToolDebug(event: {
     debugLog.add({
       type: 'tool_call',
       provider: 'mcp',
-      model: 'ownpilot',
+      model: 'leo',
       data: {
         source: 'mcp',
         toolName: event.toolName,
@@ -156,7 +156,7 @@ function recordMcpToolDebug(event: {
   debugLog.add({
     type: 'tool_result',
     provider: 'mcp',
-    model: 'ownpilot',
+    model: 'leo',
     duration: event.durationMs,
     data: {
       source: 'mcp',
@@ -176,10 +176,7 @@ function recordMcpToolDebug(event: {
 }
 
 function createMcpServer(correlationId?: string): Server {
-  const server = new Server(
-    { name: 'OwnPilot', version: '1.0.0' },
-    { capabilities: { tools: {} } }
-  );
+  const server = new Server({ name: 'LEO', version: '1.0.0' }, { capabilities: { tools: {} } });
 
   // tools/list — expose only the 4 meta-tools (not all 250+ tools)
   server.setRequestHandler(ListToolsRequestSchema, async () => {

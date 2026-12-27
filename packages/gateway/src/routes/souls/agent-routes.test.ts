@@ -77,15 +77,15 @@ vi.mock('../../services/heartbeat/soul-service.js', () => ({
   runAgentHeartbeat: mockRunAgentHeartbeat,
 }));
 
-// Mock @ownpilot/core
+// Mock @leo/core
 const { mockListMemories, mockListGoals, MockMemorySymbol, MockGoalSymbol } = vi.hoisted(() => ({
   mockListMemories: vi.fn(),
   mockListGoals: vi.fn(),
-  MockMemorySymbol: Symbol.for('ownpilot.memory'),
-  MockGoalSymbol: Symbol.for('ownpilot.goal'),
+  MockMemorySymbol: Symbol.for('leo.memory'),
+  MockGoalSymbol: Symbol.for('leo.goal'),
 }));
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,

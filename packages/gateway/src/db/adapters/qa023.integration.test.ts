@@ -26,7 +26,7 @@ describe('QA-023: Database Configuration', () => {
 
   it('fails hard in production if using default password', () => {
     process.env.NODE_ENV = 'production';
-    process.env.POSTGRES_PASSWORD = 'ownpilot_secret';
+    process.env.POSTGRES_PASSWORD = 'leo_secret';
 
     expect(() => getDatabaseConfig()).toThrow(
       /Refusing to start: POSTGRES_PASSWORD is set to the documented default value/

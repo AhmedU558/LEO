@@ -21,7 +21,7 @@ vi.mock('../adapters/index.js', () => ({
 }));
 
 // Mock generateId to return predictable IDs
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return { ...actual, generateId: vi.fn(() => 'bwf-test-id') };
 });

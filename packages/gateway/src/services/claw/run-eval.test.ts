@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { evaluateClawRun } from './run-eval.js';
-import type { ClawHistoryEntry, ClawToolCall } from '@ownpilot/core/services/claw';
+import type { ClawHistoryEntry, ClawToolCall } from '@leo/core/services/claw';
 
 function makeEntry(overrides: Partial<ClawHistoryEntry> = {}): ClawHistoryEntry {
   return {

@@ -29,14 +29,14 @@ vi.mock('../../db/adapters/types.js', () => ({
   getDatabaseConfig: vi.fn(() => ({
     postgresHost: 'localhost',
     postgresPort: 5432,
-    postgresUser: 'ownpilot',
+    postgresUser: 'leo',
     postgresPassword: 'secret',
-    postgresDatabase: 'ownpilot_test',
+    postgresDatabase: 'leo_test',
   })),
 }));
 
 vi.mock('../../paths/index.js', () => ({
-  getDatabasePath: vi.fn(() => '/data/ownpilot.sqlite'),
+  getDatabasePath: vi.fn(() => '/data/leo.sqlite'),
   getDataPaths: vi.fn(() => ({ root: '/data' })),
 }));
 
@@ -215,7 +215,7 @@ describe('Database Routes', () => {
       expect(data.data.type).toBe('postgres');
       expect(data.data.connected).toBe(true);
       expect(data.data.host).toBe('localhost');
-      expect(data.data.database).toBe('ownpilot_test');
+      expect(data.data.database).toBe('leo_test');
       expect(data.data.stats.databaseSize).toBe('15 MB');
       expect(data.data.stats.tableCount).toBe(30);
     });

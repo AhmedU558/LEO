@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { VoiceAudioDeltaEvent, VoiceMessage, VoiceProviderEvents } from '@ownpilot/core/voice';
+import type { VoiceAudioDeltaEvent, VoiceMessage, VoiceProviderEvents } from '@leo/core/voice';
 
 const execFileMock = vi.fn();
 vi.mock('node:child_process', () => ({ execFile: (...args: unknown[]) => execFileMock(...args) }));

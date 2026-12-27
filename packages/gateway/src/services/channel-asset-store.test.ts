@@ -14,7 +14,7 @@ describe('ChannelAssetStore', () => {
   };
 
   beforeEach(async () => {
-    baseDir = await mkdtemp(join(tmpdir(), 'ownpilot-channel-assets-'));
+    baseDir = await mkdtemp(join(tmpdir(), 'leo-channel-assets-'));
     repo = {
       create: vi.fn(async (input) => input),
       linkConversation: vi.fn(async () => undefined),

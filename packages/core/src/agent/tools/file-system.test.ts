@@ -26,10 +26,10 @@ vi.mock('node:fs/promises', () => fsMock);
 // ---------------------------------------------------------------------------
 // Mock self-protection module
 // ---------------------------------------------------------------------------
-const mockIsOwnPilotPath = vi.hoisted(() => vi.fn().mockReturnValue(false));
+const mockIsLeoPath = vi.hoisted(() => vi.fn().mockReturnValue(false));
 
 vi.mock('../../security/self-protection.js', () => ({
-  isOwnPilotPath: mockIsOwnPilotPath,
+  isLeoPath: mockIsLeoPath,
 }));
 
 // ---------------------------------------------------------------------------
@@ -108,8 +108,8 @@ beforeEach(() => {
   vi.resetAllMocks();
   // Default: realpath resolves to the given path
   fsMock.realpath.mockImplementation(async (p: string) => p);
-  // Default: self-protection is off (not an OwnPilot path)
-  mockIsOwnPilotPath.mockReturnValue(false);
+  // Default: self-protection is off (not a LEO path)
+  mockIsLeoPath.mockReturnValue(false);
   // Re-apply the dns resolver impl wiped by resetAllMocks so SSRF checks
   // resolve test hostnames to a public IP instead of throwing.
   dnsLookupMock.mockResolvedValue(PUBLIC_DNS_RESULT);
@@ -154,21 +154,21 @@ describe('isPathAllowedAsync (via readFileExecutor)', () => {
 });
 
 // ===========================================================================
-// 2. Self-protection integration — OwnPilot source paths blocked
+// 2. Self-protection integration — LEO source paths blocked
 // ===========================================================================
-describe('Self-protection integration (isOwnPilotPath)', () => {
-  it('blocks read access to OwnPilot source paths', async () => {
-    mockIsOwnPilotPath.mockReturnValue(true);
+describe('Self-protection integration (isLeoPath)', () => {
+  it('blocks read access to LEO source paths', async () => {
+    mockIsLeoPath.mockReturnValue(true);
 
-    const ownpilotFile = path.join(WORKSPACE, 'packages/core/src/index.ts');
-    const result = await readFileExecutor({ path: ownpilotFile }, ctx());
+    const leoFile = path.join(WORKSPACE, 'packages/core/src/index.ts');
+    const result = await readFileExecutor({ path: leoFile }, ctx());
     expect(result.isError).toBe(true);
     expect(result.content).toContain('Access denied');
-    expect(mockIsOwnPilotPath).toHaveBeenCalled();
+    expect(mockIsLeoPath).toHaveBeenCalled();
   });
 
-  it('blocks write access to OwnPilot source paths', async () => {
-    mockIsOwnPilotPath.mockReturnValue(true);
+  it('blocks write access to LEO source paths', async () => {
+    mockIsLeoPath.mockReturnValue(true);
 
     const result = await writeFileExecutor(
       { path: path.join(WORKSPACE, 'server.ts'), content: 'hacked' },
@@ -178,8 +178,8 @@ describe('Self-protection integration (isOwnPilotPath)', () => {
     expect(result.content).toContain('Access denied');
   });
 
-  it('allows access when isOwnPilotPath returns false', async () => {
-    mockIsOwnPilotPath.mockReturnValue(false);
+  it('allows access when isLeoPath returns false', async () => {
+    mockIsLeoPath.mockReturnValue(false);
     fsMock.stat.mockResolvedValue(makeStat({ size: 10 }));
     fsMock.readFile.mockResolvedValue('safe');
 

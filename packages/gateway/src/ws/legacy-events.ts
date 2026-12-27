@@ -12,7 +12,7 @@
  * service); update the interface here when an emitter's payload changes.
  */
 
-import { getEventSystem } from '@ownpilot/core/events';
+import { getEventSystem } from '@leo/core/events';
 import type { ServerEvents } from './types.js';
 
 /** Broadcast fn shape — matches WSGatewayServer.broadcast. */
@@ -82,7 +82,7 @@ interface ChannelUserEventData {
   platform?: string;
   platformUserId?: string;
   displayName?: string;
-  ownpilotUserId?: string;
+  leoUserId?: string;
   verificationMethod?: string;
   user?: { platformUserId?: string; displayName?: string };
 }
@@ -317,7 +317,7 @@ export function setupLegacyEventForwarding(broadcast: Broadcast): Unsubscribe[] 
             channelId: '',
             platform: d.platform ?? '',
             platformUserId: d.platformUserId ?? '',
-            ownpilotUserId: d.ownpilotUserId ?? '',
+            leoUserId: d.leoUserId ?? '',
             verificationMethod: d.verificationMethod,
           });
           break;

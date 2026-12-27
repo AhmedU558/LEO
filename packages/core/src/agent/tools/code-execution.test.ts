@@ -792,7 +792,7 @@ describe('package_manager executor', () => {
 describe('undefined permissions edge cases', () => {
   beforeEach(() => {
     // Clear env so it doesn't interfere
-    delete process.env.OWNPILOT_ALLOW_LOCAL_EXEC;
+    delete process.env.LEO_ALLOW_LOCAL_EXEC;
   });
 
   it('should block when permissions=undefined with userId set', async () => {
@@ -810,12 +810,12 @@ describe('undefined permissions edge cases', () => {
     const result = await executeJavaScriptExecutor({ code: 'x' }, ctx);
     expect(result.isError).toBe(true);
     const content = result.content as Record<string, unknown>;
-    expect(content.error).toContain('OWNPILOT_ALLOW_LOCAL_EXEC=1');
+    expect(content.error).toContain('LEO_ALLOW_LOCAL_EXEC=1');
   });
 
-  it('should allow when OWNPILOT_ALLOW_LOCAL_EXEC=1 and no userId/requestApproval', async () => {
+  it('should allow when LEO_ALLOW_LOCAL_EXEC=1 and no userId/requestApproval', async () => {
     mocks.executeJavaScriptLocal.mockResolvedValue(localSuccess);
-    process.env.OWNPILOT_ALLOW_LOCAL_EXEC = '1';
+    process.env.LEO_ALLOW_LOCAL_EXEC = '1';
     const ctx = { callId: 'c1', conversationId: 'cv1' } as unknown as ToolContext;
     const result = await executeJavaScriptExecutor({ code: 'console.log("hi")' }, ctx);
     expect(result.isError).toBe(false);

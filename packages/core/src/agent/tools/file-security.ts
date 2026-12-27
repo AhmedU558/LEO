@@ -11,13 +11,13 @@
  * - symlink escapes, including symlinked PARENT directories of files that
  *   do not exist yet (create/write/move targets)
  * - null-byte injection
- * - access to OwnPilot's own installation (self-protection)
+ * - access to LEO's own installation (self-protection)
  */
 
 import * as fs from 'node:fs/promises';
 import * as os from 'node:os';
 import * as path from 'node:path';
-import { isOwnPilotPath } from '../../security/self-protection.js';
+import { isLeoPath } from '../../security/self-protection.js';
 
 /**
  * Get allowed base directories for file operations (security)
@@ -110,8 +110,8 @@ export async function isPathAllowedAsync(
       return false;
     }
 
-    // Self-protection: NEVER allow access to OwnPilot's own files
-    if (isOwnPilotPath(resolvedPath)) {
+    // Self-protection: NEVER allow access to LEO's own files
+    if (isLeoPath(resolvedPath)) {
       return false;
     }
 

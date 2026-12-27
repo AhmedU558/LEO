@@ -5,13 +5,13 @@
  * Scoped by userId + canvasId.
  */
 
-import { generateId } from '@ownpilot/core/services';
+import { generateId } from '@leo/core/services';
 import type {
   CanvasElement,
   CanvasElementType,
   AddCanvasElementInput,
   UpdateCanvasElementInput,
-} from '@ownpilot/core/services';
+} from '@leo/core/services';
 import { BaseRepository, parseJsonFieldNullable } from './base.js';
 
 // ============================================================================

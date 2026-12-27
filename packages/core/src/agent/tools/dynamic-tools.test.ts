@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-process.env.OWNPILOT_TOOL_SANDBOX = 'vm';
+process.env.LEO_TOOL_SANDBOX = 'vm';
 
 // ---------------------------------------------------------------------------
 // Hoisted mock variables

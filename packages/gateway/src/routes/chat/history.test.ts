@@ -277,12 +277,12 @@ vi.mock('../../channels/service-impl.js', () => ({
 }));
 
 // chat-history.ts now consumes getChannelService / hasChannelService from
-// @ownpilot/core (the public contract) rather than the gateway-internal
+// @leo/core (the public contract) rather than the gateway-internal
 // getChannelServiceImpl. Mirror both onto the same underlying mock so the
 // existing per-test setup (mockGetChannelServiceImpl.mockReturnValue) still
 // drives the route's view of "what does channelService.send() return?".
-vi.mock('@ownpilot/core/channels', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@ownpilot/core')>();
+vi.mock('@leo/core/channels', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@leo/core')>();
   return {
     ...actual,
     getChannelService: () => mockGetChannelServiceImpl() as never,

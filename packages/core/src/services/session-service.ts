@@ -35,7 +35,7 @@ export interface Session {
   readonly userId: string;
   readonly source: SessionSource;
 
-  /** Linked OwnPilot conversation (set after first message) */
+  /** Linked LEO conversation (set after first message) */
   conversationId: string | null;
 
   /** Channel plugin ID (only for channel sessions) */
@@ -95,7 +95,7 @@ export interface ISessionService {
   touch(sessionId: string): void;
 
   /**
-   * Link a session to an OwnPilot conversation.
+   * Link a session to a LEO conversation.
    */
   linkConversation(sessionId: string, conversationId: string): void;
 

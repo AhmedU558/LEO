@@ -1,8 +1,8 @@
 ---
 name: research-synthesizer
-description: OwnPilot official general skill for turning mixed research material into concise, sourced briefs, comparisons, decisions, and next steps. Use when the user asks to research, compare options, summarize sources, or prepare a recommendation.
+description: LEO official general skill for turning mixed research material into concise, sourced briefs, comparisons, decisions, and next steps. Use when the user asks to research, compare options, summarize sources, or prepare a recommendation.
 metadata:
-  author: OwnPilot Official
+  author: LEO Official
   version: "1.0.0"
 license: MIT
 ---

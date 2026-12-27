@@ -8,7 +8,7 @@
  * There is deliberately no tool to add a folder: only the settings page can.
  */
 
-import type { ToolContext, ToolDefinition } from '@ownpilot/core/tools';
+import type { ToolContext, ToolDefinition } from '@leo/core/tools';
 import { NOT_IN_CHAT, userIsHere } from '../services/pc/ask.js';
 import { runPcCommand } from '../services/pc/command.js';
 import { listPcFolders } from '../services/pc/folders.js';

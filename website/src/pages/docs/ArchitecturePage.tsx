@@ -24,7 +24,7 @@ const ARCH = `                     ┌──────────────
                    └────────┬────────┘
                             │
                    ┌────────▼────────┐
-                   │     Core        │  @ownpilot/core
+                   │     Core        │  @leo/core
                    │  250+ Tools     │  AI Engine
                    └────────┬────────┘
                             │
@@ -58,7 +58,7 @@ export function ArchitecturePage() {
 
       <h2>Packages</h2>
 
-      <h3>@ownpilot/core</h3>
+      <h3>@leo/core</h3>
       <p>
         The foundational runtime library. Contains the AI engine, 250+ tool definitions, plugin
         architecture, security primitives, sandboxed code execution, and cryptography. Minimal
@@ -96,7 +96,7 @@ export function ArchitecturePage() {
         </li>
       </ul>
 
-      <h3>@ownpilot/gateway</h3>
+      <h3>@leo/gateway</h3>
       <p>
         The API server built on{' '}
         <a href="https://hono.dev/" target="_blank" rel="noopener noreferrer">
@@ -131,29 +131,29 @@ export function ArchitecturePage() {
         </li>
       </ul>
 
-      <h3>@ownpilot/ui</h3>
+      <h3>@leo/ui</h3>
       <p>
         React 19 + Vite 7 + Tailwind CSS 4 frontend. Code-split with lazy loading, dark mode, 120+
         components, real-time WebSocket updates. ~40K LOC with 57+ pages.
       </p>
 
-      <h3>@ownpilot/cli</h3>
+      <h3>@leo/cli</h3>
       <p>
         Commander.js CLI for server management, bot control, workspace operations, configuration,
         and channel management.
       </p>
       <ul>
         <li>
-          <code>ownpilot start</code> — Start the server
+          <code>leo start</code> — Start the server
         </li>
         <li>
-          <code>ownpilot config set &lt;key&gt; &lt;value&gt;</code> — Configure settings
+          <code>leo config set &lt;key&gt; &lt;value&gt;</code> — Configure settings
         </li>
         <li>
-          <code>ownpilot bot start</code> — Start Telegram bot
+          <code>leo bot start</code> — Start Telegram bot
         </li>
         <li>
-          <code>ownpilot skill install &lt;file&gt;</code> — Install a skill
+          <code>leo skill install &lt;file&gt;</code> — Install a skill
         </li>
       </ul>
 
@@ -172,7 +172,7 @@ export function ArchitecturePage() {
 
       <h2>Event system</h2>
       <p>
-        LEO uses a 3-in-1 event system in <code>@ownpilot/core</code>:
+        LEO uses a 3-in-1 event system in <code>@leo/core</code>:
       </p>
       <ul>
         <li>

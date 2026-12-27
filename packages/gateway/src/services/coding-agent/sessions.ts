@@ -17,8 +17,8 @@ import type {
   CodingAgentSession,
   CodingAgentSessionState,
   CreateCodingSessionInput,
-} from '@ownpilot/core/services/coding-agent';
-import { isBuiltinProvider } from '@ownpilot/core/services/coding-agent';
+} from '@leo/core/services/coding-agent';
+import { isBuiltinProvider } from '@leo/core/services/coding-agent';
 import type { PtyHandle } from './pty.js';
 import { spawnStreamingPty, spawnStreamingProcess, type PtyOptions } from './pty.js';
 import { sessionManager as wsSessionManager } from '../../ws/session.js';
@@ -354,7 +354,7 @@ export class CodingAgentSessionManager {
             // 'failed') and persist a second, wrong result.
             if (this.isTerminalState(session.state)) return;
             const newState = state === 'error' ? 'failed' : 'completed';
-            session.state = newState as import('@ownpilot/core').CodingAgentSessionState;
+            session.state = newState as import('@leo/core').CodingAgentSessionState;
             session.completedAt = new Date().toISOString();
             this.sendToSubscribers(managed, 'coding-agent:session:state', {
               sessionId,

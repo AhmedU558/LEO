@@ -2,38 +2,38 @@ services:
   # PostgreSQL Database
   postgres:
     image: pgvector/pgvector:pg16
-    container_name: ownpilot-postgres
+    container_name: leo-postgres
     restart: unless-stopped
     ports:
       # Bind to IPv4 loopback only — avoids localhost/::1 resolution issues on Windows
       # and prevents exposing the DB to other hosts on the LAN.
       - '127.0.0.1:${POSTGRES_PORT:-25432}:5432'
     environment:
-      - POSTGRES_USER=${POSTGRES_USER:-ownpilot}
+      - POSTGRES_USER=${POSTGRES_USER:-leo}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
-      - POSTGRES_DB=${POSTGRES_DB:-ownpilot}
+      - POSTGRES_DB=${POSTGRES_DB:-leo}
     volumes:
       - postgres-data:/var/lib/postgresql/data
       - ./packages/gateway/src/db/migrations/postgres:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-ownpilot} -d ${POSTGRES_DB:-ownpilot}']
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-leo} -d ${POSTGRES_DB:-leo}']
       interval: 10s
       timeout: 5s
       retries: 5
       start_period: 10s
     networks:
-      - ownpilot-network
+      - leo-network
     profiles:
       - postgres
 
-  # OwnPilot (API + UI in a single container)
+  # LEO (API + UI in a single container)
   # To use pre-built image instead of local build:
-  # image: ghcr.io/ownpilot/ownpilot:latest
+  # image: ghcr.io/ahmedu558/leo:latest
   gateway:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: ownpilot
+    container_name: leo
     restart: unless-stopped
     ports:
       - '${PORT:-8080}:8080'
@@ -41,14 +41,14 @@ services:
       - NODE_ENV=production
       - PORT=8080
       - HOST=0.0.0.0
-      - OWNPILOT_DATA_DIR=/app/data
+      - LEO_DATA_DIR=/app/data
       # Database (always connects to the postgres service inside Docker network)
       - DATABASE_URL=${DATABASE_URL:-}
       - POSTGRES_HOST=postgres
       - POSTGRES_PORT=5432
-      - POSTGRES_USER=${POSTGRES_USER:-ownpilot}
+      - POSTGRES_USER=${POSTGRES_USER:-leo}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
-      - POSTGRES_DB=${POSTGRES_DB:-ownpilot}
+      - POSTGRES_DB=${POSTGRES_DB:-leo}
       # Telegram
       - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
       # Auth & Security
@@ -76,7 +76,7 @@ services:
       retries: 3
       start_period: 10s
     networks:
-      - ownpilot-network
+      - leo-network
     depends_on:
       postgres:
         condition: service_healthy
@@ -85,7 +85,7 @@ services:
   # Eclipse Mosquitto MQTT Broker (for Edge Delegation)
   mosquitto:
     image: eclipse-mosquitto:2
-    container_name: ownpilot-mosquitto
+    container_name: leo-mosquitto
     restart: unless-stopped
     entrypoint: ['/bin/sh', '/mosquitto/config/start-secure.sh']
     environment:
@@ -101,7 +101,7 @@ services:
       - mosquitto-data:/mosquitto/data
       - mosquitto-log:/mosquitto/log
     networks:
-      - ownpilot-network
+      - leo-network
     profiles:
       - mqtt
 
@@ -116,5 +116,5 @@ volumes:
     driver: local
 
 networks:
-  ownpilot-network:
+  leo-network:
     driver: bridge

@@ -5,8 +5,8 @@
  * Messages flow through WebSocket events via the existing wsGateway.
  */
 
-import { createChannelPlugin } from '@ownpilot/core/channels';
-import type { PluginCapability, PluginPermission } from '@ownpilot/core/plugins';
+import { createChannelPlugin } from '@leo/core/channels';
+import type { PluginCapability, PluginPermission } from '@leo/core/plugins';
 import { WebChatChannelAPI } from './webchat-api.js';
 
 export function buildWebChatChannelPlugin() {
@@ -15,8 +15,8 @@ export function buildWebChatChannelPlugin() {
       id: 'channel.webchat',
       name: 'Web Chat',
       version: '1.0.0',
-      description: 'Embeddable web chat widget for websites and the OwnPilot dashboard',
-      author: { name: 'OwnPilot' },
+      description: 'Embeddable web chat widget for websites and the LEO dashboard',
+      author: { name: 'LEO' },
       capabilities: ['events'] as PluginCapability[],
       permissions: [] as PluginPermission[],
       icon: '💬',

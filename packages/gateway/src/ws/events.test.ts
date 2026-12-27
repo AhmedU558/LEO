@@ -28,7 +28,7 @@ const { mockScopedBus, mockHookBus, mockUnsub, mockLog } = vi.hoisted(() => {
   };
 });
 
-vi.mock('@ownpilot/core/events', async (importOriginal) => ({
+vi.mock('@leo/core/events', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   getEventSystem: vi.fn(() => ({
     scoped: vi.fn(() => mockScopedBus),
@@ -147,7 +147,7 @@ describe('events.ts', () => {
     // -----------------------------------------------------------------------
     describe('constructor', () => {
       it('calls getEventSystem().scoped with gateway namespace', async () => {
-        const { getEventSystem } = await import('@ownpilot/core');
+        const { getEventSystem } = await import('@leo/core');
         new GatewayEventEmitter();
 
         expect(getEventSystem).toHaveBeenCalled();
@@ -416,7 +416,7 @@ describe('events.ts', () => {
     // -----------------------------------------------------------------------
     describe('constructor', () => {
       it('retrieves hookBus from getEventSystem().hooks', async () => {
-        const { getEventSystem } = await import('@ownpilot/core');
+        const { getEventSystem } = await import('@leo/core');
         new ClientEventHandler();
 
         const systemInstance = (getEventSystem as ReturnType<typeof vi.fn>).mock.results.at(

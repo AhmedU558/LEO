@@ -22,15 +22,11 @@
 
 import { Hono } from 'hono';
 import { z } from 'zod';
-import {
-  getCapabilityRegistry,
-  AgenticRouter,
-  type TaskTriggerStrategy,
-} from '@ownpilot/core/agentic';
+import { getCapabilityRegistry, AgenticRouter, type TaskTriggerStrategy } from '@leo/core/agentic';
 import { getAgenticExecutor } from '../agentic/agentic-executor.js';
-import { AgenticOrchestrator } from '@ownpilot/core/agentic';
-import type { StepDispatchFn } from '@ownpilot/core/agentic';
-import type { ExecutionStep } from '@ownpilot/core/agentic';
+import { AgenticOrchestrator } from '@leo/core/agentic';
+import type { StepDispatchFn } from '@leo/core/agentic';
+import type { ExecutionStep } from '@leo/core/agentic';
 import { apiResponse, apiError, ERROR_CODES, getErrorMessage, getIntParam } from './helpers.js';
 import { pagination } from '../middleware/pagination.js';
 

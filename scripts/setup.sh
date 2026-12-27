@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# OwnPilot Setup Script (Linux/macOS)
+# LEO Setup Script (Linux/macOS)
 # =====================================
 # Complete setup: Docker, dependencies, database, and development server
 #
@@ -23,9 +23,9 @@ NC='\033[0m' # No Color
 # Configuration
 NODE_MIN_VERSION=22
 POSTGRES_PORT=25432
-POSTGRES_USER=ownpilot
-POSTGRES_PASSWORD=ownpilot_secret
-POSTGRES_DB=ownpilot
+POSTGRES_USER=leo
+POSTGRES_PASSWORD=leo_secret
+POSTGRES_DB=leo
 
 # Parse arguments
 MODE="full"
@@ -158,7 +158,7 @@ setup_env() {
             log_success "Created .env from .env.example"
         else
             cat > .env << EOF
-# OwnPilot Environment
+# LEO Environment
 PORT=8080
 UI_PORT=8199
 HOST=127.0.0.1
@@ -189,31 +189,31 @@ start_postgres() {
     log_info "Starting PostgreSQL with Docker..."
 
     # Check if container already running
-    if docker ps --format '{{.Names}}' | grep -q "^ownpilot-db$"; then
+    if docker ps --format '{{.Names}}' | grep -q "^leo-db$"; then
         log_warn "PostgreSQL container already running"
         return 0
     fi
 
     # Check if container exists but stopped
-    if docker ps -a --format '{{.Names}}' | grep -q "^ownpilot-db$"; then
+    if docker ps -a --format '{{.Names}}' | grep -q "^leo-db$"; then
         log_info "Starting existing container..."
-        docker start ownpilot-db
+        docker start leo-db
     else
         # Create and start new container
         docker run -d \
-            --name ownpilot-db \
+            --name leo-db \
             --restart unless-stopped \
             -e POSTGRES_USER=${POSTGRES_USER} \
             -e POSTGRES_PASSWORD=${POSTGRES_PASSWORD} \
             -e POSTGRES_DB=${POSTGRES_DB} \
             -p ${POSTGRES_PORT}:5432 \
-            -v ownpilot-postgres-data:/var/lib/postgresql/data \
+            -v leo-postgres-data:/var/lib/postgresql/data \
             pgvector/pgvector:pg16
 
         # Wait for PostgreSQL to be ready
         log_info "Waiting for PostgreSQL to be ready..."
         local attempt=0
-        while ! docker exec ownpilot-db pg_isready -U ${POSTGRES_USER} >/dev/null 2>&1; do
+        while ! docker exec leo-db pg_isready -U ${POSTGRES_USER} >/dev/null 2>&1; do
             attempt=$((attempt + 1))
             if [[ $attempt -gt 30 ]]; then
                 log_error "PostgreSQL failed to start"
@@ -276,7 +276,7 @@ start_dev() {
 main() {
     echo -e "${BLUE}"
     echo "========================================"
-    echo "  OwnPilot Setup (Linux/macOS)"
+    echo "  LEO Setup (Linux/macOS)"
     echo "========================================"
     echo -e "${NC}"
 

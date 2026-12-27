@@ -51,7 +51,7 @@ export {
 } from './workflow-types.js';
 
 import { BaseRepository, parseJsonField } from '../base.js';
-import { generateId } from '@ownpilot/core/services';
+import { generateId } from '@leo/core/services';
 import {
   type CreateWorkflowInput,
   type UpdateWorkflowInput,

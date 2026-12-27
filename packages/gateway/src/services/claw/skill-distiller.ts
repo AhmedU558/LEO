@@ -17,9 +17,9 @@
  * closure from the resolved provider/model.
  */
 
-import { getErrorMessage } from '@ownpilot/core/services';
-import type { ClawConfig } from '@ownpilot/core/services/claw';
-import type { AIProvider } from '@ownpilot/core/costs';
+import { getErrorMessage } from '@leo/core/services';
+import type { ClawConfig } from '@leo/core/services/claw';
+import type { AIProvider } from '@leo/core/costs';
 import { getLog } from '../log.js';
 import { getExtensionService, type ExtensionService } from '../extension/service.js';
 import type { ExtensionManifest } from '../extension/types.js';
@@ -242,7 +242,7 @@ export function createClawCompleter(provider: string, model: string): CompleteFn
   return async ({ system, user }) => {
     try {
       const { getProviderApiKey, NATIVE_PROVIDERS } = await import('../agent/cache.js');
-      const { createProvider, getProviderConfig } = await import('@ownpilot/core');
+      const { createProvider, getProviderConfig } = await import('@leo/core');
 
       const apiKey = await getProviderApiKey(provider);
       if (!apiKey) return '';

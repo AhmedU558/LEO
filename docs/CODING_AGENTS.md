@@ -212,7 +212,7 @@ function createSanitizedEnv(
 1. **Copies** the current `process.env` as the base.
 
 2. **Strips sensitive LEO variables** matching these patterns:
-   - `OWNPILOT_*`
+   - `LEO_*`
    - `DATABASE_*`
    - `ADMIN_KEY`
    - `JWT_SECRET`

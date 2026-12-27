@@ -226,10 +226,10 @@ describe('SettingsRepository', () => {
     it('should serialize string values as JSON', async () => {
       mockAdapter.execute.mockResolvedValueOnce({ changes: 1 });
 
-      await repo.set('app.name', 'OwnPilot');
+      await repo.set('app.name', 'LEO');
 
       const params = mockAdapter.execute.mock.calls[0]![1] as unknown[];
-      expect(params[1]).toBe('"OwnPilot"');
+      expect(params[1]).toBe('"LEO"');
     });
 
     it('should serialize numeric values as JSON', async () => {

@@ -63,7 +63,7 @@ export function getPageCopilotPrompt(
 function buildWorkflowCopilotSection(): string {
   return `\n### Workflow Assistant
 
-You are helping the user build or edit an OwnPilot visual workflow.
+You are helping the user build or edit a LEO visual workflow.
 When suggesting changes, output the COMPLETE workflow JSON inside a \`\`\`json code block.
 
 **Node Types (24)**
@@ -129,7 +129,7 @@ When suggesting changes, output the COMPLETE workflow JSON inside a \`\`\`json c
 
 **Database Access** — for advanced inspection:
 \`\`\`
-psql -h localhost -p 25432 -U ownpilot -d ownpilot
+psql -h localhost -p 25432 -U leo -d leo
 SELECT nodes, edges, variables FROM workflows WHERE id = '<workflow_id>';
 SELECT * FROM workflow_logs WHERE workflow_id = '<workflow_id>' ORDER BY started_at DESC LIMIT 5;
 \`\`\``;

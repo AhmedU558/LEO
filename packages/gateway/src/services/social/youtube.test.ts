@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { YouTubeProvider } from './providers/youtube.js';
-import type { SocialPost } from '@ownpilot/core/social';
-import type { MediaAsset } from '@ownpilot/core/media';
+import type { SocialPost } from '@leo/core/social';
+import type { MediaAsset } from '@leo/core/media';
 import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -25,7 +25,7 @@ describe('YouTubeProvider', () => {
 
   beforeEach(async () => {
     fixtureRoot = await mkdtemp(join(tmpdir(), 'leo-youtube-'));
-    fixture.storage = join(fixtureRoot, '.ownpilot', 'storage');
+    fixture.storage = join(fixtureRoot, '.leo', 'storage');
     await mkdir(fixture.storage, { recursive: true });
     await writeFile(join(fixture.storage, 'k1'), 'fake_data');
     provider = new YouTubeProvider();

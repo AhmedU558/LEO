@@ -44,7 +44,7 @@ vi.mock('node:fs', () => ({
 
 vi.mock('adm-zip', () => ({ default: MockAdmZip }));
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -175,9 +175,9 @@ describe('packaging — sourcePath branch', () => {
     );
   });
 
-  it('falls back to extension.json when sourcePath does not exist and format is ownpilot', async () => {
+  it('falls back to extension.json when sourcePath does not exist and format is leo', async () => {
     mockExtService.getById.mockReturnValue(
-      makeExt({ manifest: { format: 'ownpilot', name: 'My Tool', tools: [] } })
+      makeExt({ manifest: { format: 'leo', name: 'My Tool', tools: [] } })
     );
     mockExistsSync.mockReturnValue(false);
 

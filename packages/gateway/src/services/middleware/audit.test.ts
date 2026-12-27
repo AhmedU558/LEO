@@ -7,7 +7,7 @@ import type {
   NormalizedMessage,
   MessageProcessingResult,
   PipelineContext,
-} from '@ownpilot/core/services';
+} from '@leo/core/services';
 
 // ---------------------------------------------------------------------------
 // Mocks — vi.hoisted() ensures these are available when vi.mock factories run

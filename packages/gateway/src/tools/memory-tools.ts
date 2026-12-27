@@ -9,7 +9,7 @@
  * keeps the REST API for human-facing CRUD; this module is the agent path.
  */
 
-import { getMemoryService } from '@ownpilot/core/services';
+import { getMemoryService } from '@leo/core/services';
 import type { MemoryType } from '../db/repositories/memories.js';
 import { MemoryServiceError } from '../services/memory-service.js';
 import { sanitizeId, truncate, getErrorMessage } from '../utils/common.js';
@@ -171,7 +171,7 @@ export async function executeMemoryTool(
 
         // Build a one-shot, tool-less completion fn for summarization.
         const { createConfiguredAgent } = await import('../services/agent/runner-utils.js');
-        const { getLLMRouter } = await import('@ownpilot/core');
+        const { getLLMRouter } = await import('@leo/core');
         const complete = async (prompt: string): Promise<string> => {
           const { provider, model } = await getLLMRouter().pick({
             process: 'pulse',

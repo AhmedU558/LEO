@@ -62,7 +62,7 @@ const mockResolveForProcess = vi.hoisted(() =>
   }))
 );
 
-vi.mock('@ownpilot/core/scheduler', async (importOriginal) => {
+vi.mock('@leo/core/scheduler', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -74,7 +74,7 @@ vi.mock('@ownpilot/core/scheduler', async (importOriginal) => {
   };
 });
 
-vi.mock('@ownpilot/core/channels', async (importOriginal) => {
+vi.mock('@leo/core/channels', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -82,7 +82,7 @@ vi.mock('@ownpilot/core/channels', async (importOriginal) => {
   };
 });
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -239,14 +239,14 @@ describe('scheduler/index', () => {
   describe('initializeScheduler', () => {
     it('creates a scheduler via createScheduler', async () => {
       const { mod } = await initFresh();
-      const { createScheduler } = await import('@ownpilot/core');
+      const { createScheduler } = await import('@leo/core');
       expect(createScheduler).toHaveBeenCalledOnce();
       mod.stopScheduler();
     });
 
     it('passes checkInterval from defaults to createScheduler', async () => {
       const { mod } = await initFresh();
-      const { createScheduler } = await import('@ownpilot/core');
+      const { createScheduler } = await import('@leo/core');
       const config = (createScheduler as ReturnType<typeof vi.fn>).mock.calls[0]![0] as Record<
         string,
         unknown
@@ -257,7 +257,7 @@ describe('scheduler/index', () => {
 
     it('passes defaultTimeout from defaults to createScheduler', async () => {
       const { mod } = await initFresh();
-      const { createScheduler } = await import('@ownpilot/core');
+      const { createScheduler } = await import('@leo/core');
       const config = (createScheduler as ReturnType<typeof vi.fn>).mock.calls[0]![0] as Record<
         string,
         unknown
@@ -268,7 +268,7 @@ describe('scheduler/index', () => {
 
     it('passes maxHistoryPerTask from defaults to createScheduler', async () => {
       const { mod } = await initFresh();
-      const { createScheduler } = await import('@ownpilot/core');
+      const { createScheduler } = await import('@leo/core');
       const config = (createScheduler as ReturnType<typeof vi.fn>).mock.calls[0]![0] as Record<
         string,
         unknown
@@ -279,7 +279,7 @@ describe('scheduler/index', () => {
 
     it('builds tasksFilePath containing scheduler/tasks.json', async () => {
       const { mod } = await initFresh();
-      const { createScheduler } = await import('@ownpilot/core');
+      const { createScheduler } = await import('@leo/core');
       const config = (createScheduler as ReturnType<typeof vi.fn>).mock.calls[0]![0] as Record<
         string,
         unknown
@@ -291,7 +291,7 @@ describe('scheduler/index', () => {
 
     it('builds historyFilePath containing scheduler/history.json', async () => {
       const { mod } = await initFresh();
-      const { createScheduler } = await import('@ownpilot/core');
+      const { createScheduler } = await import('@leo/core');
       const config = (createScheduler as ReturnType<typeof vi.fn>).mock.calls[0]![0] as Record<
         string,
         unknown
@@ -310,7 +310,7 @@ describe('scheduler/index', () => {
 
     it('creates notification bridge via createSchedulerNotificationBridge with a function', async () => {
       const { mod } = await initFresh();
-      const { createSchedulerNotificationBridge } = await import('@ownpilot/core');
+      const { createSchedulerNotificationBridge } = await import('@leo/core');
       expect(createSchedulerNotificationBridge).toHaveBeenCalledOnce();
       expect(
         typeof (createSchedulerNotificationBridge as ReturnType<typeof vi.fn>).mock.calls[0]![0]
@@ -356,7 +356,7 @@ describe('scheduler/index', () => {
 
     it('does not re-create scheduler on repeated calls', async () => {
       const mod = await freshModule();
-      const { createScheduler } = await import('@ownpilot/core');
+      const { createScheduler } = await import('@leo/core');
       await mod.initializeScheduler();
       await mod.initializeScheduler();
       await mod.initializeScheduler();
@@ -1068,7 +1068,7 @@ describe('scheduler/index', () => {
 
     it('does not call getChannelService when channels array is empty', async () => {
       const { notificationHandler } = await initFresh();
-      const { getChannelService } = await import('@ownpilot/core');
+      const { getChannelService } = await import('@leo/core');
 
       await notificationHandler(
         makeNotificationEvent({ notifyChannels: [] }),
@@ -1274,7 +1274,7 @@ describe('scheduler/index', () => {
 
     it('calls getChannelService exactly once (before the loop, shared across channels)', async () => {
       const { notificationHandler } = await initFresh();
-      const { getChannelService } = await import('@ownpilot/core');
+      const { getChannelService } = await import('@leo/core');
       mockChannelService.getChannel.mockReturnValue({ getPlatform: vi.fn(() => 'telegram') });
 
       await notificationHandler(

@@ -5,7 +5,7 @@
  * Falls back to console if ServiceRegistry isn't initialized yet.
  *
  * Usage:
- *   import { getLog } from '@ownpilot/core';
+ *   import { getLog } from '@leo/core';
  *   const log = getLog('Chat');
  *   log.info('Processing message', { sessionId: '...' });
  */

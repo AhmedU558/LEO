@@ -115,7 +115,7 @@ docs/T4F-POC-*.md
 security-report/
 security-reports/
 security-reports/*
-# External tooling scratch dirs (not OwnPilot source)
+# External tooling scratch dirs (not LEO source)
 .wrongstack/
 .antigravitycli/
 # Root-level debug/scratch screenshots (brand assets like leo-banner.svg stay tracked)
@@ -131,3 +131,6 @@ packages/ui/vite.config.d.ts
 !/.wrongstack/
 /.wrongstack/*
 !/.wrongstack/project.json
+
+# Files LEO writes while running
+.leo/

@@ -18,6 +18,7 @@ import { webcrypto } from 'node:crypto';
 import { type Result, ok, err, fromPromise } from '../types/result.js';
 import { CryptoError, NotFoundError, ValidationError } from '../types/errors.js';
 import { deriveKey, generateSalt, generateIV, toBase64, fromBase64 } from './derive.js';
+import { leoFolderIn } from '../legacy-names.js';
 
 const crypto = webcrypto;
 type CryptoKeyType = Awaited<ReturnType<typeof crypto.subtle.deriveKey>>;
@@ -26,7 +27,7 @@ type CryptoKeyType = Awaited<ReturnType<typeof crypto.subtle.deriveKey>>;
  * Credential store configuration
  */
 export interface CredentialStoreConfig {
-  /** Path to credentials file (default: ~/.ownpilot/credentials.enc) */
+  /** Path to credentials file (default: ~/.leo/credentials.enc) */
   path?: string;
   /** PBKDF2 iterations (default: 600,000) */
   iterations?: number;
@@ -91,7 +92,7 @@ export interface StoredCredentials {
   custom?: Record<string, string>;
 }
 
-const DEFAULT_PATH = join(homedir(), '.ownpilot', 'credentials.enc');
+const defaultPath = () => join(leoFolderIn(homedir()), 'credentials.enc');
 
 /**
  * CredentialStore - Password-based encrypted credential storage
@@ -118,7 +119,7 @@ export class CredentialStore {
 
   constructor(config: CredentialStoreConfig = {}) {
     this.config = {
-      path: config.path ?? DEFAULT_PATH,
+      path: config.path ?? defaultPath(),
       iterations: config.iterations ?? 600_000,
     };
   }
@@ -157,7 +158,7 @@ export class CredentialStore {
       }
 
       // Create password verifier (encrypt a known string)
-      const verifierPlaintext = new TextEncoder().encode('OWNPILOT_VERIFIED');
+      const verifierPlaintext = new TextEncoder().encode('LEO_VERIFIED');
       const verifierIv = generateIV();
       const verifierCiphertext = await crypto.subtle.encrypt(
         { name: 'AES-GCM', iv: verifierIv },
@@ -263,7 +264,7 @@ export class CredentialStore {
       );
 
       const verifierText = new TextDecoder().decode(verifierPlaintext);
-      if (verifierText !== 'OWNPILOT_VERIFIED') {
+      if (verifierText !== 'LEO_VERIFIED') {
         return err(new ValidationError('Invalid password'));
       }
     } catch {
@@ -398,7 +399,7 @@ export class CredentialStore {
       }
 
       // Create new verifier
-      const verifierPlaintext = new TextEncoder().encode('OWNPILOT_VERIFIED');
+      const verifierPlaintext = new TextEncoder().encode('LEO_VERIFIED');
       const verifierIv = generateIV();
       const verifierCiphertext = await crypto.subtle.encrypt(
         { name: 'AES-GCM', iv: verifierIv },

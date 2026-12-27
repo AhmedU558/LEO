@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 
 const version = JSON.parse(readFileSync('package.json', 'utf8')).version;
 const tag = `v${version}`;
-const message = `OwnPilot ${tag}`;
+const message = `LEO ${tag}`;
 const args = ['tag', '-a', tag, '-m', message];
 const result = spawnSync('git', args, { stdio: 'inherit' });
 

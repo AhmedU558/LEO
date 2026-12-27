@@ -8,7 +8,7 @@
  * Extracted from WorkflowService.jobifiedExecuteLevel() as part of Phase 3.
  */
 
-import { sleep } from '@ownpilot/core/types';
+import { sleep } from '@leo/core/types';
 import type {
   WorkflowNode,
   WorkflowEdge,

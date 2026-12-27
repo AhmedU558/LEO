@@ -7,7 +7,7 @@ import { useState, useEffect } from 'react';
 import { Brain, ChevronDown } from './icons';
 import { useChatStore } from '../hooks/useChatStore';
 
-const STORAGE_KEY = 'ownpilot_thinkingMode';
+const STORAGE_KEY = 'leo_thinkingMode';
 
 type ThinkingMode = 'off' | 'adaptive' | 'manual';
 

@@ -9,7 +9,7 @@ import { Hono } from 'hono';
 import { workspaceRoutes } from './index.js';
 
 // Mock the core module
-vi.mock('@ownpilot/core/workspace', () => ({
+vi.mock('@leo/core/workspace', () => ({
   getOrchestrator: vi.fn(),
   getWorkspaceStorage: vi.fn(),
   DEFAULT_CONTAINER_CONFIG: {
@@ -26,7 +26,7 @@ vi.mock('@ownpilot/core/workspace', () => ({
   },
 }));
 
-vi.mock('@ownpilot/core/sandbox', () => ({
+vi.mock('@leo/core/sandbox', () => ({
   isDockerAvailable: vi.fn(),
 }));
 
@@ -40,12 +40,8 @@ vi.mock('../../db/repositories/workspaces.js', () => ({
   WorkspacesRepository: vi.fn(),
 }));
 
-import {
-  getOrchestrator,
-  getWorkspaceStorage,
-  StorageSecurityError,
-} from '@ownpilot/core/workspace';
-import { isDockerAvailable } from '@ownpilot/core/sandbox';
+import { getOrchestrator, getWorkspaceStorage, StorageSecurityError } from '@leo/core/workspace';
+import { isDockerAvailable } from '@leo/core/sandbox';
 import { WorkspacesRepository } from '../../db/repositories/workspaces.js';
 
 describe('Workspaces Routes', () => {

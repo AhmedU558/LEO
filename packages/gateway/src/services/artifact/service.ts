@@ -6,7 +6,7 @@
  * Broadcasts data:changed events via WS on mutations.
  */
 
-import { getLog } from '@ownpilot/core/services';
+import { getLog } from '@leo/core/services';
 import type {
   IArtifactService,
   Artifact,
@@ -14,7 +14,7 @@ import type {
   CreateArtifactInput,
   UpdateArtifactInput,
   ArtifactQuery,
-} from '@ownpilot/core/services';
+} from '@leo/core/services';
 import { ArtifactsRepository } from '../../db/repositories/artifacts.js';
 import { resolveAllBindings } from './data-resolver.js';
 import { wsGateway } from '../../ws/server.js';

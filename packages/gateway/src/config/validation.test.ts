@@ -24,7 +24,7 @@ describe('validateBootConfig', () => {
       MEMORY_SALT: 'test-non-default-salt-for-testing',
       POSTGRES_HOST: '127.0.0.1',
       POSTGRES_PORT: '25432',
-      POSTGRES_DB: 'ownpilot_test',
+      POSTGRES_DB: 'leo_test',
       POSTGRES_USER: 'test',
       POSTGRES_PASSWORD: 'test-non-default-password-for-testing',
       JWT_SECRET: 'test-generated-unique-64-char-secret-abcdef1234567890-abcdef123456', // 64+ chars, no trivial pattern

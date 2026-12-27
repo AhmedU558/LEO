@@ -7,7 +7,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 const mockHasServiceRegistry = vi.fn().mockReturnValue(false);
 const mockGetServiceRegistry = vi.fn();
 
-vi.mock('@ownpilot/core/services', () => ({
+vi.mock('@leo/core/services', () => ({
   hasServiceRegistry: (...args: unknown[]) => mockHasServiceRegistry(...args),
   getServiceRegistry: (...args: unknown[]) => mockGetServiceRegistry(...args),
   // chat-prompt.ts now resolves the custom-data tables through
@@ -51,7 +51,7 @@ vi.mock('@ownpilot/core/services', () => ({
   Services: { Message: 'message', Database: 'database' },
 }));
 
-vi.mock('@ownpilot/core/tools', () => ({
+vi.mock('@leo/core/tools', () => ({
   getBaseName: (name: string) =>
     name.includes('.') ? name.substring(name.lastIndexOf('.') + 1) : name,
 }));
@@ -224,7 +224,7 @@ describe('generateDemoResponse', () => {
 
   it('detects "tool" keyword and returns tools response', () => {
     const result = generateDemoResponse('what tools do you have?', 'openai', 'gpt-4o');
-    expect(result).toContain('Tools in OwnPilot');
+    expect(result).toContain('Tools in LEO');
   });
 
   it('default message echoes user message and mentions provider/model', () => {
@@ -256,7 +256,7 @@ describe('generateDemoResponse', () => {
 
   it('performs case-insensitive match for "Tool" (mixed case)', () => {
     const result = generateDemoResponse('Tool list please', 'openai', 'gpt-4o');
-    expect(result).toContain('Tools in OwnPilot');
+    expect(result).toContain('Tools in LEO');
   });
 });
 

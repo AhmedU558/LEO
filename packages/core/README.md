@@ -1,10 +1,10 @@
 # Core Package
 
-Shared TypeScript utilities, types, and services for the OwnPilot ecosystem.
+Shared TypeScript utilities, types, and services for the LEO ecosystem.
 
 ## Overview
 
-The core package provides foundational code used across all OwnPilot packages:
+The core package provides foundational code used across all LEO packages:
 
 - **Type definitions** - Shared TypeScript interfaces and types
 - **Utility functions** - Common helpers for validation, formatting, etc.
@@ -17,7 +17,7 @@ The core package provides foundational code used across all OwnPilot packages:
 
 ```bash
 # Install from workspace
-pnpm add @ownpilot/core
+pnpm add @leo/core
 ```
 
 ## Key Modules
@@ -29,7 +29,7 @@ Located in `src/agent/tools/`, provides tools that AI agents can execute:
 #### Email Tools
 
 ```typescript
-import { sendEmailExecutor, EMAIL_TOOLS } from '@ownpilot/core';
+import { sendEmailExecutor, EMAIL_TOOLS } from '@leo/core';
 
 // Send email (requires nodemailer)
 await sendEmailExecutor(
@@ -46,7 +46,7 @@ await sendEmailExecutor(
 #### Image Tools
 
 ```typescript
-import { resizeImageExecutor, IMAGE_TOOLS } from '@ownpilot/core';
+import { resizeImageExecutor, IMAGE_TOOLS } from '@leo/core';
 
 // Resize image (requires sharp)
 await resizeImageExecutor(
@@ -64,7 +64,7 @@ await resizeImageExecutor(
 #### PDF Tools
 
 ```typescript
-import { readPdfExecutor, createPdfExecutor, PDF_TOOLS } from '@ownpilot/core';
+import { readPdfExecutor, createPdfExecutor, PDF_TOOLS } from '@leo/core';
 
 // Read PDF (requires pdf-parse)
 await readPdfExecutor(
@@ -99,7 +99,7 @@ await createPdfExecutor(
 Pub/sub event bus for decoupled communication:
 
 ```typescript
-import { createEventBus } from '@ownpilot/core';
+import { createEventBus } from '@leo/core';
 
 const bus = createEventBus();
 
@@ -125,7 +125,7 @@ userBus.emit('created', data); // Emits 'user.created'
 PII detection and redaction for sensitive data:
 
 ```typescript
-import { PIIDetector, PIIRedactor, validateEmail, validateUrl } from '@ownpilot/core';
+import { PIIDetector, PIIRedactor, validateEmail, validateUrl } from '@leo/core';
 
 // Detect PII
 const detector = new PIIDetector();
@@ -147,7 +147,7 @@ validateUrl('https://example.com'); // throws if invalid
 Dependency injection container for services:
 
 ```typescript
-import { createServiceRegistry, Services, type ILogService } from '@ownpilot/core';
+import { createServiceRegistry, Services, type ILogService } from '@leo/core';
 
 // Create registry
 const registry = createServiceRegistry();
@@ -173,7 +173,7 @@ log.info('Service initialized');
 Type-safe error handling without exceptions:
 
 ```typescript
-import { Result, ok, err } from '@ownpilot/core';
+import { Result, ok, err } from '@leo/core';
 
 function divide(a: number, b: number): Result<number, string> {
   if (b === 0) {
@@ -202,7 +202,7 @@ const safe = result.unwrapOr(0);
 Type-safe wrappers for primitive types:
 
 ```typescript
-import { brand, type Brand } from '@ownpilot/core';
+import { brand, type Brand } from '@leo/core';
 
 type UserId = Brand<string, 'UserId'>;
 type Email = Brand<string, 'Email'>;
@@ -222,7 +222,7 @@ getUser('user-123'); // ✗ TypeScript error
 Track LLM usage costs across providers:
 
 ```typescript
-import { UsageTracker, BudgetManager, calculateCost, MODEL_PRICING } from '@ownpilot/core';
+import { UsageTracker, BudgetManager, calculateCost, MODEL_PRICING } from '@leo/core';
 
 // Track usage
 const tracker = new UsageTracker();
@@ -249,7 +249,7 @@ const canUse = await budget.checkLimit('user-123', 2.5);
 Isolated containerized execution environments:
 
 ```typescript
-import { WorkspaceOrchestrator, getWorkspaceStorage, isDockerAvailable } from '@ownpilot/core';
+import { WorkspaceOrchestrator, getWorkspaceStorage, isDockerAvailable } from '@leo/core';
 
 // Check Docker availability
 if (await isDockerAvailable()) {
@@ -284,7 +284,7 @@ import type {
   ToolDefinition,
   ToolExecutor,
   ToolExecutionResult,
-} from '@ownpilot/core';
+} from '@leo/core';
 
 // API Response
 interface ApiResponse<T> {
@@ -438,7 +438,7 @@ Tools gracefully handle missing dependencies by returning error results.
 Always validate untrusted inputs:
 
 ```typescript
-import { validateEmail, validateUrl, validateCronExpression } from '@ownpilot/core';
+import { validateEmail, validateUrl, validateCronExpression } from '@leo/core';
 
 try {
   validateEmail(userInput);
@@ -454,7 +454,7 @@ try {
 Use redaction for logging sensitive data:
 
 ```typescript
-import { PIIRedactor } from '@ownpilot/core';
+import { PIIRedactor } from '@leo/core';
 
 const redactor = new PIIRedactor();
 const safeLog = redactor.redact(userMessage);

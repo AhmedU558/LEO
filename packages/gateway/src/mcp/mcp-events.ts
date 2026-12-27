@@ -2,7 +2,7 @@
  * MCP Tool Call Event Bus
  *
  * Enables real-time tracking of tool calls made through the MCP server.
- * When CLI tools (Claude, Gemini, Codex) call OwnPilot tools via MCP,
+ * When CLI tools (Claude, Gemini, Codex) call LEO tools via MCP,
  * events are emitted here so the chat SSE stream can forward them to the UI.
  *
  * Correlation is done via a `correlationId` query parameter in the MCP URL.

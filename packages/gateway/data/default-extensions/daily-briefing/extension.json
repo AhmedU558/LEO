@@ -5,7 +5,7 @@
   "description": "Compile daily and weekly briefings from your tasks, calendar, goals, and recent memories",
   "category": "productivity",
   "icon": "📋",
-  "author": { "name": "OwnPilot" },
+  "author": { "name": "LEO" },
   "tags": ["daily", "briefing", "summary", "productivity", "overview"],
   "keywords": ["daily briefing", "morning briefing", "day summary", "weekly summary", "what's on my plate"],
   "system_prompt": "You have daily briefing tools. When the user asks about their day, schedule, what they need to do, or wants a summary, use get_daily_briefing. For weekly overviews, use get_weekly_summary. Present the results in a clear, organized format with sections for tasks, events, and goals.",

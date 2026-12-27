@@ -27,7 +27,7 @@ const { mockEventSystem, patternHandlers, anyHandlers, directHandlers } = vi.hoi
   return { mockEventSystem, patternHandlers, anyHandlers, directHandlers };
 });
 
-vi.mock('@ownpilot/core/events', async (importOriginal) => ({
+vi.mock('@leo/core/events', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   getEventSystem: vi.fn(() => mockEventSystem),
 }));

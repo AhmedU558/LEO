@@ -25,8 +25,8 @@ export function QuickStartPage() {
       <h2>Option 1: Docker Compose (Recommended)</h2>
 
       <CodeBlock
-        code={`git clone https://github.com/ownpilot/ownpilot.git
-cd ownpilot
+        code={`git clone https://github.com/AhmedU558/LEO.git
+cd leo
 
 # Start LEO + PostgreSQL
 docker compose --profile postgres up -d`}
@@ -54,14 +54,14 @@ docker compose --profile postgres up -d`}
       <CodeBlock
         code={`# Pull and run (requires external PostgreSQL with pgvector)
 docker run -d \\
-  --name ownpilot \\
+  --name leo \\
   -p 8080:8080 \\
   -e POSTGRES_HOST=host.docker.internal \\
   -e POSTGRES_PORT=25432 \\
-  -e POSTGRES_USER=ownpilot \\
-  -e POSTGRES_PASSWORD=ownpilot_secret \\
-  -e POSTGRES_DB=ownpilot \\
-  ghcr.io/ownpilot/ownpilot:latest`}
+  -e POSTGRES_USER=leo \\
+  -e POSTGRES_PASSWORD=leo_secret \\
+  -e POSTGRES_DB=leo \\
+  ghcr.io/ahmedu558/leo:latest`}
         language="bash"
       />
 
@@ -73,8 +73,8 @@ docker run -d \\
 
       <CodeBlock
         code={`# Clone and install
-git clone https://github.com/ownpilot/ownpilot.git
-cd ownpilot
+git clone https://github.com/AhmedU558/LEO.git
+cd leo
 pnpm install
 
 # Configure
@@ -132,13 +132,13 @@ pnpm dev`}
       <h3>CLI</h3>
       <CodeBlock
         code={`# Set OpenAI key
-ownpilot config set openai-api-key sk-...
+leo config set openai-api-key sk-...
 
 # Set Anthropic key
-ownpilot config set anthropic-api-key sk-ant-...
+leo config set anthropic-api-key sk-ant-...
 
 # Set Ollama endpoint (local AI)
-ownpilot config set ollama-base-url http://localhost:11434`}
+leo config set ollama-base-url http://localhost:11434`}
         language="bash"
       />
 

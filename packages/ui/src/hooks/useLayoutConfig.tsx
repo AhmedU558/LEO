@@ -235,7 +235,7 @@ function migrateConfig(raw: unknown): LayoutConfig {
     // Fallback: old localStorage key
     if (pinnedPaths.length === 0) {
       try {
-        const raw = localStorage.getItem('ownpilot-sidebar-pinned');
+        const raw = localStorage.getItem('leo-sidebar-pinned');
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed)) {
@@ -265,7 +265,7 @@ function migrateConfig(raw: unknown): LayoutConfig {
 
     // Clean up old localStorage key
     try {
-      localStorage.removeItem('ownpilot-sidebar-pinned');
+      localStorage.removeItem('leo-sidebar-pinned');
     } catch {
       /* ignore */
     }

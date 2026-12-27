@@ -3,12 +3,7 @@
  */
 
 import { BaseRepository } from '../base.js';
-import type {
-  AgentCrew,
-  CrewMember,
-  CrewCoordinationPattern,
-  CrewStatus,
-} from '@ownpilot/core/agent';
+import type { AgentCrew, CrewMember, CrewCoordinationPattern, CrewStatus } from '@leo/core/agent';
 
 // ── DB Row Types ────────────────────────────────────
 

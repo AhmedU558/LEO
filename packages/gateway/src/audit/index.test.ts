@@ -15,7 +15,7 @@ const { mockLogger } = vi.hoisted(() => ({
   mockLogger: { log: vi.fn().mockResolvedValue(undefined) },
 }));
 
-vi.mock('@ownpilot/core/audit', async (importOriginal) => ({
+vi.mock('@leo/core/audit', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   createAuditLogger: vi.fn(() => mockLogger),
 }));
@@ -41,7 +41,7 @@ async function freshModule() {
 // Import after mocks are in place (used for non-singleton tests)
 // ---------------------------------------------------------------------------
 
-import { createAuditLogger } from '@ownpilot/core/audit';
+import { createAuditLogger } from '@leo/core/audit';
 import { getDataPaths } from '../paths/index.js';
 import { logToolExecution, logChatEvent, logAgentEvent, logSystemEvent } from './index.js';
 
@@ -639,11 +639,11 @@ describe('audit/index', () => {
       );
     });
 
-    it('sets resource type to "system", id to "gateway", name to "OwnPilot"', async () => {
+    it('sets resource type to "system", id to "gateway", name to "LEO"', async () => {
       await logSystemEvent({ type: 'start' });
       expect(mockLogger.log).toHaveBeenCalledWith(
         expect.objectContaining({
-          resource: { type: 'system', id: 'gateway', name: 'OwnPilot' },
+          resource: { type: 'system', id: 'gateway', name: 'LEO' },
         })
       );
     });

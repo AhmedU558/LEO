@@ -136,8 +136,8 @@ describe('Channel CLI Commands', () => {
     });
 
     it('uses custom gateway URL from env', async () => {
-      const origEnv = process.env.OWNPILOT_GATEWAY_URL;
-      process.env.OWNPILOT_GATEWAY_URL = 'http://custom:9090';
+      const origEnv = process.env.LEO_GATEWAY_URL;
+      process.env.LEO_GATEWAY_URL = 'http://custom:9090';
 
       mockFetch.mockResolvedValue(apiOk(channelListData()));
 
@@ -150,9 +150,9 @@ describe('Channel CLI Commands', () => {
 
       // delete instead of assign — assigning undefined to process.env creates string "undefined"
       if (origEnv === undefined) {
-        delete process.env.OWNPILOT_GATEWAY_URL;
+        delete process.env.LEO_GATEWAY_URL;
       } else {
-        process.env.OWNPILOT_GATEWAY_URL = origEnv;
+        process.env.LEO_GATEWAY_URL = origEnv;
       }
     });
 

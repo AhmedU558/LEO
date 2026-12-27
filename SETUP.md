@@ -1,6 +1,6 @@
-# OwnPilot Setup Guide
+# LEO Setup Guide
 
-This guide covers setting up OwnPilot from scratch, including prerequisites, automated setup, and manual configuration.
+This guide covers setting up LEO from scratch, including prerequisites, automated setup, and manual configuration.
 
 ## Prerequisites
 
@@ -61,16 +61,16 @@ npm install -g pnpm
 #### Linux/macOS
 
 ```bash
-git clone https://github.com/ownpilot/ownpilot.git
-cd ownpilot
+git clone https://github.com/AhmedU558/LEO.git
+cd leo
 ./setup.sh
 ```
 
 #### Windows PowerShell
 
 ```powershell
-git clone https://github.com/ownpilot/ownpilot.git
-cd ownpilot
+git clone https://github.com/AhmedU558/LEO.git
+cd leo
 .\setup.ps1
 ```
 
@@ -108,8 +108,8 @@ If you prefer to set up manually or need more control:
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/ownpilot/ownpilot.git
-cd ownpilot
+git clone https://github.com/AhmedU558/LEO.git
+cd leo
 ```
 
 ### 2. Install Dependencies
@@ -137,9 +137,9 @@ NODE_ENV=development
 # Database (Docker Compose defaults)
 POSTGRES_HOST=localhost
 POSTGRES_PORT=25432
-POSTGRES_USER=ownpilot
-POSTGRES_PASSWORD=ownpilot_secret
-POSTGRES_DB=ownpilot
+POSTGRES_USER=leo
+POSTGRES_PASSWORD=leo_secret
+POSTGRES_DB=leo
 
 # Authentication
 AUTH_TYPE=none
@@ -160,20 +160,20 @@ docker compose --profile postgres up -d
 
 ```bash
 docker run -d \
-  --name ownpilot-db \
+  --name leo-db \
   --restart unless-stopped \
-  -e POSTGRES_USER=ownpilot \
-  -e POSTGRES_PASSWORD=ownpilot_secret \
-  -e POSTGRES_DB=ownpilot \
+  -e POSTGRES_USER=leo \
+  -e POSTGRES_PASSWORD=leo_secret \
+  -e POSTGRES_DB=leo \
   -p 25432:5432 \
-  -v ownpilot-postgres-data:/var/lib/postgresql/data \
+  -v leo-postgres-data:/var/lib/postgresql/data \
   pgvector/pgvector:pg16
 ```
 
 Wait for PostgreSQL to be ready (usually 5-10 seconds):
 
 ```bash
-docker exec ownpilot-db pg_isready -U ownpilot
+docker exec leo-db pg_isready -U leo
 ```
 
 ### 5. Initialize Database
@@ -182,7 +182,7 @@ docker exec ownpilot-db pg_isready -U ownpilot
 cd packages/gateway
 
 # Run initial schema (if exists)
-psql -h localhost -p 25432 -U ownpilot -d ownpilot -f src/db/migrations/postgres/001_initial_schema.sql
+psql -h localhost -p 25432 -U leo -d leo -f src/db/migrations/postgres/001_initial_schema.sql
 
 # Or use seed script
 pnpm run seed
@@ -202,7 +202,7 @@ pnpm dev
 
 ---
 
-## Starting OwnPilot
+## Starting LEO
 
 ### Development Mode
 
@@ -256,7 +256,7 @@ After starting, these services are available:
 AI provider API keys are configured via:
 
 1. **Web UI**: Config Center (Settings page)
-2. **CLI**: `ownpilot config set <provider>-api-key <key>`
+2. **CLI**: `leo config set <provider>-api-key <key>`
 
 Supported providers:
 
@@ -313,13 +313,13 @@ netstat -ano | findstr :8080  # Windows
 
 ```bash
 # Check if container is running
-docker ps | grep ownpilot
+docker ps | grep leo
 
 # Check logs
-docker logs ownpilot-db
+docker logs leo-db
 
 # Restart container
-docker restart ownpilot-db
+docker restart leo-db
 ```
 
 ### pnpm Install Failed

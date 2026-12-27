@@ -1,5 +1,5 @@
 /**
- * Crypto module for OwnPilot
+ * Crypto module for LEO
  * Zero dependencies - uses only Node.js built-in crypto
  * @packageDocumentation
  */

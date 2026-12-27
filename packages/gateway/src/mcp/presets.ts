@@ -86,7 +86,7 @@ export const MCP_SERVER_PRESETS: readonly McpServerPreset[] = [
       },
     ],
     warning:
-      "browser-use runs its own agentic loop, so each task burns additional LLM tokens on top of OwnPilot's. Either OPENAI_API_KEY or ANTHROPIC_API_KEY must be set for the server to function.",
+      "browser-use runs its own agentic loop, so each task burns additional LLM tokens on top of LEO's. Either OPENAI_API_KEY or ANTHROPIC_API_KEY must be set for the server to function.",
   },
   {
     id: 'my-chrome',
@@ -200,7 +200,7 @@ export const MCP_SERVER_PRESETS: readonly McpServerPreset[] = [
     defaultName: 'mcp-memory',
     displayName: 'Memory (knowledge graph)',
     description:
-      "Reference knowledge-graph memory server. Independent of OwnPilot's native memory — best used for project-scoped graphs when you want isolation.",
+      "Reference knowledge-graph memory server. Independent of LEO's native memory — best used for project-scoped graphs when you want isolation.",
     category: 'memory',
     homepage: 'https://github.com/modelcontextprotocol/servers/tree/main/src/memory',
     installHint: 'Node.js + npx.',

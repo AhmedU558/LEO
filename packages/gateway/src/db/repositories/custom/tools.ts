@@ -57,7 +57,7 @@ export interface CustomToolRecord {
   metadata?: Record<string, unknown>;
   /**
    * API keys / config services this tool requires (auto-registered in Config Center).
-   * Shape is compatible with ToolConfigRequirement from @ownpilot/core.
+   * Shape is compatible with ToolConfigRequirement from @leo/core.
    * New tools should use configRequirements on ToolDefinition instead.
    */
   requiredApiKeys?: Array<{

@@ -1,21 +1,21 @@
 /**
  * Gateway HTTP client shared by every CLI subcommand that talks to the
- * local OwnPilot gateway.
+ * local LEO gateway.
  *
  * Centralizes:
- *   - base URL resolution (`OWNPILOT_GATEWAY_URL` or `http://localhost:8080`)
+ *   - base URL resolution (`LEO_GATEWAY_URL` or `http://localhost:8080`)
  *   - `Authorization: Bearer <key>` header attachment from
- *     `OWNPILOT_API_KEY` or `OWNPILOT_JWT` env vars
+ *     `LEO_API_KEY` or `LEO_JWT` env vars
  *   - gateway error envelope unwrapping
  *
  * Without the Authorization header, every CLI subcommand silently 401s
  * against an `--auth`-protected gateway, leaving the user confused about
- * why `ownpilot channel list` etc. fail with "HTTP 401" while
- * `ownpilot server` itself runs fine.
+ * why `leo channel list` etc. fail with "HTTP 401" while
+ * `leo server` itself runs fine.
  */
 
 export function getBaseUrl(): string {
-  return process.env.OWNPILOT_GATEWAY_URL ?? 'http://localhost:8080';
+  return process.env.LEO_GATEWAY_URL ?? 'http://localhost:8080';
 }
 
 /**
@@ -28,7 +28,7 @@ let warnedInsecureCredentialTarget = false;
 
 /**
  * Warn (once) when an API key / JWT would be sent in cleartext to a non-loopback
- * host — e.g. OWNPILOT_GATEWAY_URL set (or poisoned via a shared shell profile)
+ * host — e.g. LEO_GATEWAY_URL set (or poisoned via a shared shell profile)
  * to a remote `http://` endpoint. The token still goes (the operator may have a
  * reason), but they're told it's leaving in the clear.
  */
@@ -42,8 +42,8 @@ function warnIfInsecureCredentialTarget(): void {
     if (u.protocol === 'http:' && !isLoopback) {
       warnedInsecureCredentialTarget = true;
       console.warn(
-        `⚠ Sending your OwnPilot API key/JWT in cleartext to ${u.host} (http, non-loopback). ` +
-          `Use https:// for a remote gateway, or unset OWNPILOT_GATEWAY_URL for local use.`
+        `⚠ Sending your LEO API key/JWT in cleartext to ${u.host} (http, non-loopback). ` +
+          `Use https:// for a remote gateway, or unset LEO_GATEWAY_URL for local use.`
       );
     }
   } catch {
@@ -53,8 +53,8 @@ function warnIfInsecureCredentialTarget(): void {
 
 export function gatewayHeaders(extra?: Record<string, string>): Record<string, string> {
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-  const apiKey = process.env.OWNPILOT_API_KEY;
-  const jwt = process.env.OWNPILOT_JWT;
+  const apiKey = process.env.LEO_API_KEY;
+  const jwt = process.env.LEO_JWT;
   if (apiKey || jwt) {
     headers['Authorization'] = `Bearer ${apiKey || jwt}`;
     warnIfInsecureCredentialTarget();
@@ -102,7 +102,7 @@ function gatewayUnreachableMessage(error: unknown): string | null {
       '\nCould not reach gateway at ' +
       getBaseUrl() +
       '.\n' +
-      'Make sure the server is running: ownpilot start\n'
+      'Make sure the server is running: leo start\n'
     );
   }
   return null;

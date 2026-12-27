@@ -27,7 +27,7 @@ const mockGetEventSystem = vi.fn(() => ({
   })),
 }));
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -69,7 +69,7 @@ vi.mock('@ownpilot/core/services', async (importOriginal) => {
   };
 });
 
-vi.mock('@ownpilot/core/agent', async (importOriginal) => {
+vi.mock('@leo/core/agent', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -81,7 +81,7 @@ vi.mock('@ownpilot/core/agent', async (importOriginal) => {
   };
 });
 
-vi.mock('@ownpilot/core/tools', async (importOriginal) => {
+vi.mock('@leo/core/tools', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   class MockToolRegistry {
     has = vi.fn(() => true);
@@ -94,12 +94,12 @@ vi.mock('@ownpilot/core/tools', async (importOriginal) => {
   };
 });
 
-vi.mock('@ownpilot/core/types', async (importOriginal) => ({
+vi.mock('@leo/core/types', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   unsafeToolId: vi.fn((name: string) => name),
 }));
 
-vi.mock('@ownpilot/core/events', async (importOriginal) => ({
+vi.mock('@leo/core/events', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   getEventSystem: (...args: unknown[]) => mockGetEventSystem(...args),
 }));
@@ -2677,13 +2677,13 @@ describe('extended branch coverage', () => {
       .mockResolvedValueOnce('fallback-key');
 
     // Make createFallbackProvider invoke the onFallback callback immediately
-    const core = await import('@ownpilot/core');
+    const core = await import('@leo/core');
     vi.mocked(core.createFallbackProvider).mockImplementationOnce(
       (opts: Record<string, unknown>) => {
         const cb = opts['onFallback'] as
           ((failed: string, error: Error, next: string) => void) | undefined;
         cb?.('primary', new Error('Primary failed'), 'fallback');
-        return {} as import('@ownpilot/core').IProvider;
+        return {} as import('@leo/core').IProvider;
       }
     );
 

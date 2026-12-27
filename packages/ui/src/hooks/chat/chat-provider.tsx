@@ -299,7 +299,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         const chatHeaders: Record<string, string> = { 'Content-Type': 'application/json' };
         const providerDisplayName = (() => {
           try {
-            const names = JSON.parse(localStorage.getItem('ownpilot-provider-names') ?? '{}');
+            const names = JSON.parse(localStorage.getItem('leo-provider-names') ?? '{}');
             return (names[provider] ?? provider) as string;
           } catch {
             return provider;
@@ -341,7 +341,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
             historyLength: currentMessages.filter((m) => !m.isError).length,
             ...(() => {
               try {
-                const raw = localStorage.getItem('ownpilot_maxToolCalls');
+                const raw = localStorage.getItem('leo_maxToolCalls');
                 if (raw !== null) {
                   const n = parseInt(raw, 10);
                   if (!isNaN(n) && n >= 0 && n !== 200) return { maxToolCalls: n };

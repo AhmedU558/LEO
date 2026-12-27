@@ -4,7 +4,7 @@ import { getUserId } from '../helpers.js';
  */
 
 import { Hono } from 'hono';
-import type { AgentMessageType } from '@ownpilot/core/agent';
+import type { AgentMessageType } from '@leo/core/agent';
 import { getAgentMessagesRepository } from '../../db/repositories/agents/messages.js';
 import {
   apiResponse,

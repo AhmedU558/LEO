@@ -95,7 +95,7 @@ export function Header() {
             </button>
             <ThemeToggle />
             <a
-              href="https://github.com/ownpilot/ownpilot"
+              href="https://github.com/AhmedU558/LEO"
               target="_blank"
               rel="noopener noreferrer"
               className={cn(
@@ -108,7 +108,7 @@ export function Header() {
             </a>
             <Button
               size="sm"
-              onClick={() => window.open('https://github.com/ownpilot/ownpilot', '_blank')}
+              onClick={() => window.open('https://github.com/AhmedU558/LEO', '_blank')}
             >
               Get Started
             </Button>
@@ -145,7 +145,7 @@ export function Header() {
             <div className="pt-3 pb-1 flex items-center gap-3">
               <ThemeToggle />
               <a
-                href="https://github.com/ownpilot/ownpilot"
+                href="https://github.com/AhmedU558/LEO"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-bg-subtle)] transition-colors"

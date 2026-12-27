@@ -10,7 +10,7 @@
 
 **Please do not report security vulnerabilities through public GitHub issues.**
 
-Instead, use [GitHub Security Advisories](https://github.com/ownpilot/ownpilot/security/advisories/new) to report vulnerabilities privately. You will receive a response within 72 hours acknowledging receipt.
+Instead, use [GitHub Security Advisories](https://github.com/AhmedU558/LEO/security/advisories/new) to report vulnerabilities privately. You will receive a response within 72 hours acknowledging receipt.
 
 Please include:
 
@@ -21,7 +21,7 @@ Please include:
 
 ## Security Architecture
 
-OwnPilot implements multiple layers of security:
+LEO implements multiple layers of security:
 
 ### Authentication
 
@@ -74,15 +74,15 @@ gateway beyond localhost (e.g. via a tunnel or `0.0.0.0` bind), also set:
 These default to the **secure** behavior; set to `true` only if you understand the
 trade-off. (See `packages/gateway/.env.example` for the full list.)
 
-| Variable                                | Default (unset)                                               | Effect when `true`                                                        |
-| --------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `OWNPILOT_STRICT_CALLTOOL`              | custom/extension tools may call any non-blocked tool          | default-deny: only read-only / explicitly-permissioned tools are callable |
-| `OWNPILOT_ENABLE_EXTENSION_HOST_ACCESS` | extension `sandbox:'none'` is forced into the isolated worker | allow extensions to opt out of the sandbox (host fs/exec)                 |
-| `OWNPILOT_CODING_AGENT_ANY_DIR`         | coding agents confined to the workspace root                  | allow coding agents to run in any directory                               |
-| `OWNPILOT_ALLOW_LOCAL_EMBEDDING_URL`    | embedding base URL is SSRF-guarded (private blocked)          | allow a private/local embedding endpoint (e.g. Ollama)                    |
-| `OWNPILOT_ALLOW_LOCAL_LLM_URL`          | LLM-provider base URL is SSRF-guarded (private blocked)       | allow a private/local LLM endpoint (Ollama / LM Studio / vLLM)            |
-| `OWNPILOT_ENABLE_SKILL_SCRIPTS`         | agentskills `script_paths` are not auto-wired as tools        | allow skills to auto-create shell/python/js tool bridges                  |
-| `OWNPILOT_TOOL_SANDBOX=worker`          | dynamic tools run on the in-process vm sandbox                | route them through the memory-limited Worker sandbox                      |
+| Variable                           | Default (unset)                                               | Effect when `true`                                                        |
+| ---------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `LEO_STRICT_CALLTOOL`              | custom/extension tools may call any non-blocked tool          | default-deny: only read-only / explicitly-permissioned tools are callable |
+| `LEO_ENABLE_EXTENSION_HOST_ACCESS` | extension `sandbox:'none'` is forced into the isolated worker | allow extensions to opt out of the sandbox (host fs/exec)                 |
+| `LEO_CODING_AGENT_ANY_DIR`         | coding agents confined to the workspace root                  | allow coding agents to run in any directory                               |
+| `LEO_ALLOW_LOCAL_EMBEDDING_URL`    | embedding base URL is SSRF-guarded (private blocked)          | allow a private/local embedding endpoint (e.g. Ollama)                    |
+| `LEO_ALLOW_LOCAL_LLM_URL`          | LLM-provider base URL is SSRF-guarded (private blocked)       | allow a private/local LLM endpoint (Ollama / LM Studio / vLLM)            |
+| `LEO_ENABLE_SKILL_SCRIPTS`         | agentskills `script_paths` are not auto-wired as tools        | allow skills to auto-create shell/python/js tool bridges                  |
+| `LEO_TOOL_SANDBOX=worker`          | dynamic tools run on the in-process vm sandbox                | route them through the memory-limited Worker sandbox                      |
 
 Autonomous **Claw** agents with no explicit `autonomyPolicy` block destructive
 actions (delete / git push / shell) and self-modification by default; set a

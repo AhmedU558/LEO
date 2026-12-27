@@ -18,8 +18,8 @@ import {
   CLAW_NEXT_INTENT_MAX,
   type ClawTask,
   type ClawTaskStatus,
-} from '@ownpilot/core/services/claw';
-import { getErrorMessage } from '@ownpilot/core/services';
+} from '@leo/core/services/claw';
+import { getErrorMessage } from '@leo/core/services';
 import { getClawContext } from '../../services/claw/context.js';
 
 type ExecResult = { success: boolean; result?: unknown; error?: string };

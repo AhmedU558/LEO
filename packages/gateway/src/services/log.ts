@@ -1,5 +1,5 @@
 /**
- * Logging Utility — re-exports from @ownpilot/core
+ * Logging Utility — re-exports from @leo/core
  *
  * Usage:
  *   import { getLog } from '../services/log.js';
@@ -7,4 +7,4 @@
  *   log.info('Processing message', { sessionId: '...' });
  */
 
-export { getLog } from '@ownpilot/core/services';
+export { getLog } from '@leo/core/services';

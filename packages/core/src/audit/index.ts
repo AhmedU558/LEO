@@ -1,5 +1,5 @@
 /**
- * Audit module for OwnPilot
+ * Audit module for LEO
  * Tamper-evident logging with hash chain verification
  * @packageDocumentation
  */

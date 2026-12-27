@@ -50,7 +50,7 @@ describe('QA-001 Integration: Authentication and Identity Enforcement', () => {
     const app = createApp({ auth: { type: 'api-key', apiKeys: ['secret'] } });
     const res = await app.request('/api/v1/agents', {
       headers: {
-        Cookie: 'ownpilot_ui_session=valid-session-token',
+        Cookie: 'leo_ui_session=valid-session-token',
       },
     });
     // Should pass the auth check via uiSessionMiddleware
@@ -63,7 +63,7 @@ describe('QA-001 Integration: Authentication and Identity Enforcement', () => {
     const app = createApp({ auth: { type: 'api-key', apiKeys: ['secret'] } });
     const res = await app.request('/api/v1/agents', {
       headers: {
-        Cookie: 'ownpilot_ui_session=invalid-session-token',
+        Cookie: 'leo_ui_session=invalid-session-token',
       },
     });
     // Should fail and fall back to API auth, which also fails

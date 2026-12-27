@@ -9,7 +9,7 @@
  * (Same pattern as core's storage.quota.test.ts / conversation-store
  * .persistence.test.ts.)
  *
- * Data root is isolated via OWNPILOT_DATA_DIR (paths/index.ts honors it for
+ * Data root is isolated via LEO_DATA_DIR (paths/index.ts honors it for
  * testing) — no real user app-data is touched. The module is imported
  * dynamically AFTER the env var is set so no call path can resolve the real
  * root first.
@@ -22,7 +22,7 @@ import { join } from 'node:path';
 const DATA_ROOT = mkdtempSync(join(tmpdir(), 'r70-ws-data-'));
 const VICTIM_ROOT = mkdtempSync(join(tmpdir(), 'r70-ws-victim-'));
 
-process.env.OWNPILOT_DATA_DIR = DATA_ROOT;
+process.env.LEO_DATA_DIR = DATA_ROOT;
 
 // Dynamic import AFTER the env pin.
 const fw = await import('./file-workspace.js');

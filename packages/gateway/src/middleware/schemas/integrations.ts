@@ -22,7 +22,7 @@
  */
 
 import { z } from 'zod';
-import { isSafeRegexPattern } from '@ownpilot/core/channels';
+import { isSafeRegexPattern } from '@leo/core/channels';
 
 // ─── Bridges ─────────────────────────────────────────────────────
 

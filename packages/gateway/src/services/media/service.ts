@@ -1,5 +1,5 @@
 import { randomUUID, createHash, createHmac } from 'node:crypto';
-import type { MediaAsset, MediaType } from '@ownpilot/core/media';
+import type { MediaAsset, MediaType } from '@leo/core/media';
 import { storageProvider } from '../storage/index.js';
 import { createMediaRepository } from '../../db/repositories/media.js';
 import { Readable } from 'node:stream';

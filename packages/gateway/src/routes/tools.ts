@@ -14,9 +14,9 @@ import {
   PERSONAL_DATA_TOOLS,
   TOOL_GROUPS,
   type ToolDefinition,
-} from '@ownpilot/core/tools';
-import { getPluginService } from '@ownpilot/core/services';
-import { getConfigCenter } from '@ownpilot/core/services';
+} from '@leo/core/tools';
+import { getPluginService } from '@leo/core/services';
+import { getConfigCenter } from '@leo/core/services';
 import type { ToolInfo } from '../types/index.js';
 import { apiResponse, apiError, ERROR_CODES, notFoundError, getErrorMessage } from './helpers.js';
 import {

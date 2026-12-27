@@ -112,13 +112,13 @@ describe('extensionsApi', () => {
       const result = await extensionsApi.list({
         status: 'active',
         category: 'tools',
-        format: 'ownpilot',
+        format: 'leo',
       });
 
       const url = mockGet.mock.calls[0]![0] as string;
       expect(url).toContain('status=active');
       expect(url).toContain('category=tools');
-      expect(url).toContain('format=ownpilot');
+      expect(url).toContain('format=leo');
       expect(result).toEqual([{ id: '1' }]);
     });
 

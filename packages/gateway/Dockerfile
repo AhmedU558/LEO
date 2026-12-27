@@ -1,4 +1,4 @@
-# OwnPilot Gateway-Only Dockerfile
+# LEO Gateway-Only Dockerfile
 # API server without bundled UI (for headless/API-only deployments)
 # For full deployment (API + UI), use the root Dockerfile instead.
 
@@ -31,7 +31,7 @@ FROM dependencies AS builder
 COPY . .
 
 # Build backend only (no UI)
-RUN pnpm run build --filter=@ownpilot/core --filter=@ownpilot/gateway --filter=@ownpilot/cli
+RUN pnpm run build --filter=@leo/core --filter=@leo/gateway --filter=@leo/cli
 
 # ============================================================================
 # Stage 4: Production
@@ -53,22 +53,22 @@ COPY --from=builder /app/packages/gateway/data ./packages/gateway/data
 COPY --from=builder /app/packages/cli/dist ./packages/cli/dist
 
 # Create non-root user and data directory
-RUN addgroup -g 1001 -S ownpilot && adduser -S ownpilot -u 1001 -G ownpilot
-RUN mkdir -p /app/data && chown -R ownpilot:ownpilot /app/data
+RUN addgroup -g 1001 -S leo && adduser -S leo -u 1001 -G leo
+RUN mkdir -p /app/data && chown -R leo:leo /app/data
 
 ENV NODE_ENV=production
 ENV PORT=8080
 ENV HOST=0.0.0.0
 
-USER ownpilot
+USER leo
 
 EXPOSE 8080
 
 HEALTHCHECK --interval=30s --timeout=10s --start-period=10s --retries=3 \
   CMD wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/health || exit 1
 
-LABEL org.opencontainers.image.source="https://github.com/ownpilot/ownpilot"
-LABEL org.opencontainers.image.description="OwnPilot Gateway — API server only (no UI)"
+LABEL org.opencontainers.image.source="https://github.com/AhmedU558/LEO"
+LABEL org.opencontainers.image.description="LEO Gateway — API server only (no UI)"
 LABEL org.opencontainers.image.licenses="MIT"
 
 CMD ["node", "packages/gateway/dist/server.js"]

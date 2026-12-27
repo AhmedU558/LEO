@@ -105,7 +105,7 @@ describe('serializeWorkflowCanvas', () => {
         makeNode('toolNode', {
           label: 'Search',
           toolName: 'web.search',
-          toolArgs: { q: 'ownpilot' },
+          toolArgs: { q: 'leo' },
           outputAlias: 'results',
         }),
       ],
@@ -117,7 +117,7 @@ describe('serializeWorkflowCanvas', () => {
       data: {
         label: 'Search',
         toolName: 'web.search',
-        toolArgs: { q: 'ownpilot' },
+        toolArgs: { q: 'leo' },
         outputAlias: 'results',
       },
     });

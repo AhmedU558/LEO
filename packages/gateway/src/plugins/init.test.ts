@@ -108,7 +108,7 @@ const {
     mockBuildGatewayPlugin: vi.fn(() => ({
       manifest: {
         id: 'gateway',
-        name: 'OwnPilot Gateway',
+        name: 'LEO Gateway',
         version: '1.0.0',
         requiredServices: [],
         defaultConfig: {},
@@ -229,7 +229,7 @@ const {
 // Module mocks
 // =============================================================================
 
-vi.mock('@ownpilot/core/plugins', async (importOriginal) => {
+vi.mock('@leo/core/plugins', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   // Minimal PluginBuilder implementation to capture tool registrations
   class FakePluginBuilder {
@@ -357,7 +357,7 @@ vi.mock('@ownpilot/core/plugins', async (importOriginal) => {
   };
 });
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -451,7 +451,7 @@ vi.mock('../utils/safe-fetch.js', () => ({
 // =============================================================================
 
 import { initializePlugins, refreshChannelApi } from './init.js';
-import { getDefaultPluginRegistry } from '@ownpilot/core/plugins';
+import { getDefaultPluginRegistry } from '@leo/core/plugins';
 
 // =============================================================================
 // Helpers
@@ -509,7 +509,7 @@ function setupDefaultPluginMocks() {
   mockBuildGatewayPlugin.mockImplementation(() => ({
     manifest: {
       id: 'gateway',
-      name: 'OwnPilot Gateway',
+      name: 'LEO Gateway',
       version: '1.0.0',
       requiredServices: [],
       defaultConfig: {},

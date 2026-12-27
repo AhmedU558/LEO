@@ -28,7 +28,7 @@ export function WizardRouter() {
 
   const handleComplete = () => {
     if (wizardId) {
-      localStorage.setItem(`ownpilot-wizard-${wizardId}`, 'true');
+      localStorage.setItem(`leo-wizard-${wizardId}`, 'true');
     }
     toast.success('Setup completed!');
     navigate('/wizards');

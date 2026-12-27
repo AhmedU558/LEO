@@ -5,13 +5,13 @@
  * Used by both the coding agent service and the CLI tool service.
  *
  * All spawn functions use explicit args arrays — no shell injection possible.
- * Environment is sanitized to strip OwnPilot secrets before spawning.
+ * Environment is sanitized to strip LEO secrets before spawning.
  */
 
 import { spawn, execFileSync, type ChildProcess } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { resolve, isAbsolute } from 'node:path';
-import { isBuiltinProvider } from '@ownpilot/core/services/coding-agent';
+import { isBuiltinProvider } from '@leo/core/services/coding-agent';
 
 // =============================================================================
 // CONSTANTS
@@ -129,7 +129,7 @@ export function validateCwd(cwd: string, allowedDirs?: string[]): string {
 
 /**
  * Create a sanitized environment for child processes.
- * Strips OwnPilot secrets, optionally injects the target API key.
+ * Strips LEO secrets, optionally injects the target API key.
  * API key is optional — CLIs support login-based auth.
  */
 export function createSanitizedEnv(
@@ -148,7 +148,7 @@ export function createSanitizedEnv(
   // sanitizer; coding-agent CLIs are at least as powerful, so the filter must be
   // at least as strict (the previous 5-pattern list leaked everything else).
   const SENSITIVE_FRAGMENTS = [
-    'OWNPILOT_',
+    'LEO_',
     'API_KEY',
     'APIKEY',
     'SECRET',

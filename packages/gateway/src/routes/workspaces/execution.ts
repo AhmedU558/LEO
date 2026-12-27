@@ -14,8 +14,8 @@ import {
   getWorkspaceStorage,
   type ExecuteCodeRequest,
   type ContainerConfig,
-} from '@ownpilot/core/workspace';
-import { isDockerAvailable } from '@ownpilot/core/sandbox';
+} from '@leo/core/workspace';
+import { isDockerAvailable } from '@leo/core/sandbox';
 import {
   apiResponse,
   apiError,

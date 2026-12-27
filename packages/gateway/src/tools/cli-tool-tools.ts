@@ -9,9 +9,9 @@
  * can be executed (binary allowlist). Per-tool policies enforce allowed/prompt/blocked.
  */
 
-import type { ToolDefinition } from '@ownpilot/core/tools';
-import type { CliInstallMethod } from '@ownpilot/core/services';
-import { getErrorMessage } from '@ownpilot/core/services';
+import type { ToolDefinition } from '@leo/core/tools';
+import type { CliInstallMethod } from '@leo/core/services';
+import { getErrorMessage } from '@leo/core/services';
 import { getCliToolService } from '../services/cli/tool-service.js';
 
 // =============================================================================

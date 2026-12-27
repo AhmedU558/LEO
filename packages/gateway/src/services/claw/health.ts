@@ -1,4 +1,4 @@
-import type { ClawConfig, ClawHealthStatus, ClawSession } from '@ownpilot/core/services/claw';
+import type { ClawConfig, ClawHealthStatus, ClawSession } from '@leo/core/services/claw';
 
 /**
  * lastCycleError values that represent an infrastructure event (process restart

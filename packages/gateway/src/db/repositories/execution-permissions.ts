@@ -6,8 +6,8 @@
  */
 
 import { BaseRepository } from './base.js';
-import type { ExecutionPermissions, PermissionMode } from '@ownpilot/core/tools';
-import { DEFAULT_EXECUTION_PERMISSIONS } from '@ownpilot/core/tools';
+import type { ExecutionPermissions, PermissionMode } from '@leo/core/tools';
+import { DEFAULT_EXECUTION_PERMISSIONS } from '@leo/core/tools';
 
 const CATEGORIES = [
   'execute_javascript',

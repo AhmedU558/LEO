@@ -88,7 +88,7 @@ This document provides a comprehensive reference for both systems: their databas
 The system operates at three layers:
 
 1. **Storage layer** -- PostgreSQL tables (`memories`, `goals`, `goal_steps`) and local JSON files for personal profile data.
-2. **Tool layer** -- Tool definitions in `@ownpilot/core` and tool executors in `@ownpilot/gateway` that the AI invokes during conversations.
+2. **Tool layer** -- Tool definitions in `@leo/core` and tool executors in `@leo/gateway` that the AI invokes during conversations.
 3. **Injection layer** -- The `MemoryInjector` and `PromptComposer` classes that automatically enrich every system prompt with user profile data, custom instructions, available capabilities, and time context before the prompt reaches the LLM.
 
 ---
@@ -426,7 +426,7 @@ A global singleton instance is available via `getMemoryInjector()`. Convenience 
 
 **Source:** `packages/core/src/memory/personal.ts`
 
-The `PersonalMemoryStore` is a file-based key-value store that maintains a comprehensive user profile across 30+ data categories. It stores data in `~/.ownpilot/personal/{userId}/personal.json`.
+The `PersonalMemoryStore` is a file-based key-value store that maintains a comprehensive user profile across 30+ data categories. It stores data in `~/.leo/personal/{userId}/personal.json`.
 
 The `MemoryInjector` loads the personal profile via `getPersonalMemoryStore(userId)` and converts it to a `UserProfile` object that the `PromptComposer` can format.
 
@@ -488,7 +488,7 @@ MemoryInjector.injectMemory(basePrompt, options)
         |
         +---> getPersonalMemoryStore(userId)
         |         |
-        |         +---> Load ~/.ownpilot/personal/{userId}/personal.json
+        |         +---> Load ~/.leo/personal/{userId}/personal.json
         |         +---> Build ComprehensiveProfile
         |         +---> Convert to UserProfile
         |         +---> Extract customInstructions[]
@@ -980,19 +980,19 @@ The frontend provides a `GoalsPage` component at `packages/ui/src/pages/GoalsPag
 
 ## Source File Reference
 
-| File                                               | Package           | Purpose                                                                        |
-| -------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------ |
-| `packages/core/src/agent/tools/memory-tools.ts`    | @ownpilot/core    | Memory tool definitions (7 tools)                                              |
-| `packages/core/src/agent/tools/goal-tools.ts`      | @ownpilot/core    | Goal tool definitions (8 tools)                                                |
-| `packages/core/src/agent/memory-injector.ts`       | @ownpilot/core    | MemoryInjector class, prompt enrichment                                        |
-| `packages/core/src/agent/prompt-composer.ts`       | @ownpilot/core    | PromptComposer, section assembly, autonomy guidelines                          |
-| `packages/core/src/agent/memory.ts`                | @ownpilot/core    | ConversationMemory class (in-session)                                          |
-| `packages/core/src/memory/personal.ts`             | @ownpilot/core    | PersonalMemoryStore (file-based profile)                                       |
-| `packages/gateway/src/services/memory-service.ts`  | @ownpilot/gateway | MemoryService -- business logic layer for memory operations, EventBus emission |
-| `packages/gateway/src/services/goal-service.ts`    | @ownpilot/gateway | GoalService -- business logic layer for goal operations, EventBus emission     |
-| `packages/gateway/src/routes/memories.ts`          | @ownpilot/gateway | Memory REST API (thin HTTP handler, delegates to MemoryService)                |
-| `packages/gateway/src/routes/goals.ts`             | @ownpilot/gateway | Goals REST API (thin HTTP handler, delegates to GoalService)                   |
-| `packages/gateway/src/db/repositories/memories.ts` | @ownpilot/gateway | MemoriesRepository (PostgreSQL)                                                |
-| `packages/gateway/src/db/repositories/goals.ts`    | @ownpilot/gateway | GoalsRepository (PostgreSQL)                                                   |
-| `packages/gateway/src/db/schema.ts`                | @ownpilot/gateway | Full database schema DDL                                                       |
-| `packages/ui/src/pages/GoalsPage.tsx`              | @ownpilot/ui      | Goal management UI                                                             |
+| File                                               | Package      | Purpose                                                                        |
+| -------------------------------------------------- | ------------ | ------------------------------------------------------------------------------ |
+| `packages/core/src/agent/tools/memory-tools.ts`    | @leo/core    | Memory tool definitions (7 tools)                                              |
+| `packages/core/src/agent/tools/goal-tools.ts`      | @leo/core    | Goal tool definitions (8 tools)                                                |
+| `packages/core/src/agent/memory-injector.ts`       | @leo/core    | MemoryInjector class, prompt enrichment                                        |
+| `packages/core/src/agent/prompt-composer.ts`       | @leo/core    | PromptComposer, section assembly, autonomy guidelines                          |
+| `packages/core/src/agent/memory.ts`                | @leo/core    | ConversationMemory class (in-session)                                          |
+| `packages/core/src/memory/personal.ts`             | @leo/core    | PersonalMemoryStore (file-based profile)                                       |
+| `packages/gateway/src/services/memory-service.ts`  | @leo/gateway | MemoryService -- business logic layer for memory operations, EventBus emission |
+| `packages/gateway/src/services/goal-service.ts`    | @leo/gateway | GoalService -- business logic layer for goal operations, EventBus emission     |
+| `packages/gateway/src/routes/memories.ts`          | @leo/gateway | Memory REST API (thin HTTP handler, delegates to MemoryService)                |
+| `packages/gateway/src/routes/goals.ts`             | @leo/gateway | Goals REST API (thin HTTP handler, delegates to GoalService)                   |
+| `packages/gateway/src/db/repositories/memories.ts` | @leo/gateway | MemoriesRepository (PostgreSQL)                                                |
+| `packages/gateway/src/db/repositories/goals.ts`    | @leo/gateway | GoalsRepository (PostgreSQL)                                                   |
+| `packages/gateway/src/db/schema.ts`                | @leo/gateway | Full database schema DDL                                                       |
+| `packages/ui/src/pages/GoalsPage.tsx`              | @leo/ui      | Goal management UI                                                             |

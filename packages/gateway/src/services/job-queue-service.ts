@@ -8,7 +8,7 @@
 
 import { randomUUID } from 'node:crypto';
 import { AsyncLocalStorage } from 'node:async_hooks';
-import { getErrorMessage } from '@ownpilot/core/services';
+import { getErrorMessage } from '@leo/core/services';
 import { getLog } from './log.js';
 import { getJobsRepository, type CreateJobInput, type JobRecord } from '../db/repositories/jobs.js';
 import { getIdempotencyKeysRepository } from '../db/repositories/idempotency-keys.js';

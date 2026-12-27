@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ClawConfig } from '@ownpilot/core/services/claw';
+import type { ClawConfig } from '@leo/core/services/claw';
 import { buildSafeFixPatch } from './recommendations.js';
 
 function config(overrides: Partial<ClawConfig> = {}): ClawConfig {

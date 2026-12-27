@@ -12,7 +12,7 @@
 // ============================================================================
 
 /**
- * OwnPilot is a single-user/self-hosted gateway. Tables keep a `user_id`
+ * LEO is a single-user/self-hosted gateway. Tables keep a `user_id`
  * column for historical compatibility and possible future profile separation,
  * but request handlers must not derive an owner from the authenticated request.
  */

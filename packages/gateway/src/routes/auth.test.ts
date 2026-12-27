@@ -24,7 +24,7 @@ import {
   setProviderOAuthOverride,
   deleteProviderOAuthOverride,
 } from '../services/app-settings.js';
-import { getAvailableProviders } from '@ownpilot/core/agent';
+import { getAvailableProviders } from '@leo/core/agent';
 import { uiSessionMiddleware } from '../middleware/ui-session.js';
 
 // Bypass session middleware — auth route tests don't care about session state.
@@ -48,7 +48,7 @@ vi.mock('../services/app-settings.js', () => ({
   deleteProviderOAuthOverride: vi.fn(),
 }));
 
-vi.mock('@ownpilot/core/agent', async (importOriginal) => ({
+vi.mock('@leo/core/agent', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   getAvailableProviders: vi.fn(() => []),
 }));

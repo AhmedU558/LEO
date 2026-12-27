@@ -23,9 +23,9 @@ import {
   type ChannelAttachment,
   type ChannelMessageReceivedData,
   type ChannelConnectionEventData,
-} from '@ownpilot/core/channels';
-import { getEventBus, createEvent } from '@ownpilot/core/events';
-import { ChannelEvents } from '@ownpilot/core/channels';
+} from '@leo/core/channels';
+import { getEventBus, createEvent } from '@leo/core/events';
+import { ChannelEvents } from '@leo/core/channels';
 import { getLog } from '../../../services/log.js';
 import { getErrorMessage } from '../../../utils/common.js';
 import { MAX_MESSAGE_CHAT_MAP_SIZE } from '../../../config/defaults.js';
@@ -76,7 +76,7 @@ async function convertAudioToOggOpus(audio: Buffer): Promise<Buffer> {
   // that an attacker could try to predict.
   const base = path.join(
     os.tmpdir(),
-    `ownpilot_tg_voice_${Date.now()}_${randomBytes(8).toString('hex')}`
+    `leo_tg_voice_${Date.now()}_${randomBytes(8).toString('hex')}`
   );
   const inputPath = `${base}.wav`;
   const outputPath = `${base}.ogg`;
@@ -232,7 +232,7 @@ export class TelegramChannelAPI implements ChannelPluginAPI {
       // Handle /start command with welcome
       this.bot.command('start', async (ctx) => {
         await ctx.reply(
-          'Welcome to OwnPilot! To verify your identity, generate a token in the OwnPilot web interface and send:\n/connect YOUR_TOKEN'
+          'Welcome to LEO! To verify your identity, generate a token in the LEO web interface and send:\n/connect YOUR_TOKEN'
         );
       });
 
@@ -400,7 +400,7 @@ export class TelegramChannelAPI implements ChannelPluginAPI {
           const verified = user?.isVerified ? '\u2705 Verified' : '\u274c Not verified';
 
           const lines = [
-            '<b>OwnPilot Status</b>\n',
+            '<b>LEO Status</b>\n',
             `Status: \ud83d\udfe2 Connected`,
             `Bot: @${this.bot?.botInfo?.username ?? 'unknown'}`,
             `Verification: ${verified}`,
@@ -848,7 +848,7 @@ export class TelegramChannelAPI implements ChannelPluginAPI {
       return {
         type: 'audio',
         mimeType: result.contentType,
-        filename: `ownpilot_voice_${Date.now()}.${result.format}`,
+        filename: `leo_voice_${Date.now()}.${result.format}`,
         size: result.audio.length,
         data: result.audio,
       };

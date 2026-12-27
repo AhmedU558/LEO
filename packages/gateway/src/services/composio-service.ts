@@ -5,7 +5,7 @@
  * Config Center integration, and caching.
  */
 
-import { getConfigCenter } from '@ownpilot/core/services';
+import { getConfigCenter } from '@leo/core/services';
 import { getLog } from './log.js';
 
 const log = getLog('Composio');

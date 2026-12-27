@@ -17,9 +17,9 @@ import {
   type PluginStatus,
   type Plugin,
   type PluginPublicAPI,
-} from '@ownpilot/core/plugins';
-import { getDatabaseService, getConfigCenter } from '@ownpilot/core/services';
-import type { ConfigFieldDefinition } from '@ownpilot/core/services';
+} from '@leo/core/plugins';
+import { getDatabaseService, getConfigCenter } from '@leo/core/services';
+import type { ConfigFieldDefinition } from '@leo/core/services';
 import { pluginsRepo } from '../db/repositories/plugins.js';
 import { pomodoroRepo } from '../db/repositories/pomodoro.js';
 import { registerToolConfigRequirements } from '../services/api-service-registrar.js';
@@ -141,7 +141,7 @@ function buildNewsRssPlugin(): BuiltinPluginEntry {
       name: 'News & RSS Reader',
       version: '1.0.0',
       description: 'Subscribe to RSS feeds and get news updates',
-      author: { name: 'OwnPilot' },
+      author: { name: 'LEO' },
       capabilities: ['tools', 'handlers', 'storage', 'scheduled'] as PluginCapability[],
       permissions: ['network', 'storage'] as PluginPermission[],
       icon: '\uD83D\uDCF0',
@@ -222,7 +222,7 @@ function buildNewsRssPlugin(): BuiltinPluginEntry {
           // lookup) — a bare fetch would follow a 302 from a public feed URL to
           // a private/metadata address (169.254.169.254) despite the pre-check.
           const response = await safeFetch(feedUrl, {
-            headers: { 'User-Agent': 'OwnPilot RSS Reader/1.0' },
+            headers: { 'User-Agent': 'LEO RSS Reader/1.0' },
             timeoutMs: 10000,
           });
           const xml = await response.text();
@@ -406,7 +406,7 @@ function buildNewsRssPlugin(): BuiltinPluginEntry {
           // lookup) — a bare fetch would follow a 302 from a public feed URL to
           // a private/metadata address (169.254.169.254) despite the pre-check.
           const response = await safeFetch(feedUrl, {
-            headers: { 'User-Agent': 'OwnPilot RSS Reader/1.0' },
+            headers: { 'User-Agent': 'LEO RSS Reader/1.0' },
             timeoutMs: 10000,
           });
           const xml = await response.text();
@@ -497,7 +497,7 @@ function buildPomodoroPlugin(): BuiltinPluginEntry {
       name: 'Pomodoro Timer',
       version: '1.0.0',
       description: 'Focus timer with work/break intervals',
-      author: { name: 'OwnPilot' },
+      author: { name: 'LEO' },
       capabilities: ['tools', 'storage', 'notifications'] as PluginCapability[],
       permissions: ['storage', 'notifications'] as PluginPermission[],
       icon: '\uD83C\uDF45',
@@ -803,4 +803,4 @@ export async function initializePlugins(): Promise<void> {
 /**
  * Re-export for route-layer access to the plugin registry.
  */
-export { getDefaultPluginRegistry } from '@ownpilot/core/plugins';
+export { getDefaultPluginRegistry } from '@leo/core/plugins';

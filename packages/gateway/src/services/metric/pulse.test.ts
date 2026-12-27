@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ClawCycleSummary } from '@ownpilot/core/agent';
+import type { ClawCycleSummary } from '@leo/core/agent';
 
 const eventHandlers = vi.hoisted(() => new Map<string, Set<(event: unknown) => void>>());
 
@@ -21,7 +21,7 @@ const mockLog = vi.hoisted(() => ({
   debug: vi.fn(),
 }));
 
-vi.mock('@ownpilot/core/events', () => ({
+vi.mock('@leo/core/events', () => ({
   getEventSystem: () => mockEventSystem,
 }));
 

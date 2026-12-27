@@ -16,6 +16,7 @@ import { generateId } from '../services/id-utils.js';
 import { silentCatch } from '../utils/ignore-error.js';
 
 import type { SchedulerNotificationBridge, TaskNotificationConfig } from './notifications.js';
+import { leoFolderIn } from '../legacy-names.js';
 
 const log = getLog('Scheduler');
 
@@ -544,7 +545,7 @@ export class Scheduler {
 
   constructor(config: SchedulerConfig = {}) {
     const homeDir = process.env.HOME ?? process.env.USERPROFILE ?? '.';
-    const dataDir = path.join(homeDir, '.ownpilot');
+    const dataDir = leoFolderIn(homeDir);
 
     this.config = {
       tasksFilePath: config.tasksFilePath ?? path.join(dataDir, 'scheduled-tasks.json'),

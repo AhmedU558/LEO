@@ -3,7 +3,7 @@ export * from './content.js';
 /**
  * PostgreSQL Schema Definition
  *
- * All table definitions for the OwnPilot database.
+ * All table definitions for the LEO database.
  * Split by domain — assembled here for execution order.
  */
 

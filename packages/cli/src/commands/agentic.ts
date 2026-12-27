@@ -3,17 +3,17 @@
  * from the terminal.
  *
  * These commands interact with the gateway REST API (/api/v1/agentic). The
- * gateway must be running and reachable at OWNPILOT_GATEWAY_URL (default
+ * gateway must be running and reachable at LEO_GATEWAY_URL (default
  * http://localhost:8080).
  *
  * Usage:
- *   ownpilot agentic run "Research the latest AI trends"
- *   ownpilot agentic list
- *   ownpilot agentic status <id>
- *   ownpilot agentic cancel <id>
- *   ownpilot agentic plan "What capabilities are available?"
- *   ownpilot agentic capabilities
- *   ownpilot agentic stats
+ *   leo agentic run "Research the latest AI trends"
+ *   leo agentic list
+ *   leo agentic status <id>
+ *   leo agentic cancel <id>
+ *   leo agentic plan "What capabilities are available?"
+ *   leo agentic capabilities
+ *   leo agentic stats
  */
 
 import { apiFetch, getBaseUrl, ensureGatewayError } from './gateway-client.js';
@@ -76,7 +76,7 @@ export async function agenticRun(
 ): Promise<void> {
   const description = taskDescription.join(' ').trim();
   if (!description) {
-    console.error('Usage: ownpilot agentic run [options] <task description...>');
+    console.error('Usage: leo agentic run [options] <task description...>');
     console.error('\nOptions:');
     console.error('  --name <name>          Task name (default: auto-generated from description)');
     console.error(
@@ -217,7 +217,7 @@ export async function agenticList(options: {
     console.log('─'.repeat(90));
 
     if (executions.length === 0) {
-      console.log('  No executions yet. Run `ownpilot agentic run <task>` to start one.\n');
+      console.log('  No executions yet. Run `leo agentic run <task>` to start one.\n');
       return;
     }
 
@@ -254,7 +254,7 @@ export async function agenticList(options: {
 
 export async function agenticStatus(id: string, options: { json?: boolean }): Promise<void> {
   if (!id) {
-    console.error('Usage: ownpilot agentic status <id>');
+    console.error('Usage: leo agentic status <id>');
     process.exit(1);
   }
 
@@ -325,7 +325,7 @@ export async function agenticStatus(id: string, options: { json?: boolean }): Pr
 
 export async function agenticCancel(id: string): Promise<void> {
   if (!id) {
-    console.error('Usage: ownpilot agentic cancel <id>');
+    console.error('Usage: leo agentic cancel <id>');
     process.exit(1);
   }
 
@@ -343,7 +343,7 @@ export async function agenticCancel(id: string): Promise<void> {
 
 export async function agenticDelete(id: string): Promise<void> {
   if (!id) {
-    console.error('Usage: ownpilot agentic delete <id>');
+    console.error('Usage: leo agentic delete <id>');
     process.exit(1);
   }
   try {
@@ -363,7 +363,7 @@ export async function agenticRerun(
   options: { provider?: string; model?: string; prompt?: string; priority?: string }
 ): Promise<void> {
   if (!executionId) {
-    console.error('Usage: ownpilot agentic rerun <id> [options]');
+    console.error('Usage: leo agentic rerun <id> [options]');
     console.error('\nOptions:');
     console.error('  --provider <id>   Override AI provider');
     console.error('  --model <name>    Override model name');
@@ -429,7 +429,7 @@ export async function agenticPlan(
 ): Promise<void> {
   const description = taskDescription.join(' ').trim();
   if (!description) {
-    console.error('Usage: ownpilot agentic plan [options] <task description...>');
+    console.error('Usage: leo agentic plan [options] <task description...>');
     console.error('\nOptions:');
     console.error('  --name <name>          Task name');
     console.error('  --trigger <type>       Trigger: immediate, interval, continuous');
@@ -497,7 +497,7 @@ export async function agenticPlan(
     console.log(`  Needs approval:    ${String(plan.requiresApproval)}`);
     console.log(`  Fallback strategy: ${plan.fallbackStrategy as string}`);
 
-    console.log('\n  To execute: ownpilot agentic run "' + description + '"\n');
+    console.log('\n  To execute: leo agentic run "' + description + '"\n');
   } catch (err) {
     ensureGatewayError(err);
   }
@@ -628,46 +628,46 @@ export function agenticHelp(): void {
 Agentic Commands — unified task execution across all agent types
 
 USAGE
-  ownpilot agentic <command> [options] [arguments]
+  leo agentic <command> [options] [arguments]
 
 COMMANDS
   run          Execute an autonomous agentic task
-    ownpilot agentic run "Research topic X"
-    ownpilot agentic run --priority high --timeout 120000 "Implement feature Y"
-    ownpilot agentic run --trigger interval --interval 300000 "Monitor API health"
-    ownpilot agentic run --output result.json "Complex task"
+    leo agentic run "Research topic X"
+    leo agentic run --priority high --timeout 120000 "Implement feature Y"
+    leo agentic run --trigger interval --interval 300000 "Monitor API health"
+    leo agentic run --output result.json "Complex task"
 
   list         List recent executions
-    ownpilot agentic list
-    ownpilot agentic list --limit 50
+    leo agentic list
+    leo agentic list --limit 50
 
   status       Show detailed execution report
-    ownpilot agentic status <execution-id>
-    ownpilot agentic status <execution-id> --json
+    leo agentic status <execution-id>
+    leo agentic status <execution-id> --json
 
   cancel       Cancel a running execution
-    ownpilot agentic cancel <execution-id>
+    leo agentic cancel <execution-id>
 
   rerun        Re-run a previous execution with same or new settings
-    ownpilot agentic rerun <execution-id>
-    ownpilot agentic rerun <execution-id> --provider <id> --model <name>
+    leo agentic rerun <execution-id>
+    leo agentic rerun <execution-id> --provider <id> --model <name>
 
   plan         Analyze a task and show execution plan (no execution)
-    ownpilot agentic plan "Research topic X"
-    ownpilot agentic plan --trigger interval "Monitor API endpoint"
+    leo agentic plan "Research topic X"
+    leo agentic plan --trigger interval "Monitor API endpoint"
 
   capabilities List registered agent capabilities
-    ownpilot agentic capabilities
-    ownpilot agentic capabilities --kind claw
-    ownpilot agentic capabilities --search research,web
+    leo agentic capabilities
+    leo agentic capabilities --kind claw
+    leo agentic capabilities --search research,web
 
   stats        Show aggregated execution statistics
-    ownpilot agentic stats
+    leo agentic stats
 
   watch        Live-tail execution events via WebSocket
-    ownpilot agentic watch
-    ownpilot agentic watch --verbose
-    ownpilot agentic watch --limit 10
+    leo agentic watch
+    leo agentic watch --verbose
+    leo agentic watch --limit 10
 
 OPTIONS
   --name       Task name (auto-generated from description if not set)
@@ -687,32 +687,32 @@ OPTIONS
 
 EXAMPLES
   # Quick research task
-  ownpilot agentic run "Research the latest AI trends"
+  leo agentic run "Research the latest AI trends"
 
   # High-priority coding task with longer timeout
-  ownpilot agentic run --priority high --timeout 300000 "Fix the login bug"
+  leo agentic run --priority high --timeout 300000 "Fix the login bug"
 
   # Scheduled monitoring
-  ownpilot agentic run --trigger interval --interval 60000 "Check API health"
+  leo agentic run --trigger interval --interval 60000 "Check API health"
 
   # Use specific provider/model
-  ownpilot agentic run --provider <provider-id> --model <model-name> "Research task"
+  leo agentic run --provider <provider-id> --model <model-name> "Research task"
 
   # Custom system prompt
-  ownpilot agentic run --prompt "You are a senior software engineer. Write production-grade code." "Build a REST API"
+  leo agentic run --prompt "You are a senior software engineer. Write production-grade code." "Build a REST API"
 
   # Plan without executing
-  ownpilot agentic plan "Refactor the authentication module"
+  leo agentic plan "Refactor the authentication module"
 
   # List capabilities for coding agents
-  ownpilot agentic capabilities --kind coding_agent
+  leo agentic capabilities --kind coding_agent
 
   # Show execution stats
-  ownpilot agentic stats
+  leo agentic stats
 
   # Watch live execution events
-  ownpilot agentic watch
-  ownpilot agentic watch --verbose
+  leo agentic watch
+  leo agentic watch --verbose
 `);
 }
 
@@ -723,7 +723,7 @@ EXAMPLES
 const AGENTIC_WS_TOPICS = ['agentic.step.start', 'agentic.step.complete', 'agentic.step.fail'];
 
 function agenticDeriveWsUrl(): string {
-  const explicit = process.env.OWNPILOT_WS_URL;
+  const explicit = process.env.LEO_WS_URL;
   if (explicit) return explicit;
   const url = new URL(getBaseUrl());
   url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:';
@@ -773,10 +773,10 @@ function formatAgenticEvent(type: string, payload: Record<string, unknown>): str
  * Shows step start, complete, and failure events in real time.
  */
 export async function agenticWatch(options: AgenticWatchOptions = {}): Promise<void> {
-  const token = options.token ?? process.env.OWNPILOT_API_KEY;
+  const token = options.token ?? process.env.LEO_API_KEY;
   const baseUrl = agenticDeriveWsUrl();
   const protocols = token
-    ? ['ownpilot', `ownpilot.auth.${Buffer.from(token, 'utf-8').toString('base64url')}`]
+    ? ['leo', `leo.auth.${Buffer.from(token, 'utf-8').toString('base64url')}`]
     : undefined;
 
   const openWebSocket =

@@ -1,5 +1,5 @@
 import { BaseRepository } from './base.js';
-import type { MediaAsset } from '@ownpilot/core/media';
+import type { MediaAsset } from '@leo/core/media';
 
 export class MediaRepository extends BaseRepository {
   async insert(asset: MediaAsset): Promise<void> {

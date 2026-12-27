@@ -46,8 +46,8 @@ vi.mock('../utils/login-throttle.js', () => ({
   })),
 }));
 
-vi.mock('@ownpilot/core/events', async (importOriginal) => {
-  const original = await importOriginal<typeof import('@ownpilot/core')>();
+vi.mock('@leo/core/events', async (importOriginal) => {
+  const original = await importOriginal<typeof import('@leo/core')>();
   return {
     ...original,
     getEventSystem: vi.fn(() => ({ emit: mockEmit })),
@@ -103,7 +103,7 @@ describe('UI Auth Routes', () => {
 
     it('returns authenticated=true with valid session cookie', async () => {
       const res = await app.request('/auth/status', {
-        headers: { Cookie: 'ownpilot_ui_session=valid-session-token' },
+        headers: { Cookie: 'leo_ui_session=valid-session-token' },
       });
       const json = await res.json();
       expect(json.data.authenticated).toBe(true);
@@ -144,7 +144,7 @@ describe('UI Auth Routes', () => {
       const json = await res.json();
       expect(json.data.token).toBeUndefined();
       expect(json.data.expiresAt).toBeDefined();
-      expect(res.headers.get('Set-Cookie')).toContain('ownpilot_ui_session=test-token-123');
+      expect(res.headers.get('Set-Cookie')).toContain('leo_ui_session=test-token-123');
       expect(res.headers.get('Set-Cookie')).toContain('HttpOnly');
       expect(res.headers.get('Set-Cookie')).toContain('SameSite=Lax');
     });
@@ -299,7 +299,7 @@ describe('UI Auth Routes', () => {
     it('succeeds with valid session cookie', async () => {
       const res = await app.request('/auth/logout', {
         method: 'POST',
-        headers: { Cookie: 'ownpilot_ui_session=valid-session-token' },
+        headers: { Cookie: 'leo_ui_session=valid-session-token' },
       });
       expect(res.status).toBe(200);
     });
@@ -322,7 +322,7 @@ describe('UI Auth Routes', () => {
       const json = await res.json();
       expect(json.data.message).toBe('Password set');
       expect(json.data.token).toBeUndefined();
-      expect(res.headers.get('Set-Cookie')).toContain('ownpilot_ui_session=test-token-123');
+      expect(res.headers.get('Set-Cookie')).toContain('leo_ui_session=test-token-123');
     });
 
     it('rejects password shorter than 8 chars', async () => {
@@ -381,7 +381,7 @@ describe('UI Auth Routes', () => {
         body: JSON.stringify({ password: 'new-password-123', currentPassword: 'old' }),
         headers: {
           'Content-Type': 'application/json',
-          Cookie: 'ownpilot_ui_session=valid-session-token',
+          Cookie: 'leo_ui_session=valid-session-token',
         },
       });
       expect(res.status).toBe(200);
@@ -397,7 +397,7 @@ describe('UI Auth Routes', () => {
         body: JSON.stringify({ password: 'new-password-123', currentPassword: 'wrong' }),
         headers: {
           'Content-Type': 'application/json',
-          Cookie: 'ownpilot_ui_session=valid-session-token',
+          Cookie: 'leo_ui_session=valid-session-token',
         },
       });
       expect(res.status).toBe(403);
@@ -411,7 +411,7 @@ describe('UI Auth Routes', () => {
         body: JSON.stringify({ password: 'new-password-123' }),
         headers: {
           'Content-Type': 'application/json',
-          Cookie: 'ownpilot_ui_session=valid-session-token',
+          Cookie: 'leo_ui_session=valid-session-token',
         },
       });
       expect(res.status).toBe(400);
@@ -429,7 +429,7 @@ describe('UI Auth Routes', () => {
     it('returns 400 when no password configured', async () => {
       const res = await app.request('/auth/password', {
         method: 'DELETE',
-        headers: { Cookie: 'ownpilot_ui_session=valid-session-token' },
+        headers: { Cookie: 'leo_ui_session=valid-session-token' },
       });
       expect(res.status).toBe(400);
     });
@@ -439,7 +439,7 @@ describe('UI Auth Routes', () => {
 
       const res = await app.request('/auth/password', {
         method: 'DELETE',
-        headers: { Cookie: 'ownpilot_ui_session=valid-session-token' },
+        headers: { Cookie: 'leo_ui_session=valid-session-token' },
       });
       expect(res.status).toBe(200);
       const json = await res.json();
@@ -457,7 +457,7 @@ describe('UI Auth Routes', () => {
 
     it('returns active session count with valid session cookie', async () => {
       const res = await app.request('/auth/sessions', {
-        headers: { Cookie: 'ownpilot_ui_session=valid-session-token' },
+        headers: { Cookie: 'leo_ui_session=valid-session-token' },
       });
       expect(res.status).toBe(200);
       const json = await res.json();

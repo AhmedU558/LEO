@@ -6,7 +6,7 @@
 **Document:** Repository Structure  
 **Version:** 1.0  
 **Status:** Architecture Baseline  
-**Foundation:** OwnPilot  
+**Foundation:** LEO  
 **Date:** September 18, 2026
 
 ---
@@ -17,7 +17,7 @@ This document defines the physical and logical organization of the LEO codebase.
 
 The structure is designed to:
 
-- preserve OwnPilot's proven foundation
+- preserve LEO's proven foundation
 - isolate LEO-owned business logic
 - prevent security boundaries from being bypassed
 - support modular development
@@ -51,7 +51,7 @@ leo/
 
 ```
 
-The repository should preserve the useful OwnPilot package organization while introducing clear LEO-owned boundaries.
+The repository should preserve the useful base platform package organization while introducing clear LEO-owned boundaries.
 
 ---
 
@@ -253,9 +253,9 @@ packages/core/
 
 ```
 
-This contains the adapted OwnPilot foundation.
+This contains the adapted LEO foundation.
 
-LEO should avoid unnecessarily rewriting stable OwnPilot infrastructure.
+LEO should avoid unnecessarily rewriting stable base platform infrastructure.
 
 ---
 
@@ -1250,7 +1250,7 @@ docs/
 
 ```text
 docs/decisions/
-├── ADR-001-ownpilot-foundation.md
+├── ADR-001-leo-foundation.md
 ├── ADR-002-postgresql.md
 ├── ADR-003-policy-engine.md
 ├── ADR-004-provider-abstraction.md
@@ -1580,7 +1580,7 @@ LEO Core
 └── API
 
 Foundation
-└── Adapted OwnPilot infrastructure
+└── Adapted LEO infrastructure
 
 External adapters
 ├── Social providers
@@ -1603,7 +1603,7 @@ Antigravity may:
 - optimize performance
 - replace internal implementation details
 - add tests
-- adapt OwnPilot modules
+- adapt LEO modules
 
 provided that documented contracts and security invariants remain intact.
 
@@ -1664,7 +1664,7 @@ End-to-end workflows
 Recommended first repository work:
 
 ```text
-1. Fork/adapt OwnPilot
+1. Fork/adapt LEO
 2. Establish LEO package boundaries
 3. Establish PostgreSQL schema
 4. Establish identity/auth
@@ -1769,7 +1769,7 @@ LEO owns:
 Providers own:
     provider-specific implementation
 
-OwnPilot provides:
+LEO provides:
     foundational agent infrastructure
 
 Workers own:

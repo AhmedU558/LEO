@@ -15,9 +15,9 @@ import {
   getErrorMessage,
   parseJsonBody,
 } from './helpers.js';
-import { getMemoryInjector } from '@ownpilot/core/agent';
-import type { PersonalDataCategory } from '@ownpilot/core/memory';
-import { getPersonalMemoryStore } from '@ownpilot/core/memory';
+import { getMemoryInjector } from '@leo/core/agent';
+import type { PersonalDataCategory } from '@leo/core/memory';
+import { getPersonalMemoryStore } from '@leo/core/memory';
 
 const VALID_CATEGORIES: ReadonlySet<string> = new Set<PersonalDataCategory>([
   'identity',

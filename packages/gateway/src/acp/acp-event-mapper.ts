@@ -1,8 +1,8 @@
 /**
  * ACP Event Mapper
  *
- * Maps ACP session/update notifications to OwnPilot's internal event types.
- * Each SessionUpdate variant is converted to a typed OwnPilot WS event.
+ * Maps ACP session/update notifications to LEO's internal event types.
+ * Each SessionUpdate variant is converted to a typed LEO WS event.
  *
  * The ACP SessionUpdate discriminator is `sessionUpdate` (not `type`).
  */
@@ -51,7 +51,7 @@ function toMappedEvent<T extends object>(
 }
 
 /**
- * Map an ACP SessionNotification to zero or more OwnPilot events.
+ * Map an ACP SessionNotification to zero or more LEO events.
  */
 export function mapSessionNotification(
   notification: SessionNotification,
@@ -64,7 +64,7 @@ export function mapSessionNotification(
 }
 
 /**
- * Map a single SessionUpdate to OwnPilot events.
+ * Map a single SessionUpdate to LEO events.
  * The discriminator field is `sessionUpdate`.
  */
 export function mapSessionUpdate(

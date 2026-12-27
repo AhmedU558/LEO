@@ -1825,7 +1825,7 @@ The implementation SHALL preserve the following architectural rules:
 
 # 83. Foundation Requirements
 
-The implementation should leverage the previously audited OwnPilot foundation where appropriate.
+The implementation should leverage the previously audited LEO foundation where appropriate.
 
 Candidate components include:
 
@@ -2084,4 +2084,4 @@ Any major feature added after this point should either:
 
 The next stage is therefore **architecture**, not coding.
 
-The architecture must explain exactly how these requirements will be implemented using the audited OwnPilot foundation and the selected computer-use, voice, browser, social, and integration components.
+The architecture must explain exactly how these requirements will be implemented using the audited LEO foundation and the selected computer-use, voice, browser, social, and integration components.

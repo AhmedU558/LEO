@@ -25,20 +25,20 @@ import {
   AgentCommunicationBus,
   BudgetTracker,
   runInExecContext,
-} from '@ownpilot/core/agent';
-import { calculateCost } from '@ownpilot/core/costs';
-import { getRuntimeContext } from '@ownpilot/core/services';
+} from '@leo/core/agent';
+import { calculateCost } from '@leo/core/costs';
+import { getRuntimeContext } from '@leo/core/services';
 import type {
   HeartbeatToolCallRecord,
   IHeartbeatAgentEngine,
   IHeartbeatEventBus,
   ISoulRepository,
   IHeartbeatLogRepository,
-} from '@ownpilot/core/agent';
-import type { AIProvider } from '@ownpilot/core/costs';
-import type { RuntimeContext } from '@ownpilot/core/services';
-import { buildCrewContextSection } from '@ownpilot/core/agent';
-import type { CrewContextInfo } from '@ownpilot/core/agent';
+} from '@leo/core/agent';
+import type { AIProvider } from '@leo/core/costs';
+import type { RuntimeContext } from '@leo/core/services';
+import { buildCrewContextSection } from '@leo/core/agent';
+import type { CrewContextInfo } from '@leo/core/agent';
 import { getAdapterSync } from '../../db/adapters/index.js';
 import { getSoulsRepository } from '../../db/repositories/souls.js';
 import { getHeartbeatLogRepository } from '../../db/repositories/heartbeats/log.js';
@@ -46,9 +46,9 @@ import { getAgentMessagesRepository } from '../../db/repositories/agents/message
 import { getCrewsRepository } from '../../db/repositories/crew/index.js';
 import { runInHeartbeatContext } from './context.js';
 import { getSessionWorkspacePath } from '../../workspace/file-workspace.js';
-import { getLog } from '@ownpilot/core/services';
-import { HeartbeatCircuitBreaker, HeartbeatMetricsCollector } from '@ownpilot/core/agent';
-import type { BudgetForecaster } from '@ownpilot/core/agent';
+import { getLog } from '@leo/core/services';
+import { HeartbeatCircuitBreaker, HeartbeatMetricsCollector } from '@leo/core/agent';
+import type { BudgetForecaster } from '@leo/core/agent';
 import { HEARTBEAT_CREW_CONTEXT_CACHE_TTL_MS, AI_META_TOOL_NAMES } from '../../config/defaults.js';
 import { TTLCache } from '../../utils/ttl-cache.js';
 
@@ -128,7 +128,7 @@ function truncate(value: string, max: number): string {
 async function buildRelevantMemorySection(agentId: string, taskPrompt: string): Promise<string> {
   const text = taskPrompt.trim();
   if (text.length < HEARTBEAT_MEMORY_RECALL_MIN_CHARS) return '';
-  const { hasMemoryService, getMemoryService } = await import('@ownpilot/core');
+  const { hasMemoryService, getMemoryService } = await import('@leo/core');
   if (!hasMemoryService()) return '';
 
   try {

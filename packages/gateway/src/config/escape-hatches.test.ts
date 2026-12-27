@@ -35,24 +35,24 @@ describe('config/escape-hatches', () => {
       expect(getActiveEscapeHatches({ ALLOW_HOME_DIR_ACCESS: '1' })).toEqual([]);
     });
 
-    it('honours the "1"-not-"true" convention of OWNPILOT_ALLOW_LOCAL_EXEC', () => {
+    it('honours the "1"-not-"true" convention of LEO_ALLOW_LOCAL_EXEC', () => {
       // This flag is checked with `=== '1'` in code-execution.ts. Setting it to
       // "true" does NOT enable local execution, and the registry must agree
       // with the code rather than assume a uniform convention.
-      expect(getActiveEscapeHatches({ OWNPILOT_ALLOW_LOCAL_EXEC: 'true' })).toEqual([]);
-      expect(getActiveEscapeHatches({ OWNPILOT_ALLOW_LOCAL_EXEC: '1' })).toHaveLength(1);
+      expect(getActiveEscapeHatches({ LEO_ALLOW_LOCAL_EXEC: 'true' })).toEqual([]);
+      expect(getActiveEscapeHatches({ LEO_ALLOW_LOCAL_EXEC: '1' })).toHaveLength(1);
     });
 
     it('detects several at once', () => {
       const active = getActiveEscapeHatches({
         ALLOW_HOME_DIR_ACCESS: 'true',
         EXPOSE_INTERNAL_ERRORS: 'true',
-        OWNPILOT_ALLOW_LOCAL_EXEC: '1',
+        LEO_ALLOW_LOCAL_EXEC: '1',
       });
       expect(active.map((h) => h.env).sort()).toEqual([
         'ALLOW_HOME_DIR_ACCESS',
         'EXPOSE_INTERNAL_ERRORS',
-        'OWNPILOT_ALLOW_LOCAL_EXEC',
+        'LEO_ALLOW_LOCAL_EXEC',
       ]);
     });
   });

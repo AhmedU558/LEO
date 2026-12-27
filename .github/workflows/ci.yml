@@ -67,7 +67,7 @@ jobs:
 
       - name: Install Playwright Browsers
         if: github.event_name == 'pull_request'
-        run: pnpm --filter @ownpilot/ui exec playwright install chromium --with-deps
+        run: pnpm --filter @leo/ui exec playwright install chromium --with-deps
 
       - name: Playwright E2E
         if: github.event_name == 'pull_request'
@@ -76,7 +76,7 @@ jobs:
         # Until full-stack E2E infra is added, its failure must not block the
         # required check.
         continue-on-error: true
-        run: pnpm --filter @ownpilot/ui exec playwright test
+        run: pnpm --filter @leo/ui exec playwright test
         env:
           CI: 'true'
 
@@ -126,7 +126,7 @@ jobs:
         run: pnpm lint
 
       - name: Test (core, cli, ui)
-        run: pnpm --filter @ownpilot/core --filter @ownpilot/cli --filter @ownpilot/ui test
+        run: pnpm --filter @leo/core --filter @leo/cli --filter @leo/ui test
 
   coverage:
     name: Coverage report
@@ -166,13 +166,13 @@ jobs:
       postgres:
         image: pgvector/pgvector:pg16
         env:
-          POSTGRES_USER: ownpilot
-          POSTGRES_PASSWORD: ownpilot_ci_password
-          POSTGRES_DB: ownpilot
+          POSTGRES_USER: leo
+          POSTGRES_PASSWORD: leo_ci_password
+          POSTGRES_DB: leo
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U ownpilot"
+          --health-cmd "pg_isready -U leo"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
@@ -192,21 +192,21 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       # The smoke test imports gateway source via tsx, which in turn imports
-      # `@ownpilot/core` — and gateway's resolution points at core's compiled
+      # `@leo/core` — and gateway's resolution points at core's compiled
       # `dist/index.js`. Without this build step the smoke test fails with
-      # `Cannot find module '@ownpilot/core/dist/index.js'` before it ever
+      # `Cannot find module '@leo/core/dist/index.js'` before it ever
       # touches the database.
       - name: Build core dependency
-        run: pnpm --filter @ownpilot/core build
+        run: pnpm --filter @leo/core build
 
       - name: Run migration smoke test
         env:
           POSTGRES_HOST: localhost
           POSTGRES_PORT: '5432'
-          POSTGRES_USER: ownpilot
-          POSTGRES_PASSWORD: ownpilot_ci_password
-          POSTGRES_DB: ownpilot
-        run: pnpm --filter @ownpilot/gateway exec tsx scripts/migration-smoke-test.ts
+          POSTGRES_USER: leo
+          POSTGRES_PASSWORD: leo_ci_password
+          POSTGRES_DB: leo
+        run: pnpm --filter @leo/gateway exec tsx scripts/migration-smoke-test.ts
 
   gateway-boot-smoke-test:
     name: Gateway boot smoke test
@@ -215,13 +215,13 @@ jobs:
       postgres:
         image: pgvector/pgvector:pg16
         env:
-          POSTGRES_USER: ownpilot
-          POSTGRES_PASSWORD: ownpilot_ci_password
-          POSTGRES_DB: ownpilot
+          POSTGRES_USER: leo
+          POSTGRES_PASSWORD: leo_ci_password
+          POSTGRES_DB: leo
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U ownpilot"
+          --health-cmd "pg_isready -U leo"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
@@ -241,24 +241,24 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       # Same reason as the migration smoke test: gateway source resolves
-      # `@ownpilot/core` to its compiled dist.
+      # `@leo/core` to its compiled dist.
       - name: Build core dependency
-        run: pnpm --filter @ownpilot/core build
+        run: pnpm --filter @leo/core build
 
       - name: Boot gateway and probe /health/ready
         env:
           POSTGRES_HOST: localhost
           POSTGRES_PORT: '5432'
-          POSTGRES_USER: ownpilot
-          POSTGRES_PASSWORD: ownpilot_ci_password
-          POSTGRES_DB: ownpilot
+          POSTGRES_USER: leo
+          POSTGRES_PASSWORD: leo_ci_password
+          POSTGRES_DB: leo
           PORT: '18080'
         # End-to-end boot check: the gateway must come up against a fresh
         # database, create its schema (initializeSchema from db/schema/*.ts),
         # and report ready. /health/ready verifies the critical tables exist,
         # so a runtime-schema regression fails here even when unit tests pass.
         run: |
-          pnpm --filter @ownpilot/gateway exec tsx src/server.ts > gateway.log 2>&1 &
+          pnpm --filter @leo/gateway exec tsx src/server.ts > gateway.log 2>&1 &
           GATEWAY_PID=$!
           trap 'kill "$GATEWAY_PID" 2>/dev/null || true' EXIT
 

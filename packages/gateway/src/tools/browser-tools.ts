@@ -5,11 +5,11 @@
  * Navigate pages, interact with elements, take screenshots, extract data.
  */
 
-import type { ToolDefinition } from '@ownpilot/core/tools';
+import type { ToolDefinition } from '@leo/core/tools';
 import { getBrowserService } from '../services/browser-service.js';
 import { ComputerService } from '../services/computer/service.js';
 import { executionTaskContext } from '../services/execution-task-context.js';
-import type { ComputerAction } from '@ownpilot/core/computer';
+import type { ComputerAction } from '@leo/core/computer';
 
 // ============================================================================
 // Tool Definitions

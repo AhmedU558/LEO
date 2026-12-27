@@ -5,7 +5,7 @@
  * (HTML, SVG, Markdown, charts, forms) with data bindings.
  */
 
-import { generateId } from '@ownpilot/core/services';
+import { generateId } from '@leo/core/services';
 import type {
   Artifact,
   ArtifactVersion,
@@ -15,7 +15,7 @@ import type {
   DataBinding,
   ArtifactType,
   DashboardSize,
-} from '@ownpilot/core/services';
+} from '@leo/core/services';
 import { BaseRepository, parseJsonField } from './base.js';
 import { buildUpdateStatement } from './query-helpers.js';
 

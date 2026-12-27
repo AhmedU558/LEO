@@ -6,7 +6,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import type { AgentMessage } from '@ownpilot/core/agent';
+import type { AgentMessage } from '@leo/core/agent';
 
 // ---------------------------------------------------------------------------
 // Mock agent-messages repository
@@ -23,7 +23,7 @@ vi.mock('../db/repositories/agents/messages.js', () => ({
   getAgentMessagesRepository: vi.fn(() => mockRepo),
 }));
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -103,7 +103,7 @@ describe('executeSoulCommunicationTool', () => {
     });
 
     it('creates message in repo with correct fields', async () => {
-      const { generateId } = await import('@ownpilot/core');
+      const { generateId } = await import('@leo/core');
       vi.mocked(generateId).mockReturnValueOnce('msg-abc').mockReturnValueOnce('thread-xyz');
 
       const result = await executeSoulCommunicationTool(
@@ -136,7 +136,7 @@ describe('executeSoulCommunicationTool', () => {
     });
 
     it('returns { messageId, threadId, to, status: sent }', async () => {
-      const { generateId } = await import('@ownpilot/core');
+      const { generateId } = await import('@leo/core');
       vi.mocked(generateId).mockReturnValueOnce('msg-abc').mockReturnValueOnce('thread-xyz');
 
       const result = await executeSoulCommunicationTool(
@@ -155,7 +155,7 @@ describe('executeSoulCommunicationTool', () => {
     });
 
     it('uses generateId for both msgId and threadId', async () => {
-      const { generateId } = await import('@ownpilot/core');
+      const { generateId } = await import('@leo/core');
       vi.mocked(generateId).mockReturnValueOnce('msg-111').mockReturnValueOnce('thread-222');
 
       await executeSoulCommunicationTool(
@@ -345,7 +345,7 @@ describe('executeSoulCommunicationTool', () => {
       const lastMsg = makeMessage({ from: 'agent-a', to: 'agent-b', threadId: 'thread-1' });
       mockRepo.findByThread.mockResolvedValueOnce([lastMsg]);
 
-      const { generateId } = await import('@ownpilot/core');
+      const { generateId } = await import('@leo/core');
       vi.mocked(generateId).mockReturnValueOnce('reply-msg-id');
 
       const result = await executeSoulCommunicationTool(
@@ -383,7 +383,7 @@ describe('executeSoulCommunicationTool', () => {
       });
       mockRepo.findByThread.mockResolvedValueOnce([lastMsg]);
 
-      const { generateId } = await import('@ownpilot/core');
+      const { generateId } = await import('@leo/core');
       vi.mocked(generateId).mockReturnValueOnce('reply-msg-id');
 
       await executeSoulCommunicationTool(
@@ -403,7 +403,7 @@ describe('executeSoulCommunicationTool', () => {
       const lastMsg = makeMessage({ from: 'agent-b', to: 'agent-a', threadId: 'thread-1' });
       mockRepo.findByThread.mockResolvedValueOnce([lastMsg]);
 
-      const { generateId } = await import('@ownpilot/core');
+      const { generateId } = await import('@leo/core');
       vi.mocked(generateId).mockReturnValueOnce('reply-msg-id');
 
       const result = await executeSoulCommunicationTool(

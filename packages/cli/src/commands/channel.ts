@@ -35,7 +35,7 @@ interface SetupResponse {
 // Gateway API Helper
 // ============================================================================
 // apiFetch and gateway-base-URL handling live in `./gateway-client.ts` so the
-// Authorization header (OWNPILOT_API_KEY / OWNPILOT_JWT) is attached
+// Authorization header (LEO_API_KEY / LEO_JWT) is attached
 // consistently across every CLI subcommand that talks to the gateway.
 
 import { apiFetch, ensureGatewayError } from './gateway-client.js';
@@ -91,7 +91,7 @@ export async function channelList(): Promise<void> {
 
     if (data.channels.length === 0) {
       console.log('  No channels configured.');
-      console.log('  Use "ownpilot channel add" to add one.\n');
+      console.log('  Use "leo channel add" to add one.\n');
       return;
     }
 
@@ -190,7 +190,7 @@ export async function channelConnect(options: { id?: string }): Promise<void> {
     const data = await fetchChannels();
 
     if (data.channels.length === 0) {
-      console.log('\nNo channels configured. Use "ownpilot channel add" first.\n');
+      console.log('\nNo channels configured. Use "leo channel add" first.\n');
       return;
     }
 
@@ -249,7 +249,7 @@ export async function channelDisconnect(options: { id?: string }): Promise<void>
 export async function channelRemove(_options: { id?: string }): Promise<void> {
   console.log(
     '\nChannels are managed as plugins and cannot be removed individually.\n' +
-      'Use "ownpilot channel disconnect" to stop a channel.\n' +
+      'Use "leo channel disconnect" to stop a channel.\n' +
       'To remove the configuration, delete the entry in Config Center.\n'
   );
 }

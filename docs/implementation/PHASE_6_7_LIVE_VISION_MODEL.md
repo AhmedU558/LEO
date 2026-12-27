@@ -76,7 +76,7 @@ verified against a package that does not compile.
    clauses. A colocated smoke test was added per the repository's "a page
    touched is a page tested" convention.
 2. `packages/ui/src/api/endpoints/execution-tasks.ts` imported `ExecutionTask`
-   from `@ownpilot/core/services`. `@ownpilot/core` is a Node package and is not
+   from `@leo/core/services`. `@leo/core` is a Node package and is not
    a dependency of the browser bundle. This is the sixth instance of the mistake
    `src/types/leo.ts` already exists to prevent, so the type was mirrored there
    like the other five.

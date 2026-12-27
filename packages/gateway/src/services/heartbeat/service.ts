@@ -5,8 +5,8 @@
  * Each heartbeat owns one backing trigger (schedule type, chat action).
  */
 
-import { getEventSystem } from '@ownpilot/core/events';
-import { getTriggerService } from '@ownpilot/core/services';
+import { getEventSystem } from '@leo/core/events';
+import { getTriggerService } from '@leo/core/services';
 import {
   createHeartbeatsRepository,
   type Heartbeat,

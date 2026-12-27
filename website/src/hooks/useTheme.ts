@@ -30,7 +30,7 @@ export const useThemeStore = create<ThemeStore>()(
       },
     }),
     {
-      name: 'ownpilot-theme',
+      name: 'leo-theme',
       onRehydrateStorage: () => (state) => {
         if (state) {
           const resolved = state.theme === 'system' ? getSystemTheme() : state.theme;

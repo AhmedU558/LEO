@@ -12,15 +12,15 @@ import { checkToolPermission } from '../../services/tool/permission.js';
  * ToolRegistry passed by callers.
  */
 
-import type { ToolRegistry } from '@ownpilot/core/tools';
-import { getPluginService } from '@ownpilot/core/services';
+import type { ToolRegistry } from '@leo/core/tools';
+import { getPluginService } from '@leo/core/services';
 import {
   qualifyToolName,
   getBaseName,
   type ToolDefinition,
   type ToolExecutionResult as CoreToolResult,
   type ToolContext,
-} from '@ownpilot/core/tools';
+} from '@leo/core/tools';
 import { getCustomToolDynamicRegistry } from '../../services/custom/tool-registry.js';
 import { getSharedToolRegistry } from '../../services/tool/executor.js';
 import { getGatewayExtensionService } from '../../services/extension/accessor.js';
@@ -154,7 +154,7 @@ export function registerExtensionTools(
       }
     }
 
-    // Choose namespace based on format: ownpilot â†’ ext.*, agentskills â†’ skill.*
+    // Choose namespace based on format: leo â†’ ext.*, agentskills â†’ skill.*
     const nsPrefix = def.format === 'agentskills' ? 'skill' : 'ext';
     const qName = qualifyToolName(def.name, nsPrefix, def.extensionId);
     const toolDef: ToolDefinition = {
@@ -164,7 +164,7 @@ export function registerExtensionTools(
       category: def.category,
     };
 
-    const pluginId = `${nsPrefix}:${def.extensionId}` as import('@ownpilot/core').PluginId;
+    const pluginId = `${nsPrefix}:${def.extensionId}` as import('@leo/core').PluginId;
     const registerResult = tools.register(
       { ...toolDef, name: qName },
       async (args, context): Promise<CoreToolResult> => {

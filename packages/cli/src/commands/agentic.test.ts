@@ -38,7 +38,7 @@ describe('Agentic CLI Commands', () => {
   describe('agenticRun', () => {
     it('shows usage when no description provided', async () => {
       await agenticRun([], {});
-      expect(errorSpy).toHaveBeenCalledWith(expect.stringContaining('Usage: ownpilot agentic run'));
+      expect(errorSpy).toHaveBeenCalledWith(expect.stringContaining('Usage: leo agentic run'));
     });
 
     it('sends POST /agentic/execute with description', async () => {
@@ -269,9 +269,7 @@ describe('Agentic CLI Commands', () => {
   describe('agenticStatus', () => {
     it('shows usage when no id provided', async () => {
       await agenticStatus('', {});
-      expect(errorSpy).toHaveBeenCalledWith(
-        expect.stringContaining('Usage: ownpilot agentic status')
-      );
+      expect(errorSpy).toHaveBeenCalledWith(expect.stringContaining('Usage: leo agentic status'));
     });
 
     it('fetches and displays execution detail', async () => {
@@ -336,9 +334,7 @@ describe('Agentic CLI Commands', () => {
   describe('agenticCancel', () => {
     it('shows usage when no id provided', async () => {
       await agenticCancel('');
-      expect(errorSpy).toHaveBeenCalledWith(
-        expect.stringContaining('Usage: ownpilot agentic cancel')
-      );
+      expect(errorSpy).toHaveBeenCalledWith(expect.stringContaining('Usage: leo agentic cancel'));
     });
 
     it('sends cancel request', async () => {
@@ -365,9 +361,7 @@ describe('Agentic CLI Commands', () => {
   describe('agenticPlan', () => {
     it('shows usage when no description provided', async () => {
       await agenticPlan([], {});
-      expect(errorSpy).toHaveBeenCalledWith(
-        expect.stringContaining('Usage: ownpilot agentic plan')
-      );
+      expect(errorSpy).toHaveBeenCalledWith(expect.stringContaining('Usage: leo agentic plan'));
     });
 
     it('sends plan request and displays analysis', async () => {
@@ -387,7 +381,7 @@ describe('Agentic CLI Commands', () => {
                 index: 1,
                 executorKind: 'claw',
                 capabilityId: 'claw:single-shot',
-                providerId: 'ownpilot:claw',
+                providerId: 'leo:claw',
                 dependsOn: [],
                 timeoutMs: 60000,
                 retryOnFailure: true,
@@ -420,7 +414,7 @@ describe('Agentic CLI Commands', () => {
               name: 'Test Claw',
               description: 'A test claw',
               executorKind: 'claw',
-              providerId: 'ownpilot:claw',
+              providerId: 'leo:claw',
               tags: ['test'],
               requiresApproval: false,
             },
@@ -429,7 +423,7 @@ describe('Agentic CLI Commands', () => {
               name: 'Test LLM',
               description: 'A test llm',
               executorKind: 'direct_llm',
-              providerId: 'ownpilot:llm',
+              providerId: 'leo:llm',
               tags: ['llm'],
               requiresApproval: false,
             },
@@ -454,9 +448,9 @@ describe('Agentic CLI Commands', () => {
     it('filters by provider', async () => {
       mockFetch.mockResolvedValueOnce(apiOk({ capabilities: [], total: 0 }));
 
-      await agenticCapabilities({ provider: 'ownpilot:claw' });
+      await agenticCapabilities({ provider: 'leo:claw' });
       const url = mockFetch.mock.calls[0][0] as string;
-      expect(decodeURIComponent(url)).toContain('provider=ownpilot:claw');
+      expect(decodeURIComponent(url)).toContain('provider=leo:claw');
     });
   });
 
@@ -597,9 +591,7 @@ describe('Agentic CLI Commands', () => {
     it('shows usage when no id provided', async () => {
       const { agenticDelete } = await import('./agentic.js');
       await agenticDelete('');
-      expect(errorSpy).toHaveBeenCalledWith(
-        expect.stringContaining('Usage: ownpilot agentic delete')
-      );
+      expect(errorSpy).toHaveBeenCalledWith(expect.stringContaining('Usage: leo agentic delete'));
     });
 
     it('sends DELETE request', async () => {
@@ -743,7 +735,7 @@ describe('Agentic CLI Commands', () => {
               name: 'Admin Task',
               description: 'Admin operation',
               executorKind: 'claw',
-              providerId: 'ownpilot:claw',
+              providerId: 'leo:claw',
               tags: ['admin'],
               requiresApproval: true,
             },

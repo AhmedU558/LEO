@@ -1,5 +1,5 @@
 /**
- * Core types for OwnPilot
+ * Core types for LEO
  * @packageDocumentation
  */
 

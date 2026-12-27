@@ -102,7 +102,7 @@ vi.mock('./events.js', () => {
   return { ClientEventHandler: MockClientEventHandler };
 });
 
-vi.mock('@ownpilot/core/channels', async (importOriginal) => {
+vi.mock('@leo/core/channels', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -110,7 +110,7 @@ vi.mock('@ownpilot/core/channels', async (importOriginal) => {
   };
 });
 
-vi.mock('@ownpilot/core/events', async (importOriginal) => {
+vi.mock('@leo/core/events', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -466,7 +466,7 @@ describe('WSGateway', () => {
       const handler = getConnectionHandler();
       const socket = createMockSocket();
       const request = createMockRequest('/', {
-        cookie: 'ownpilot_ui_session=valid-session-token',
+        cookie: 'leo_ui_session=valid-session-token',
       });
 
       await handler(socket, request);
@@ -538,7 +538,7 @@ describe('WSGateway', () => {
       expect(mockSessionManager.create).not.toHaveBeenCalled();
     });
 
-    it('accepts connection with valid token via ownpilot.auth subprotocol', async () => {
+    it('accepts connection with valid token via leo.auth subprotocol', async () => {
       process.env.API_KEYS = 'key-alpha,key-beta';
       const gw = new WSGateway();
       gw.start();
@@ -547,7 +547,7 @@ describe('WSGateway', () => {
       const socket = createMockSocket();
       const encoded = Buffer.from('key-beta', 'utf-8').toString('base64url');
       const request = createMockRequest('/', {
-        'sec-websocket-protocol': `ownpilot, ownpilot.auth.${encoded}`,
+        'sec-websocket-protocol': `leo, leo.auth.${encoded}`,
       });
 
       await handler(socket, request);
@@ -556,7 +556,7 @@ describe('WSGateway', () => {
       expect(socket.close).not.toHaveBeenCalled();
     });
 
-    it('rejects connection with wrong token via ownpilot.auth subprotocol', async () => {
+    it('rejects connection with wrong token via leo.auth subprotocol', async () => {
       process.env.API_KEYS = 'key-alpha,key-beta';
       const gw = new WSGateway();
       gw.start();
@@ -565,7 +565,7 @@ describe('WSGateway', () => {
       const socket = createMockSocket();
       const encoded = Buffer.from('wrong-key', 'utf-8').toString('base64url');
       const request = createMockRequest('/', {
-        'sec-websocket-protocol': `ownpilot, ownpilot.auth.${encoded}`,
+        'sec-websocket-protocol': `leo, leo.auth.${encoded}`,
       });
 
       await handler(socket, request);
@@ -587,9 +587,9 @@ describe('WSGateway', () => {
         handleProtocols: (protocols: Set<string>) => string | false;
       };
       expect(typeof options.handleProtocols).toBe('function');
-      expect(options.handleProtocols(new Set(['ownpilot', 'ownpilot.auth.abc']))).toBe('ownpilot');
+      expect(options.handleProtocols(new Set(['leo', 'leo.auth.abc']))).toBe('leo');
       // Auth-only offer: echo it so spec-compliant clients complete the handshake
-      expect(options.handleProtocols(new Set(['ownpilot.auth.abc']))).toBe('ownpilot.auth.abc');
+      expect(options.handleProtocols(new Set(['leo.auth.abc']))).toBe('leo.auth.abc');
       expect(options.handleProtocols(new Set())).toBe(false);
     });
   });
@@ -1597,7 +1597,7 @@ describe('WSGateway', () => {
       const mockSocket = { write: vi.fn(), destroy: vi.fn() };
       const request = {
         url: '/ws',
-        headers: { host: 'localhost', cookie: 'ownpilot_ui_session=valid-session-token' },
+        headers: { host: 'localhost', cookie: 'leo_ui_session=valid-session-token' },
         socket: { remoteAddress: '127.0.0.1' },
       };
       const head = Buffer.from('');
@@ -2031,7 +2031,7 @@ describe('WSGateway', () => {
         data: {
           platform: 'telegram',
           platformUserId: 'u-1',
-          ownpilotUserId: 'op-1',
+          leoUserId: 'op-1',
           verificationMethod: 'pin',
         },
       });
@@ -2040,7 +2040,7 @@ describe('WSGateway', () => {
         'channel:user:verified',
         expect.objectContaining({
           platform: 'telegram',
-          ownpilotUserId: 'op-1',
+          leoUserId: 'op-1',
           verificationMethod: 'pin',
         })
       );

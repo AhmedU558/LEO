@@ -9,8 +9,8 @@
  *  - claw_emit_event          — emit a custom event onto the EventBus
  */
 
-import { getErrorMessage, generateId, getLog } from '@ownpilot/core/services';
-import { getEventSystem } from '@ownpilot/core/events';
+import { getErrorMessage, generateId, getLog } from '@leo/core/services';
+import { getEventSystem } from '@leo/core/events';
 import { getClawContext } from '../../services/claw/context.js';
 
 const log = getLog('ClawOutputExecutors');
@@ -351,7 +351,7 @@ async function maybeDistillSkill(
   }
   if (toolSequence.length < MIN_TOOL_CALLS_FOR_SKILL) return;
 
-  const { getLLMRouter } = await import('@ownpilot/core');
+  const { getLLMRouter } = await import('@leo/core');
   const picked = await getLLMRouter().pick({
     explicitProvider: config.provider,
     explicitModel: config.model,

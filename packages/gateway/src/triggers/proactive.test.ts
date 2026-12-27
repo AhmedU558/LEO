@@ -30,7 +30,7 @@ vi.mock('../services/trigger-service.js', () => ({
   getTriggerService: () => mockTriggerService,
 }));
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const original = await importOriginal<Record<string, unknown>>();
   return {
     ...original,

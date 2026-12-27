@@ -23,8 +23,8 @@ import {
   type ToolContext,
   type DynamicToolDefinition,
   type ExecutionPermissions,
-} from '@ownpilot/core/tools';
-import { createPluginId } from '@ownpilot/core/types';
+} from '@leo/core/tools';
+import { createPluginId } from '@leo/core/types';
 import { registerToolConfigRequirements } from '../api-service-registrar.js';
 import { registerAllGatewayProviders } from '../../tools/provider-manifest.js';
 import { createCustomToolsRepo } from '../../db/repositories/custom/tools.js';
@@ -46,8 +46,8 @@ import {
   hasExtensionService,
   getAuditService,
   hasAuditService,
-} from '@ownpilot/core/services';
-import { getEventSystem } from '@ownpilot/core/events';
+} from '@leo/core/services';
+import { getEventSystem } from '@leo/core/events';
 import { checkToolPermission } from './permission.js';
 import type { ToolExecContext } from '../permission/utils.js';
 import { getGatewayExtensionService } from '../extension/accessor.js';
@@ -333,13 +333,13 @@ function registerSingleExtensionTool(
   // marketplace/scan-dir install path has no consent prompt (unlike custom
   // tools, which gate local/shell behind approval), so a malicious extension
   // could silently self-grant host shell. Require an explicit operator opt-in,
-  // mirroring OWNPILOT_ENABLE_SKILL_SCRIPTS. Default fail-closed: force the
+  // mirroring LEO_ENABLE_SKILL_SCRIPTS. Default fail-closed: force the
   // isolated worker sandbox.
   const wantsHostAccess = extRecord.manifest?.runtime?.sandbox === 'none';
-  const hostAccessAllowed = process.env.OWNPILOT_ENABLE_EXTENSION_HOST_ACCESS === 'true';
+  const hostAccessAllowed = process.env.LEO_ENABLE_EXTENSION_HOST_ACCESS === 'true';
   if (wantsHostAccess && !hostAccessAllowed) {
     log.warn(
-      '[tool-executor] Extension requested sandbox:"none" (host fs/exec) but OWNPILOT_ENABLE_EXTENSION_HOST_ACCESS is not set — forcing the isolated worker sandbox',
+      '[tool-executor] Extension requested sandbox:"none" (host fs/exec) but LEO_ENABLE_EXTENSION_HOST_ACCESS is not set — forcing the isolated worker sandbox',
       { extensionId: def.extensionId, toolName: def.name }
     );
   }
@@ -390,7 +390,7 @@ function registerSingleExtensionTool(
     },
     {
       source: 'dynamic',
-      pluginId: `${nsPrefix}:${def.extensionId}` as import('@ownpilot/core').PluginId,
+      pluginId: `${nsPrefix}:${def.extensionId}` as import('@leo/core').PluginId,
       trustLevel: 'sandboxed',
       providerName: `${nsPrefix}:${def.extensionId}`,
     }

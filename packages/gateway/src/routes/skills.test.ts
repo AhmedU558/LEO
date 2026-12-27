@@ -40,7 +40,7 @@ const mockExtService = {
   uninstall: vi.fn(),
 };
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -89,8 +89,8 @@ function createApp() {
 
 const sampleResults = {
   packages: [
-    { name: 'ownpilot-pdf-skill', version: '1.0.0', description: 'PDF processing' },
-    { name: 'ownpilot-web-skill', version: '2.0.0', description: 'Web browsing' },
+    { name: 'leo-pdf-skill', version: '1.0.0', description: 'PDF processing' },
+    { name: 'leo-web-skill', version: '2.0.0', description: 'Web browsing' },
   ],
   total: 2,
 };
@@ -191,16 +191,16 @@ describe('Skills Routes', () => {
 
   describe('POST /install-npm', () => {
     it('installs a package successfully', async () => {
-      mockInstall.mockResolvedValue({ success: true, id: 'ext-abc', name: 'ownpilot-pdf-skill' });
+      mockInstall.mockResolvedValue({ success: true, id: 'ext-abc', name: 'leo-pdf-skill' });
 
       const res = await app.request('/skills/install-npm', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ packageName: 'ownpilot-pdf-skill' }),
+        body: JSON.stringify({ packageName: 'leo-pdf-skill' }),
       });
 
       expect(res.status).toBe(201);
-      expect(mockInstall).toHaveBeenCalledWith('ownpilot-pdf-skill', USER_ID, mockExtService);
+      expect(mockInstall).toHaveBeenCalledWith('leo-pdf-skill', USER_ID, mockExtService);
     });
 
     it('returns 400 when packageName is missing', async () => {
@@ -436,7 +436,7 @@ describe('Skills Routes', () => {
       id: 'ext-npm',
       userId: USER_ID,
       name: 'My Skill',
-      manifest: { npm_package: 'ownpilot-pdf-skill', npm_version: '1.0.0' },
+      manifest: { npm_package: 'leo-pdf-skill', npm_version: '1.0.0' },
       settings: {},
       ...overrides,
     });

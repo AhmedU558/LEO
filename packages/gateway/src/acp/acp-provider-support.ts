@@ -13,8 +13,8 @@
 import type {
   BuiltinCodingAgentProvider,
   CodingAgentProvider,
-} from '@ownpilot/core/services/coding-agent';
-import { isBuiltinProvider } from '@ownpilot/core/services/coding-agent';
+} from '@leo/core/services/coding-agent';
+import { isBuiltinProvider } from '@leo/core/services/coding-agent';
 
 // =============================================================================
 // ACP SUPPORT DETECTION

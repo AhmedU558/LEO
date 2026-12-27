@@ -10,7 +10,7 @@ import { getUserId } from '../helpers.js';
  */
 
 import { Hono } from 'hono';
-import { getHeartbeatService, Services } from '@ownpilot/core/services';
+import { getHeartbeatService, Services } from '@leo/core/services';
 import { HeartbeatServiceError } from '../../services/heartbeat/service.js';
 import {
   apiResponse,

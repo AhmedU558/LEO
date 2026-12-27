@@ -15,9 +15,9 @@
  *    once across processes.
  */
 
-import { getBaseName, TOOL_SEARCH_TAGS, type ToolDefinition } from '@ownpilot/core/tools';
-import { cosineSimilarity } from '@ownpilot/core/memory';
-import { getEmbeddingService, hasEmbeddingService } from '@ownpilot/core/services';
+import { getBaseName, TOOL_SEARCH_TAGS, type ToolDefinition } from '@leo/core/tools';
+import { cosineSimilarity } from '@leo/core/memory';
+import { getEmbeddingService, hasEmbeddingService } from '@leo/core/services';
 import { createHash } from 'node:crypto';
 import { getLog } from '../../services/log.js';
 

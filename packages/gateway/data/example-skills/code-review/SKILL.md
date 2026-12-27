@@ -4,7 +4,7 @@ description: Reviews code for quality issues, security vulnerabilities, performa
 license: MIT
 compatibility: Works with any code execution environment
 metadata:
-  author: ownpilot
+  author: leo
   version: "1.0.0"
 ---
 

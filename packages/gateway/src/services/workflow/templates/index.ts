@@ -1,7 +1,7 @@
 /**
  * Workflow template catalog — 125 practical workflow examples organised
  * by category. Used by the Workflow Copilot as reference for suggesting
- * real, implementable workflows over OwnPilot's tool ecosystem.
+ * real, implementable workflows over LEO's tool ecosystem.
  *
  * Node types: trigger, llm, condition, code, transformer, forEach,
  * httpRequest, delay, switch, notification, parallel, merge, dataStore,

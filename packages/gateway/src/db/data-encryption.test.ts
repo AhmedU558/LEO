@@ -15,7 +15,7 @@ import { join } from 'node:path';
 // Mocks — key file lives in a per-suite temp dir
 // ---------------------------------------------------------------------------
 
-const tempRoot = mkdtempSync(join(tmpdir(), 'ownpilot-data-enc-'));
+const tempRoot = mkdtempSync(join(tmpdir(), 'leo-data-enc-'));
 
 vi.mock('../paths/index.js', () => ({
   getDataPaths: () => ({ credentials: tempRoot }),
@@ -35,22 +35,22 @@ import {
 
 const KEY_FILE = join(tempRoot, 'data-encryption.key');
 
-const ORIGINAL_ENV_KEY = process.env.OWNPILOT_ENCRYPTION_KEY;
-const ORIGINAL_DISABLE = process.env.OWNPILOT_DISABLE_DATA_ENCRYPTION;
+const ORIGINAL_ENV_KEY = process.env.LEO_ENCRYPTION_KEY;
+const ORIGINAL_DISABLE = process.env.LEO_DISABLE_DATA_ENCRYPTION;
 
 describe('data-encryption', () => {
   beforeEach(() => {
-    delete process.env.OWNPILOT_ENCRYPTION_KEY;
-    delete process.env.OWNPILOT_DISABLE_DATA_ENCRYPTION;
+    delete process.env.LEO_ENCRYPTION_KEY;
+    delete process.env.LEO_DISABLE_DATA_ENCRYPTION;
     resetDataEncryptionKeyCache();
     if (existsSync(KEY_FILE)) rmSync(KEY_FILE);
   });
 
   afterEach(() => {
-    if (ORIGINAL_ENV_KEY === undefined) delete process.env.OWNPILOT_ENCRYPTION_KEY;
-    else process.env.OWNPILOT_ENCRYPTION_KEY = ORIGINAL_ENV_KEY;
-    if (ORIGINAL_DISABLE === undefined) delete process.env.OWNPILOT_DISABLE_DATA_ENCRYPTION;
-    else process.env.OWNPILOT_DISABLE_DATA_ENCRYPTION = ORIGINAL_DISABLE;
+    if (ORIGINAL_ENV_KEY === undefined) delete process.env.LEO_ENCRYPTION_KEY;
+    else process.env.LEO_ENCRYPTION_KEY = ORIGINAL_ENV_KEY;
+    if (ORIGINAL_DISABLE === undefined) delete process.env.LEO_DISABLE_DATA_ENCRYPTION;
+    else process.env.LEO_DISABLE_DATA_ENCRYPTION = ORIGINAL_DISABLE;
     resetDataEncryptionKeyCache();
   });
 
@@ -93,11 +93,11 @@ describe('data-encryption', () => {
     });
 
     it('throws when the key changes between encrypt and decrypt', () => {
-      process.env.OWNPILOT_ENCRYPTION_KEY = 'first-key';
+      process.env.LEO_ENCRYPTION_KEY = 'first-key';
       resetDataEncryptionKeyCache();
       const envelope = encryptJsonData({ api_key: 'sk-rotate' });
 
-      process.env.OWNPILOT_ENCRYPTION_KEY = 'second-key';
+      process.env.LEO_ENCRYPTION_KEY = 'second-key';
       resetDataEncryptionKeyCache();
 
       expect(() => decryptJsonData(envelope)).toThrow();
@@ -130,8 +130,8 @@ describe('data-encryption', () => {
   // =========================================================================
 
   describe('getDataEncryptionKey', () => {
-    it('derives a deterministic key from OWNPILOT_ENCRYPTION_KEY', () => {
-      process.env.OWNPILOT_ENCRYPTION_KEY = 'my-passphrase';
+    it('derives a deterministic key from LEO_ENCRYPTION_KEY', () => {
+      process.env.LEO_ENCRYPTION_KEY = 'my-passphrase';
       resetDataEncryptionKeyCache();
       const a = getDataEncryptionKey();
 
@@ -177,8 +177,8 @@ describe('data-encryption', () => {
       expect(isDataEncryptionEnabled()).toBe(true);
     });
 
-    it.each(['1', 'true'])('is disabled when OWNPILOT_DISABLE_DATA_ENCRYPTION=%s', (flag) => {
-      process.env.OWNPILOT_DISABLE_DATA_ENCRYPTION = flag;
+    it.each(['1', 'true'])('is disabled when LEO_DISABLE_DATA_ENCRYPTION=%s', (flag) => {
+      process.env.LEO_DISABLE_DATA_ENCRYPTION = flag;
       expect(isDataEncryptionEnabled()).toBe(false);
     });
   });
@@ -197,7 +197,7 @@ describe('data-encryption', () => {
     });
 
     it('returns plaintext JSON when disabled', () => {
-      process.env.OWNPILOT_DISABLE_DATA_ENCRYPTION = '1';
+      process.env.LEO_DISABLE_DATA_ENCRYPTION = '1';
       const raw = serializeEncryptedJson({ api_key: 'sk-plain-write' });
 
       expect(JSON.parse(raw)).toEqual({ api_key: 'sk-plain-write' });
@@ -212,7 +212,7 @@ describe('data-encryption', () => {
 
     it('decrypts envelopes even when encrypt-on-write is disabled', () => {
       const envelope = encryptJsonData({ api_key: 'sk-mixed' });
-      process.env.OWNPILOT_DISABLE_DATA_ENCRYPTION = '1';
+      process.env.LEO_DISABLE_DATA_ENCRYPTION = '1';
 
       expect(deserializeEncryptedJson(envelope)).toEqual({ api_key: 'sk-mixed' });
     });

@@ -1,7 +1,7 @@
 /**
  * Edge Delegation Protocol — Types
  *
- * Types for IoT/edge device management. OwnPilot acts as the brain,
+ * Types for IoT/edge device management. LEO acts as the brain,
  * edge devices (ESP32, RPi, Arduino) act as the hands via MQTT.
  */
 

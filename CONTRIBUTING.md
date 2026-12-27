@@ -1,6 +1,6 @@
-# Contributing to OwnPilot
+# Contributing to LEO
 
-Thank you for your interest in contributing to OwnPilot! This document provides guidelines and instructions for contributing.
+Thank you for your interest in contributing to LEO! This document provides guidelines and instructions for contributing.
 
 ## Development Setup
 
@@ -15,8 +15,8 @@ Thank you for your interest in contributing to OwnPilot! This document provides 
 
 ```bash
 # Clone and run interactive setup (recommended)
-git clone https://github.com/ownpilot/ownpilot.git
-cd ownpilot
+git clone https://github.com/AhmedU558/LEO.git
+cd leo
 ./setup.sh   # Linux/macOS
 # or
 .\setup.ps1  # Windows PowerShell
@@ -74,8 +74,8 @@ pnpm test:watch        # Watch mode
 pnpm test:coverage     # Coverage reports
 
 # Run tests for a specific package
-pnpm --filter @ownpilot/gateway test
-pnpm --filter @ownpilot/core test
+pnpm --filter @leo/gateway test
+pnpm --filter @leo/core test
 ```
 
 ### Writing Tests
@@ -131,9 +131,9 @@ docs: Update deployment instructions for Docker
 
 ## Reporting Issues
 
-- Use [GitHub Issues](https://github.com/ownpilot/ownpilot/issues) for bug reports and feature requests.
+- Use [GitHub Issues](https://github.com/AhmedU558/LEO/issues) for bug reports and feature requests.
 - For security vulnerabilities, see [SECURITY.md](SECURITY.md).
 
 ## License
 
-By contributing to OwnPilot, you agree that your contributions will be licensed under the [MIT License](LICENSE).
+By contributing to LEO, you agree that your contributions will be licensed under the [MIT License](LICENSE).

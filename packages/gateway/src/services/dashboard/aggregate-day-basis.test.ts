@@ -28,7 +28,7 @@ vi.mock('../../db/repositories/index.js', async (importOriginal) => {
   };
 });
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   // The eager service getters at the top of aggregateDailyData throw
   // "not initialized" outside gateway startup; benign stand-ins keep the
   // real aggregation flow running.

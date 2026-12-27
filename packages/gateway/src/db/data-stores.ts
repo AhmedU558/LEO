@@ -1,7 +1,7 @@
 /**
  * PostgreSQL-backed Data Stores
  *
- * Implements the DataStore interface from @ownpilot/core using PostgreSQL repositories.
+ * Implements the DataStore interface from @leo/core using PostgreSQL repositories.
  * This allows the DataGateway to use persistent storage.
  */
 
@@ -12,7 +12,7 @@ import type {
   Task,
   PersonalCalendarEvent,
   Contact,
-} from '@ownpilot/core/data-gateway';
+} from '@leo/core/data-gateway';
 
 import {
   BookmarksRepository,

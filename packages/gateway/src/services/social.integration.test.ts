@@ -5,8 +5,8 @@ import { initializeSchema } from '../db/schema/index.js';
 import { SocialRepository } from '../db/repositories/social.js';
 import { SocialService } from './social/service.js';
 import { socialProviderRegistry } from './social/provider-registry.js';
-import type { SocialProvider } from '@ownpilot/core/social';
-import type { MediaAsset } from '@ownpilot/core/media';
+import type { SocialProvider } from '@leo/core/social';
+import type { MediaAsset } from '@leo/core/media';
 
 import { executeSocialPublishNode } from './workflow/executors/social.js';
 import pg from 'pg';

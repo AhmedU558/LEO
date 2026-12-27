@@ -1,5 +1,5 @@
 /**
- * OwnPilot Event System - Public API
+ * LEO Event System - Public API
  *
  * Unified event and hook system. All event/hook operations go through
  * the EventSystem singleton.

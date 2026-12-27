@@ -20,8 +20,8 @@ const mockChannelService = vi.hoisted(() => ({
 // Module mocks
 // ============================================================================
 
-vi.mock('@ownpilot/core/channels', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@ownpilot/core')>()),
+vi.mock('@leo/core/channels', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@leo/core')>()),
   getChannelService: () => mockChannelService,
 }));
 

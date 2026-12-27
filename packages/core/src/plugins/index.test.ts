@@ -524,7 +524,7 @@ describe('PluginRegistry — constructor & initialize', () => {
     process.env.HOME = '/home/testuser';
     const registry = new PluginRegistry();
     await registry.initialize();
-    expect(mockMkdir).toHaveBeenCalledWith(expect.stringContaining('.ownpilot/plugins'), {
+    expect(mockMkdir).toHaveBeenCalledWith(expect.stringContaining('.leo/plugins'), {
       recursive: true,
     });
     process.env.HOME = origHome;

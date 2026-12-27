@@ -23,7 +23,7 @@ import type {
 } from '../../db/repositories/workflows/index.js';
 import { createWorkflowsRepository } from '../../db/repositories/workflows/index.js';
 import { createWorkflowApprovalsRepository } from '../../db/repositories/workflows/approvals.js';
-import { sleep, withTimeout } from '@ownpilot/core/types';
+import { sleep, withTimeout } from '@leo/core/types';
 import type { DispatchNodeContext, DispatchCallbacks } from './workflow-context.js';
 import { getErrorMessage } from '../../utils/common.js';
 import { getLog } from '../log.js';
@@ -175,8 +175,8 @@ export type { DispatchNodeContext, DispatchCallbacks } from './workflow-context.
 // Node dispatch (the giant switch)
 // ============================================================================
 
-import { PolicyEngine, RiskEngine, ActionLedger } from '@ownpilot/core/security';
-import type { Capability } from '@ownpilot/core/security';
+import { PolicyEngine, RiskEngine, ActionLedger } from '@leo/core/security';
+import type { Capability } from '@leo/core/security';
 
 export async function dispatchNode(
   ctx: DispatchNodeContext,

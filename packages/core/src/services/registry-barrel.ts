@@ -1,7 +1,7 @@
 /**
  * Service registry — sub-barrel for DI container core.
  *
- * Consumers can import from @ownpilot/core/services/registry instead of
+ * Consumers can import from @leo/core/services/registry instead of
  * the full services barrel when they only need the DI container.
  */
 

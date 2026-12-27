@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { JobQueueService, jobExecutionContext } from '../services/job-queue-service.js';
 import { WorkflowService } from '../services/workflow/workflow-service.js';
-import { AgenticOrchestrator } from '@ownpilot/core/agentic';
+import { AgenticOrchestrator } from '@leo/core/agentic';
 import { createWorkflowsRepository } from '../db/repositories/workflows/index.js';
 
 vi.mock('../db/repositories/workflows/index.js', () => ({
@@ -62,7 +62,7 @@ describe('QA-027: Autonomous Resource Limits', () => {
       index: i,
       executorKind: 'sandbox_code',
       capabilityId: 'shell.execute',
-      providerId: 'ownpilot:sandbox',
+      providerId: 'leo:sandbox',
       params: {},
       dependsOn: i === 0 ? [] : [i - 1], // sequential
     }));

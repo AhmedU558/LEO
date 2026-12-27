@@ -91,8 +91,8 @@ function makeMinimalAddTask(
 
 function makeScheduler(config: SchedulerConfig = {}): Scheduler {
   return new Scheduler({
-    tasksFilePath: '/tmp/.ownpilot/tasks.json',
-    historyFilePath: '/tmp/.ownpilot/history.json',
+    tasksFilePath: '/tmp/.leo/tasks.json',
+    historyFilePath: '/tmp/.leo/history.json',
     maxHistoryPerTask: 5,
     defaultTimeout: 1000,
     checkInterval: 60000,

@@ -22,7 +22,7 @@ vi.mock('../log.js', () => ({
   }),
 }));
 
-vi.mock('@ownpilot/core/events', () => ({
+vi.mock('@leo/core/events', () => ({
   getEventSystem: () => ({
     emit: vi.fn(),
     on: vi.fn(),

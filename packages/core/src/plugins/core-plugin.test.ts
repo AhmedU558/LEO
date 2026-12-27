@@ -20,7 +20,7 @@ describe('buildCorePlugin', () => {
     const { manifest } = buildCorePlugin();
 
     expect(manifest.id).toBe('core');
-    expect(manifest.name).toBe('OwnPilot Core');
+    expect(manifest.name).toBe('LEO Core');
     expect(manifest.version).toBe('1.0.0');
     expect(manifest.description).toContain('Built-in core tools');
   });

@@ -10,7 +10,7 @@
  * No filesystem access — these read/write the DB only.
  */
 
-import { getErrorMessage } from '@ownpilot/core/services';
+import { getErrorMessage } from '@leo/core/services';
 import { getExtensionService } from '../../services/extension/service.js';
 import { getAdapter } from '../../db/adapters/index.js';
 
@@ -202,7 +202,7 @@ export async function executeCompare(
           id: pkg1.id,
           name: pkg1.name,
           description: pkg1.description,
-          format: pkg1.manifest.format ?? 'ownpilot',
+          format: pkg1.manifest.format ?? 'leo',
           category: category1,
           toolCount: tools1.length,
           version: pkg1.version,
@@ -212,7 +212,7 @@ export async function executeCompare(
           id: pkg2.id,
           name: pkg2.name,
           description: pkg2.description,
-          format: pkg2.manifest.format ?? 'ownpilot',
+          format: pkg2.manifest.format ?? 'leo',
           category: category2,
           toolCount: tools2.length,
           version: pkg2.version,
@@ -308,7 +308,7 @@ export async function executeSuggestLearning(
           skillId: s.skill.id,
           name: s.skill.name,
           description: s.skill.description,
-          format: s.skill.manifest.format ?? 'ownpilot',
+          format: s.skill.manifest.format ?? 'leo',
           category: s.skill.category,
           toolCount: s.skill.toolCount,
           isLearned: s.isLearned,

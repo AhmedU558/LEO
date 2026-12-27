@@ -10,6 +10,7 @@ import { platform } from 'node:os';
 import { type Result, ok, err } from '../types/result.js';
 import { CryptoError, InternalError } from '../types/errors.js';
 import { toBase64, fromBase64 } from './derive.js';
+import { LEGACY_NAME, adoptLegacyDir } from '../legacy-names.js';
 
 const execAsync = promisify(exec);
 const execFileAsync = promisify(execFile);
@@ -48,15 +49,15 @@ function spawnAsync(
  * Keychain configuration
  */
 export interface KeychainConfig {
-  /** Service name (default: "ownpilot") */
+  /** Service name (default: "leo") */
   service: string;
-  /** Account name (default: "ownpilot") */
+  /** Account name (default: "leo") */
   account: string;
 }
 
 const DEFAULT_CONFIG: KeychainConfig = {
-  service: 'ownpilot',
-  account: 'ownpilot',
+  service: 'leo',
+  account: 'leo',
 };
 
 /**
@@ -98,6 +99,12 @@ export async function isKeychainAvailable(): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+/** LEO's data folder on Windows. */
+function windowsFolder(): string {
+  const base = process.env.LOCALAPPDATA || '';
+  return adoptLegacyDir(`${base}\\LEO`, `${base}\\OwnPilot`);
 }
 
 /**
@@ -155,7 +162,7 @@ export async function storeSecret(
       case 'win32': {
         // Windows: Write to DPAPI-protected file (cmdkey cannot retrieve passwords)
         const { writeFileSync, mkdirSync } = await import('node:fs');
-        const credDir = `${process.env.LOCALAPPDATA || ''}\\OwnPilot`;
+        const credDir = windowsFolder();
         mkdirSync(credDir, { recursive: true });
         const credPath = `${credDir}\\cred.dat`;
         // Use PowerShell DPAPI to encrypt before writing — pass value via stdin to avoid shell injection
@@ -184,6 +191,16 @@ export async function storeSecret(
   }
 }
 
+/** Where the default secret was kept under LEO's old name, if `cfg` is for the default one. */
+function legacyConfig(cfg: KeychainConfig): KeychainConfig | null {
+  const isDefault =
+    cfg.service === DEFAULT_CONFIG.service && cfg.account === DEFAULT_CONFIG.account;
+  // On Windows the secret is a file, which moves with the data folder.
+  return isDefault && getPlatform() !== 'win32'
+    ? { service: LEGACY_NAME, account: LEGACY_NAME }
+    : null;
+}
+
 /**
  * Retrieve a secret from the OS keychain
  *
@@ -194,6 +211,16 @@ export async function retrieveSecret(
   config: Partial<KeychainConfig> = {}
 ): Promise<Result<Uint8Array | null, CryptoError | InternalError>> {
   const cfg = { ...DEFAULT_CONFIG, ...config };
+  const found = await lookUpSecret(cfg);
+  const old = legacyConfig(cfg);
+  if (!old || (found.ok && found.value)) return found;
+  const legacy = await lookUpSecret(old);
+  return legacy.ok && legacy.value ? legacy : found;
+}
+
+async function lookUpSecret(
+  cfg: KeychainConfig
+): Promise<Result<Uint8Array | null, CryptoError | InternalError>> {
   const os = getPlatform();
 
   try {
@@ -233,7 +260,7 @@ export async function retrieveSecret(
 
       case 'win32': {
         // Windows: Read from DPAPI-protected file
-        const credPath = `${process.env.LOCALAPPDATA || ''}\\OwnPilot\\cred.dat`;
+        const credPath = `${windowsFolder()}\\cred.dat`;
         try {
           const { readFileSync } = await import('node:fs');
           const content = readFileSync(credPath, 'utf-8').trim();
@@ -282,6 +309,8 @@ export async function deleteSecret(
 ): Promise<Result<void, CryptoError | InternalError>> {
   const cfg = { ...DEFAULT_CONFIG, ...config };
   const os = getPlatform();
+  const old = legacyConfig(cfg);
+  if (old) await deleteSecret(old);
 
   try {
     switch (os) {
@@ -309,11 +338,11 @@ export async function deleteSecret(
 
       case 'win32': {
         // storeSecret on win32 writes the DPAPI-protected secret to
-        // %LOCALAPPDATA%\OwnPilot\cred.dat (cmdkey cannot store or retrieve
+        // %LOCALAPPDATA%\LEO\cred.dat (cmdkey cannot store or retrieve
         // passwords), so deletion must remove that FILE. `cmdkey /delete:`
         // only clears a Credential Manager entry this module never creates,
         // which left the master key on disk after a successful "delete".
-        const credPath = `${process.env.LOCALAPPDATA || ''}\\OwnPilot\\cred.dat`;
+        const credPath = `${windowsFolder()}\\cred.dat`;
         try {
           const { unlinkSync } = await import('node:fs');
           unlinkSync(credPath);

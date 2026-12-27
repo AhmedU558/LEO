@@ -2,7 +2,7 @@
  * Asking the user before LEO changes anything on their PC.
  */
 
-import type { ToolContext, ToolExecutionResult } from '@ownpilot/core/tools';
+import type { ToolContext, ToolExecutionResult } from '@leo/core/tools';
 
 export type Approve = NonNullable<ToolContext['requestApproval']>;
 

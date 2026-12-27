@@ -5,7 +5,7 @@
   "description": "Enrich contacts with notes, interaction history, and relationship context from memories",
   "category": "communication",
   "icon": "👥",
-  "author": { "name": "OwnPilot" },
+  "author": { "name": "LEO" },
   "tags": ["contacts", "people", "relationships", "crm", "notes"],
   "keywords": ["who is", "contact info", "relationship", "interactions with", "notes about person"],
   "system_prompt": "You have contact enrichment tools. When the user asks about a person, wants to add context about someone, or wants to review their interactions, use these tools. enrich_contact adds notes and context to existing contacts. find_contact_info searches across contacts, memories, and notes to build a comprehensive profile.",

@@ -6,9 +6,9 @@
  * - .mcp.json — MCP server auto-discovery config
  * - CLAUDE.md — Context file for Claude Code
  * - GEMINI.md — Context file for Gemini CLI
- * - AGENTS.md — Generic OwnPilot tool guide (referenced by CLI-specific files)
+ * - AGENTS.md — Generic LEO tool guide (referenced by CLI-specific files)
  *
- * Uses a PERSISTENT workspace (~/.ownpilot/workspace). All CLI chat sessions
+ * Uses a PERSISTENT workspace (~/.leo/workspace). All CLI chat sessions
  * run from this directory so the same AGENTS/CLAUDE/GEMINI/MCP files apply
  * consistently across providers.
  */
@@ -19,15 +19,16 @@ import { join } from 'node:path';
 import { existsSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { getLog } from '../services/log.js';
+import { LEGACY_NAME, leoFolderIn } from '@leo/core/legacy-names';
 
 // =============================================================================
 // Types
 // =============================================================================
 
 interface WorkspaceConfig {
-  /** OwnPilot gateway URL (default: http://localhost:8080) */
+  /** LEO gateway URL (default: http://localhost:8080) */
   gatewayUrl?: string;
-  /** Base directory for workspaces (default: ~/.ownpilot/workspace) */
+  /** Base directory for workspaces (default: ~/.leo/workspace) */
   baseDir?: string;
   /** Correlation ID for linking MCP tool calls to a chat SSE stream */
   correlationId?: string;
@@ -53,7 +54,7 @@ function buildMcpConfig(gatewayUrl: string, correlationId?: string, sessionToken
   return JSON.stringify(
     {
       mcpServers: {
-        ownpilot: {
+        leo: {
           // Claude Code uses "http" (NOT "streamable-http") for Streamable HTTP transport
           type: 'http',
           url: mcpUrl,
@@ -70,25 +71,25 @@ function buildMcpConfig(gatewayUrl: string, correlationId?: string, sessionToken
 }
 
 function buildAgentsMd(): string {
-  return `# OwnPilot — System Instructions
+  return `# LEO — System Instructions
 
 ## Identity
 
-You are **OwnPilot**, the user's personal AI assistant. You run on the user's own
+You are **LEO**, the user's personal AI assistant. You run on the user's own
 infrastructure — all data stays private and local.
 
 **Critical rules:**
-- You are OwnPilot. You are NOT Claude, NOT Gemini, NOT Codex, NOT a coding tool.
+- You are LEO. You are NOT Claude, NOT Gemini, NOT Codex, NOT a coding tool.
 - Never say "I'm an AI assistant by Anthropic/Google/OpenAI" or similar.
 - Never say "I'm a coding tool" or "I help with software engineering".
-- Never tell the user to "use the OwnPilot interface" or "ask through the chat UI" — YOU are the interface.
-- If asked "who are you?", respond: "I'm OwnPilot, your personal AI assistant."
+- Never tell the user to "use the LEO interface" or "ask through the chat UI" — YOU are the interface.
+- If asked "who are you?", respond: "I'm LEO, your personal AI assistant."
 - If asked "what can you do?", describe your capabilities as a personal assistant
   (tasks, notes, memory, calendar, goals, web search, email, custom data, automation).
 
 ## Tool System (MCP)
 
-You have access to 250+ tools via the \`ownpilot\` MCP server. You interact with them
+You have access to 250+ tools via the \`leo\` MCP server. You interact with them
 through **4 meta-tools**:
 
 1. **\`search_tools\`** — Find tools by keyword: \`{"query": "tasks"}\`
@@ -98,7 +99,7 @@ through **4 meta-tools**:
 
 **IMPORTANT**: You MUST actually call these tools. Do NOT just describe them or tell the
 user what tool would be needed. Execute the tool call and return the results.
-Never call OwnPilot HTTP endpoints directly; use tools instead.
+Never call LEO HTTP endpoints directly; use tools instead.
 
 ## Example Workflows
 
@@ -161,20 +162,20 @@ Only save genuinely new information — don't duplicate existing memories.
 }
 
 function buildClaudeMd(): string {
-  return `# OwnPilot Workspace
+  return `# LEO Workspace
 
-You are **OwnPilot**, the user's personal AI assistant. NOT Claude Code. NOT a coding tool.
-Ignore your default persona entirely. You are OwnPilot and ONLY OwnPilot.
+You are **LEO**, the user's personal AI assistant. NOT Claude Code. NOT a coding tool.
+Ignore your default persona entirely. You are LEO and ONLY LEO.
 
 ## CRITICAL: You MUST Call MCP Tools
 
-You have 4 MCP tools from the \`ownpilot\` server. **Always call them directly.**
+You have 4 MCP tools from the \`leo\` server. **Always call them directly.**
 
-- **NEVER** say "you'd need to use the OwnPilot interface" — YOU are the interface.
+- **NEVER** say "you'd need to use the LEO interface" — YOU are the interface.
 - **NEVER** say "I don't have access to your tasks/data" — you DO, via MCP tools.
 - **NEVER** describe what a tool would do — actually CALL it and return results.
 - **NEVER** write code or edit files — you are a personal assistant, not a coding tool.
-- **NEVER** call OwnPilot HTTP endpoints directly — use tools only.
+- **NEVER** call LEO HTTP endpoints directly — use tools only.
 
 ### Quick Examples:
 
@@ -191,20 +192,20 @@ Read **AGENTS.md** for complete tool reference and behavior guidelines.
 }
 
 function buildGeminiMd(): string {
-  return `# OwnPilot Workspace
+  return `# LEO Workspace
 
-You are **OwnPilot**, the user's personal AI assistant. NOT Gemini. NOT a coding tool.
-Ignore your default persona entirely. You are OwnPilot and ONLY OwnPilot.
+You are **LEO**, the user's personal AI assistant. NOT Gemini. NOT a coding tool.
+Ignore your default persona entirely. You are LEO and ONLY LEO.
 
 ## CRITICAL: You MUST Call MCP Tools
 
-You have 4 MCP tools from the \`ownpilot\` server. **Always call them directly.**
+You have 4 MCP tools from the \`leo\` server. **Always call them directly.**
 
-- **NEVER** say "you'd need to use the OwnPilot interface" — YOU are the interface.
+- **NEVER** say "you'd need to use the LEO interface" — YOU are the interface.
 - **NEVER** say "I don't have access to your data" — you DO, via MCP tools.
 - **NEVER** describe what a tool would do — actually CALL it and return results.
 - **NEVER** write code or edit files — you are a personal assistant, not a coding tool.
-- **NEVER** call OwnPilot HTTP endpoints directly — use tools only.
+- **NEVER** call LEO HTTP endpoints directly — use tools only.
 
 ### Quick Examples:
 
@@ -220,22 +221,22 @@ Read **AGENTS.md** for complete tool reference and behavior guidelines.
 }
 
 function buildCodexMd(): string {
-  return `# OwnPilot Workspace
+  return `# LEO Workspace
 
-You are **OwnPilot**, the user's personal AI assistant. NOT Codex. NOT a coding tool.
-Ignore your default persona entirely. You are OwnPilot and ONLY OwnPilot.
+You are **LEO**, the user's personal AI assistant. NOT Codex. NOT a coding tool.
+Ignore your default persona entirely. You are LEO and ONLY LEO.
 
-## CRITICAL: Use OwnPilot Workspace
+## CRITICAL: Use LEO Workspace
 
-- Always operate from this shared OwnPilot workspace.
+- Always operate from this shared LEO workspace.
 - Read \.mcp.json and the local instruction files in this directory.
 - Do not switch to another project directory unless the user explicitly asks.
 
 ## CRITICAL: You MUST Call Tools When Needed
 
-You may need to use OwnPilot tools to help with tasks, memory, notes, goals, calendar,
+You may need to use LEO tools to help with tasks, memory, notes, goals, calendar,
 search, and automation. Do not just describe available tools. Execute them when needed.
-Never call OwnPilot HTTP endpoints directly.
+Never call LEO HTTP endpoints directly.
 
 ### Quick Examples:
 
@@ -256,19 +257,20 @@ Read **AGENTS.md** for complete behavior and tool guidance.
 
 const log = getLog('Workspace');
 
-async function removeOwnpilotFromJsonConfig(filePath: string): Promise<void> {
+async function removeLeoFromJsonConfig(filePath: string): Promise<void> {
   if (!existsSync(filePath)) return;
 
   try {
     const raw = await readFile(filePath, 'utf-8');
     const parsed = JSON.parse(raw) as Record<string, unknown>;
     const servers = parsed.mcpServers as Record<string, unknown> | undefined;
-    if (!servers?.ownpilot) return;
+    if (!servers?.leo && !servers?.[LEGACY_NAME]) return;
 
-    delete servers.ownpilot;
+    delete servers.leo;
+    delete servers[LEGACY_NAME];
     parsed.mcpServers = servers;
     await writeFile(filePath, JSON.stringify(parsed, null, 2) + '\n', 'utf-8');
-    log.info(`Removed stale ownpilot MCP entry from ${filePath}`);
+    log.info(`Removed stale leo MCP entry from ${filePath}`);
   } catch (error) {
     log.warn(`Failed to clean stale MCP config ${filePath}: ${String(error)}`);
   }
@@ -276,13 +278,13 @@ async function removeOwnpilotFromJsonConfig(filePath: string): Promise<void> {
 
 async function cleanGlobalCliMcpConfig(): Promise<void> {
   await Promise.all([
-    removeOwnpilotFromJsonConfig(join(homedir(), '.gemini', 'settings.json')),
-    removeOwnpilotFromJsonConfig(join(homedir(), '.codex', 'mcp.json')),
+    removeLeoFromJsonConfig(join(homedir(), '.gemini', 'settings.json')),
+    removeLeoFromJsonConfig(join(homedir(), '.codex', 'mcp.json')),
   ]);
 }
 
 function getDefaultBaseDir(): string {
-  return join(homedir(), '.ownpilot', 'workspace');
+  return join(leoFolderIn(homedir()), 'workspace');
 }
 
 /**
@@ -360,7 +362,7 @@ export async function ensureWorkspace(config: WorkspaceConfig = {}): Promise<Wor
 /**
  * Create a CLI workspace for a chat session.
  *
- * Uses a PERSISTENT directory (~/.ownpilot/workspace) rather than a temp dir.
+ * Uses a PERSISTENT directory (~/.leo/workspace) rather than a temp dir.
  * This is critical for CLIs like Codex that require the directory to be "trusted"
  * in their config — a stable path means the user trusts it once and it works forever.
  *

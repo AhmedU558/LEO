@@ -10,7 +10,7 @@
  *         as Kimi CLI, Claude Code, Roo Code, Kilo Code, etc.
  *
  * A persona is just a bundle of HTTP headers (today only `User-Agent`) that
- * presents OwnPilot as one of those clients. A provider config references a
+ * presents LEO as one of those clients. A provider config references a
  * persona via its `clientPersona` field; `loadProviderConfig` merges the
  * persona's headers into the provider's request headers as the
  * lowest-precedence layer — an inline `headers` entry on the provider still
@@ -27,7 +27,7 @@
  * opt-in via `clientPersona`, never applied by default.
  */
 
-/** Known coding-agent client identities OwnPilot can present as. */
+/** Known coding-agent client identities LEO can present as. */
 export type ClientPersonaId = 'claude-code' | 'kimi-cli' | 'roo-code' | 'kilo-code' | 'cline';
 
 /**

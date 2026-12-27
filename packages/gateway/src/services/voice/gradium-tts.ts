@@ -9,8 +9,8 @@
  * logged, returned, or included in any error message.
  */
 
-import { getConfigCenter } from '@ownpilot/core/services';
-import { ignoreError } from '@ownpilot/core/utils';
+import { getConfigCenter } from '@leo/core/services';
+import { ignoreError } from '@leo/core/utils';
 import type { SpeechSynthesizer } from './providers/local-provider.js';
 
 const SERVICE = 'gradium';

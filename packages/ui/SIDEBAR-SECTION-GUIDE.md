@@ -400,7 +400,7 @@ style: 'flat' → SidebarDataSection renders as single link (no API call)
 
 | Aspect                       | Before (V5)                                                        | After (V7)                                                        |
 | ---------------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------- |
-| **Storage**                  | 2 keys: `ownpilot-sidebar-pinned` + `ownpilot-layout-config`       | 1 key: `ownpilot-layout-config`                                   |
+| **Storage**                  | 2 keys: `leo-sidebar-pinned` + `leo-layout-config`                 | 1 key: `leo-layout-config`                                        |
 | **Sidebar items**            | "Pinned items" (paths) + "Sections" (IDs) — two types              | Sections only — one type                                          |
 | **Visibility**               | `visible: boolean` on 28 entries                                   | Array presence — if in array, shown                               |
 | **Default config**           | 28 entries (7 visible + 21 hidden)                                 | 8 entries (only what's shown)                                     |

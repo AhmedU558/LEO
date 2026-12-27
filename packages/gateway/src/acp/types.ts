@@ -1,8 +1,8 @@
 /**
  * ACP (Agent Client Protocol) Types
  *
- * Types for OwnPilot's ACP client integration. These map ACP protocol
- * concepts to OwnPilot's internal event system.
+ * Types for LEO's ACP client integration. These map ACP protocol
+ * concepts to LEO's internal event system.
  */
 
 import type {
@@ -22,11 +22,11 @@ import type {
 export type AcpConnectionState =
   'connecting' | 'initializing' | 'ready' | 'prompting' | 'closed' | 'error';
 
-/** Tracked ACP session — wraps the protocol session with OwnPilot metadata */
+/** Tracked ACP session — wraps the protocol session with LEO metadata */
 export interface AcpSession {
   /** ACP session ID (from agent) */
   acpSessionId: string;
-  /** OwnPilot coding agent session ID */
+  /** LEO coding agent session ID */
   ownerSessionId: string;
   /** Current connection state */
   connectionState: AcpConnectionState;
@@ -111,7 +111,7 @@ export interface AcpPlanEntry {
 }
 
 // =============================================================================
-// ACP EVENTS (OwnPilot WebSocket events)
+// ACP EVENTS (LEO WebSocket events)
 // =============================================================================
 
 /** All ACP event types emitted to WS subscribers */
@@ -190,7 +190,7 @@ export interface AcpClientOptions {
   cwd: string;
   /** Environment variables */
   env: Record<string, string>;
-  /** OwnPilot session ID (for event routing) */
+  /** LEO session ID (for event routing) */
   ownerSessionId: string;
   /** Client name reported during initialize */
   clientName?: string;
@@ -198,7 +198,7 @@ export interface AcpClientOptions {
   clientVersion?: string;
   /** MCP servers to pass to the agent */
   mcpServers?: AcpMcpServerConfig[];
-  /** Callback for session/update events (mapped to OwnPilot event payloads) */
+  /** Callback for session/update events (mapped to LEO event payloads) */
   onUpdate?: (eventType: string, payload: Record<string, unknown>) => void;
   /** Callback for permission requests (reject/cancel if not provided) */
   onPermissionRequest?: (request: AcpPermissionRequestEvent) => Promise<AcpPermissionResponse>;

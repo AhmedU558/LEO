@@ -189,7 +189,7 @@ export class AcpClient {
 
   /**
    * Create a new ACP session with the agent.
-   * Optionally pass MCP servers (including OwnPilot's own MCP server).
+   * Optionally pass MCP servers (including LEO's own MCP server).
    */
   async createSession(options?: {
     cwd?: string;
@@ -388,9 +388,9 @@ export class AcpClient {
         terminal: true,
       },
       clientInfo: {
-        name: this.options.clientName ?? 'ownpilot',
+        name: this.options.clientName ?? 'leo',
         version: this.options.clientVersion ?? '1.0.0',
-        title: 'OwnPilot ACP Client',
+        title: 'LEO ACP Client',
       },
     });
 

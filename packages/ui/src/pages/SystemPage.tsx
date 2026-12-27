@@ -128,7 +128,7 @@ export function SystemPage() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `ownpilot-${table}-${new Date().toISOString().split('T')[0]}.csv`;
+      a.download = `leo-${table}-${new Date().toISOString().split('T')[0]}.csv`;
       a.click();
       URL.revokeObjectURL(url);
       toast.success(`${table} exported`);

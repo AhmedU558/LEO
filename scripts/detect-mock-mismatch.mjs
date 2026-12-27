@@ -1,11 +1,11 @@
 /**
  * Mock Sub-Path Migration Detector
  *
- * Detects test files that use vi.mock('@ownpilot/core', ...) where the
- * corresponding source file imports from @ownpilot/core/* sub-paths.
+ * Detects test files that use vi.mock('@leo/core', ...) where the
+ * corresponding source file imports from @leo/core/* sub-paths.
  *
  * WHY: vi.mock() intercepts by module specifier. When source imports from
- * '@ownpilot/core/services' but the test mocks '@ownpilot/core', the mock
+ * '@leo/core/services' but the test mocks '@leo/core', the mock
  * factory is never applied — real implementations run instead. Tests pass
  * but for the wrong reason (mocks silently ignored).
  *
@@ -56,14 +56,14 @@ for (const { name, dir } of packages) {
 
   for (const testFile of testFiles) {
     const content = readFileSync(testFile, 'utf8');
-    // Match vi.mock('@ownpilot/core', ... but NOT sub-path variants
-    if (!/vi\.mock\((['"])@ownpilot\/core['"],/.test(content)) continue;
+    // Match vi.mock('@leo/core', ... but NOT sub-path variants
+    if (!/vi\.mock\((['"])@leo\/core['"],/.test(content)) continue;
 
     const srcFile = testFile.replace('.test.ts', '.ts');
     const subPaths = [];
     try {
       const srcContent = readFileSync(srcFile, 'utf8');
-      const importRe = /from\s+['"]@ownpilot\/core\/(\w+)['"]/g;
+      const importRe = /from\s+['"]@leo\/core\/(\w+)['"]/g;
       let m;
       while ((m = importRe.exec(srcContent)) !== null) {
         if (!subPaths.includes(m[1])) subPaths.push(m[1]);

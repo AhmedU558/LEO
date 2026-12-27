@@ -109,7 +109,7 @@ transferRoutes.get('/export', async (c) => {
     };
 
     // Return as downloadable JSON
-    const filename = `ownpilot-export-${new Date().toISOString().replace(/[:.]/g, '-')}.json`;
+    const filename = `leo-export-${new Date().toISOString().replace(/[:.]/g, '-')}.json`;
 
     c.header('Content-Type', 'application/json');
     c.header('Content-Disposition', `attachment; filename="${filename}"`);

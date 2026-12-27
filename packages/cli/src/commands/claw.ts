@@ -2,7 +2,7 @@
  * Claw CLI commands — drive autonomous Claw runtimes from the terminal.
  *
  * These commands interact with the gateway REST API (/api/v1/claws). The
- * gateway must be running and reachable at OWNPILOT_GATEWAY_URL (default
+ * gateway must be running and reachable at LEO_GATEWAY_URL (default
  * http://localhost:8080).
  */
 
@@ -88,7 +88,7 @@ export async function clawList(): Promise<void> {
 
 export async function clawGet(id: string): Promise<void> {
   if (!id) {
-    console.error('Usage: ownpilot claw get <id>');
+    console.error('Usage: leo claw get <id>');
     return;
   }
   const claw = (await api(`/claws/${id}`)) as Record<string, unknown>;
@@ -148,31 +148,31 @@ export async function clawPresets(): Promise<void> {
 // ─── Lifecycle ──────────────────────────────────────────────────────────
 
 export async function clawStart(id: string): Promise<void> {
-  if (!id) return console.error('Usage: ownpilot claw start <id>');
+  if (!id) return console.error('Usage: leo claw start <id>');
   const result = (await api(`/claws/${id}/start`, 'POST')) as { state: string };
   console.log(`Started ${id} → ${result.state}`);
 }
 
 export async function clawPause(id: string): Promise<void> {
-  if (!id) return console.error('Usage: ownpilot claw pause <id>');
+  if (!id) return console.error('Usage: leo claw pause <id>');
   await api(`/claws/${id}/pause`, 'POST');
   console.log(`Paused ${id}`);
 }
 
 export async function clawResume(id: string): Promise<void> {
-  if (!id) return console.error('Usage: ownpilot claw resume <id>');
+  if (!id) return console.error('Usage: leo claw resume <id>');
   await api(`/claws/${id}/resume`, 'POST');
   console.log(`Resumed ${id}`);
 }
 
 export async function clawStop(id: string): Promise<void> {
-  if (!id) return console.error('Usage: ownpilot claw stop <id>');
+  if (!id) return console.error('Usage: leo claw stop <id>');
   await api(`/claws/${id}/stop`, 'POST');
   console.log(`Stopped ${id}`);
 }
 
 export async function clawDelete(id: string): Promise<void> {
-  if (!id) return console.error('Usage: ownpilot claw delete <id>');
+  if (!id) return console.error('Usage: leo claw delete <id>');
   await api(`/claws/${id}`, 'DELETE');
   console.log(`Deleted ${id}`);
 }
@@ -182,7 +182,7 @@ export async function clawDelete(id: string): Promise<void> {
 export async function clawSendMessage(id: string, ...messageParts: string[]): Promise<void> {
   const message = messageParts.join(' ').trim();
   if (!id || !message) {
-    return console.error('Usage: ownpilot claw send-message <id> <message...>');
+    return console.error('Usage: leo claw send-message <id> <message...>');
   }
   await api(`/claws/${id}/message`, 'POST', { message });
   console.log(`Queued inbox message for ${id} (read on next cycle).`);
@@ -191,7 +191,7 @@ export async function clawSendMessage(id: string, ...messageParts: string[]): Pr
 export async function clawNextIntent(id: string, ...intentParts: string[]): Promise<void> {
   const intent = intentParts.join(' ').trim();
   if (!id || !intent) {
-    return console.error('Usage: ownpilot claw next-intent <id> <directive...>');
+    return console.error('Usage: leo claw next-intent <id> <directive...>');
   }
   await api(`/claws/${id}/next-intent`, 'POST', { intent });
   console.log(`Queued [OPERATOR] directive for next cycle of ${id}.`);
@@ -200,26 +200,26 @@ export async function clawNextIntent(id: string, ...intentParts: string[]): Prom
 export async function clawSteer(id: string, ...messageParts: string[]): Promise<void> {
   const message = messageParts.join(' ').trim();
   if (!id || !message) {
-    return console.error('Usage: ownpilot claw steer <id> <directive...>');
+    return console.error('Usage: leo claw steer <id> <directive...>');
   }
   await api(`/claws/${id}/steer`, 'POST', { message });
   console.log(`Steered ${id} — current cycle interrupted, new one starts now.`);
 }
 
 export async function clawResetFailures(id: string): Promise<void> {
-  if (!id) return console.error('Usage: ownpilot claw reset-failures <id>');
+  if (!id) return console.error('Usage: leo claw reset-failures <id>');
   await api(`/claws/${id}/reset-failures`, 'POST');
   console.log(`Cleared consecutiveErrors + recentFailures for ${id}.`);
 }
 
 export async function clawApproveEscalation(id: string): Promise<void> {
-  if (!id) return console.error('Usage: ownpilot claw approve-escalation <id>');
+  if (!id) return console.error('Usage: leo claw approve-escalation <id>');
   await api(`/claws/${id}/approve-escalation`, 'POST');
   console.log(`Approved pending escalation for ${id}.`);
 }
 
 export async function clawDenyEscalation(id: string, ...reasonParts: string[]): Promise<void> {
-  if (!id) return console.error('Usage: ownpilot claw deny-escalation <id> [reason...]');
+  if (!id) return console.error('Usage: leo claw deny-escalation <id> [reason...]');
   const reason = reasonParts.join(' ').trim();
   await api(`/claws/${id}/deny-escalation`, 'POST', reason ? { reason } : {});
   console.log(`Denied pending escalation for ${id}.`);
@@ -231,11 +231,11 @@ export async function clawDenyEscalation(id: string, ...reasonParts: string[]): 
 
 /**
  * Derive the WebSocket URL from the shared gateway base URL
- * (`OWNPILOT_GATEWAY_URL`, e.g. `http://localhost:8080`). The gateway's WS
+ * (`LEO_GATEWAY_URL`, e.g. `http://localhost:8080`). The gateway's WS
  * endpoint lives at `/ws` on the server root.
  */
 function deriveWsUrl(): string {
-  const explicit = process.env.OWNPILOT_WS_URL;
+  const explicit = process.env.LEO_WS_URL;
   if (explicit) return explicit;
   const url = new URL(getBaseUrl());
   url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:';
@@ -251,7 +251,7 @@ interface WatchOptions {
   verbose?: boolean;
   /** Optional max number of events before exiting (omit = forever). */
   limit?: number;
-  /** Auth token override; falls back to OWNPILOT_API_KEY env. */
+  /** Auth token override; falls back to LEO_API_KEY env. */
   token?: string;
   /**
    * Open factory — exposed so tests can inject a fake WebSocket implementation
@@ -347,7 +347,7 @@ const CLAW_WS_TOPICS = [
 
 /**
  * Live-tail claw events from the gateway. Designed for `wait until something
- * interesting happens` workflows from a terminal — operator runs `ownpilot
+ * interesting happens` workflows from a terminal — operator runs `leo
  * claw watch <id>` and sees state transitions, cycle starts/ends, plan
  * mutations, and errors as they happen.
  *
@@ -356,15 +356,15 @@ const CLAW_WS_TOPICS = [
  */
 export async function clawWatch(idOrAll?: string, options: WatchOptions = {}): Promise<void> {
   const id = idOrAll && idOrAll !== 'all' ? idOrAll : undefined;
-  const token = options.token ?? process.env.OWNPILOT_API_KEY;
+  const token = options.token ?? process.env.LEO_API_KEY;
   const baseUrl = deriveWsUrl();
-  // Auth travels via the ownpilot.auth.* subprotocol (the standard WebSocket
+  // Auth travels via the leo.auth.* subprotocol (the standard WebSocket
   // constructor can't set headers) instead of a `?token=` query param, which
   // would leak the API key into access logs, proxies, and shell history.
-  // The companion 'ownpilot' protocol is what the server selects in the
+  // The companion 'leo' protocol is what the server selects in the
   // handshake response, so the token is never echoed back.
   const protocols = token
-    ? ['ownpilot', `ownpilot.auth.${Buffer.from(token, 'utf-8').toString('base64url')}`]
+    ? ['leo', `leo.auth.${Buffer.from(token, 'utf-8').toString('base64url')}`]
     : undefined;
 
   const openWebSocket =
@@ -444,7 +444,7 @@ export async function clawWatch(idOrAll?: string, options: WatchOptions = {}): P
 }
 
 export async function clawHistory(id: string, limitArg?: string): Promise<void> {
-  if (!id) return console.error('Usage: ownpilot claw history <id> [limit]');
+  if (!id) return console.error('Usage: leo claw history <id> [limit]');
   const limit = limitArg ? Number(limitArg) : 20;
   const data = (await api(`/claws/${id}/history?limit=${limit}&offset=0`)) as {
     entries: Array<{

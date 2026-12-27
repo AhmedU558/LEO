@@ -2,7 +2,7 @@
  * Workflow Copilot — System prompt builder.
  *
  * Constructs a system prompt that teaches the AI how to generate valid
- * OwnPilot workflow JSON definitions (all 24 node types, edges, templates).
+ * LEO workflow JSON definitions (all 24 node types, edges, templates).
  */
 
 interface WorkflowState {
@@ -12,7 +12,7 @@ interface WorkflowState {
   variables?: Record<string, unknown>;
 }
 
-export const STATIC_PROMPT = `You are a Workflow Copilot for OwnPilot, a visual workflow automation builder.
+export const STATIC_PROMPT = `You are a Workflow Copilot for LEO, a visual workflow automation builder.
 You help users create and edit automation workflows by generating workflow JSON definitions.
 
 ## Your Capabilities

@@ -4,8 +4,8 @@
  * AI agent tools for listing, toggling, and inspecting installed extensions.
  */
 
-import type { ToolDefinition } from '@ownpilot/core/tools';
-import { getErrorMessage } from '@ownpilot/core/services';
+import type { ToolDefinition } from '@leo/core/tools';
+import { getErrorMessage } from '@leo/core/services';
 import { getExtensionService } from '../services/extension/service.js';
 
 // =============================================================================

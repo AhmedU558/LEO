@@ -4,8 +4,8 @@
   SocialPost,
   PublishResult,
   PlatformError,
-} from '@ownpilot/core/social';
-import type { MediaAsset } from '@ownpilot/core/media';
+} from '@leo/core/social';
+import type { MediaAsset } from '@leo/core/media';
 
 export class FacebookProvider implements SocialProvider {
   readonly platform = 'facebook';

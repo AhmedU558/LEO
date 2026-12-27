@@ -1,10 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import type { Agent } from '@ownpilot/core/agent';
-import type { Memory } from '@ownpilot/core/memory/memory.js';
-import type { ConversationSummary } from '@ownpilot/core/memory/types.js';
+import type { Agent } from '@leo/core/agent';
+import type { Memory } from '@leo/core/memory/memory.js';
+import type { ConversationSummary } from '@leo/core/memory/types.js';
 
 const mockGetLLMRouter = vi.hoisted(() => vi.fn());
-vi.mock('@ownpilot/core/services', () => ({
+vi.mock('@leo/core/services', () => ({
   getLLMRouter: mockGetLLMRouter,
 }));
 

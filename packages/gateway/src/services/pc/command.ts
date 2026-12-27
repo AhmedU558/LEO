@@ -7,10 +7,10 @@
 
 import { spawn, execFile, type ChildProcess } from 'node:child_process';
 import * as fs from 'node:fs/promises';
-import type { ToolContext, ToolExecutionResult } from '@ownpilot/core/tools';
-import { createSanitizedEnv } from '@ownpilot/core/sandbox';
-import { isDestructiveCommand } from '@ownpilot/core/security';
-import { getErrorMessage } from '@ownpilot/core/services';
+import type { ToolContext, ToolExecutionResult } from '@leo/core/tools';
+import { createSanitizedEnv } from '@leo/core/sandbox';
+import { isDestructiveCommand } from '@leo/core/security';
+import { getErrorMessage } from '@leo/core/services';
 import {
   ask,
   failed,

@@ -22,5 +22,5 @@ User
 ## Guiding Principles
 
 - **Cross-workspace access MUST fail closed.** Agents and tools cannot query or interact with resources outside their authenticated workspace boundary.
-- **Implicit Ownership is Disabled:** Unsafe passwordless remote-access shortcuts from the OwnPilot foundation are disabled for exposed deployments.
+- **Implicit Ownership is Disabled:** Unsafe passwordless remote-access shortcuts from the LEO foundation are disabled for exposed deployments.
 - **Session Validation:** Uses HttpOnly cookies, secure validation, trusted-origin protections, and password throttling.

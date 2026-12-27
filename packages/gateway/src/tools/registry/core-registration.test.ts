@@ -1,6 +1,6 @@
 ﻿import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { registerGatewayTools, registerDynamicTools } from './core-registration.js';
-import { ToolRegistry, registerAllTools } from '@ownpilot/core/tools';
+import { ToolRegistry, registerAllTools } from '@leo/core/tools';
 import * as permissionService from '../../services/tool/permission.js';
 
 vi.mock('../../services/tool/permission.js', () => ({

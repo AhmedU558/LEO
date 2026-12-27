@@ -14,8 +14,8 @@ describe('host-path', () => {
 
   describe('with env vars configured', () => {
     beforeEach(() => {
-      process.env.OWNPILOT_HOST_FS = '/host-home';
-      process.env.OWNPILOT_HOST_FS_HOST_PREFIX = '/home/user';
+      process.env.LEO_HOST_FS = '/host-home';
+      process.env.LEO_HOST_FS_HOST_PREFIX = '/home/user';
     });
 
     test('toHostPath: /host-home/projects/x → /home/user/projects/x', async () => {
@@ -69,15 +69,15 @@ describe('host-path', () => {
     });
 
     test('trailing slash handling: /host-home/ and /host-home both work', async () => {
-      process.env.OWNPILOT_HOST_FS = '/host-home/';
-      process.env.OWNPILOT_HOST_FS_HOST_PREFIX = '/home/user/';
+      process.env.LEO_HOST_FS = '/host-home/';
+      process.env.LEO_HOST_FS_HOST_PREFIX = '/home/user/';
       const { toHostPath } = await import('./host-path.js');
       expect(toHostPath('/host-home/projects')).toBe('/home/user/projects');
     });
 
     test('trailing backslash handling works for configured prefixes', async () => {
-      process.env.OWNPILOT_HOST_FS = 'C:\\host-home\\';
-      process.env.OWNPILOT_HOST_FS_HOST_PREFIX = 'D:\\Users\\owner\\';
+      process.env.LEO_HOST_FS = 'C:\\host-home\\';
+      process.env.LEO_HOST_FS_HOST_PREFIX = 'D:\\Users\\owner\\';
       const { toHostPath } = await import('./host-path.js');
       expect(toHostPath('C:\\host-home\\projects\\x')).toBe('D:\\Users\\owner\\projects\\x');
     });
@@ -85,8 +85,8 @@ describe('host-path', () => {
 
   describe('without env vars', () => {
     beforeEach(() => {
-      delete process.env.OWNPILOT_HOST_FS;
-      delete process.env.OWNPILOT_HOST_FS_HOST_PREFIX;
+      delete process.env.LEO_HOST_FS;
+      delete process.env.LEO_HOST_FS_HOST_PREFIX;
     });
 
     test('isHostFsConfigured: false when HOST_FS missing', async () => {
@@ -107,15 +107,15 @@ describe('host-path', () => {
 
   describe('partial env vars', () => {
     test('isHostFsConfigured: false when only HOST_FS set', async () => {
-      process.env.OWNPILOT_HOST_FS = '/host-home';
-      delete process.env.OWNPILOT_HOST_FS_HOST_PREFIX;
+      process.env.LEO_HOST_FS = '/host-home';
+      delete process.env.LEO_HOST_FS_HOST_PREFIX;
       const { isHostFsConfigured } = await import('./host-path.js');
       expect(isHostFsConfigured()).toBe(false);
     });
 
     test('isHostFsConfigured: false when only HOST_PREFIX set', async () => {
-      delete process.env.OWNPILOT_HOST_FS;
-      process.env.OWNPILOT_HOST_FS_HOST_PREFIX = '/home/user';
+      delete process.env.LEO_HOST_FS;
+      process.env.LEO_HOST_FS_HOST_PREFIX = '/home/user';
       const { isHostFsConfigured } = await import('./host-path.js');
       expect(isHostFsConfigured()).toBe(false);
     });

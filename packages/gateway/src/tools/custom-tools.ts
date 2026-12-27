@@ -16,8 +16,8 @@ import {
   type ToolPermission,
   type ToolStatus,
 } from '../db/repositories/custom/tools.js';
-import { validateToolCode } from '@ownpilot/core/sandbox';
-import type { ToolDefinition } from '@ownpilot/core/tools';
+import { validateToolCode } from '@leo/core/sandbox';
+import type { ToolDefinition } from '@leo/core/tools';
 import { invalidateAgentCache } from '../services/agent/cache.js';
 import {
   registerToolConfigRequirements,

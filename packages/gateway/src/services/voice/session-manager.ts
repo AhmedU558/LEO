@@ -15,7 +15,7 @@ import {
   type VoiceSessionEvent,
   type VoiceProvider,
   type VoiceProviderEvents,
-} from '@ownpilot/core/voice';
+} from '@leo/core/voice';
 import { MockVoiceProvider } from './providers/mock-provider.js';
 import { OpenAIRealtimeVoiceProvider } from './providers/openai-realtime.js';
 import { LocalVoiceProvider } from './providers/local-provider.js';

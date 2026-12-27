@@ -12,7 +12,7 @@
  */
 
 import { vi, describe, it, expect, beforeEach } from 'vitest';
-import type { PulseResult } from '@ownpilot/core/services';
+import type { PulseResult } from '@leo/core/services';
 
 // ============================================================================
 // Mock log so we can assert on log.warn in the error branch
@@ -36,7 +36,7 @@ vi.mock('../services/log.js', () => ({
 const mockEventEmit = vi.fn();
 const mockEventEmitRaw = vi.fn();
 
-vi.mock('@ownpilot/core/events', async (importOriginal) => {
+vi.mock('@leo/core/events', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,

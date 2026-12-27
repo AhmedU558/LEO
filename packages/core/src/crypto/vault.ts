@@ -72,8 +72,8 @@ export class SecureVault {
   constructor(config: VaultConfig) {
     this.config = {
       path: config.path,
-      service: config.service ?? 'ownpilot',
-      account: config.account ?? 'ownpilot',
+      service: config.service ?? 'leo',
+      account: config.account ?? 'leo',
       iterations: config.iterations ?? 600_000,
     };
   }

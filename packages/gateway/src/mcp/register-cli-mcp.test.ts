@@ -46,7 +46,7 @@ describe('registerMcpForCli', () => {
     // Verify written config
     const writeCall = vi.mocked(writeFile).mock.calls[0]!;
     const written = JSON.parse(writeCall[1] as string);
-    expect(written.mcpServers.ownpilot).toEqual({
+    expect(written.mcpServers.leo).toEqual({
       type: 'http',
       url: 'http://localhost:9090/api/v1/mcp/serve',
     });
@@ -60,7 +60,7 @@ describe('registerMcpForCli', () => {
 
     const writeCall = vi.mocked(writeFile).mock.calls[0]!;
     const written = JSON.parse(writeCall[1] as string);
-    expect(written.mcpServers.ownpilot).toEqual({
+    expect(written.mcpServers.leo).toEqual({
       httpUrl: 'http://localhost:8080/api/v1/mcp/serve',
       trust: true,
     });
@@ -75,11 +75,11 @@ describe('registerMcpForCli', () => {
     const writeCall = vi.mocked(writeFile).mock.calls[0]!;
     const written = JSON.parse(writeCall[1] as string);
     // Codex uses stdio transport (not streamable-http)
-    expect(written.mcpServers.ownpilot).toEqual({
+    expect(written.mcpServers.leo).toEqual({
       type: 'stdio',
       command: 'node',
       args: ['./cli-mcp-server.js'],
-      env: { OWNPILOT_URL: 'http://localhost:8080' },
+      env: { LEO_URL: 'http://localhost:8080' },
     });
   });
 
@@ -105,7 +105,7 @@ describe('registerMcpForCli', () => {
     const writeCall = vi.mocked(writeFile).mock.calls[0]!;
     const written = JSON.parse(writeCall[1] as string);
     expect(written.mcpServers.other).toBeDefined();
-    expect(written.mcpServers.ownpilot).toBeDefined();
+    expect(written.mcpServers.leo).toBeDefined();
     expect(written.otherSetting).toBe(true);
   });
 
@@ -117,11 +117,11 @@ describe('registerMcpForCli', () => {
 
     const writeCall = vi.mocked(writeFile).mock.calls[0]!;
     const written = JSON.parse(writeCall[1] as string);
-    expect(written.mcpServers.ownpilot).toEqual({
+    expect(written.mcpServers.leo).toEqual({
       type: 'stdio',
       command: 'node',
       args: ['/path/to/mcp-server.js'],
-      env: { OWNPILOT_URL: 'http://localhost:8080' },
+      env: { LEO_URL: 'http://localhost:8080' },
     });
   });
 });
@@ -150,7 +150,7 @@ describe('unregisterMcpForCli', () => {
     vi.mocked(readFile).mockResolvedValue(
       JSON.stringify({
         mcpServers: {
-          ownpilot: { type: 'http', url: 'http://localhost:8080/api/v1/mcp/serve' },
+          leo: { type: 'http', url: 'http://localhost:8080/api/v1/mcp/serve' },
           other: { type: 'stdio', command: 'other' },
         },
       })
@@ -159,14 +159,14 @@ describe('unregisterMcpForCli', () => {
     vi.mocked(mkdir).mockResolvedValue(undefined);
   });
 
-  it('should remove ownpilot from config', async () => {
+  it('should remove leo from config', async () => {
     const result = await unregisterMcpForCli('claude');
 
     expect(result.success).toBe(true);
 
     const writeCall = vi.mocked(writeFile).mock.calls[0]!;
     const written = JSON.parse(writeCall[1] as string);
-    expect(written.mcpServers.ownpilot).toBeUndefined();
+    expect(written.mcpServers.leo).toBeUndefined();
     expect(written.mcpServers.other).toBeDefined();
   });
 
@@ -189,7 +189,7 @@ describe('getMcpConfigSnippet', () => {
     expect(configPath).toContain('.claude');
     expect(snippet).toEqual({
       mcpServers: {
-        ownpilot: {
+        leo: {
           type: 'http',
           url: 'http://myserver:8080/api/v1/mcp/serve',
         },
@@ -200,7 +200,7 @@ describe('getMcpConfigSnippet', () => {
   it('should use default URL', () => {
     const { snippet } = getMcpConfigSnippet('gemini');
 
-    const entry = (snippet.mcpServers as Record<string, Record<string, string>>).ownpilot;
+    const entry = (snippet.mcpServers as Record<string, Record<string, string>>).leo;
     expect(entry.httpUrl).toContain('localhost:8080');
     expect(entry.trust).toBe(true);
   });

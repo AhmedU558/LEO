@@ -183,7 +183,7 @@ describe('Code Execution Permissions', () => {
     expect(content.error).toContain('failed to load');
   });
 
-  it('should block in CLI context without OWNPILOT_ALLOW_LOCAL_EXEC=1 env flag (safe default)', async () => {
+  it('should block in CLI context without LEO_ALLOW_LOCAL_EXEC=1 env flag (safe default)', async () => {
     const result = await executeJavaScriptExecutor(
       { code: 'console.log("hello")' },
       makeContext({
@@ -194,11 +194,11 @@ describe('Code Execution Permissions', () => {
     // Safe by default: execution is blocked without explicit env flag
     expect(result.isError).toBe(true);
     const content = result.content as Record<string, unknown>;
-    expect(content.error as string).toContain('OWNPILOT_ALLOW_LOCAL_EXEC');
+    expect(content.error as string).toContain('LEO_ALLOW_LOCAL_EXEC');
   });
 
-  it('should allow in CLI context when OWNPILOT_ALLOW_LOCAL_EXEC=1 is set', async () => {
-    if (process.env.OWNPILOT_ALLOW_LOCAL_EXEC !== '1') return;
+  it('should allow in CLI context when LEO_ALLOW_LOCAL_EXEC=1 is set', async () => {
+    if (process.env.LEO_ALLOW_LOCAL_EXEC !== '1') return;
     const result = await executeJavaScriptExecutor(
       { code: 'console.log("hello")' },
       makeContext({ userId: undefined })

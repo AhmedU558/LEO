@@ -17,8 +17,8 @@
  * exotic falls back to run_cli_tool with hand-rolled args.
  */
 
-import type { ToolDefinition } from '@ownpilot/core/tools';
-import { getErrorMessage } from '@ownpilot/core/services';
+import type { ToolDefinition } from '@leo/core/tools';
+import { getErrorMessage } from '@leo/core/services';
 import { getCliToolService } from '../services/cli/tool-service.js';
 
 // =============================================================================

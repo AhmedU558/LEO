@@ -1,4 +1,4 @@
-# OwnPilot
+# LEO
 
 Privacy-first personal AI assistant platform. TypeScript monorepo with Turborepo.
 
@@ -20,7 +20,7 @@ packages/
 - **Event system**: EventBus, HookBus, ScopedBus in `packages/core/src/events/`
 - **Plugin system**: PluginRegistry with isolation, marketplace, runtime in `packages/core/src/plugins/`
 - **User Extensions**: Native tool bundles (JS code, triggers, services) in `packages/gateway/src/services/extension/service.ts`. DB table: `user_extensions`. API: `/extensions`
-- **Skills (AgentSkills.io)**: Open standard SKILL.md format for agent instructions. Parser: `packages/gateway/src/services/skill/agentskills-parser.ts`. Format field: `'ownpilot' | 'agentskills'`
+- **Skills (AgentSkills.io)**: Open standard SKILL.md format for agent instructions. Parser: `packages/gateway/src/services/skill/agentskills-parser.ts`. Format field: `'leo' | 'agentskills'`
 - **Edge/IoT**: MQTT broker (Mosquitto) integration for edge device management. Types: `packages/core/src/edge/`. Service: `packages/gateway/src/services/edge/service.ts`. Routes: `/api/v1/edge`
 - **Channels**: Channel manager and Telegram/WhatsApp/Slack/Discord/Matrix plugins live under `packages/gateway/src/channels/`
 - **Test framework**: Vitest across all packages. The suite is large and changes frequently; use `node scripts/report-code-health.mjs` for current test-file counts and `pnpm run test` for authoritative pass counts.

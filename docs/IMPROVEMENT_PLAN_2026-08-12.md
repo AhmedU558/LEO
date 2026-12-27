@@ -129,8 +129,8 @@ shipped green. Replace with value assertions:
 
 - One 12 ms observation ⇒ `le="10"` is `0`, `le="25"` is `1`, `le="+Inf"` is `1`, `_count` is `1`, `_sum` is `12`.
 - Two observations on **different** routes ⇒ each `_sum` reflects only its own route.
-- Any number of series ⇒ exactly **one** `# HELP ownpilot_http_requests_total` line
-  (`(out.match(/# HELP ownpilot_http_requests_total/g) ?? []).length === 1`).
+- Any number of series ⇒ exactly **one** `# HELP leo_http_requests_total` line
+  (`(out.match(/# HELP leo_http_requests_total/g) ?? []).length === 1`).
 - A route containing `"` ⇒ the emitted label value is escaped.
 - `/api/v1/metrics` is not recorded.
 - `MAX_SERIES + 1` distinct routes ⇒ map size stays at `MAX_SERIES`, overflow lands in `__other__`.
@@ -225,9 +225,9 @@ Code references **141** distinct `process.env.*` names; `.env.example` documents
 most introduced by the June 2026 security sweep as deliberate opt-ins:
 
 ```
-OWNPILOT_ALLOW_LOCAL_LLM_URL          OWNPILOT_ENABLE_SKILL_SCRIPTS
-OWNPILOT_ALLOW_LOCAL_EMBEDDING_URL    OWNPILOT_ENABLE_EXTENSION_HOST_ACCESS
-OWNPILOT_ALLOW_LOCAL_EXEC             OWNPILOT_CODING_AGENT_ANY_DIR
+LEO_ALLOW_LOCAL_LLM_URL          LEO_ENABLE_SKILL_SCRIPTS
+LEO_ALLOW_LOCAL_EMBEDDING_URL    LEO_ENABLE_EXTENSION_HOST_ACCESS
+LEO_ALLOW_LOCAL_EXEC             LEO_CODING_AGENT_ANY_DIR
 LOCAL_EXEC_REQUIRE_APPROVAL           DOCKER_SANDBOX_RELAXED_SECURITY
 EXPOSE_INTERNAL_ERRORS                TRUSTED_PROXY
 HTTPS_ONLY / HTTPS_PORT               BOOTSTRAP_TOKEN
@@ -249,7 +249,7 @@ turned off?"_ without grepping the source.
 # Security escape hatches  (default: OFF — each DISABLES a protection)
 # ===========================================
 # Every flag below weakens a default. Set only with a specific reason.
-# OWNPILOT_ALLOW_LOCAL_LLM_URL=0        # allow private/loopback LLM base URLs (bypasses SSRF guard)
+# LEO_ALLOW_LOCAL_LLM_URL=0        # allow private/loopback LLM base URLs (bypasses SSRF guard)
 # ... one line per flag: what it turns off, and the default
 ```
 
@@ -302,7 +302,7 @@ then raise per release.
 
 #### Changes
 
-1. Run `pnpm --filter @ownpilot/gateway test:coverage`, record the four percentages.
+1. Run `pnpm --filter @leo/gateway test:coverage`, record the four percentages.
 2. Add to `packages/gateway/vitest.config.ts`:
    ```ts
    thresholds: { statements: M-2, branches: M-2, functions: M-2, lines: M-2 }
@@ -313,7 +313,7 @@ then raise per release.
 
 #### Acceptance criteria
 
-- [ ] `pnpm --filter @ownpilot/gateway test:coverage` fails when coverage drops below the gate.
+- [ ] `pnpm --filter @leo/gateway test:coverage` fails when coverage drops below the gate.
 - [ ] The gate value and its measurement date are recorded in the config comment.
 
 ---
@@ -553,7 +553,7 @@ smaller or the fix better, and none invalidated a decision:
    measuring. Fixed by tracking observations separately from buckets.
 
 3. **The escape-hatch flags do not share a convention.**
-   `OWNPILOT_ALLOW_LOCAL_EXEC` activates on `'1'`; every sibling activates on
+   `LEO_ALLOW_LOCAL_EXEC` activates on `'1'`; every sibling activates on
    `'true'`. Setting it to `true` silently does nothing. The registry encodes
    each flag's real activating value rather than assuming uniformity, and a test
    pins that behaviour.
@@ -706,8 +706,8 @@ was tested rather than trusted, by running the full stack locally:
 ```
 docker compose -f docker-compose.db.yml up -d          # pgvector/pg16
 gateway  PORT=8200 + POSTGRES_* + BOOTSTRAP_TOKEN(64+)  # /health/ready in ~4s
-POST /api/v1/auth/password  -H 'X-Bootstrap-Token: …'   # sets OwnPilot2026!
-pnpm --filter @ownpilot/ui exec playwright test
+POST /api/v1/auth/password  -H 'X-Bootstrap-Token: …'   # sets LEO2026!
+pnpm --filter @leo/ui exec playwright test
 ```
 
 Result against that live stack: **59 failed · 36 passed · 1 skipped**.

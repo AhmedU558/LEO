@@ -21,10 +21,10 @@ import {
   type TaskExecutionResult,
   type SchedulerNotificationBridge,
   type TaskNotificationEvent,
-} from '@ownpilot/core/scheduler';
-import type { NotificationRequest } from '@ownpilot/core/scheduler';
-import { getChannelService } from '@ownpilot/core/channels';
-import { getLLMRouter } from '@ownpilot/core/services';
+} from '@leo/core/scheduler';
+import type { NotificationRequest } from '@leo/core/scheduler';
+import { getChannelService } from '@leo/core/channels';
+import { getLLMRouter } from '@leo/core/services';
 import { getOrCreateChatAgent } from '../services/agent/service.js';
 import { getDataPaths } from '../paths/index.js';
 import { getLog } from '../services/log.js';

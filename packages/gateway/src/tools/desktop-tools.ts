@@ -4,7 +4,7 @@
  * The user allows each app once per chat; see services/desktop/ for the rules.
  */
 
-import type { ToolContext, ToolDefinition } from '@ownpilot/core/tools';
+import type { ToolContext, ToolDefinition } from '@leo/core/tools';
 import { runDesktopTool } from '../services/desktop/desktop.js';
 import type { ToolExecutionResult } from '../services/tool/executor.js';
 

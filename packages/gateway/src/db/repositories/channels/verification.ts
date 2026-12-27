@@ -15,7 +15,7 @@ import { BaseRepository } from '../base.js';
 
 interface ChannelVerificationTokenEntity {
   id: string;
-  ownpilotUserId: string;
+  leoUserId: string;
   token: string;
   platform: string | null;
   expiresAt: Date;
@@ -31,7 +31,7 @@ interface ChannelVerificationTokenEntity {
 
 interface TokenRow {
   id: string;
-  ownpilot_user_id: string;
+  leo_user_id: string;
   token: string;
   platform: string | null;
   expires_at: string;
@@ -44,7 +44,7 @@ interface TokenRow {
 function rowToEntity(row: TokenRow): ChannelVerificationTokenEntity {
   return {
     id: row.id,
-    ownpilotUserId: row.ownpilot_user_id,
+    leoUserId: row.leo_user_id,
     token: row.token,
     platform: row.platform,
     expiresAt: new Date(row.expires_at),
@@ -83,7 +83,7 @@ export class ChannelVerificationRepository extends BaseRepository {
    * Generate a new verification token.
    */
   async generateToken(
-    ownpilotUserId: string,
+    leoUserId: string,
     options?: {
       platform?: string;
       ttlMinutes?: number;
@@ -96,9 +96,9 @@ export class ChannelVerificationRepository extends BaseRepository {
     const expiresAt = new Date(Date.now() + ttlMinutes * 60 * 1000);
 
     await this.execute(
-      `INSERT INTO channel_verification_tokens (id, ownpilot_user_id, token, platform, expires_at)
+      `INSERT INTO channel_verification_tokens (id, leo_user_id, token, platform, expires_at)
        VALUES ($1, $2, $3, $4, $5)`,
-      [id, ownpilotUserId, token, options?.platform ?? null, expiresAt.toISOString()]
+      [id, leoUserId, token, options?.platform ?? null, expiresAt.toISOString()]
     );
 
     return { token, expiresAt };
@@ -170,12 +170,12 @@ export class ChannelVerificationRepository extends BaseRepository {
   /**
    * List active tokens for a user.
    */
-  async listByUser(ownpilotUserId: string): Promise<ChannelVerificationTokenEntity[]> {
+  async listByUser(leoUserId: string): Promise<ChannelVerificationTokenEntity[]> {
     const rows = await this.query<TokenRow>(
       `SELECT * FROM channel_verification_tokens
-       WHERE ownpilot_user_id = $1 AND is_used = FALSE AND expires_at > NOW()
+       WHERE leo_user_id = $1 AND is_used = FALSE AND expires_at > NOW()
        ORDER BY created_at DESC`,
-      [ownpilotUserId]
+      [leoUserId]
     );
     return rows.map(rowToEntity);
   }
@@ -183,11 +183,11 @@ export class ChannelVerificationRepository extends BaseRepository {
   /**
    * Revoke all active tokens for a user.
    */
-  async revokeAll(ownpilotUserId: string): Promise<number> {
+  async revokeAll(leoUserId: string): Promise<number> {
     const result = await this.execute(
       `DELETE FROM channel_verification_tokens
-       WHERE ownpilot_user_id = $1 AND is_used = FALSE`,
-      [ownpilotUserId]
+       WHERE leo_user_id = $1 AND is_used = FALSE`,
+      [leoUserId]
     );
     return result.changes;
   }

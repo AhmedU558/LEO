@@ -6,8 +6,8 @@
  * - Outgoing: Internal tag stripping, Markdown → Slack mrkdwn, message splitting
  */
 
-import type { ChannelIncomingMessage } from '@ownpilot/core/channels';
-import type { NormalizedAttachment } from '@ownpilot/core/services';
+import type { ChannelIncomingMessage } from '@leo/core/channels';
+import type { NormalizedAttachment } from '@leo/core/services';
 import type { ChannelNormalizer, NormalizedIncoming } from './types.js';
 import { stripInternalTags } from './base.js';
 import { splitMessage, PLATFORM_MESSAGE_LIMITS } from '../utils/message-utils.js';

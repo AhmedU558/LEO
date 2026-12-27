@@ -13,7 +13,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-const STORAGE_PREFIX = 'ownpilot-wizard-draft:';
+const STORAGE_PREFIX = 'leo-wizard-draft:';
 const DEBOUNCE_MS = 400;
 const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
 

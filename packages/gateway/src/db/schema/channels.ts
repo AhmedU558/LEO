@@ -7,10 +7,10 @@ export const CHANNELS_TABLES_SQL = `
 -- CHANNEL IDENTITY & AUTH TABLES
 -- =====================================================
 
--- Channel users: maps platform identities to OwnPilot user IDs
+-- Channel users: maps platform identities to LEO user IDs
 CREATE TABLE IF NOT EXISTS channel_users (
   id TEXT PRIMARY KEY,
-  ownpilot_user_id TEXT NOT NULL DEFAULT 'default',
+  leo_user_id TEXT NOT NULL DEFAULT 'default',
   platform TEXT NOT NULL,
   platform_user_id TEXT NOT NULL,
   platform_username TEXT,
@@ -44,7 +44,7 @@ CREATE TABLE IF NOT EXISTS channel_sessions (
 -- Channel verification tokens (PIN/token auth flow)
 CREATE TABLE IF NOT EXISTS channel_verification_tokens (
   id TEXT PRIMARY KEY,
-  ownpilot_user_id TEXT NOT NULL DEFAULT 'default',
+  leo_user_id TEXT NOT NULL DEFAULT 'default',
   token TEXT NOT NULL UNIQUE,
   platform TEXT,
   expires_at TIMESTAMP NOT NULL,
@@ -88,6 +88,27 @@ CREATE TABLE IF NOT EXISTS channel_assets (
 
 export const CHANNELS_MIGRATIONS_SQL = `
 -- =====================================================
+-- MIGRATION: Names from before LEO got its own (OwnPilot)
+-- =====================================================
+
+DO $$ BEGIN
+  IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = 'channel_users' AND column_name = 'ownpilot_user_id') THEN
+    ALTER TABLE channel_users RENAME COLUMN ownpilot_user_id TO leo_user_id;
+  END IF;
+  IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = 'channel_verification_tokens' AND column_name = 'ownpilot_user_id') THEN
+    ALTER TABLE channel_verification_tokens RENAME COLUMN ownpilot_user_id TO leo_user_id;
+  END IF;
+  IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = 'user_extensions' AND column_name = 'format' AND column_default LIKE '%ownpilot%') THEN
+    ALTER TABLE user_extensions DROP CONSTRAINT IF EXISTS user_extensions_format_check;
+    UPDATE user_extensions SET format = 'leo' WHERE format = 'ownpilot';
+    UPDATE user_extensions SET manifest = jsonb_set(manifest, '{format}', '"leo"') WHERE manifest->>'format' = 'ownpilot';
+    ALTER TABLE user_extensions ALTER COLUMN format SET DEFAULT 'leo';
+    ALTER TABLE user_extensions ADD CONSTRAINT user_extensions_format_check CHECK (format IN ('leo', 'agentskills'));
+  END IF;
+END $$;
+ALTER INDEX IF EXISTS idx_channel_users_ownpilot RENAME TO idx_channel_users_leo;
+
+-- =====================================================
 -- MIGRATION: Add status column to channel_users (missing from initial schema, GH#108)
 -- =====================================================
 
@@ -130,7 +151,7 @@ END $$;
 DO $$ BEGIN
   IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_name = 'user_extensions')
      AND NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'user_extensions' AND column_name = 'format') THEN
-    ALTER TABLE user_extensions ADD COLUMN format TEXT NOT NULL DEFAULT 'ownpilot';
+    ALTER TABLE user_extensions ADD COLUMN format TEXT NOT NULL DEFAULT 'leo';
   END IF;
 END $$;
 
@@ -152,8 +173,8 @@ CREATE TABLE IF NOT EXISTS user_extensions (
   version TEXT NOT NULL DEFAULT '1.0.0',
   description TEXT,
   category TEXT DEFAULT 'other',
-  format TEXT NOT NULL DEFAULT 'ownpilot'
-    CHECK(format IN ('ownpilot', 'agentskills')),
+  format TEXT NOT NULL DEFAULT 'leo'
+    CHECK(format IN ('leo', 'agentskills')),
   icon TEXT,
   author_name TEXT,
   manifest JSONB NOT NULL DEFAULT '{}',
@@ -179,14 +200,14 @@ CREATE TABLE IF NOT EXISTS user_extension_removals (
 
 export const CHANNELS_INDEXES_SQL = `
 -- Channel identity & auth indexes
-CREATE INDEX IF NOT EXISTS idx_channel_users_ownpilot ON channel_users(ownpilot_user_id);
+CREATE INDEX IF NOT EXISTS idx_channel_users_leo ON channel_users(leo_user_id);
 CREATE INDEX IF NOT EXISTS idx_channel_users_platform ON channel_users(platform, platform_user_id);
 CREATE INDEX IF NOT EXISTS idx_channel_users_verified ON channel_users(is_verified);
 CREATE INDEX IF NOT EXISTS idx_channel_sessions_user ON channel_sessions(channel_user_id);
 CREATE INDEX IF NOT EXISTS idx_channel_sessions_plugin ON channel_sessions(channel_plugin_id);
 CREATE INDEX IF NOT EXISTS idx_channel_sessions_conversation ON channel_sessions(conversation_id);
 CREATE INDEX IF NOT EXISTS idx_channel_verification_token ON channel_verification_tokens(token);
-CREATE INDEX IF NOT EXISTS idx_channel_verification_user ON channel_verification_tokens(ownpilot_user_id);
+CREATE INDEX IF NOT EXISTS idx_channel_verification_user ON channel_verification_tokens(leo_user_id);
 CREATE INDEX IF NOT EXISTS idx_channel_verification_expires ON channel_verification_tokens(expires_at);
 CREATE INDEX IF NOT EXISTS idx_dm_pairing_code ON dm_pairing_requests(code, platform);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_dm_pairing_active_code

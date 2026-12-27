@@ -5,7 +5,7 @@ import type {
   VoiceProviderEvents,
   VoiceProviderOptions,
   VoiceSessionStatus,
-} from '@ownpilot/core/voice';
+} from '@leo/core/voice';
 import { parseSiteCommand } from '../site-commands.js';
 import { checkRemoteProvider, remoteReply } from '../remote-replies.js';
 

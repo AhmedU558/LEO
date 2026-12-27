@@ -7,9 +7,9 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 const MQTT_CONFIG = `# Configure MQTT broker in .env or Config Center:
 MQTT_BROKER_URL=mqtt://localhost:1883
-MQTT_USERNAME=ownpilot          # optional
+MQTT_USERNAME=leo          # optional
 MQTT_PASSWORD=secret            # optional
-MQTT_CLIENT_ID=ownpilot-server  # optional, auto-generated if omitted
+MQTT_CLIENT_ID=leo-server  # optional, auto-generated if omitted
 
 # For TLS:
 MQTT_BROKER_URL=mqtts://broker.example.com:8883

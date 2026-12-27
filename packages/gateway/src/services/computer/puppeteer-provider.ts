@@ -1,8 +1,4 @@
-import type {
-  BrowserProvider,
-  ComputerAction,
-  ComputerActionResult,
-} from '@ownpilot/core/computer';
+import type { BrowserProvider, ComputerAction, ComputerActionResult } from '@leo/core/computer';
 import { getBrowserService } from '../browser-service.js';
 import type { ExecutionTaskContext } from '../execution-task-context.js';
 

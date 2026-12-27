@@ -5,15 +5,15 @@
  * Use --token flag to override the database setting (for testing).
  */
 
-import { createSimpleAgent } from '@ownpilot/core/agent';
+import { createSimpleAgent } from '@leo/core/agent';
 import { createTelegramBot, type TelegramConfig } from '../telegram/index.js';
 import {
   loadApiKeysToEnvironment,
   getDefaultProvider,
   getApiKey,
   getDefaultModel,
-} from '@ownpilot/gateway/config';
-import { settingsRepo } from '@ownpilot/gateway/db';
+} from '@leo/gateway/config';
+import { settingsRepo } from '@leo/gateway/db';
 import { replaceShutdownSignalHandlers } from './shutdown-signals.js';
 
 interface BotOptions {

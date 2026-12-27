@@ -6,7 +6,7 @@ const footerLinks = {
     { label: 'Features', href: '/#features' },
     { label: 'Architecture', href: '/docs/architecture' },
     { label: 'Changelog', href: '/changelog' },
-    { label: 'Roadmap', href: 'https://github.com/ownpilot/ownpilot/issues' },
+    { label: 'Roadmap', href: 'https://github.com/AhmedU558/LEO/issues' },
   ],
   Documentation: [
     { label: 'Getting Started', href: '/docs/getting-started' },
@@ -15,16 +15,16 @@ const footerLinks = {
     { label: 'Deployment', href: '/docs/deployment' },
   ],
   Community: [
-    { label: 'GitHub', href: 'https://github.com/ownpilot/ownpilot', external: true },
-    { label: 'Issues', href: 'https://github.com/ownpilot/ownpilot/issues', external: true },
+    { label: 'GitHub', href: 'https://github.com/AhmedU558/LEO', external: true },
+    { label: 'Issues', href: 'https://github.com/AhmedU558/LEO/issues', external: true },
     {
       label: 'Discussions',
-      href: 'https://github.com/ownpilot/ownpilot/discussions',
+      href: 'https://github.com/AhmedU558/LEO/discussions',
       external: true,
     },
     {
       label: 'Contributing',
-      href: 'https://github.com/ownpilot/ownpilot/blob/main/CONTRIBUTING.md',
+      href: 'https://github.com/AhmedU558/LEO/blob/main/CONTRIBUTING.md',
       external: true,
     },
   ],
@@ -90,7 +90,7 @@ export function Footer() {
           <p className="text-xs text-[var(--color-text-subtle)]">© 2026 LEO. MIT License.</p>
           <div className="flex items-center gap-4">
             <a
-              href="https://github.com/ownpilot/ownpilot"
+              href="https://github.com/AhmedU558/LEO"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[var(--color-text-subtle)] hover:text-[var(--color-text)] transition-colors"

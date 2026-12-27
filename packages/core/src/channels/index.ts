@@ -1,5 +1,5 @@
 /**
- * @ownpilot/core - Channels Module
+ * @leo/core - Channels Module
  *
  * Unified channel-as-plugin architecture for multi-platform messaging.
  * Channels are plugins that implement ChannelPluginAPI and communicate
@@ -12,7 +12,7 @@
  *   getChannelService,
  *   ChannelEvents,
  *   type ChannelPluginAPI,
- * } from '@ownpilot/core';
+ * } from '@leo/core';
  * ```
  */
 

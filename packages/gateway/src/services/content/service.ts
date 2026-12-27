@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import type { ContentItem, PlatformVariant } from '@ownpilot/core/content';
+import type { ContentItem, PlatformVariant } from '@leo/core/content';
 import { createContentRepository } from '../../db/repositories/content.js';
 
 export class ContentService {

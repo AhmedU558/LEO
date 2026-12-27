@@ -28,7 +28,7 @@ vi.mock('@modelcontextprotocol/sdk/types.js', () => ({
   CallToolRequestSchema: Symbol('CallToolRequestSchema'),
 }));
 
-import { createServer, callOwnPilotTool, TOOLS } from './cli-mcp-server.js';
+import { createServer, callLeoTool, TOOLS } from './cli-mcp-server.js';
 
 // =============================================================================
 // Tool Definitions
@@ -88,15 +88,15 @@ describe('createServer', () => {
 });
 
 // =============================================================================
-// callOwnPilotTool
+// callLeoTool
 // =============================================================================
 
-describe('callOwnPilotTool', () => {
+describe('callLeoTool', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
-  it('should call OwnPilot API and return result', async () => {
+  it('should call LEO API and return result', async () => {
     const mockFetch = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => ({
@@ -106,7 +106,7 @@ describe('callOwnPilotTool', () => {
     });
     vi.stubGlobal('fetch', mockFetch);
 
-    const result = await callOwnPilotTool('search_tools', { query: 'email' });
+    const result = await callLeoTool('search_tools', { query: 'email' });
 
     expect(result.content).toBe('Found 5 tools');
     expect(result.isError).toBe(false);
@@ -129,7 +129,7 @@ describe('callOwnPilotTool', () => {
     });
     vi.stubGlobal('fetch', mockFetch);
 
-    const result = await callOwnPilotTool('use_tool', { tool_name: 'core.xxx', arguments: {} });
+    const result = await callLeoTool('use_tool', { tool_name: 'core.xxx', arguments: {} });
 
     expect(result.isError).toBe(true);
     expect(result.content).toContain('500');
@@ -141,7 +141,7 @@ describe('callOwnPilotTool', () => {
     const mockFetch = vi.fn().mockRejectedValue(new Error('ECONNREFUSED'));
     vi.stubGlobal('fetch', mockFetch);
 
-    const result = await callOwnPilotTool('search_tools', { query: 'test' });
+    const result = await callLeoTool('search_tools', { query: 'test' });
 
     expect(result.isError).toBe(true);
     expect(result.content).toContain('ECONNREFUSED');
@@ -159,7 +159,7 @@ describe('callOwnPilotTool', () => {
     });
     vi.stubGlobal('fetch', mockFetch);
 
-    const result = await callOwnPilotTool('use_tool', { tool_name: 'nonexistent', arguments: {} });
+    const result = await callLeoTool('use_tool', { tool_name: 'nonexistent', arguments: {} });
 
     expect(result.isError).toBe(true);
     expect(result.content).toBe('Tool not found');

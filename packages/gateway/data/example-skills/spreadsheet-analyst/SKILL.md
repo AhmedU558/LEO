@@ -1,8 +1,8 @@
 ---
 name: spreadsheet-analyst
-description: OwnPilot official general skill for planning spreadsheet models, analyzing CSV or table data, explaining formulas, checking data quality, and designing reports. Use when the user works with spreadsheet-like data.
+description: LEO official general skill for planning spreadsheet models, analyzing CSV or table data, explaining formulas, checking data quality, and designing reports. Use when the user works with spreadsheet-like data.
 metadata:
-  author: OwnPilot Official
+  author: LEO Official
   version: "1.0.0"
 license: MIT
 ---

@@ -1,9 +1,9 @@
 /**
  * Module Resolver
  *
- * Solves the pnpm strict mode problem: tools in @ownpilot/core need packages
+ * Solves the pnpm strict mode problem: tools in @leo/core need packages
  * (sharp, pdf-parse, pdfkit, music-metadata, nodemailer, imapflow) that are
- * installed in @ownpilot/gateway. In pnpm strict mode, each workspace package
+ * installed in @leo/gateway. In pnpm strict mode, each workspace package
  * has isolated node_modules and can only resolve its own dependencies.
  *
  * Gateway registers its import context at startup via setModuleResolver().
@@ -22,7 +22,7 @@ let _resolver: ((moduleName: string) => Promise<unknown>) | null = null;
  *
  * @example
  * // In gateway/src/server.ts:
- * import { setModuleResolver } from '@ownpilot/core';
+ * import { setModuleResolver } from '@leo/core';
  * setModuleResolver((name) => import(name));
  */
 export function setModuleResolver(resolver: (moduleName: string) => Promise<unknown>): void {

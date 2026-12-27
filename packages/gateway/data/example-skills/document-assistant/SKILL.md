@@ -1,8 +1,8 @@
 ---
 name: document-assistant
-description: OwnPilot official general skill for drafting, editing, restructuring, and reviewing long-form documents, reports, proposals, policies, and documentation. Use when the user asks to create or improve a document.
+description: LEO official general skill for drafting, editing, restructuring, and reviewing long-form documents, reports, proposals, policies, and documentation. Use when the user asks to create or improve a document.
 metadata:
-  author: OwnPilot Official
+  author: LEO Official
   version: "1.0.0"
 license: MIT
 ---

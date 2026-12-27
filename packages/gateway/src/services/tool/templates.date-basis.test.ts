@@ -17,8 +17,8 @@
 
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { TOOL_TEMPLATES } from './templates.js';
-import { createDynamicToolRegistry } from '@ownpilot/core/tools';
-import { validateToolCode } from '@ownpilot/core/sandbox';
+import { createDynamicToolRegistry } from '@leo/core/tools';
+import { validateToolCode } from '@leo/core/sandbox';
 
 // Pin the zone in beforeAll (runs after imports, before tests). September
 // 2026: Europe/Kiev is UTC+3 (summer time). Node >= 16 honors runtime TZ

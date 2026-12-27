@@ -60,14 +60,14 @@ describe('useSkipHome', () => {
   });
 
   it('reads skipHome=true from localStorage', () => {
-    localStorage.setItem('ownpilot:test:skipHome', 'true');
+    localStorage.setItem('leo:test:skipHome', 'true');
     const t = renderHook('test');
     expect(t.resultRef.current!.skipHome).toBe(true);
     t.cleanup();
   });
 
   it('reads skipHome=false from localStorage', () => {
-    localStorage.setItem('ownpilot:test:skipHome', 'false');
+    localStorage.setItem('leo:test:skipHome', 'false');
     const t = renderHook('test');
     expect(t.resultRef.current!.skipHome).toBe(false);
     t.cleanup();
@@ -76,10 +76,10 @@ describe('useSkipHome', () => {
   it('writes to localStorage on onSkipHomeChange', () => {
     const t = renderHook('test');
     act(() => t.resultRef.current!.onSkipHomeChange(true));
-    expect(localStorage.getItem('ownpilot:test:skipHome')).toBe('true');
+    expect(localStorage.getItem('leo:test:skipHome')).toBe('true');
 
     act(() => t.resultRef.current!.onSkipHomeChange(false));
-    expect(localStorage.getItem('ownpilot:test:skipHome')).toBe('false');
+    expect(localStorage.getItem('leo:test:skipHome')).toBe('false');
     t.cleanup();
   });
 
@@ -93,7 +93,7 @@ describe('useSkipHome', () => {
   });
 
   it('navigates to defaultTab on mount when skipHome is true (URL-based)', () => {
-    localStorage.setItem('ownpilot:test:skipHome', 'true');
+    localStorage.setItem('leo:test:skipHome', 'true');
     renderHook('test', 'overview');
     expect(mockNavigate).toHaveBeenCalledWith({ search: 'tab=overview' }, { replace: true });
   });
@@ -105,7 +105,7 @@ describe('useSkipHome', () => {
 
   it('calls onNavigate instead of navigate when provided', () => {
     const onNavigate = vi.fn();
-    localStorage.setItem('ownpilot:test:skipHome', 'true');
+    localStorage.setItem('leo:test:skipHome', 'true');
     renderHook('test', 'agents', onNavigate);
     expect(onNavigate).toHaveBeenCalledWith('agents');
     expect(onNavigate).toHaveBeenCalledTimes(1);
@@ -113,13 +113,13 @@ describe('useSkipHome', () => {
   });
 
   it('does nothing when skipHome is true but defaultTab is undefined', () => {
-    localStorage.setItem('ownpilot:test:skipHome', 'true');
+    localStorage.setItem('leo:test:skipHome', 'true');
     renderHook('test');
     expect(mockNavigate).not.toHaveBeenCalled();
   });
 
   it('only navigates once (didSkipHomeRef guard)', () => {
-    localStorage.setItem('ownpilot:test:skipHome', 'true');
+    localStorage.setItem('leo:test:skipHome', 'true');
     const t = renderHook('test', 'overview');
     expect(mockNavigate).toHaveBeenCalledTimes(1);
     t.cleanup();

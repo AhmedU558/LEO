@@ -5,7 +5,7 @@
  * to the interface it resolves to, ensuring type safety.
  *
  * Usage:
- *   import { Services } from '@ownpilot/core';
+ *   import { Services } from '@leo/core';
  *   const log = registry.get(Services.Log);       // typed as ILogService
  *   const events = registry.get(Services.Event);   // typed as IEventSystem
  */

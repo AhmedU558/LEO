@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, it, expect, vi } from 'vitest';
-import type { ToolContext } from '@ownpilot/core/tools';
+import type { ToolContext } from '@leo/core/tools';
 import {
   ChromeGuard,
   chromeProfileArgs,

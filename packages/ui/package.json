@@ -1,5 +1,5 @@
 {
-  "name": "@ownpilot/ui",
+  "name": "@leo/ui",
   "version": "0.8.3",
   "description": "Web UI for LEO",
   "type": "module",

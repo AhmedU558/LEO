@@ -1,4 +1,4 @@
-# OwnPilot to LEO Mapping
+# Base platform to LEO Mapping
 
 | Existing Component | Location                                                                          | LEO Usage           | Action      |
 | ------------------ | --------------------------------------------------------------------------------- | ------------------- | ----------- |

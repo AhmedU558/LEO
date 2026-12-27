@@ -97,9 +97,9 @@
  [32m✓[39m packages/core/src/agent/tools/file-system.test.ts[2m > [22misPathAllowedAsync (via readFileExecutor)[2m > [22mallows files under the system temp directory[32m 1[2mms[22m[39m
  [32m✓[39m packages/core/src/agent/tools/file-system.test.ts[2m > [22misPathAllowedAsync (via readFileExecutor)[2m > [22mblocks paths outside workspace and /tmp[32m 1[2mms[22m[39m
  [32m✓[39m packages/core/src/agent/tools/file-system.test.ts[2m > [22misPathAllowedAsync (via readFileExecutor)[2m > [22mblocks a path that starts with workspace name but is not a subdirectory[32m 1[2mms[22m[39m
- [32m✓[39m packages/core/src/agent/tools/file-system.test.ts[2m > [22mSelf-protection integration (isOwnPilotPath)[2m > [22mblocks read access to OwnPilot source paths[32m 1[2mms[22m[39m
- [32m✓[39m packages/core/src/agent/tools/file-system.test.ts[2m > [22mSelf-protection integration (isOwnPilotPath)[2m > [22mblocks write access to OwnPilot source paths[32m 1[2mms[22m[39m
- [32m✓[39m packages/core/src/agent/tools/file-system.test.ts[2m > [22mSelf-protection integration (isOwnPilotPath)[2m > [22mallows access when isOwnPilotPath returns false[32m 1[2mms[22m[39m
+ [32m✓[39m packages/core/src/agent/tools/file-system.test.ts[2m > [22mSelf-protection integration (isLeoPath)[2m > [22mblocks read access to LEO source paths[32m 1[2mms[22m[39m
+ [32m✓[39m packages/core/src/agent/tools/file-system.test.ts[2m > [22mSelf-protection integration (isLeoPath)[2m > [22mblocks write access to LEO source paths[32m 1[2mms[22m[39m
+ [32m✓[39m packages/core/src/agent/tools/file-system.test.ts[2m > [22mSelf-protection integration (isLeoPath)[2m > [22mallows access when isLeoPath returns false[32m 1[2mms[22m[39m
  [32m✓[39m packages/core/src/agent/tools/file-system.test.ts[2m > [22m_isPathAllowed sync checks (via executor denial patterns)[2m > [22mdenies /var/log path (not in allowed list)[32m 0[2mms[22m[39m
  [32m✓[39m packages/core/src/agent/tools/file-system.test.ts[2m > [22mMAX_FILE_SIZE enforcement[2m > [22mreadFileExecutor rejects files larger than 10 MB[32m 1[2mms[22m[39m
  [32m✓[39m packages/core/src/agent/tools/file-system.test.ts[2m > [22mMAX_FILE_SIZE enforcement[2m > [22mreadFileExecutor allows files exactly at the 10 MB limit[32m 0[2mms[22m[39m
@@ -7958,25 +7958,25 @@
 [90mstdout[2m | packages/gateway/src/autonomy/engine.test.ts[2m > [22m[2mAutonomyEngine[2m > [22m[2mlifecycle[2m > [22m[2mruns cleanup daily after start
 [22m[39m[AutonomyEngine] Quiet hours active, skipping pulse cycle.
 
-[90mstdout[2m | packages/gateway/src/ws/server.test.ts[2m > [22m[2mWSGateway[2m > [22m[2mvalidateWsAuth (via handleConnection)[2m > [22m[2maccepts connection with valid token via ownpilot.auth subprotocol
+[90mstdout[2m | packages/gateway/src/ws/server.test.ts[2m > [22m[2mWSGateway[2m > [22m[2mvalidateWsAuth (via handleConnection)[2m > [22m[2maccepts connection with valid token via leo.auth subprotocol
 [22m[39m[WebSocket] Gateway listening { address: [32m'ws://0.0.0.0:8081'[39m }
 
 [90mstdout[2m | packages/gateway/src/autonomy/engine.test.ts[2m > [22m[2mAutonomyEngine[2m > [22m[2mlifecycle[2m > [22m[2mruns cleanup daily after start
 [22m[39m[AutonomyEngine] Quiet hours active, skipping pulse cycle.
 
-[90mstdout[2m | packages/gateway/src/ws/server.test.ts[2m > [22m[2mWSGateway[2m > [22m[2mvalidateWsAuth (via handleConnection)[2m > [22m[2maccepts connection with valid token via ownpilot.auth subprotocol
+[90mstdout[2m | packages/gateway/src/ws/server.test.ts[2m > [22m[2mWSGateway[2m > [22m[2mvalidateWsAuth (via handleConnection)[2m > [22m[2maccepts connection with valid token via leo.auth subprotocol
 [22m[39m[WebSocket] New connection { sessionId: [32m'session-1'[39m, remoteAddress: [32m'127.0.0.1'[39m }
 
 [90mstdout[2m | packages/gateway/src/autonomy/engine.test.ts[2m > [22m[2mAutonomyEngine[2m > [22m[2mlifecycle[2m > [22m[2mruns cleanup daily after start
 [22m[39m[AutonomyEngine] Quiet hours active, skipping pulse cycle.
 
-[90mstdout[2m | packages/gateway/src/ws/server.test.ts[2m > [22m[2mWSGateway[2m > [22m[2mvalidateWsAuth (via handleConnection)[2m > [22m[2mrejects connection with wrong token via ownpilot.auth subprotocol
+[90mstdout[2m | packages/gateway/src/ws/server.test.ts[2m > [22m[2mWSGateway[2m > [22m[2mvalidateWsAuth (via handleConnection)[2m > [22m[2mrejects connection with wrong token via leo.auth subprotocol
 [22m[39m[WebSocket] Gateway listening { address: [32m'ws://0.0.0.0:8081'[39m }
 
 [90mstdout[2m | packages/gateway/src/autonomy/engine.test.ts[2m > [22m[2mAutonomyEngine[2m > [22m[2mlifecycle[2m > [22m[2mruns cleanup daily after start
 [22m[39m[AutonomyEngine] Quiet hours active, skipping pulse cycle.
 
-[90mstderr[2m | packages/gateway/src/ws/server.test.ts[2m > [22m[2mWSGateway[2m > [22m[2mvalidateWsAuth (via handleConnection)[2m > [22m[2mrejects connection with wrong token via ownpilot.auth subprotocol
+[90mstderr[2m | packages/gateway/src/ws/server.test.ts[2m > [22m[2mWSGateway[2m > [22m[2mvalidateWsAuth (via handleConnection)[2m > [22m[2mrejects connection with wrong token via leo.auth subprotocol
 [22m[39m[WebSocket] Connection rejected: invalid or missing token
 
 [90mstdout[2m | packages/gateway/src/autonomy/engine.test.ts[2m > [22m[2mAutonomyEngine[2m > [22m[2mlifecycle[2m > [22m[2mruns cleanup daily after start
@@ -8205,8 +8205,8 @@
  [32m✓[39m packages/gateway/src/ws/server.test.ts[2m > [22mWSGateway[2m > [22mvalidateWsAuth (via handleConnection)[2m > [22mrejects connection with invalid token[32m 2[2mms[22m[39m
  [32m✓[39m packages/gateway/src/ws/server.test.ts[2m > [22mWSGateway[2m > [22mvalidateWsAuth (via handleConnection)[2m > [22maccepts connection with valid token in Authorization Bearer header[32m 2[2mms[22m[39m
  [32m✓[39m packages/gateway/src/ws/server.test.ts[2m > [22mWSGateway[2m > [22mvalidateWsAuth (via handleConnection)[2m > [22mrejects connection with invalid Bearer token[32m 2[2mms[22m[39m
- [32m✓[39m packages/gateway/src/ws/server.test.ts[2m > [22mWSGateway[2m > [22mvalidateWsAuth (via handleConnection)[2m > [22maccepts connection with valid token via ownpilot.auth subprotocol[32m 2[2mms[22m[39m
- [32m✓[39m packages/gateway/src/ws/server.test.ts[2m > [22mWSGateway[2m > [22mvalidateWsAuth (via handleConnection)[2m > [22mrejects connection with wrong token via ownpilot.auth subprotocol[32m 3[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/ws/server.test.ts[2m > [22mWSGateway[2m > [22mvalidateWsAuth (via handleConnection)[2m > [22maccepts connection with valid token via leo.auth subprotocol[32m 2[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/ws/server.test.ts[2m > [22mWSGateway[2m > [22mvalidateWsAuth (via handleConnection)[2m > [22mrejects connection with wrong token via leo.auth subprotocol[32m 3[2mms[22m[39m
  [32m✓[39m packages/gateway/src/ws/server.test.ts[2m > [22mWSGateway[2m > [22mhandleProtocols[2m > [22mselects the non-auth protocol so the bearer token is not echoed[32m 2[2mms[22m[39m
  [32m✓[39m packages/gateway/src/ws/server.test.ts[2m > [22mWSGateway[2m > [22misOriginAllowed (via handleConnection)[2m > [22mrejects non-localhost origin when no restrictions configured (localhost-only fallback)[32m 2[2mms[22m[39m
  [32m✓[39m packages/gateway/src/ws/server.test.ts[2m > [22mWSGateway[2m > [22misOriginAllowed (via handleConnection)[2m > [22mallows localhost origin when no restrictions configured (default fallback)[32m 2[2mms[22m[39m
@@ -54472,7 +54472,7 @@ whoami[32m 0[2mms[22m[39m
 [31m   → Working directory "D:\LEO" is not within any allowed directory. Allowed: D:\. Configure in Settings → Coding Agents.[39m
  [32m✓[39m packages/gateway/src/services/binary-utils.test.ts[2m > [22mvalidateCwd[2m > [22mallows cwd that exactly matches an allowed directory[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/binary-utils.test.ts[2m > [22mvalidateCwd[2m > [22mthrows when cwd is outside all allowed directories[32m 0[2mms[22m[39m
- [32m✓[39m packages/gateway/src/services/binary-utils.test.ts[2m > [22mcreateSanitizedEnv[2m > [22mremoves OWNPILOT_ variables[32m 1[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/services/binary-utils.test.ts[2m > [22mcreateSanitizedEnv[2m > [22mremoves LEO_ variables[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/binary-utils.test.ts[2m > [22mcreateSanitizedEnv[2m > [22mremoves DATABASE_ variables[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/binary-utils.test.ts[2m > [22mcreateSanitizedEnv[2m > [22mremoves JWT_SECRET[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/binary-utils.test.ts[2m > [22mcreateSanitizedEnv[2m > [22mremoves SESSION_SECRET[32m 1[2mms[22m[39m
@@ -62764,7 +62764,7 @@ The current testing environment is not configured to support act(...)
  [32m✓[39m packages/gateway/src/services/skill/security-audit.test.ts[2m > [22mskill-security-audit[2m > [22mbuildLlmAuditPrompt[2m > [22mincludes skill metadata in prompt[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/skill/security-audit.test.ts[2m > [22mskill-security-audit[2m > [22mbuildLlmAuditPrompt[2m > [22mincludes allowed tools with classification[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/skill/security-audit.test.ts[2m > [22mskill-security-audit[2m > [22mbuildLlmAuditPrompt[2m > [22mincludes instructions text[32m 0[2mms[22m[39m
- [32m✓[39m packages/gateway/src/services/skill/security-audit.test.ts[2m > [22mskill-security-audit[2m > [22mbuildLlmAuditPrompt[2m > [22mincludes system_prompt for ownpilot format[32m 0[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/services/skill/security-audit.test.ts[2m > [22mskill-security-audit[2m > [22mbuildLlmAuditPrompt[2m > [22mincludes system_prompt for leo format[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/skill/security-audit.test.ts[2m > [22mskill-security-audit[2m > [22mbuildLlmAuditPrompt[2m > [22mincludes tool definitions with code[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/skill/security-audit.test.ts[2m > [22mskill-security-audit[2m > [22mbuildLlmAuditPrompt[2m > [22mincludes trigger definitions[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/skill/security-audit.test.ts[2m > [22mskill-security-audit[2m > [22mbuildLlmAuditPrompt[2m > [22mincludes static analysis results[32m 1[2mms[22m[39m
@@ -78299,7 +78299,7 @@ The current testing environment is not configured to support act(...)
  [32m✓[39m packages/gateway/src/config/escape-hatches.test.ts[2m > [22mconfig/escape-hatches[2m > [22mgetActiveEscapeHatches[2m > [22mreports nothing for a clean environment[32m 2[2mms[22m[39m
  [32m✓[39m packages/gateway/src/config/escape-hatches.test.ts[2m > [22mconfig/escape-hatches[2m > [22mgetActiveEscapeHatches[2m > [22mdetects an active flag[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/config/escape-hatches.test.ts[2m > [22mconfig/escape-hatches[2m > [22mgetActiveEscapeHatches[2m > [22mignores a flag set to a non-activating value[32m 0[2mms[22m[39m
- [32m✓[39m packages/gateway/src/config/escape-hatches.test.ts[2m > [22mconfig/escape-hatches[2m > [22mgetActiveEscapeHatches[2m > [22mhonours the "1"-not-"true" convention of OWNPILOT_ALLOW_LOCAL_EXEC[32m 0[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/config/escape-hatches.test.ts[2m > [22mconfig/escape-hatches[2m > [22mgetActiveEscapeHatches[2m > [22mhonours the "1"-not-"true" convention of LEO_ALLOW_LOCAL_EXEC[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/config/escape-hatches.test.ts[2m > [22mconfig/escape-hatches[2m > [22mgetActiveEscapeHatches[2m > [22mdetects several at once[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/config/escape-hatches.test.ts[2m > [22mconfig/escape-hatches[2m > [22mlogActiveEscapeHatches[2m > [22mstays silent when nothing is active[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/config/escape-hatches.test.ts[2m > [22mconfig/escape-hatches[2m > [22mlogActiveEscapeHatches[2m > [22mwarns once per active hatch plus a summary line[32m 1[2mms[22m[39m
@@ -199927,7 +199927,7 @@ The current testing environment is not configured to support act(...)
 [22m[39mThe current testing environment is not configured to support act(...)
 The current testing environment is not configured to support act(...)
 
-[90mstderr[2m | packages/ui/src/hooks/useLayoutConfig.test.tsx[2m > [22m[2museLayoutConfig[2m > [22m[2mremoves old ownpilot-sidebar-pinned localStorage key during v6 migration
+[90mstderr[2m | packages/ui/src/hooks/useLayoutConfig.test.tsx[2m > [22m[2museLayoutConfig[2m > [22m[2mremoves old leo-sidebar-pinned localStorage key during v6 migration
 [22m[39mThe current testing environment is not configured to support act(...)
 The current testing environment is not configured to support act(...)
 
@@ -200027,7 +200027,7 @@ The current testing environment is not configured to support act(...)
  [32m✓[39m packages/ui/src/hooks/useLayoutConfig.test.tsx[2m > [22museLayoutConfig[2m > [22mmigrates v5 config stripping visible field[32m 4[2mms[22m[39m
  [32m✓[39m packages/ui/src/hooks/useLayoutConfig.test.tsx[2m > [22museLayoutConfig[2m > [22mmigrates v5 config with visible:false core section kept[32m 2[2mms[22m[39m
  [32m✓[39m packages/ui/src/hooks/useLayoutConfig.test.tsx[2m > [22museLayoutConfig[2m > [22mmigrates v6 config converting pinned items to nav sections[32m 2[2mms[22m[39m
- [32m✓[39m packages/ui/src/hooks/useLayoutConfig.test.tsx[2m > [22museLayoutConfig[2m > [22mremoves old ownpilot-sidebar-pinned localStorage key during v6 migration[32m 2[2mms[22m[39m
+ [32m✓[39m packages/ui/src/hooks/useLayoutConfig.test.tsx[2m > [22museLayoutConfig[2m > [22mremoves old leo-sidebar-pinned localStorage key during v6 migration[32m 2[2mms[22m[39m
  [32m✓[39m packages/ui/src/hooks/useLayoutConfig.test.tsx[2m > [22museLayoutConfig[2m > [22mmigrates v7 config adding claws sections[32m 2[2mms[22m[39m
  [32m✓[39m packages/ui/src/hooks/useLayoutConfig.test.tsx[2m > [22museLayoutConfig[2m > [22mmigrates v7 config skips adding claws when already present[32m 2[2mms[22m[39m
  [32m✓[39m packages/ui/src/hooks/useLayoutConfig.test.tsx[2m > [22museLayoutConfig[2m > [22mchains v7→v8→v9→v10→v11 in a single load[32m 2[2mms[22m[39m
@@ -205181,7 +205181,7 @@ The current testing environment is not configured to support act(...)
  [32m✓[39m packages/cli/src/commands/config.test.ts[2m > [22mConfig CLI Commands[2m > [22mconfigList()[2m > [22mshows full value for gateway_rate_limit_max (non-sensitive)[32m 1[2mms[22m[39m
  [32m✓[39m packages/cli/src/commands/config.test.ts[2m > [22mConfig CLI Commands[2m > [22mconfigList()[2m > [22mshows full value for gateway_rate_limit_window_ms (non-sensitive)[32m 2[2mms[22m[39m
  [32m✓[39m packages/cli/src/commands/config.test.ts[2m > [22mConfig CLI Commands[2m > [22mconfigList()[2m > [22mprints the database path from getDatabasePath()[32m 3[2mms[22m[39m
- [32m✓[39m packages/cli/src/commands/config.test.ts[2m > [22mConfig CLI Commands[2m > [22mconfigList()[2m > [22mprints a usage hint for "ownpilot config set"[32m 2[2mms[22m[39m
+ [32m✓[39m packages/cli/src/commands/config.test.ts[2m > [22mConfig CLI Commands[2m > [22mconfigList()[2m > [22mprints a usage hint for "leo config set"[32m 2[2mms[22m[39m
  [32m✓[39m packages/cli/src/commands/config.test.ts[2m > [22mConfig CLI Commands[2m > [22mconfigList()[2m > [22mcalls settingsRepo.has for each of the 9 providers[32m 3[2mms[22m[39m
  [32m✓[39m packages/cli/src/commands/config.test.ts[2m > [22mConfig CLI Commands[2m > [22mconfigList()[2m > [22mcalls settingsRepo.get for AI Settings keys[32m 4[2mms[22m[39m
  [32m✓[39m packages/cli/src/commands/config.test.ts[2m > [22mConfig CLI Commands[2m > [22mconfigList()[2m > [22mcalls settingsRepo.get for Channel Settings keys[32m 4[2mms[22m[39m
@@ -205301,7 +205301,7 @@ The current testing environment is not configured to support act(...)
  [32m✓[39m packages/ui/src/components/VoicePlayButton.test.tsx[2m > [22mVoicePlayButton[2m > [22mshows loading state after click while voiceApi.synthesize is pending[32m 52[2mms[22m[39m
  [32m✓[39m packages/ui/src/components/VoicePlayButton.test.tsx[2m > [22mVoicePlayButton[2m > [22mtransitions to playing state after successful synthesis[32m 49[2mms[22m[39m
  [32m✓[39m packages/ui/src/components/VoicePlayButton.test.tsx[2m > [22mVoicePlayButton[2m > [22mreturns to idle state when clicking while playing[32m 37[2mms[22m[39m
- [32m✓[39m packages/cli/src/commands/config.test.ts[2m > [22mConfig CLI Commands[2m > [22msetup()[2m > [22mprints next-step instructions mentioning "ownpilot config set"[32m 4[2mms[22m[39m
+ [32m✓[39m packages/cli/src/commands/config.test.ts[2m > [22mConfig CLI Commands[2m > [22msetup()[2m > [22mprints next-step instructions mentioning "leo config set"[32m 4[2mms[22m[39m
  [32m✓[39m packages/cli/src/commands/config.test.ts[2m > [22mConfig CLI Commands[2m > [22msetup()[2m > [22mmentions openai-api-key in the next steps[32m 1[2mms[22m[39m
  [32m✓[39m packages/cli/src/commands/config.test.ts[2m > [22mConfig CLI Commands[2m > [22msetup()[2m > [22mmentions anthropic-api-key in the next steps[32m 1[2mms[22m[39m
  [32m✓[39m packages/cli/src/commands/config.test.ts[2m > [22mConfig CLI Commands[2m > [22msetup()[2m > [22mpropagates errors from initializeAdapter[32m 1[2mms[22m[39m
@@ -205855,27 +205855,27 @@ The current testing environment is not configured to support act(...)
  [32m✓[39m packages/gateway/src/autonomy/approvals.test.ts[2m > [22mgetApprovalManager[2m > [22mshould stop old instance when creating new one with config[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/autonomy/approvals.test.ts[2m > [22mgetApprovalManager[2m > [22mshould create instance with provided config values[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/autonomy/approvals.test.ts[2m > [22mgetApprovalManager[2m > [22mshould create new instance on first call without config[32m 0[2mms[22m[39m
- [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mOWNPILOT_DATA_DIR override[2m > [22muses OWNPILOT_DATA_DIR when set[32m 20[2mms[22m[39m
- [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mOWNPILOT_DATA_DIR override[2m > [22mignores platform when OWNPILOT_DATA_DIR is set[32m 2[2mms[22m[39m
- [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mOWNPILOT_DATA_DIR override[2m > [22muses env value as-is through resolve()[32m 1[2mms[22m[39m
- [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mWindows (win32)[2m > [22muses LOCALAPPDATA/OwnPilot when LOCALAPPDATA is set[32m 1[2mms[22m[39m
- [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mWindows (win32)[2m > [22mfalls back to homedir/AppData/Local/OwnPilot when LOCALAPPDATA not set[32m 2[2mms[22m[39m
- [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mWindows (win32)[2m > [22mroot contains OwnPilot[32m 2[2mms[22m[39m
- [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mWindows (win32)[2m > [22mdoes not use .local or .ownpilot paths on win32[32m 1[2mms[22m[39m
- [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mmacOS (darwin)[2m > [22muses ~/Library/Application Support/OwnPilot[32m 1[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mLEO_DATA_DIR override[2m > [22muses LEO_DATA_DIR when set[32m 20[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mLEO_DATA_DIR override[2m > [22mignores platform when LEO_DATA_DIR is set[32m 2[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mLEO_DATA_DIR override[2m > [22muses env value as-is through resolve()[32m 1[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mWindows (win32)[2m > [22muses LOCALAPPDATA/LEO when LOCALAPPDATA is set[32m 1[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mWindows (win32)[2m > [22mfalls back to homedir/AppData/Local/LEO when LOCALAPPDATA not set[32m 2[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mWindows (win32)[2m > [22mroot contains LEO[32m 2[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mWindows (win32)[2m > [22mdoes not use .local or .leo paths on win32[32m 1[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mmacOS (darwin)[2m > [22muses ~/Library/Application Support/LEO[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mmacOS (darwin)[2m > [22mroot includes a custom homedir value[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mmacOS (darwin)[2m > [22mroot includes Application Support[32m 1[2mms[22m[39m
- [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mmacOS (darwin)[2m > [22mroot ends with OwnPilot[32m 2[2mms[22m[39m
- [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mLinux — with .local directory[2m > [22muses ~/.local/share/ownpilot when .local exists[32m 1[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mmacOS (darwin)[2m > [22mroot ends with LEO[32m 2[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mLinux — with .local directory[2m > [22muses ~/.local/share/leo when .local exists[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mLinux — with .local directory[2m > [22mchecks existsSync for the .local directory[32m 2[2mms[22m[39m
- [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mLinux — with .local directory[2m > [22mdoes not fall back to .ownpilot when .local exists[32m 1[2mms[22m[39m
- [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mLinux — with XDG_DATA_HOME set[2m > [22muses XDG_DATA_HOME/ownpilot when XDG_DATA_HOME is set and .local exists[32m 1[2mms[22m[39m
- [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mLinux — with XDG_DATA_HOME set[2m > [22mroot ends with ownpilot suffix[32m 1[2mms[22m[39m
- [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mLinux — without .local directory[2m > [22mfalls back to ~/.ownpilot when .local does not exist[32m 1[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mLinux — with .local directory[2m > [22mdoes not fall back to .leo when .local exists[32m 1[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mLinux — with XDG_DATA_HOME set[2m > [22muses XDG_DATA_HOME/leo when XDG_DATA_HOME is set and .local exists[32m 1[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mLinux — with XDG_DATA_HOME set[2m > [22mroot ends with leo suffix[32m 1[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mLinux — without .local directory[2m > [22mfalls back to ~/.leo when .local does not exist[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mLinux — without .local directory[2m > [22mdoes not include .local in root[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetAppDataDir() — via getDataPaths()[2m > [22mLinux — without .local directory[2m > [22muses homedir in fallback path[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetDataPaths()[2m > [22mreturns an object with all required DataPaths keys[32m 2[2mms[22m[39m
- [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetDataPaths()[2m > [22mroot is the XDG ownpilot directory on linux with .local[32m 1[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetDataPaths()[2m > [22mroot is the XDG leo directory on linux with .local[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetDataPaths()[2m > [22mconfig is root/config[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetDataPaths()[2m > [22mdata is root/data[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetDataPaths()[2m > [22mcredentials is root/credentials[32m 1[2mms[22m[39m
@@ -205949,9 +205949,9 @@ The current testing environment is not configured to support act(...)
  [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetDataDirectoryInfo()[2m > [22mdatabase matches getDataPaths().database[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetDataDirectoryInfo()[2m > [22mworkspace matches getDataPaths().workspace[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetDataDirectoryInfo()[2m > [22mcredentials matches getDataPaths().credentials[32m 1[2mms[22m[39m
- [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetDataDirectoryInfo()[2m > [22misDefaultLocation is true when OWNPILOT_DATA_DIR is not set[32m 1[2mms[22m[39m
- [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetDataDirectoryInfo()[2m > [22misDefaultLocation is false when OWNPILOT_DATA_DIR is set[32m 1[2mms[22m[39m
- [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetDataDirectoryInfo()[2m > [22misDefaultLocation is true when OWNPILOT_DATA_DIR is empty string (falsy)[32m 1[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetDataDirectoryInfo()[2m > [22misDefaultLocation is true when LEO_DATA_DIR is not set[32m 1[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetDataDirectoryInfo()[2m > [22misDefaultLocation is false when LEO_DATA_DIR is set[32m 1[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetDataDirectoryInfo()[2m > [22misDefaultLocation is true when LEO_DATA_DIR is empty string (falsy)[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetDataDirectoryInfo()[2m > [22mplatform returns linux when mocked as linux[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetDataDirectoryInfo()[2m > [22mplatform returns darwin when mocked as darwin[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/paths/index.test.ts[2m > [22mgetDataDirectoryInfo()[2m > [22mplatform returns win32 when mocked as win32[32m 1[2mms[22m[39m
@@ -207484,7 +207484,7 @@ The current testing environment is not configured to support act(...)
          Set AUTH_TYPE=api-key and API_KEYS, or restrict HOST to 127.0.0.1.
 [ConfigValidation] 
 [ConfigValidation] Fix the errors above before starting the server.
-[ConfigValidation] Refer to https://ownpilot.dev/docs/configuration for guidance.
+[ConfigValidation] Refer to https://github.com/AhmedU558/LEO#readme for guidance.
 
 [90mstdout[2m | packages/gateway/src/config/validation.test.ts[2m > [22m[2mvalidateBootConfig[2m > [22m[2mproduction auth guard[2m > [22m[2mpasses when HOST is exposed but AUTH_TYPE=api-key and API_KEYS set
 [22m[39m[ConfigValidation] Configuration validation passed
@@ -209364,7 +209364,7 @@ The current testing environment is not configured to support act(...)
  [32m✓[39m packages/core/src/agent/providers/openai-compatible.test.ts[2m > [22mOpenAICompatibleProvider[2m > [22mcountTokens[2m > [22msums across multiple messages[32m 0[2mms[22m[39m
  [32m✓[39m packages/core/src/agent/providers/openai-compatible.test.ts[2m > [22mOpenAICompatibleProvider[2m > [22mcancel[2m > [22maborts the abort controller[32m 31[2mms[22m[39m
  [32m✓[39m packages/core/src/agent/providers/openai-compatible.test.ts[2m > [22mOpenAICompatibleProvider[2m > [22mcomplete[2m > [22mblocks a private/internal base URL (SSRF) when local LLMs are not opted in[32m 2[2mms[22m[39m
- [32m✓[39m packages/core/src/agent/providers/openai-compatible.test.ts[2m > [22mOpenAICompatibleProvider[2m > [22mcomplete[2m > [22mallows a private base URL when OWNPILOT_ALLOW_LOCAL_LLM_URL=true (Ollama/LM Studio)[32m 1[2mms[22m[39m
+ [32m✓[39m packages/core/src/agent/providers/openai-compatible.test.ts[2m > [22mOpenAICompatibleProvider[2m > [22mcomplete[2m > [22mallows a private base URL when LEO_ALLOW_LOCAL_LLM_URL=true (Ollama/LM Studio)[32m 1[2mms[22m[39m
  [32m✓[39m packages/core/src/agent/providers/openai-compatible.test.ts[2m > [22mOpenAICompatibleProvider[2m > [22mcomplete[2m > [22mreturns ValidationError when provider is not ready[32m 1[2mms[22m[39m
  [32m✓[39m packages/core/src/agent/providers/openai-compatible.test.ts[2m > [22mOpenAICompatibleProvider[2m > [22mcomplete[2m > [22mreturns ValidationError when no model is specified[32m 0[2mms[22m[39m
  [32m✓[39m packages/core/src/agent/providers/openai-compatible.test.ts[2m > [22mOpenAICompatibleProvider[2m > [22mcomplete[2m > [22mmakes a successful completion and parses the response[32m 1[2mms[22m[39m
@@ -209517,7 +209517,7 @@ The current testing environment is not configured to support act(...)
     at Hono.fetch [90m(file:///D:/LEO/[39mnode_modules/[4m.pnpm[24m/hono@4.13.7/node_modules/[4mhono[24m/dist/hono-base.js:332:26[90m)[39m
 
 [90mstderr[2m | packages/core/src/memory/conversation.test.ts[2m > [22m[2mConversationMemoryStore[2m > [22m[2mFactory functions[2m > [22m[2mgetMemoryStore returns cached store, creates if not exists
-[22m[39m[ConversationStore] memories.json was corrupt; renamed to C:\Users\ahmed\.ownpilot\memory\cached-user-test\memories.json.corrupt-1790028859588 and starting with an empty store. Original error: Error: ENOENT
+[22m[39m[ConversationStore] memories.json was corrupt; renamed to C:\Users\ahmed\.leo\memory\cached-user-test\memories.json.corrupt-1790028859588 and starting with an empty store. Original error: Error: ENOENT
     at D:/LEO/packages/core/src/memory/conversation.test.ts:67:46
     at [90mfile:///D:/LEO/[39mnode_modules/[4m.pnpm[24m/@vitest+runner@4.1.10/node_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:302:11
     at wrapper [90m(file:///D:/LEO/[39mnode_modules/[4m.pnpm[24m/@vitest+runner@4.1.10/node_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:722:10[90m)[39m
@@ -213226,15 +213226,15 @@ Number of calls: [1m0[22m
  [32m✓[39m packages/core/src/credentials/index.test.ts[2m > [22mEdge cases[2m > [22mInMemoryCredentialBackend is independent per instance[32m 0[2mms[22m[39m
  [32m✓[39m packages/core/src/credentials/index.test.ts[2m > [22mEdge cases[2m > [22mlist() on backend reflects all stored entries across users[32m 0[2mms[22m[39m
  [32m✓[39m packages/core/src/credentials/index.test.ts[2m > [22mEdge cases[2m > [22mCredentialContext isolates users — context for USER_A cannot see USER_B credentials[32m 175[2mms[22m[39m
-[90mstdout[2m | packages/gateway/src/mcp/workspace.test.ts[2m > [22m[2mensureWorkspace[2m > [22m[2mshould remove stale ownpilot entries from global gemini/codex configs
+[90mstdout[2m | packages/gateway/src/mcp/workspace.test.ts[2m > [22m[2mensureWorkspace[2m > [22m[2mshould remove stale leo entries from global gemini/codex configs
 [22m[39m[Workspace] Cleaned CLI session state: \tmp\test-ws\.codex
 
-[90mstdout[2m | packages/gateway/src/mcp/workspace.test.ts[2m > [22m[2mensureWorkspace[2m > [22m[2mshould remove stale ownpilot entries from global gemini/codex configs
+[90mstdout[2m | packages/gateway/src/mcp/workspace.test.ts[2m > [22m[2mensureWorkspace[2m > [22m[2mshould remove stale leo entries from global gemini/codex configs
 [22m[39m[Workspace] Cleaned CLI session state: \tmp\test-ws\.gemini
 
-[90mstdout[2m | packages/gateway/src/mcp/workspace.test.ts[2m > [22m[2mensureWorkspace[2m > [22m[2mshould remove stale ownpilot entries from global gemini/codex configs
-[22m[39m[Workspace] Removed stale ownpilot MCP entry from C:\Users\ahmed\.gemini\settings.json
-[Workspace] Removed stale ownpilot MCP entry from C:\Users\ahmed\.codex\mcp.json
+[90mstdout[2m | packages/gateway/src/mcp/workspace.test.ts[2m > [22m[2mensureWorkspace[2m > [22m[2mshould remove stale leo entries from global gemini/codex configs
+[22m[39m[Workspace] Removed stale leo MCP entry from C:\Users\ahmed\.gemini\settings.json
+[Workspace] Removed stale leo MCP entry from C:\Users\ahmed\.codex\mcp.json
 
 [90mstdout[2m | packages/gateway/src/mcp/workspace.test.ts[2m > [22m[2mensureWorkspace[2m > [22m[2mshould use default gateway URL
 [22m[39m[Workspace] Cleaned CLI session state: \tmp\test-ws\.codex
@@ -213249,16 +213249,16 @@ Number of calls: [1m0[22m
 [22m[39m[Workspace] Cleaned CLI session state: \tmp\test-ws\.gemini
 
 [90mstdout[2m | packages/gateway/src/mcp/workspace.test.ts[2m > [22m[2mcreateTempWorkspace[2m > [22m[2mshould create workspace in temp dir
-[22m[39m[Workspace] Cleaned CLI session state: C:\Users\ahmed\.ownpilot\workspace\.codex
+[22m[39m[Workspace] Cleaned CLI session state: C:\Users\ahmed\.leo\workspace\.codex
 
 [90mstdout[2m | packages/gateway/src/mcp/workspace.test.ts[2m > [22m[2mcreateTempWorkspace[2m > [22m[2mshould create workspace in temp dir
-[22m[39m[Workspace] Cleaned CLI session state: C:\Users\ahmed\.ownpilot\workspace\.gemini
+[22m[39m[Workspace] Cleaned CLI session state: C:\Users\ahmed\.leo\workspace\.gemini
 
 [90mstdout[2m | packages/gateway/src/mcp/workspace.test.ts[2m > [22m[2mcreateTempWorkspace[2m > [22m[2mcleanup should be a no-op (persistent workspace)
-[22m[39m[Workspace] Cleaned CLI session state: C:\Users\ahmed\.ownpilot\workspace\.codex
+[22m[39m[Workspace] Cleaned CLI session state: C:\Users\ahmed\.leo\workspace\.codex
 
 [90mstdout[2m | packages/gateway/src/mcp/workspace.test.ts[2m > [22m[2mcreateTempWorkspace[2m > [22m[2mcleanup should be a no-op (persistent workspace)
-[22m[39m[Workspace] Cleaned CLI session state: C:\Users\ahmed\.ownpilot\workspace\.gemini
+[22m[39m[Workspace] Cleaned CLI session state: C:\Users\ahmed\.leo\workspace\.gemini
 
  [32m✓[39m packages/gateway/src/mcp/workspace.test.ts[2m > [22mensureWorkspace[2m > [22mshould create workspace directory[32m 9[2mms[22m[39m
  [32m✓[39m packages/gateway/src/mcp/workspace.test.ts[2m > [22mensureWorkspace[2m > [22mshould write .mcp.json with gateway URL[32m 3[2mms[22m[39m
@@ -213271,7 +213271,7 @@ Number of calls: [1m0[22m
  [32m✓[39m packages/gateway/src/mcp/workspace.test.ts[2m > [22mensureWorkspace[2m > [22mshould not include headers when no session token[32m 3[2mms[22m[39m
  [32m✓[39m packages/gateway/src/mcp/workspace.test.ts[2m > [22mensureWorkspace[2m > [22mshould write 4 files total[32m 3[2mms[22m[39m
  [32m✓[39m packages/gateway/src/mcp/workspace.test.ts[2m > [22mensureWorkspace[2m > [22mshould only write workspace config files[32m 4[2mms[22m[39m
- [32m✓[39m packages/gateway/src/mcp/workspace.test.ts[2m > [22mensureWorkspace[2m > [22mshould remove stale ownpilot entries from global gemini/codex configs[32m 5[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/mcp/workspace.test.ts[2m > [22mensureWorkspace[2m > [22mshould remove stale leo entries from global gemini/codex configs[32m 5[2mms[22m[39m
  [32m✓[39m packages/gateway/src/mcp/workspace.test.ts[2m > [22mensureWorkspace[2m > [22mshould use default gateway URL[32m 3[2mms[22m[39m
  [32m✓[39m packages/gateway/src/mcp/workspace.test.ts[2m > [22mensureWorkspace[2m > [22mshould return mcpConfigPath[32m 5[2mms[22m[39m
  [32m✓[39m packages/gateway/src/mcp/workspace.test.ts[2m > [22mcreateTempWorkspace[2m > [22mshould create workspace in temp dir[32m 4[2mms[22m[39m
@@ -215297,31 +215297,31 @@ If this is a long-running test, pass a timeout value as the last argument or con
  [32m✓[39m packages/gateway/src/routes/bridges.test.ts[2m > [22mBridge Routes[2m > [22mResponse format[2m > [22msuccess responses include meta.timestamp[32m 2[2mms[22m[39m
  [32m✓[39m packages/gateway/src/routes/bridges.test.ts[2m > [22mBridge Routes[2m > [22mResponse format[2m > [22merror responses include meta.timestamp[32m 1[2mms[22m[39m
 [90mstdout[2m | packages/gateway/src/db/data-encryption.test.ts[2m > [22m[2mdata-encryption[2m > [22m[2mencryptJsonData / decryptJsonData[2m > [22m[2mround-trips an object
-[22m[39m[DataEncryption] [DataEncryption] Generated new data-encryption key: C:\Users\ahmed\AppData\Local\Temp\ownpilot-data-enc-ZikKWT\data-encryption.key
+[22m[39m[DataEncryption] [DataEncryption] Generated new data-encryption key: C:\Users\ahmed\AppData\Local\Temp\leo-data-enc-ZikKWT\data-encryption.key
 
 [90mstdout[2m | packages/gateway/src/db/data-encryption.test.ts[2m > [22m[2mdata-encryption[2m > [22m[2mencryptJsonData / decryptJsonData[2m > [22m[2mproduces a different ciphertext per call (random IV)
-[22m[39m[DataEncryption] [DataEncryption] Generated new data-encryption key: C:\Users\ahmed\AppData\Local\Temp\ownpilot-data-enc-ZikKWT\data-encryption.key
+[22m[39m[DataEncryption] [DataEncryption] Generated new data-encryption key: C:\Users\ahmed\AppData\Local\Temp\leo-data-enc-ZikKWT\data-encryption.key
 
 [90mstdout[2m | packages/gateway/src/db/data-encryption.test.ts[2m > [22m[2mdata-encryption[2m > [22m[2mencryptJsonData / decryptJsonData[2m > [22m[2mthrows on tampered ciphertext
-[22m[39m[DataEncryption] [DataEncryption] Generated new data-encryption key: C:\Users\ahmed\AppData\Local\Temp\ownpilot-data-enc-ZikKWT\data-encryption.key
+[22m[39m[DataEncryption] [DataEncryption] Generated new data-encryption key: C:\Users\ahmed\AppData\Local\Temp\leo-data-enc-ZikKWT\data-encryption.key
 
 [90mstdout[2m | packages/gateway/src/db/data-encryption.test.ts[2m > [22m[2mdata-encryption[2m > [22m[2misEncryptedEnvelope[2m > [22m[2maccepts a real envelope
-[22m[39m[DataEncryption] [DataEncryption] Generated new data-encryption key: C:\Users\ahmed\AppData\Local\Temp\ownpilot-data-enc-ZikKWT\data-encryption.key
+[22m[39m[DataEncryption] [DataEncryption] Generated new data-encryption key: C:\Users\ahmed\AppData\Local\Temp\leo-data-enc-ZikKWT\data-encryption.key
 
 [90mstdout[2m | packages/gateway/src/db/data-encryption.test.ts[2m > [22m[2mdata-encryption[2m > [22m[2mgetDataEncryptionKey[2m > [22m[2mgenerates and persists a key file when no env key is set
-[22m[39m[DataEncryption] [DataEncryption] Generated new data-encryption key: C:\Users\ahmed\AppData\Local\Temp\ownpilot-data-enc-ZikKWT\data-encryption.key
+[22m[39m[DataEncryption] [DataEncryption] Generated new data-encryption key: C:\Users\ahmed\AppData\Local\Temp\leo-data-enc-ZikKWT\data-encryption.key
 
 [90mstdout[2m | packages/gateway/src/db/data-encryption.test.ts[2m > [22m[2mdata-encryption[2m > [22m[2mgetDataEncryptionKey[2m > [22m[2mreuses the existing key file on subsequent resolutions
-[22m[39m[DataEncryption] [DataEncryption] Generated new data-encryption key: C:\Users\ahmed\AppData\Local\Temp\ownpilot-data-enc-ZikKWT\data-encryption.key
+[22m[39m[DataEncryption] [DataEncryption] Generated new data-encryption key: C:\Users\ahmed\AppData\Local\Temp\leo-data-enc-ZikKWT\data-encryption.key
 
 [90mstdout[2m | packages/gateway/src/db/data-encryption.test.ts[2m > [22m[2mdata-encryption[2m > [22m[2mserializeEncryptedJson[2m > [22m[2mreturns an envelope JSON string when enabled
-[22m[39m[DataEncryption] [DataEncryption] Generated new data-encryption key: C:\Users\ahmed\AppData\Local\Temp\ownpilot-data-enc-ZikKWT\data-encryption.key
+[22m[39m[DataEncryption] [DataEncryption] Generated new data-encryption key: C:\Users\ahmed\AppData\Local\Temp\leo-data-enc-ZikKWT\data-encryption.key
 
 [90mstdout[2m | packages/gateway/src/db/data-encryption.test.ts[2m > [22m[2mdata-encryption[2m > [22m[2mdeserializeEncryptedJson[2m > [22m[2mdecrypts an envelope
-[22m[39m[DataEncryption] [DataEncryption] Generated new data-encryption key: C:\Users\ahmed\AppData\Local\Temp\ownpilot-data-enc-ZikKWT\data-encryption.key
+[22m[39m[DataEncryption] [DataEncryption] Generated new data-encryption key: C:\Users\ahmed\AppData\Local\Temp\leo-data-enc-ZikKWT\data-encryption.key
 
 [90mstdout[2m | packages/gateway/src/db/data-encryption.test.ts[2m > [22m[2mdata-encryption[2m > [22m[2mdeserializeEncryptedJson[2m > [22m[2mdecrypts envelopes even when encrypt-on-write is disabled
-[22m[39m[DataEncryption] [DataEncryption] Generated new data-encryption key: C:\Users\ahmed\AppData\Local\Temp\ownpilot-data-enc-ZikKWT\data-encryption.key
+[22m[39m[DataEncryption] [DataEncryption] Generated new data-encryption key: C:\Users\ahmed\AppData\Local\Temp\leo-data-enc-ZikKWT\data-encryption.key
 
  [32m✓[39m packages/gateway/src/db/data-encryption.test.ts[2m > [22mdata-encryption[2m > [22mencryptJsonData / decryptJsonData[2m > [22mround-trips an object[32m 9[2mms[22m[39m
  [32m✓[39m packages/gateway/src/db/data-encryption.test.ts[2m > [22mdata-encryption[2m > [22mencryptJsonData / decryptJsonData[2m > [22mproduces a different ciphertext per call (random IV)[32m 4[2mms[22m[39m
@@ -215334,13 +215334,13 @@ If this is a long-running test, pass a timeout value as the last argument or con
  [32m✓[39m packages/gateway/src/db/data-encryption.test.ts[2m > [22mdata-encryption[2m > [22misEncryptedEnvelope[2m > [22mrejects wrong version[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/db/data-encryption.test.ts[2m > [22mdata-encryption[2m > [22misEncryptedEnvelope[2m > [22mrejects missing fields[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/db/data-encryption.test.ts[2m > [22mdata-encryption[2m > [22misEncryptedEnvelope[2m > [22mrejects non-string fields[32m 0[2mms[22m[39m
- [32m✓[39m packages/gateway/src/db/data-encryption.test.ts[2m > [22mdata-encryption[2m > [22mgetDataEncryptionKey[2m > [22mderives a deterministic key from OWNPILOT_ENCRYPTION_KEY[32m 1[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/db/data-encryption.test.ts[2m > [22mdata-encryption[2m > [22mgetDataEncryptionKey[2m > [22mderives a deterministic key from LEO_ENCRYPTION_KEY[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/db/data-encryption.test.ts[2m > [22mdata-encryption[2m > [22mgetDataEncryptionKey[2m > [22mgenerates and persists a key file when no env key is set[32m 2[2mms[22m[39m
  [32m✓[39m packages/gateway/src/db/data-encryption.test.ts[2m > [22mdata-encryption[2m > [22mgetDataEncryptionKey[2m > [22mreuses the existing key file on subsequent resolutions[32m 2[2mms[22m[39m
  [32m✓[39m packages/gateway/src/db/data-encryption.test.ts[2m > [22mdata-encryption[2m > [22mgetDataEncryptionKey[2m > [22mthrows on a corrupt key file instead of regenerating[32m 2[2mms[22m[39m
  [32m✓[39m packages/gateway/src/db/data-encryption.test.ts[2m > [22mdata-encryption[2m > [22misDataEncryptionEnabled[2m > [22mis enabled by default[32m 1[2mms[22m[39m
- [32m✓[39m packages/gateway/src/db/data-encryption.test.ts[2m > [22mdata-encryption[2m > [22misDataEncryptionEnabled[2m > [22mis disabled when OWNPILOT_DISABLE_DATA_ENCRYPTION=1[32m 0[2mms[22m[39m
- [32m✓[39m packages/gateway/src/db/data-encryption.test.ts[2m > [22mdata-encryption[2m > [22misDataEncryptionEnabled[2m > [22mis disabled when OWNPILOT_DISABLE_DATA_ENCRYPTION=true[32m 0[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/db/data-encryption.test.ts[2m > [22mdata-encryption[2m > [22misDataEncryptionEnabled[2m > [22mis disabled when LEO_DISABLE_DATA_ENCRYPTION=1[32m 0[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/db/data-encryption.test.ts[2m > [22mdata-encryption[2m > [22misDataEncryptionEnabled[2m > [22mis disabled when LEO_DISABLE_DATA_ENCRYPTION=true[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/db/data-encryption.test.ts[2m > [22mdata-encryption[2m > [22mserializeEncryptedJson[2m > [22mreturns an envelope JSON string when enabled[32m 2[2mms[22m[39m
  [32m✓[39m packages/gateway/src/db/data-encryption.test.ts[2m > [22mdata-encryption[2m > [22mserializeEncryptedJson[2m > [22mreturns plaintext JSON when disabled[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/db/data-encryption.test.ts[2m > [22mdata-encryption[2m > [22mdeserializeEncryptedJson[2m > [22mdecrypts an envelope[32m 2[2mms[22m[39m
@@ -216218,7 +216218,7 @@ The current testing environment is not configured to support act(...)
 [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
 
 [90mstderr[2m | packages/core/src/memory/personal.test.ts[2m > [22m[2mgetPersonalMemoryStore[2m > [22m[2mreturns cached store for existing user
-[22m[39m[PersonalMemory] personal.json was corrupt; renamed to C:\Users\ahmed\.ownpilot\personal\cached-user\personal.json.corrupt-1790028865895 and starting with empty store. Original error: Error: ENOENT
+[22m[39m[PersonalMemory] personal.json was corrupt; renamed to C:\Users\ahmed\.leo\personal\cached-user\personal.json.corrupt-1790028865895 and starting with empty store. Original error: Error: ENOENT
     at D:/LEO/packages/core/src/memory/personal.test.ts:11:39
     at ManualMockedModule.factory [90m(file:///D:/LEO/[39mnode_modules/[4m.pnpm[24m/vitest@4.1.10_@types+node@2_30c17a8c69e7b3fed0343312299f1210/node_modules/[4mvitest[24m/dist/chunks/test.DNmyFkvJ.js:3569:78[90m)[39m
     at ManualMockedModule.resolve [90m(file:///D:/LEO/[39mnode_modules/[4m.pnpm[24m/@vitest+mocker@4.1.10_vite@_3ca398bf46d640b484dcd9fe649250e8/node_modules/[4m@vitest/mocker[24m/dist/chunk-registry.js:161:21[90m)[39m
@@ -216231,7 +216231,7 @@ The current testing environment is not configured to support act(...)
 [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
 
 [90mstderr[2m | packages/core/src/memory/personal.test.ts[2m > [22m[2mgetPersonalMemoryStore[2m > [22m[2mcreates new store for new user
-[22m[39m[PersonalMemory] personal.json was corrupt; renamed to C:\Users\ahmed\.ownpilot\personal\new-user-1790028865897\personal.json.corrupt-1790028865897 and starting with empty store. Original error: Error: ENOENT
+[22m[39m[PersonalMemory] personal.json was corrupt; renamed to C:\Users\ahmed\.leo\personal\new-user-1790028865897\personal.json.corrupt-1790028865897 and starting with empty store. Original error: Error: ENOENT
     at D:/LEO/packages/core/src/memory/personal.test.ts:11:39
     at ManualMockedModule.factory [90m(file:///D:/LEO/[39mnode_modules/[4m.pnpm[24m/vitest@4.1.10_@types+node@2_30c17a8c69e7b3fed0343312299f1210/node_modules/[4mvitest[24m/dist/chunks/test.DNmyFkvJ.js:3569:78[90m)[39m
     at ManualMockedModule.resolve [90m(file:///D:/LEO/[39mnode_modules/[4m.pnpm[24m/@vitest+mocker@4.1.10_vite@_3ca398bf46d640b484dcd9fe649250e8/node_modules/[4m@vitest/mocker[24m/dist/chunk-registry.js:161:21[90m)[39m
@@ -217089,7 +217089,7 @@ The current testing environment is not configured to support act(...)
  [32m✓[39m packages/gateway/src/audit/index.test.ts[2m > [22maudit/index[2m > [22mlogSystemEvent()[2m > [22msets severity to "info" when no error is present[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/audit/index.test.ts[2m > [22maudit/index[2m > [22mlogSystemEvent()[2m > [22msets severity to "error" when error is present[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/audit/index.test.ts[2m > [22maudit/index[2m > [22mlogSystemEvent()[2m > [22msets actor type to "system" and id to "gateway"[32m 1[2mms[22m[39m
- [32m✓[39m packages/gateway/src/audit/index.test.ts[2m > [22maudit/index[2m > [22mlogSystemEvent()[2m > [22msets resource type to "system", id to "gateway", name to "OwnPilot"[32m 0[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/audit/index.test.ts[2m > [22maudit/index[2m > [22mlogSystemEvent()[2m > [22msets resource type to "system", id to "gateway", name to "LEO"[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/audit/index.test.ts[2m > [22maudit/index[2m > [22mlogSystemEvent()[2m > [22msets outcome to "success" when no error[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/audit/index.test.ts[2m > [22maudit/index[2m > [22mlogSystemEvent()[2m > [22msets outcome to "failure" when error is present[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/audit/index.test.ts[2m > [22maudit/index[2m > [22mlogSystemEvent()[2m > [22mincludes error string in details[32m 0[2mms[22m[39m
@@ -219533,7 +219533,7 @@ The current testing environment is not configured to support act(...)
  [32m✓[39m packages/gateway/src/acp/acp-server.test.ts[2m > [22mAcpServerAgent.prompt[2m > [22mpropagates agent errors as thrown errors[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/acp/acp-server.test.ts[2m > [22mAcpServerAgent.cancel[2m > [22mis a no-op when no prompt is in flight[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/acp/acp-server.test.ts[2m > [22mAcpServerAgent.cancel[2m > [22mis a no-op for unknown sessions (no throw)[32m 0[2mms[22m[39m
- [32m✓[39m packages/gateway/src/acp/acp-server.test.ts[2m > [22mAcpServerAgent.authenticate / setSessionMode / loadSession[2m > [22mauthenticate returns empty (OwnPilot owns its credentials)[32m 0[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/acp/acp-server.test.ts[2m > [22mAcpServerAgent.authenticate / setSessionMode / loadSession[2m > [22mauthenticate returns empty (LEO owns its credentials)[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/acp/acp-server.test.ts[2m > [22mAcpServerAgent.authenticate / setSessionMode / loadSession[2m > [22msetSessionMode is accepted silently[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/acp/acp-server.test.ts[2m > [22mAcpServerAgent.authenticate / setSessionMode / loadSession[2m > [22mloadSession throws — MVP only supports new sessions[32m 1[2mms[22m[39m
  [32m✓[39m packages/ui/src/utils/chat-content.test.ts[2m > [22mchat content cleanup[2m > [22mstrips closed and unclosed suggestions at the end of content[32m 4[2mms[22m[39m
@@ -220160,25 +220160,25 @@ If this is a long-running test, pass a timeout value as the last argument or con
 [31m   → expected Promise{…} to have property 'length'[39m
  [32m✓[39m packages/core/src/memory/conversation-store.persistence.test.ts[2m > [22mConversationMemoryStore access-stat persistence (real fs)[2m > [22mgetMemory writes accessCount/lastAccessed through to disk[32m 15[2mms[22m[39m
  [32m✓[39m packages/core/src/memory/conversation-store.persistence.test.ts[2m > [22mConversationMemoryStore access-stat persistence (real fs)[2m > [22munknown-id reads still return null without side effects (boundary)[32m 3[2mms[22m[39m
- [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22mgetOwnPilotRoot[2m > [22mreturns a valid path[32m 5[2mms[22m[39m
- [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22mgetOwnPilotRoot[2m > [22mreturns the same value on repeated calls (cached)[32m 1[2mms[22m[39m
- [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22mgetOwnPilotRoot[2m > [22mroot directory contains package.json[32m 1[2mms[22m[39m
- [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22mgetOwnPilotRoot[2m > [22mreturns an absolute path[32m 1[2mms[22m[39m
- [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22misOwnPilotPath[2m > [22mblocks source files within OwnPilot root[32m 1[2mms[22m[39m
- [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22misOwnPilotPath[2m > [22mblocks package.json at root[32m 1[2mms[22m[39m
- [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22misOwnPilotPath[2m > [22mblocks .git directory[32m 1[2mms[22m[39m
- [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22misOwnPilotPath[2m > [22mblocks node_modules within OwnPilot[32m 1[2mms[22m[39m
- [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22misOwnPilotPath[2m > [22mblocks the root directory itself[32m 1[2mms[22m[39m
- [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22misOwnPilotPath[2m > [22mallows /tmp paths[32m 1[2mms[22m[39m
- [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22misOwnPilotPath[2m > [22mallows home directory paths[32m 1[2mms[22m[39m
- [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22misOwnPilotPath[2m > [22mallows unrelated workspace paths[32m 1[2mms[22m[39m
- [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22misOwnPilotPath[2m > [22mblocks path traversal attempts after resolution[32m 1[2mms[22m[39m
- [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22misOwnPilotPath[2m > [22mblocks paths with .. that resolve into OwnPilot[32m 1[2mms[22m[39m
- [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22misOwnPilotPath[2m > [22mallows paths that look similar but are outside[32m 1[2mms[22m[39m
- [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22misOwnPilotPath[2m > [22mhandles Windows-style paths[32m 1[2mms[22m[39m
- [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22massertNotOwnPilotPath[2m > [22mthrows for OwnPilot paths[32m 2[2mms[22m[39m
- [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22massertNotOwnPilotPath[2m > [22mdoes not throw for external paths[32m 1[2mms[22m[39m
- [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22massertNotOwnPilotPath[2m > [22mthrows for the root directory itself[32m 1[2mms[22m[39m
+ [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22mgetLeoRoot[2m > [22mreturns a valid path[32m 5[2mms[22m[39m
+ [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22mgetLeoRoot[2m > [22mreturns the same value on repeated calls (cached)[32m 1[2mms[22m[39m
+ [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22mgetLeoRoot[2m > [22mroot directory contains package.json[32m 1[2mms[22m[39m
+ [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22mgetLeoRoot[2m > [22mreturns an absolute path[32m 1[2mms[22m[39m
+ [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22misLeoPath[2m > [22mblocks source files within LEO root[32m 1[2mms[22m[39m
+ [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22misLeoPath[2m > [22mblocks package.json at root[32m 1[2mms[22m[39m
+ [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22misLeoPath[2m > [22mblocks .git directory[32m 1[2mms[22m[39m
+ [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22misLeoPath[2m > [22mblocks node_modules within LEO[32m 1[2mms[22m[39m
+ [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22misLeoPath[2m > [22mblocks the root directory itself[32m 1[2mms[22m[39m
+ [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22misLeoPath[2m > [22mallows /tmp paths[32m 1[2mms[22m[39m
+ [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22misLeoPath[2m > [22mallows home directory paths[32m 1[2mms[22m[39m
+ [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22misLeoPath[2m > [22mallows unrelated workspace paths[32m 1[2mms[22m[39m
+ [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22misLeoPath[2m > [22mblocks path traversal attempts after resolution[32m 1[2mms[22m[39m
+ [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22misLeoPath[2m > [22mblocks paths with .. that resolve into LEO[32m 1[2mms[22m[39m
+ [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22misLeoPath[2m > [22mallows paths that look similar but are outside[32m 1[2mms[22m[39m
+ [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22misLeoPath[2m > [22mhandles Windows-style paths[32m 1[2mms[22m[39m
+ [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22massertNotLeoPath[2m > [22mthrows for LEO paths[32m 2[2mms[22m[39m
+ [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22massertNotLeoPath[2m > [22mdoes not throw for external paths[32m 1[2mms[22m[39m
+ [32m✓[39m packages/core/src/security/self-protection.test.ts[2m > [22mSelf-Protection Module[2m > [22massertNotLeoPath[2m > [22mthrows for the root directory itself[32m 1[2mms[22m[39m
  [32m✓[39m packages/core/src/privacy/patterns.test.ts[2m > [22memail pattern[2m > [22mmatches valid emails[32m 4[2mms[22m[39m
  [32m✓[39m packages/core/src/privacy/patterns.test.ts[2m > [22memail pattern[2m > [22mrejects invalid emails[32m 0[2mms[22m[39m
  [32m✓[39m packages/core/src/privacy/patterns.test.ts[2m > [22memail pattern[2m > [22mvalidate rejects bad domains[32m 0[2mms[22m[39m
@@ -220333,7 +220333,7 @@ If this is a long-running test, pass a timeout value as the last argument or con
  [32m✓[39m packages/gateway/src/mcp/register-cli-mcp.test.ts[2m > [22mregisterMcpForCli[2m > [22mshould preserve existing config[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/mcp/register-cli-mcp.test.ts[2m > [22mregisterMcpForCli[2m > [22mshould use stdio transport when serverScript is provided[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/mcp/register-cli-mcp.test.ts[2m > [22mregisterMcpForAllClis[2m > [22mshould register with all 3 CLIs[32m 2[2mms[22m[39m
- [32m✓[39m packages/gateway/src/mcp/register-cli-mcp.test.ts[2m > [22munregisterMcpForCli[2m > [22mshould remove ownpilot from config[32m 1[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/mcp/register-cli-mcp.test.ts[2m > [22munregisterMcpForCli[2m > [22mshould remove leo from config[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/mcp/register-cli-mcp.test.ts[2m > [22munregisterMcpForCli[2m > [22mshould succeed even if not registered[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/mcp/register-cli-mcp.test.ts[2m > [22mgetMcpConfigSnippet[2m > [22mshould return config snippet for Claude[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/mcp/register-cli-mcp.test.ts[2m > [22mgetMcpConfigSnippet[2m > [22mshould use default URL[32m 0[2mms[22m[39m
@@ -220497,8 +220497,8 @@ If this is a long-running test, pass a timeout value as the last argument or con
  [32m✓[39m packages/core/src/events/event-system.test.ts[2m > [22mgetEventSystem / resetEventSystem[2m > [22mwaits for a specific event with waitFor[32m 1[2mms[22m[39m
  [32m✓[39m packages/core/src/events/event-system.test.ts[2m > [22mgetEventSystem / resetEventSystem[2m > [22mhandles once() to subscribe only once[32m 3[2mms[22m[39m
  [32m✓[39m packages/cli/src/commands/gateway-client.test.ts[2m > [22mgatewayHeaders[2m > [22mattaches no Authorization header when no credential is configured[32m 8[2mms[22m[39m
- [32m✓[39m packages/cli/src/commands/gateway-client.test.ts[2m > [22mgatewayHeaders[2m > [22mattaches a Bearer token from OWNPILOT_API_KEY (preferred over JWT)[32m 2[2mms[22m[39m
- [32m✓[39m packages/cli/src/commands/gateway-client.test.ts[2m > [22mgatewayHeaders[2m > [22mfalls back to OWNPILOT_JWT when no API key is set[32m 1[2mms[22m[39m
+ [32m✓[39m packages/cli/src/commands/gateway-client.test.ts[2m > [22mgatewayHeaders[2m > [22mattaches a Bearer token from LEO_API_KEY (preferred over JWT)[32m 2[2mms[22m[39m
+ [32m✓[39m packages/cli/src/commands/gateway-client.test.ts[2m > [22mgatewayHeaders[2m > [22mfalls back to LEO_JWT when no API key is set[32m 1[2mms[22m[39m
  [32m✓[39m packages/cli/src/commands/gateway-client.test.ts[2m > [22mgatewayHeaders[2m > [22mdoes NOT warn for a loopback http gateway (default local use)[32m 2[2mms[22m[39m
  [32m✓[39m packages/cli/src/commands/gateway-client.test.ts[2m > [22mgatewayHeaders[2m > [22mdoes NOT warn for an https remote gateway[32m 1[2mms[22m[39m
  [32m✓[39m packages/cli/src/commands/gateway-client.test.ts[2m > [22mgatewayHeaders[2m > [22mwarns when a credential would be sent cleartext to a non-loopback http host[32m 5[2mms[22m[39m
@@ -220625,10 +220625,10 @@ If this is a long-running test, pass a timeout value as the last argument or con
  [32m✓[39m packages/gateway/src/mcp/cli-mcp-server.test.ts[2m > [22mTOOLS[2m > [22mbatch_use_tool should require calls[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/mcp/cli-mcp-server.test.ts[2m > [22mcreateServer[2m > [22mshould create server and register handlers[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/mcp/cli-mcp-server.test.ts[2m > [22mcreateServer[2m > [22mshould register ListTools and CallTool handlers separately[32m 1[2mms[22m[39m
- [32m✓[39m packages/gateway/src/mcp/cli-mcp-server.test.ts[2m > [22mcallOwnPilotTool[2m > [22mshould call OwnPilot API and return result[32m 4[2mms[22m[39m
- [32m✓[39m packages/gateway/src/mcp/cli-mcp-server.test.ts[2m > [22mcallOwnPilotTool[2m > [22mshould handle API errors[32m 1[2mms[22m[39m
- [32m✓[39m packages/gateway/src/mcp/cli-mcp-server.test.ts[2m > [22mcallOwnPilotTool[2m > [22mshould handle connection errors[32m 1[2mms[22m[39m
- [32m✓[39m packages/gateway/src/mcp/cli-mcp-server.test.ts[2m > [22mcallOwnPilotTool[2m > [22mshould handle API response with error field[32m 5[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/mcp/cli-mcp-server.test.ts[2m > [22mcallLeoTool[2m > [22mshould call LEO API and return result[32m 4[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/mcp/cli-mcp-server.test.ts[2m > [22mcallLeoTool[2m > [22mshould handle API errors[32m 1[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/mcp/cli-mcp-server.test.ts[2m > [22mcallLeoTool[2m > [22mshould handle connection errors[32m 1[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/mcp/cli-mcp-server.test.ts[2m > [22mcallLeoTool[2m > [22mshould handle API response with error field[32m 5[2mms[22m[39m
  [32m✓[39m packages/core/src/services/get-log.test.ts[2m > [22mgetLog()[2m > [22mfallback logger[2m > [22mreturns a logger when no registry is available[32m 8[2mms[22m[39m
  [32m✓[39m packages/core/src/services/get-log.test.ts[2m > [22mgetLog()[2m > [22mfallback logger[2m > [22mdebug logs to console.debug with module prefix[32m 4[2mms[22m[39m
  [32m✓[39m packages/core/src/services/get-log.test.ts[2m > [22mgetLog()[2m > [22mfallback logger[2m > [22minfo logs to console.log with module prefix[32m 1[2mms[22m[39m
@@ -220738,7 +220738,7 @@ If this is a long-running test, pass a timeout value as the last argument or con
  [32m✓[39m packages/gateway/src/autonomy/prompt.test.ts[2m > [22mbuildPulseUserMessage[2m > [22mincludes cooled-down actions section when provided[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/autonomy/prompt.test.ts[2m > [22mbuildPulseUserMessage[2m > [22momits cooled-down actions section when list is empty[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/autonomy/prompt.test.ts[2m > [22mbuildPulseUserMessage[2m > [22momits cooled-down actions section when not provided[32m 0[2mms[22m[39m
- [32m✓[39m packages/gateway/src/mcp/tool-context.test.ts[2m > [22mbuildToolContextBlock[2m > [22mshould include ownpilot tags[32m 3[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/mcp/tool-context.test.ts[2m > [22mbuildToolContextBlock[2m > [22mshould include leo tags[32m 3[2mms[22m[39m
  [32m✓[39m packages/gateway/src/mcp/tool-context.test.ts[2m > [22mbuildToolContextBlock[2m > [22mshould mention MCP meta-tools[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/mcp/tool-context.test.ts[2m > [22mbuildToolContextBlock[2m > [22mshould be concise (under 500 chars)[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/mcp/tool-context.test.ts[2m > [22mbuildToolContextBlock[2m > [22mshould mention MCP[32m 1[2mms[22m[39m
@@ -221097,7 +221097,7 @@ If this is a long-running test, pass a timeout value as the last argument or con
  [32m✓[39m packages/gateway/src/services/embedding/service.test.ts[2m > [22mEmbeddingService[2m > [22mgenerateBatchEmbeddings[2m > [22mstores each uncached embedding in cache[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/embedding/service.test.ts[2m > [22mEmbeddingService[2m > [22mgenerateBatchEmbeddings[2m > [22mreturns empty array for empty input[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/embedding/service.test.ts[2m > [22mEmbeddingService[2m > [22mcallEmbeddingAPI (via generateEmbedding)[2m > [22mroutes through safeFetch by default (SSRF guard)[32m 3[2mms[22m[39m
- [32m✓[39m packages/gateway/src/services/embedding/service.test.ts[2m > [22mEmbeddingService[2m > [22mcallEmbeddingAPI (via generateEmbedding)[2m > [22muses plain fetch (not safeFetch) only when OWNPILOT_ALLOW_LOCAL_EMBEDDING_URL=true[32m 2[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/services/embedding/service.test.ts[2m > [22mEmbeddingService[2m > [22mcallEmbeddingAPI (via generateEmbedding)[2m > [22muses plain fetch (not safeFetch) only when LEO_ALLOW_LOCAL_EMBEDDING_URL=true[32m 2[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/embedding/service.test.ts[2m > [22mEmbeddingService[2m > [22mcallEmbeddingAPI (via generateEmbedding)[2m > [22mcaps an oversized input before sending it to the embeddings API[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/embedding/service.test.ts[2m > [22mEmbeddingService[2m > [22mcallEmbeddingAPI (via generateEmbedding)[2m > [22mretries once on 429 rate limit with retry-after header[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/embedding/service.test.ts[2m > [22mEmbeddingService[2m > [22mcallEmbeddingAPI (via generateEmbedding)[2m > [22mthrows on second 429 (does not retry forever)[32m 10[2mms[22m[39m
@@ -229291,7 +229291,7 @@ The current testing environment is not configured to support act(...)
  [32m✓[39m packages/core/src/crypto/credentials.test.ts[2m > [22mCredentialStore[2m > [22munlock[2m > [22mshould return NotFoundError when file does not exist[32m 1[2mms[22m[39m
  [32m✓[39m packages/core/src/crypto/credentials.test.ts[2m > [22mCredentialStore[2m > [22munlock[2m > [22mshould return ok immediately if already unlocked[32m 3[2mms[22m[39m
  [32m✓[39m packages/core/src/crypto/credentials.test.ts[2m > [22mCredentialStore[2m > [22munlock[2m > [22mshould fail when credentials file contains invalid JSON[32m 2[2mms[22m[39m
- [32m✓[39m packages/core/src/crypto/credentials.test.ts[2m > [22mCredentialStore[2m > [22munlock[2m > [22mshould decrypt OWNPILOT_VERIFIED verifier to validate password[32m 2[2mms[22m[39m
+ [32m✓[39m packages/core/src/crypto/credentials.test.ts[2m > [22mCredentialStore[2m > [22munlock[2m > [22mshould decrypt LEO_VERIFIED verifier to validate password[32m 2[2mms[22m[39m
  [32m✓[39m packages/core/src/crypto/credentials.test.ts[2m > [22mCredentialStore[2m > [22mlock[2m > [22mshould set unlocked to false[32m 2[2mms[22m[39m
  [32m✓[39m packages/core/src/crypto/credentials.test.ts[2m > [22mCredentialStore[2m > [22mlock[2m > [22mshould clear credentials from memory (getCredentials fails after lock)[32m 4[2mms[22m[39m
  [32m✓[39m packages/core/src/crypto/credentials.test.ts[2m > [22mCredentialStore[2m > [22mlock[2m > [22mshould be idempotent (locking twice does not throw)[32m 3[2mms[22m[39m
@@ -230360,7 +230360,7 @@ The current testing environment is not configured to support act(...)
 [22m[39m[ToolExecutor] [tool-executor] Synced 1 extension tool(s) into shared registry
 
 [90mstderr[2m | packages/gateway/src/services/tool/executor.test.ts[2m > [22m[2mTool Executor[2m > [22m[2msyncExtensionToolsIntoRegistry[2m > [22m[2mforces the worker sandbox for sandbox:"none" when host access is NOT opted in (EXT-HOST-ACCESS)
-[22m[39m[ToolExecutor] [tool-executor] Extension requested sandbox:"none" (host fs/exec) but OWNPILOT_ENABLE_EXTENSION_HOST_ACCESS is not set — forcing the isolated worker sandbox { extensionId: [32m'ext-ns-default'[39m, toolName: [32m'no_sandbox_tool'[39m }
+[22m[39m[ToolExecutor] [tool-executor] Extension requested sandbox:"none" (host fs/exec) but LEO_ENABLE_EXTENSION_HOST_ACCESS is not set — forcing the isolated worker sandbox { extensionId: [32m'ext-ns-default'[39m, toolName: [32m'no_sandbox_tool'[39m }
 
 [90mstdout[2m | packages/gateway/src/services/tool/executor.test.ts[2m > [22m[2mTool Executor[2m > [22m[2msyncExtensionToolsIntoRegistry[2m > [22m[2mextension tool executor uses sandbox by default
 [22m[39m[ToolExecutor] [tool-executor] Synced 1 extension tool(s) into shared registry
@@ -232028,7 +232028,7 @@ Number of calls: [1m0[22m
  [32m✓[39m packages/gateway/src/channels/plugins/telegram/index.test.ts[2m > [22mbuildTelegramChannelPlugin() — return structure[2m > [22mmanifest.description contains "Telegram"[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/channels/plugins/telegram/index.test.ts[2m > [22mbuildTelegramChannelPlugin() — return structure[2m > [22mmanifest.description contains "Bot API"[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/channels/plugins/telegram/index.test.ts[2m > [22mbuildTelegramChannelPlugin() — return structure[2m > [22mmanifest.platform is "telegram"[32m 0[2mms[22m[39m
- [32m✓[39m packages/gateway/src/channels/plugins/telegram/index.test.ts[2m > [22mbuildTelegramChannelPlugin() — return structure[2m > [22mmanifest.author.name is "OwnPilot"[32m 0[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/channels/plugins/telegram/index.test.ts[2m > [22mbuildTelegramChannelPlugin() — return structure[2m > [22mmanifest.author.name is "LEO"[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/channels/plugins/telegram/index.test.ts[2m > [22mbuildTelegramChannelPlugin() — return structure[2m > [22mmanifest.capabilities includes "tools"[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/channels/plugins/telegram/index.test.ts[2m > [22mbuildTelegramChannelPlugin() — return structure[2m > [22mmanifest.capabilities includes "events"[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/channels/plugins/telegram/index.test.ts[2m > [22mbuildTelegramChannelPlugin() — return structure[2m > [22mmanifest.capabilities has exactly 2 entries[32m 1[2mms[22m[39m
@@ -232960,7 +232960,7 @@ Number of calls: [1m0[22m
  [32m✓[39m packages/gateway/src/routes/extensions/packaging.test.ts[2m > [22mExtensions Packaging Routes[2m > [22mGET /:id/package[2m > [22mskill.meta.json has correct content[32m 10[2mms[22m[39m
  [32m✓[39m packages/gateway/src/routes/extensions/packaging.test.ts[2m > [22mExtensions Packaging Routes[2m > [22mGET /:id/package[2m > [22mZIP contains SKILL.md for agentskills format[32m 18[2mms[22m[39m
  [32m✓[39m packages/gateway/src/routes/extensions/packaging.test.ts[2m > [22mExtensions Packaging Routes[2m > [22mGET /:id/package[2m > [22mSKILL.md content has YAML frontmatter with name and includes instructions[32m 8[2mms[22m[39m
- [32m✓[39m packages/gateway/src/routes/extensions/packaging.test.ts[2m > [22mExtensions Packaging Routes[2m > [22mGET /:id/package[2m > [22mZIP contains extension.json for ownpilot format[32m 3[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/routes/extensions/packaging.test.ts[2m > [22mExtensions Packaging Routes[2m > [22mGET /:id/package[2m > [22mZIP contains extension.json for leo format[32m 3[2mms[22m[39m
  [32m✓[39m packages/gateway/src/routes/extensions/packaging.test.ts[2m > [22mExtensions Packaging Routes[2m > [22mGET /:id/package[2m > [22mextension.json does not include _security field[32m 4[2mms[22m[39m
  [32m✓[39m packages/gateway/src/routes/extensions/packaging.test.ts[2m > [22mExtensions Packaging Routes[2m > [22mGET /:id/package[2m > [22msanitizes special characters in skill name for filename[32m 2[2mms[22m[39m
  [32m✓[39m packages/gateway/src/routes/extensions/packaging.test.ts[2m > [22mExtensions Packaging Routes[2m > [22mGET /:id/package[2m > [22mZIP entries are under a folder named after the skill[32m 3[2mms[22m[39m
@@ -234304,7 +234304,7 @@ If this is a long-running test, pass a timeout value as the last argument or con
     at [90mfile:///D:/LEO/[39mnode_modules/[4m.pnpm[24m/@vitest+runner@4.1.10/node_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2326:20
     at new Promise (<anonymous>)
 
-[90mstderr[2m | packages/gateway/src/routes/channels/auth.test.ts[2m > [22m[2mChannel Auth Routes[2m > [22m[2mPOST /auth/users/:id/approve[2m > [22m[2mshould 404 (no approve) for a user owned by another OwnPilot user
+[90mstderr[2m | packages/gateway/src/routes/channels/auth.test.ts[2m > [22m[2mChannel Auth Routes[2m > [22m[2mPOST /auth/users/:id/approve[2m > [22m[2mshould 404 (no approve) for a user owned by another LEO user
 [22m[39m[ErrorHandler] [unknown] Unexpected error: Error: Authentication required: Missing userId in context. Middleware failed to block unauthenticated request.
     at getUserId (D:/LEO/packages/gateway/src/routes/helpers.ts:356:11)
     at Array.<anonymous> (D:/LEO/packages/gateway/src/routes/channels/auth.ts:175:18)
@@ -234401,7 +234401,7 @@ If this is a long-running test, pass a timeout value as the last argument or con
     at [90mfile:///D:/LEO/[39mnode_modules/[4m.pnpm[24m/@vitest+runner@4.1.10/node_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2326:20
     at new Promise (<anonymous>)
 
-[90mstderr[2m | packages/gateway/src/routes/channels/auth.test.ts[2m > [22m[2mChannel Auth Routes[2m > [22m[2mPOST /auth/users/:id/unverify[2m > [22m[2mshould 404 (no unverify) for a user owned by another OwnPilot user
+[90mstderr[2m | packages/gateway/src/routes/channels/auth.test.ts[2m > [22m[2mChannel Auth Routes[2m > [22m[2mPOST /auth/users/:id/unverify[2m > [22m[2mshould 404 (no unverify) for a user owned by another LEO user
 [22m[39m[ErrorHandler] [unknown] Unexpected error: Error: Authentication required: Missing userId in context. Middleware failed to block unauthenticated request.
     at getUserId (D:/LEO/packages/gateway/src/routes/helpers.ts:356:11)
     at Array.<anonymous> (D:/LEO/packages/gateway/src/routes/channels/auth.ts:243:18)
@@ -234467,7 +234467,7 @@ If this is a long-running test, pass a timeout value as the last argument or con
  [31m×[39m packages/gateway/src/routes/channels/auth.test.ts[2m > [22mChannel Auth Routes[2m > [22mGET /auth/users[2m > [22mshould return users with details[32m 3[2mms[22m[39m
 [31m   → expected 500 to be 200 // Object.is equality[39m
  [31m×[39m packages/gateway/src/routes/channels/auth.test.ts[2m > [22mChannel Auth Routes[2m > [22mGET /auth/users[2m > [22mshould pass filter params[32m 5[2mms[22m[39m
-[31m   → expected "vi.fn()" to be called with arguments: [ { ownpilotUserId: 'default', …(4) } ][90m
+[31m   → expected "vi.fn()" to be called with arguments: [ { leoUserId: 'default', …(4) } ][90m
 
 Number of calls: [1m0[22m
 [31m[39m
@@ -234485,7 +234485,7 @@ Number of calls: [1m0[22m
 [31m   → expected 500 to be 200 // Object.is equality[39m
  [31m×[39m packages/gateway/src/routes/channels/auth.test.ts[2m > [22mChannel Auth Routes[2m > [22mPOST /auth/users/:id/approve[2m > [22mshould return 404 when user not found[32m 2[2mms[22m[39m
 [31m   → expected 500 to be 404 // Object.is equality[39m
- [31m×[39m packages/gateway/src/routes/channels/auth.test.ts[2m > [22mChannel Auth Routes[2m > [22mPOST /auth/users/:id/approve[2m > [22mshould 404 (no approve) for a user owned by another OwnPilot user[32m 2[2mms[22m[39m
+ [31m×[39m packages/gateway/src/routes/channels/auth.test.ts[2m > [22mChannel Auth Routes[2m > [22mPOST /auth/users/:id/approve[2m > [22mshould 404 (no approve) for a user owned by another LEO user[32m 2[2mms[22m[39m
 [31m   → expected 500 to be 404 // Object.is equality[39m
  [31m×[39m packages/gateway/src/routes/channels/auth.test.ts[2m > [22mChannel Auth Routes[2m > [22mPOST /auth/users/:id/block[2m > [22mshould block a user by ID[32m 2[2mms[22m[39m
 [31m   → expected 500 to be 200 // Object.is equality[39m
@@ -234499,7 +234499,7 @@ Number of calls: [1m0[22m
 [31m   → expected 500 to be 200 // Object.is equality[39m
  [31m×[39m packages/gateway/src/routes/channels/auth.test.ts[2m > [22mChannel Auth Routes[2m > [22mPOST /auth/users/:id/unverify[2m > [22mshould return 404 when user not found[32m 2[2mms[22m[39m
 [31m   → expected 500 to be 404 // Object.is equality[39m
- [31m×[39m packages/gateway/src/routes/channels/auth.test.ts[2m > [22mChannel Auth Routes[2m > [22mPOST /auth/users/:id/unverify[2m > [22mshould 404 (no unverify) for a user owned by another OwnPilot user[32m 3[2mms[22m[39m
+ [31m×[39m packages/gateway/src/routes/channels/auth.test.ts[2m > [22mChannel Auth Routes[2m > [22mPOST /auth/users/:id/unverify[2m > [22mshould 404 (no unverify) for a user owned by another LEO user[32m 3[2mms[22m[39m
 [31m   → expected 500 to be 404 // Object.is equality[39m
  [31m×[39m packages/gateway/src/routes/channels/auth.test.ts[2m > [22mChannel Auth Routes[2m > [22mDELETE /auth/users/:id[2m > [22mshould delete a user by ID[32m 3[2mms[22m[39m
 [31m   → expected 500 to be 200 // Object.is equality[39m
@@ -234635,7 +234635,7 @@ Number of calls: [1m0[22m
  [32m✓[39m packages/core/src/agent/tools/index.test.ts[2m > [22mTOOL_CATEGORIES[2m > [22mcontains the "Calendar" category[32m 1[2mms[22m[39m
  [32m✓[39m packages/core/src/agent/tools/index.test.ts[2m > [22mTOOL_CATEGORIES[2m > [22mcontains the "Contacts" category[32m 0[2mms[22m[39m
  [32m✓[39m packages/core/src/agent/tools/index.test.ts[2m > [22mTOOL_CATEGORIES[2m > [22mevery category value is an array[32m 1[2mms[22m[39m
-[90mstderr[2m | packages/gateway/src/routes/channels/auth.test.ts[2m > [22m[2mChannel Auth Routes[2m > [22m[2mDELETE /auth/users/:id[2m > [22m[2mshould 404 (no delete) for a user owned by another OwnPilot user
+[90mstderr[2m | packages/gateway/src/routes/channels/auth.test.ts[2m > [22m[2mChannel Auth Routes[2m > [22m[2mDELETE /auth/users/:id[2m > [22m[2mshould 404 (no delete) for a user owned by another LEO user
 [22m[39m[ErrorHandler] [unknown] Unexpected error: Error: Authentication required: Missing userId in context. Middleware failed to block unauthenticated request.
     at getUserId (D:/LEO/packages/gateway/src/routes/helpers.ts:356:11)
     at Array.<anonymous> (D:/LEO/packages/gateway/src/routes/channels/auth.ts:267:18)
@@ -234663,7 +234663,7 @@ Number of calls: [1m0[22m
  [32m✓[39m packages/ui/src/components/widgets/FileWidget.test.tsx[2m > [22mFileWidget[2m > [22mhandles null/undefined data gracefully[32m 4[2mms[22m[39m
  [31m×[39m packages/gateway/src/routes/channels/auth.test.ts[2m > [22mChannel Auth Routes[2m > [22mDELETE /auth/users/:id[2m > [22mshould return 404 when user not found[32m 4[2mms[22m[39m
 [31m   → expected 500 to be 404 // Object.is equality[39m
- [31m×[39m packages/gateway/src/routes/channels/auth.test.ts[2m > [22mChannel Auth Routes[2m > [22mDELETE /auth/users/:id[2m > [22mshould 404 (no delete) for a user owned by another OwnPilot user[32m 3[2mms[22m[39m
+ [31m×[39m packages/gateway/src/routes/channels/auth.test.ts[2m > [22mChannel Auth Routes[2m > [22mDELETE /auth/users/:id[2m > [22mshould 404 (no delete) for a user owned by another LEO user[32m 3[2mms[22m[39m
 [31m   → expected 500 to be 404 // Object.is equality[39m
  [32m✓[39m packages/core/src/agent/tools/index.test.ts[2m > [22mTOOL_CATEGORIES[2m > [22mevery category has at least one tool name[32m 1[2mms[22m[39m
  [32m✓[39m packages/core/src/agent/tools/index.test.ts[2m > [22mTOOL_CATEGORIES[2m > [22mevery tool name in every category is a string[32m 7[2mms[22m[39m
@@ -236371,7 +236371,7 @@ Number of calls: [1m0[22m
  [32m✓[39m packages/gateway/src/routes/extensions/packaging-sourcepath.test.ts[2m > [22mpackaging — sourcePath branch[2m > [22madds sibling files (not the manifest) from skill directory[32m 5[2mms[22m[39m
  [32m✓[39m packages/gateway/src/routes/extensions/packaging-sourcepath.test.ts[2m > [22mpackaging — sourcePath branch[2m > [22madds files from subdirectories[32m 4[2mms[22m[39m
  [32m✓[39m packages/gateway/src/routes/extensions/packaging-sourcepath.test.ts[2m > [22mpackaging — sourcePath branch[2m > [22mfalls back to in-memory SKILL.md when sourcePath does not exist[32m 3[2mms[22m[39m
- [32m✓[39m packages/gateway/src/routes/extensions/packaging-sourcepath.test.ts[2m > [22mpackaging — sourcePath branch[2m > [22mfalls back to extension.json when sourcePath does not exist and format is ownpilot[32m 3[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/routes/extensions/packaging-sourcepath.test.ts[2m > [22mpackaging — sourcePath branch[2m > [22mfalls back to extension.json when sourcePath does not exist and format is leo[32m 3[2mms[22m[39m
  [32m✓[39m packages/gateway/src/routes/extensions/packaging-sourcepath.test.ts[2m > [22mpackaging — sourcePath branch[2m > [22mreturns 500 when adm-zip import fails[32m 13[2mms[22m[39m
  [32m✓[39m packages/gateway/src/routes/extensions/packaging-sourcepath.test.ts[2m > [22mpackaging — sourcePath branch[2m > [22mstill adds skill.meta.json even with sourcePath[32m 3[2mms[22m[39m
 [90mstderr[2m | packages/gateway/src/routes/heartbeats/index.test.ts[2m > [22m[2mHeartbeats Routes[2m > [22m[2mGET /heartbeats[2m > [22m[2mreturns empty array when no heartbeats exist
@@ -238432,8 +238432,8 @@ If this is a long-running test, pass a timeout value as the last argument or con
  [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22minstall()[2m > [22mthrows VALIDATION_ERROR when .md parse fails[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22minstall()[2m > [22mparses JSON manifest for .json files[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22minstall()[2m > [22mthrows VALIDATION_ERROR for invalid JSON[32m 1[2mms[22m[39m
- [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22minstallFromManifest()[2m > [22minstalls valid ownpilot extension and emits events[32m 2[2mms[22m[39m
- [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22minstallFromManifest()[2m > [22mthrows VALIDATION_ERROR when ownpilot manifest is invalid[32m 1[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22minstallFromManifest()[2m > [22minstalls valid leo extension and emits events[32m 2[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22minstallFromManifest()[2m > [22mthrows VALIDATION_ERROR when leo manifest is invalid[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22minstallFromManifest()[2m > [22mthrows VALIDATION_ERROR when agentskills manifest is invalid[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22minstallFromManifest()[2m > [22mthrows VALIDATION_ERROR when security audit blocks extension[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22minstallFromManifest()[2m > [22mlogs warning when security audit has warnings (non-blocking)[32m 0[2mms[22m[39m
@@ -238475,8 +238475,8 @@ If this is a long-running test, pass a timeout value as the last argument or con
  [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22mgetAll()[2m > [22mdelegates to extensionsRepo.getAll[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22mgetEnabled()[2m > [22mdelegates to extensionsRepo.getEnabled[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22mgetToolDefinitions()[2m > [22mreturns empty array when no enabled extensions[32m 1[2mms[22m[39m
- [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22mgetToolDefinitions()[2m > [22mdoes NOT auto-bridge script_paths when OWNPILOT_ENABLE_SKILL_SCRIPTS is unset (H-S10)[32m 1[2mms[22m[39m
- [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22mgetToolDefinitions()[2m > [22mreturns tool definitions for ownpilot extensions[32m 1[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22mgetToolDefinitions()[2m > [22mdoes NOT auto-bridge script_paths when LEO_ENABLE_SKILL_SCRIPTS is unset (H-S10)[32m 1[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22mgetToolDefinitions()[2m > [22mreturns tool definitions for leo extensions[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22mgetToolDefinitions()[2m > [22mcreates script tools for agentskills extensions with script_paths[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22mgetToolDefinitions()[2m > [22mcreates shell script tool for .sh extension[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22mgetToolDefinitions()[2m > [22mcreates JavaScript tool for .js extension[32m 1[2mms[22m[39m
@@ -238489,13 +238489,13 @@ If this is a long-running test, pass a timeout value as the last argument or con
  [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22mgetSystemPromptSections()[2m > [22mreturns empty array when no enabled extensions[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22mgetSystemPromptSections()[2m > [22mreturns agentskills instructions as system prompt[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22mgetSystemPromptSections()[2m > [22mskips agentskills extension with no instructions[32m 0[2mms[22m[39m
- [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22mgetSystemPromptSections()[2m > [22mreturns ownpilot system_prompt sections[32m 0[2mms[22m[39m
- [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22mgetSystemPromptSections()[2m > [22mskips ownpilot extension with empty system_prompt[32m 0[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22mgetSystemPromptSections()[2m > [22mreturns leo system_prompt sections[32m 0[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22mgetSystemPromptSections()[2m > [22mskips leo extension with empty system_prompt[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22mgetAvailableSkillsMetadata()[2m > [22mreturns empty array when no agentskills extensions[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22mgetAvailableSkillsMetadata()[2m > [22mreturns metadata for agentskills extensions only[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22mgetSystemPromptSectionsForIds()[2m > [22mreturns empty array for empty ids[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22mgetSystemPromptSectionsForIds()[2m > [22mreturns sections only for matching ids[32m 1[2mms[22m[39m
- [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22mgetSystemPromptSectionsForIds()[2m > [22mreturns ownpilot system_prompt for matching ids[32m 1[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22mgetSystemPromptSectionsForIds()[2m > [22mreturns leo system_prompt for matching ids[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22mgetEnabledMetadata()[2m > [22mreturns empty array when nothing enabled[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22mgetEnabledMetadata()[2m > [22mreturns metadata for enabled extensions[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/extension/service.test.ts[2m > [22mExtensionService[2m > [22mgetEnabledMetadata()[2m > [22mfalls back to tags when keywords absent[32m 2[2mms[22m[39m
@@ -239155,7 +239155,7 @@ If this is a long-running test, pass a timeout value as the last argument or con
  [32m✓[39m packages/gateway/src/tools/skill/tools.test.ts[2m > [22mHappy Path Tests[2m > [22mskill_get_info happy path[2m > [22mreturns detailed info for an agentskills skill[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/tools/skill/tools.test.ts[2m > [22mHappy Path Tests[2m > [22mskill_get_info happy path[2m > [22mfinds skill by name fallback when getById returns null[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/tools/skill/tools.test.ts[2m > [22mHappy Path Tests[2m > [22mskill_get_info happy path[2m > [22mreturns error when skill not found[32m 0[2mms[22m[39m
- [32m✓[39m packages/gateway/src/tools/skill/tools.test.ts[2m > [22mHappy Path Tests[2m > [22mskill_get_info happy path[2m > [22momits instructions for ownpilot format[32m 0[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/tools/skill/tools.test.ts[2m > [22mHappy Path Tests[2m > [22mskill_get_info happy path[2m > [22momits instructions for leo format[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/tools/skill/tools.test.ts[2m > [22mHappy Path Tests[2m > [22mskill_toggle happy path[2m > [22menables a skill successfully[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/tools/skill/tools.test.ts[2m > [22mHappy Path Tests[2m > [22mskill_toggle happy path[2m > [22mdisables a skill successfully[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/tools/skill/tools.test.ts[2m > [22mHappy Path Tests[2m > [22mskill_toggle happy path[2m > [22mreturns error when skill not found on enable[32m 0[2mms[22m[39m
@@ -239168,7 +239168,7 @@ If this is a long-running test, pass a timeout value as the last argument or con
  [32m✓[39m packages/gateway/src/tools/skill/tools.test.ts[2m > [22mHappy Path Tests[2m > [22mskill_parse_content happy path[2m > [22mreturns parsed content from manifest for agentskills format[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/tools/skill/tools.test.ts[2m > [22mHappy Path Tests[2m > [22mskill_parse_content happy path[2m > [22mfinds skill by name fallback[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/tools/skill/tools.test.ts[2m > [22mHappy Path Tests[2m > [22mskill_parse_content happy path[2m > [22mreturns error when skill not found[32m 1[2mms[22m[39m
- [32m✓[39m packages/gateway/src/tools/skill/tools.test.ts[2m > [22mHappy Path Tests[2m > [22mskill_parse_content happy path[2m > [22mfalls back to disk when ownpilot format skill has no instructions[32m 0[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/tools/skill/tools.test.ts[2m > [22mHappy Path Tests[2m > [22mskill_parse_content happy path[2m > [22mfalls back to disk when leo format skill has no instructions[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/tools/skill/tools.test.ts[2m > [22mHappy Path Tests[2m > [22mskill_record_usage happy path[2m > [22mrecords learned usage successfully[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/tools/skill/tools.test.ts[2m > [22mHappy Path Tests[2m > [22mskill_record_usage happy path[2m > [22mrecords referenced usage without notes[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/tools/skill/tools.test.ts[2m > [22mHappy Path Tests[2m > [22mskill_record_usage happy path[2m > [22mrecords adapted usage successfully[32m 1[2mms[22m[39m
@@ -239311,7 +239311,7 @@ If this is a long-running test, pass a timeout value as the last argument or con
  [32m✓[39m packages/core/src/audit/events.test.ts[2m > [22mEVENT_SEVERITY[2m > [22mcross-cutting consistency[2m > [22mcan look up the numeric order of any event type through the combined maps[32m 1[2mms[22m[39m
  [32m✓[39m packages/core/src/audit/events.test.ts[2m > [22mSYSTEM_ACTOR[2m > [22mrequired fields[2m > [22mtype is "system"[32m 1[2mms[22m[39m
  [32m✓[39m packages/core/src/audit/events.test.ts[2m > [22mSYSTEM_ACTOR[2m > [22mrequired fields[2m > [22mid is "system"[32m 0[2mms[22m[39m
- [32m✓[39m packages/core/src/audit/events.test.ts[2m > [22mSYSTEM_ACTOR[2m > [22mrequired fields[2m > [22mname is "OwnPilot"[32m 0[2mms[22m[39m
+ [32m✓[39m packages/core/src/audit/events.test.ts[2m > [22mSYSTEM_ACTOR[2m > [22mrequired fields[2m > [22mname is "LEO"[32m 0[2mms[22m[39m
  [32m✓[39m packages/core/src/audit/events.test.ts[2m > [22mSYSTEM_ACTOR[2m > [22mshape[2m > [22mhas no extra properties beyond type, id, and name[32m 0[2mms[22m[39m
  [32m✓[39m packages/core/src/audit/events.test.ts[2m > [22mSYSTEM_ACTOR[2m > [22mshape[2m > [22mdoes not have an ip field[32m 2[2mms[22m[39m
  [32m✓[39m packages/core/src/audit/events.test.ts[2m > [22mSYSTEM_ACTOR[2m > [22mshape[2m > [22msatisfies the AuditActor interface shape[32m 0[2mms[22m[39m
@@ -239347,8 +239347,8 @@ If this is a long-running test, pass a timeout value as the last argument or con
  [32m✓[39m packages/core/src/crypto/credentials-coverage.test.ts[2m > [22mCredentialStore - additional coverage[2m > [22mchangePassword - crypto failure catch block[2m > [22mreturns error when writeFile throws during password change[32m 8[2mms[22m[39m
  [32m✓[39m packages/gateway/src/db/repositories/channels/users.test.ts[2m > [22mChannelUsersRepository[2m > [22mfindByPlatform[2m > [22mreturns a channel user when found[32m 7[2mms[22m[39m
  [32m✓[39m packages/gateway/src/db/repositories/channels/users.test.ts[2m > [22mChannelUsersRepository[2m > [22mfindByPlatform[2m > [22mreturns null when not found[32m 1[2mms[22m[39m
- [32m✓[39m packages/gateway/src/db/repositories/channels/users.test.ts[2m > [22mChannelUsersRepository[2m > [22mfindByOwnpilotUser[2m > [22mreturns all channel users for an ownpilot user[32m 2[2mms[22m[39m
- [32m✓[39m packages/gateway/src/db/repositories/channels/users.test.ts[2m > [22mChannelUsersRepository[2m > [22mfindByOwnpilotUser[2m > [22mreturns empty array when no users found[32m 2[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/db/repositories/channels/users.test.ts[2m > [22mChannelUsersRepository[2m > [22mfindByLeoUser[2m > [22mreturns all channel users for a leo user[32m 2[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/db/repositories/channels/users.test.ts[2m > [22mChannelUsersRepository[2m > [22mfindByLeoUser[2m > [22mreturns empty array when no users found[32m 2[2mms[22m[39m
  [32m✓[39m packages/gateway/src/db/repositories/channels/users.test.ts[2m > [22mChannelUsersRepository[2m > [22mgetById[2m > [22mreturns a user when found[32m 4[2mms[22m[39m
  [32m✓[39m packages/gateway/src/db/repositories/channels/users.test.ts[2m > [22mChannelUsersRepository[2m > [22mgetById[2m > [22mreturns null when not found[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/db/repositories/channels/users.test.ts[2m > [22mChannelUsersRepository[2m > [22mcreate[2m > [22minserts a user and returns the mapped entity[32m 1[2mms[22m[39m
@@ -239357,7 +239357,7 @@ If this is a long-running test, pass a timeout value as the last argument or con
  [32m✓[39m packages/gateway/src/db/repositories/channels/users.test.ts[2m > [22mChannelUsersRepository[2m > [22mfindOrCreate[2m > [22mreturns existing user with updated last_seen_at[32m 2[2mms[22m[39m
  [32m✓[39m packages/gateway/src/db/repositories/channels/users.test.ts[2m > [22mChannelUsersRepository[2m > [22mfindOrCreate[2m > [22mcreates a new user when none exists[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/db/repositories/channels/users.test.ts[2m > [22mChannelUsersRepository[2m > [22mfindOrCreate[2m > [22mpasses null for COALESCE when optional fields not provided[32m 1[2mms[22m[39m
- [32m✓[39m packages/gateway/src/db/repositories/channels/users.test.ts[2m > [22mChannelUsersRepository[2m > [22mmarkVerified[2m > [22mmarks a user as verified with method and ownpilot user[32m 1[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/db/repositories/channels/users.test.ts[2m > [22mChannelUsersRepository[2m > [22mmarkVerified[2m > [22mmarks a user as verified with method and leo user[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/db/repositories/channels/users.test.ts[2m > [22mChannelUsersRepository[2m > [22mblock[2m > [22msets is_blocked to TRUE[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/db/repositories/channels/users.test.ts[2m > [22mChannelUsersRepository[2m > [22munblock[2m > [22msets is_blocked to FALSE[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/db/repositories/channels/users.test.ts[2m > [22mChannelUsersRepository[2m > [22munverify[2m > [22mclears verification fields[32m 1[2mms[22m[39m
@@ -239581,9 +239581,9 @@ If this is a long-running test, pass a timeout value as the last argument or con
  [32m✓[39m packages/gateway/src/channels/auth/verification.test.ts[2m > [22mChannelVerificationService[2m > [22mverifyViaWhitelist[2m > [22mshould call markVerified for an unverified user[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/channels/auth/verification.test.ts[2m > [22mChannelVerificationService[2m > [22mverifyViaWhitelist[2m > [22mshould skip markVerified for an already verified user[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/channels/auth/verification.test.ts[2m > [22mChannelVerificationService[2m > [22mverifyViaWhitelist[2m > [22mshould return entity with isVerified: true[32m 1[2mms[22m[39m
- [32m✓[39m packages/gateway/src/channels/auth/verification.test.ts[2m > [22mChannelVerificationService[2m > [22mverifyViaWhitelist[2m > [22mshould use default ownpilotUserId when not specified[32m 1[2mms[22m[39m
- [32m✓[39m packages/gateway/src/channels/auth/verification.test.ts[2m > [22mChannelVerificationService[2m > [22mverifyViaWhitelist[2m > [22mshould use provided ownpilotUserId when specified[32m 1[2mms[22m[39m
- [32m✓[39m packages/gateway/src/channels/auth/verification.test.ts[2m > [22mChannelVerificationService[2m > [22mresolveUser[2m > [22mshould return ownpilotUserId when verified and not blocked[32m 2[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/channels/auth/verification.test.ts[2m > [22mChannelVerificationService[2m > [22mverifyViaWhitelist[2m > [22mshould use default leoUserId when not specified[32m 1[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/channels/auth/verification.test.ts[2m > [22mChannelVerificationService[2m > [22mverifyViaWhitelist[2m > [22mshould use provided leoUserId when specified[32m 1[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/channels/auth/verification.test.ts[2m > [22mChannelVerificationService[2m > [22mresolveUser[2m > [22mshould return leoUserId when verified and not blocked[32m 2[2mms[22m[39m
  [32m✓[39m packages/gateway/src/channels/auth/verification.test.ts[2m > [22mChannelVerificationService[2m > [22mresolveUser[2m > [22mshould return null when user is not verified[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/channels/auth/verification.test.ts[2m > [22mChannelVerificationService[2m > [22mresolveUser[2m > [22mshould return null when user is blocked[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/channels/auth/verification.test.ts[2m > [22mChannelVerificationService[2m > [22mresolveUser[2m > [22mshould return null when user is not found[32m 1[2mms[22m[39m
@@ -241182,7 +241182,7 @@ If this is a long-running test, pass a timeout value as the last argument or con
  [32m✓[39m packages/gateway/src/db/repositories/bookmarks.test.ts[2m > [22mBookmarksRepository[2m > [22msearch[2m > [22mshould delegate to list with search and limit[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/db/repositories/bookmarks.test.ts[2m > [22mBookmarksRepository[2m > [22mcreateBookmarksRepository[2m > [22mshould be importable[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/skill/npm-installer.test.ts[2m > [22mNpmSkillInstaller[2m > [22msearch()[2m > [22mreturns packages from npm registry with default limit[32m 6[2mms[22m[39m
- [32m✓[39m packages/gateway/src/services/skill/npm-installer.test.ts[2m > [22mNpmSkillInstaller[2m > [22msearch()[2m > [22mincludes ownpilot-skill keyword in the search URL[32m 1[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/services/skill/npm-installer.test.ts[2m > [22mNpmSkillInstaller[2m > [22msearch()[2m > [22mincludes leo-skill keyword in the search URL[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/skill/npm-installer.test.ts[2m > [22mNpmSkillInstaller[2m > [22msearch()[2m > [22muses provided limit in the search URL[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/skill/npm-installer.test.ts[2m > [22mNpmSkillInstaller[2m > [22msearch()[2m > [22muses provided offset in the search URL[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/skill/npm-installer.test.ts[2m > [22mNpmSkillInstaller[2m > [22msearch()[2m > [22mhandles empty results[32m 1[2mms[22m[39m
@@ -241886,7 +241886,7 @@ If this is a long-running test, pass a timeout value as the last argument or con
  [32m✓[39m packages/core/src/agent/tools/code-execution.test.ts[2m > [22mpackage_manager executor[2m > [22mshould use pip manager[32m 1[2mms[22m[39m
  [32m✓[39m packages/core/src/agent/tools/code-execution.test.ts[2m > [22mundefined permissions edge cases[2m > [22mshould block when permissions=undefined with userId set[32m 0[2mms[22m[39m
  [32m✓[39m packages/core/src/agent/tools/code-execution.test.ts[2m > [22mundefined permissions edge cases[2m > [22mshould block when permissions=undefined without userId (CLI without env)[32m 0[2mms[22m[39m
- [32m✓[39m packages/core/src/agent/tools/code-execution.test.ts[2m > [22mundefined permissions edge cases[2m > [22mshould allow when OWNPILOT_ALLOW_LOCAL_EXEC=1 and no userId/requestApproval[32m 0[2mms[22m[39m
+ [32m✓[39m packages/core/src/agent/tools/code-execution.test.ts[2m > [22mundefined permissions edge cases[2m > [22mshould allow when LEO_ALLOW_LOCAL_EXEC=1 and no userId/requestApproval[32m 0[2mms[22m[39m
  [32m✓[39m packages/core/src/agent/tools/code-execution.test.ts[2m > [22mcompile_code sanitization[2m > [22mshould block path with .. traversal[32m 0[2mms[22m[39m
  [32m✓[39m packages/core/src/agent/tools/code-execution.test.ts[2m > [22mcompile_code sanitization[2m > [22mshould handle empty args[32m 0[2mms[22m[39m
  [32m✓[39m packages/core/src/agent/tools/code-execution.test.ts[2m > [22mcompile_code sanitization[2m > [22mshould handle timeout capping for compile[32m 0[2mms[22m[39m
@@ -243736,9 +243736,9 @@ If this is a long-running test, pass a timeout value as the last argument or con
  [32m✓[39m packages/gateway/src/services/agent/prompt.test.ts[2m > [22magent-prompt[2m > [22mexports[2m > [22mexports CLI_SYSTEM_PROMPT as a string[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/agent/prompt.test.ts[2m > [22magent-prompt[2m > [22mexports[2m > [22mBASE_SYSTEM_PROMPT is not empty[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/agent/prompt.test.ts[2m > [22magent-prompt[2m > [22mexports[2m > [22mBASE_SYSTEM_PROMPT is a reasonable length (~85 lines)[32m 0[2mms[22m[39m
- [32m✓[39m packages/gateway/src/services/agent/prompt.test.ts[2m > [22magent-prompt[2m > [22midentity section[2m > [22mcontains "OwnPilot" brand name[32m 0[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/services/agent/prompt.test.ts[2m > [22magent-prompt[2m > [22midentity section[2m > [22mcontains "LEO" brand name[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/agent/prompt.test.ts[2m > [22magent-prompt[2m > [22midentity section[2m > [22mcontains "privacy-first" value prop[32m 0[2mms[22m[39m
- [32m✓[39m packages/gateway/src/services/agent/prompt.test.ts[2m > [22magent-prompt[2m > [22midentity section[2m > [22mstarts with "You are OwnPilot"[32m 0[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/services/agent/prompt.test.ts[2m > [22magent-prompt[2m > [22midentity section[2m > [22mstarts with "You are LEO"[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/agent/prompt.test.ts[2m > [22magent-prompt[2m > [22midentity section[2m > [22minstructs not to claim to be Claude/ChatGPT/Gemini[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/agent/prompt.test.ts[2m > [22magent-prompt[2m > [22mcore sections[2m > [22mcontains "## Identity" section[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/agent/prompt.test.ts[2m > [22magent-prompt[2m > [22mcore sections[2m > [22mcontains "## Decision Rules" section[32m 0[2mms[22m[39m
@@ -243774,7 +243774,7 @@ If this is a long-running test, pass a timeout value as the last argument or con
  [32m✓[39m packages/gateway/src/services/agent/prompt.test.ts[2m > [22magent-prompt[2m > [22mtool categories[2m > [22mmentions Web tools[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/agent/prompt.test.ts[2m > [22magent-prompt[2m > [22mtool categories[2m > [22mmentions Claw tools[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/agent/prompt.test.ts[2m > [22magent-prompt[2m > [22mtool categories[2m > [22mmentions search_tools for discovery[32m 0[2mms[22m[39m
- [32m✓[39m packages/gateway/src/services/agent/prompt.test.ts[2m > [22magent-prompt[2m > [22mCLI_SYSTEM_PROMPT[2m > [22mestablishes OwnPilot identity[32m 0[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/services/agent/prompt.test.ts[2m > [22magent-prompt[2m > [22mCLI_SYSTEM_PROMPT[2m > [22mestablishes LEO identity[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/agent/prompt.test.ts[2m > [22magent-prompt[2m > [22mCLI_SYSTEM_PROMPT[2m > [22mis different from BASE_SYSTEM_PROMPT[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/agent/prompt.test.ts[2m > [22magent-prompt[2m > [22mCLI_SYSTEM_PROMPT[2m > [22mcontains tool calling documentation[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/agent/prompt.test.ts[2m > [22magent-prompt[2m > [22mCLI_SYSTEM_PROMPT[2m > [22mcontains proactive rules[32m 0[2mms[22m[39m
@@ -245881,8 +245881,8 @@ If this is a long-running test, pass a timeout value as the last argument or con
  [32m✓[39m packages/core/src/agent/tools/code-execution-permissions.test.ts[2m > [22mCode Execution Permissions[2m > [22mshould allow execution when category is allowed[32m 4[2mms[22m[39m
  [32m✓[39m packages/core/src/agent/tools/code-execution-permissions.test.ts[2m > [22mCode Execution Permissions[2m > [22mshould allow execution when mode is prompt and user approves[32m 1[2mms[22m[39m
  [32m✓[39m packages/core/src/agent/tools/code-execution-permissions.test.ts[2m > [22mCode Execution Permissions[2m > [22mshould block when permissions are undefined in web context (userId present)[32m 1[2mms[22m[39m
- [32m✓[39m packages/core/src/agent/tools/code-execution-permissions.test.ts[2m > [22mCode Execution Permissions[2m > [22mshould block in CLI context without OWNPILOT_ALLOW_LOCAL_EXEC=1 env flag (safe default)[32m 0[2mms[22m[39m
- [32m✓[39m packages/core/src/agent/tools/code-execution-permissions.test.ts[2m > [22mCode Execution Permissions[2m > [22mshould allow in CLI context when OWNPILOT_ALLOW_LOCAL_EXEC=1 is set[32m 0[2mms[22m[39m
+ [32m✓[39m packages/core/src/agent/tools/code-execution-permissions.test.ts[2m > [22mCode Execution Permissions[2m > [22mshould block in CLI context without LEO_ALLOW_LOCAL_EXEC=1 env flag (safe default)[32m 0[2mms[22m[39m
+ [32m✓[39m packages/core/src/agent/tools/code-execution-permissions.test.ts[2m > [22mCode Execution Permissions[2m > [22mshould allow in CLI context when LEO_ALLOW_LOCAL_EXEC=1 is set[32m 0[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/workflow/node-types.test.ts[2m > [22mnode-types[2m > [22mregisters every type exactly once[32m 3[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/workflow/node-types.test.ts[2m > [22mnode-types[2m > [22msync-only types are all registered types[32m 1[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/workflow/node-types.test.ts[2m > [22mnode-types[2m > [22mjobified dispatch parity[2m > [22mtoolNode has a jobified executor[32m 2[2mms[22m[39m
@@ -246414,12 +246414,12 @@ If this is a long-running test, pass a timeout value as the last argument or con
  [32m✓[39m packages/gateway/src/services/autonomy/service.test.ts[2m > [22mAutonomyService - QA-004 Regression[2m > [22mdoes not fabricate success in the background loop[32m 159[2mms[22m[39m
  [32m✓[39m packages/ui/src/App.test.tsx[2m > [22mApp[2m > [22mshould pass basic sanity check[32m 4[2mms[22m[39m
  [32m✓[39m packages/ui/src/App.test.tsx[2m > [22mApp[2m > [22mshould have correct API response types[32m 1[2mms[22m[39m
- [32m✓[39m packages/gateway/src/subpath-smoke.test.ts[2m > [22m@ownpilot/gateway/app sub-path[2m > [22mexports createApp as a function[32m 4[2mms[22m[39m
- [32m✓[39m packages/gateway/src/subpath-smoke.test.ts[2m > [22m@ownpilot/gateway/config sub-path[2m > [22mexports the settings helpers and rate-limit constants[32m 2[2mms[22m[39m
- [32m✓[39m packages/gateway/src/subpath-smoke.test.ts[2m > [22m@ownpilot/gateway/db sub-path[2m > [22mexports the DB bootstrap + repo init helpers[32m 2[2mms[22m[39m
- [32m✓[39m packages/gateway/src/subpath-smoke.test.ts[2m > [22m@ownpilot/gateway/scheduler sub-path[2m > [22mexports the scheduler lifecycle functions[32m 1[2mms[22m[39m
- [32m✓[39m packages/gateway/src/subpath-smoke.test.ts[2m > [22m@ownpilot/gateway/plugins sub-path[2m > [22mexports initializePlugins[32m 0[2mms[22m[39m
- [32m✓[39m packages/gateway/src/subpath-smoke.test.ts[2m > [22m@ownpilot/gateway/acp sub-path[2m > [22mexports runAcpServer and AcpServerAgent[32m 1[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/subpath-smoke.test.ts[2m > [22m@leo/gateway/app sub-path[2m > [22mexports createApp as a function[32m 4[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/subpath-smoke.test.ts[2m > [22m@leo/gateway/config sub-path[2m > [22mexports the settings helpers and rate-limit constants[32m 2[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/subpath-smoke.test.ts[2m > [22m@leo/gateway/db sub-path[2m > [22mexports the DB bootstrap + repo init helpers[32m 2[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/subpath-smoke.test.ts[2m > [22m@leo/gateway/scheduler sub-path[2m > [22mexports the scheduler lifecycle functions[32m 1[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/subpath-smoke.test.ts[2m > [22m@leo/gateway/plugins sub-path[2m > [22mexports initializePlugins[32m 0[2mms[22m[39m
+ [32m✓[39m packages/gateway/src/subpath-smoke.test.ts[2m > [22m@leo/gateway/acp sub-path[2m > [22mexports runAcpServer and AcpServerAgent[32m 1[2mms[22m[39m
  [32m✓[39m packages/ui/src/pages/MemoriesTab.bulk-delete.test.tsx[2m > [22mMemoriesTab bulkDeleteMemories — pending batch flush[2m > [22monLoadAllData is called after clearTimeout+null in the pending-delete block[32m 7[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/analytics/service.test.ts[2m > [22mAnalyticsService - QA-022 Regression[2m > [22mdoes not fabricate baseline analytics or success data in production[32m 4[2mms[22m[39m
  [32m✓[39m packages/gateway/src/services/analytics/service.test.ts[2m > [22mAnalyticsService - QA-022 Regression[2m > [22mcorrectly aggregates persisted metrics[32m 2[2mms[22m[39m
@@ -246722,7 +246722,7 @@ If this is a long-running test, pass a timeout value as the last argument or con
 [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/1018]⎯[22m[39m
 
 [41m[1m FAIL [22m[49m packages/gateway/src/qa012.integration.test.ts[2m > [22mQA-012/QA-013 Integration: Approval Integrity and Liveness
-[31m[1merror[22m: database "ownpilot " does not exist[39m
+[31m[1merror[22m: database "leo " does not exist[39m
 [90m [2m❯[22m node_modules/.pnpm/pg-pool@3.13.0_pg@8.20.0/node_modules/pg-pool/index.js:[2m45:11[22m[39m
 [36m [2m❯[22m PostgresAdapter.initialize packages/gateway/src/db/adapters/postgres-adapter.ts:[2m90:20[22m[39m
     [90m 88|[39m
@@ -247007,7 +247007,7 @@ Most common reasons include:
 [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/1018]⎯[22m[39m
 
 [41m[1m FAIL [22m[49m packages/gateway/src/db/repositories/priority4.integration.test.ts[2m > [22mPriority 4 PostgreSQL claims
-[31m[1merror[22m: database "ownpilot " does not exist[39m
+[31m[1merror[22m: database "leo " does not exist[39m
 [90m [2m❯[22m node_modules/.pnpm/pg-pool@3.13.0_pg@8.20.0/node_modules/pg-pool/index.js:[2m45:11[22m[39m
 [36m [2m❯[22m packages/gateway/src/db/repositories/priority4.integration.test.ts:[2m30:5[22m[39m
     [90m 28|[39m   [34mbeforeAll[39m([35masync[39m () [33m=>[39m {
@@ -247022,7 +247022,7 @@ Most common reasons include:
 [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/1018]⎯[22m[39m
 
 [41m[1m FAIL [22m[49m packages/gateway/src/db/repositories/priority4.integration.test.ts[2m > [22mPriority 4 PostgreSQL claims
-[31m[1merror[22m: database "ownpilot " does not exist[39m
+[31m[1merror[22m: database "leo " does not exist[39m
 [90m [2m❯[22m node_modules/.pnpm/pg-pool@3.13.0_pg@8.20.0/node_modules/pg-pool/index.js:[2m45:11[22m[39m
 [36m [2m❯[22m packages/gateway/src/db/repositories/priority4.integration.test.ts:[2m59:7[22m[39m
     [90m 57|[39m     [35mawait[39m adapter[33m?.[39m[34mclose[39m()[33m;[39m
@@ -247037,7 +247037,7 @@ Most common reasons include:
 [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/1018]⎯[22m[39m
 
 [41m[1m FAIL [22m[49m packages/gateway/src/db/repositories/qa005.integration.test.ts[2m > [22mQA-005 Integration: Cross-user authorization boundaries (Postgres)
-[31m[1merror[22m: database "ownpilot " does not exist[39m
+[31m[1merror[22m: database "leo " does not exist[39m
 [90m [2m❯[22m node_modules/.pnpm/pg-pool@3.13.0_pg@8.20.0/node_modules/pg-pool/index.js:[2m45:11[22m[39m
 [36m [2m❯[22m packages/gateway/src/db/repositories/qa005.integration.test.ts:[2m19:5[22m[39m
     [90m 17|[39m   [34mbeforeAll[39m([35masync[39m () [33m=>[39m {
@@ -247052,7 +247052,7 @@ Most common reasons include:
 [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/1018]⎯[22m[39m
 
 [41m[1m FAIL [22m[49m packages/gateway/src/db/repositories/qa005.integration.test.ts[2m > [22mQA-005 Integration: Cross-user authorization boundaries (Postgres)
-[31m[1merror[22m: database "ownpilot " does not exist[39m
+[31m[1merror[22m: database "leo " does not exist[39m
 [90m [2m❯[22m node_modules/.pnpm/pg-pool@3.13.0_pg@8.20.0/node_modules/pg-pool/index.js:[2m45:11[22m[39m
 [36m [2m❯[22m packages/gateway/src/db/repositories/qa005.integration.test.ts:[2m40:7[22m[39m
     [90m 38|[39m     [35mawait[39m adapter[33m?.[39m[34mclose[39m()[33m;[39m
@@ -247067,7 +247067,7 @@ Most common reasons include:
 [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/1018]⎯[22m[39m
 
 [41m[1m FAIL [22m[49m packages/gateway/src/db/repositories/qa010.integration.test.ts[2m > [22mQA-010 & QA-011 Integration: Action Ledger Durability and Integrity
-[31m[1merror[22m: database "ownpilot " does not exist[39m
+[31m[1merror[22m: database "leo " does not exist[39m
 [90m [2m❯[22m node_modules/.pnpm/pg-pool@3.13.0_pg@8.20.0/node_modules/pg-pool/index.js:[2m45:11[22m[39m
 [36m [2m❯[22m PostgresAdapter.initialize packages/gateway/src/db/adapters/postgres-adapter.ts:[2m90:20[22m[39m
     [90m 88|[39m
@@ -247085,7 +247085,7 @@ Most common reasons include:
 [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/1018]⎯[22m[39m
 
 [41m[1m FAIL [22m[49m packages/gateway/src/db/repositories/qa016.integration.test.ts[2m > [22mQA-016 Integration: Idempotency and Retries
-[31m[1merror[22m: database "ownpilot " does not exist[39m
+[31m[1merror[22m: database "leo " does not exist[39m
 [90m [2m❯[22m node_modules/.pnpm/pg-pool@3.13.0_pg@8.20.0/node_modules/pg-pool/index.js:[2m45:11[22m[39m
 [36m [2m❯[22m PostgresAdapter.initialize packages/gateway/src/db/adapters/postgres-adapter.ts:[2m90:20[22m[39m
     [90m 88|[39m
@@ -247103,7 +247103,7 @@ Most common reasons include:
 [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/1018]⎯[22m[39m
 
 [41m[1m FAIL [22m[49m packages/gateway/src/db/repositories/qa017.integration.test.ts[2m > [22mQA-017 Integration: Worker Cancellation and Recovery
-[31m[1merror[22m: database "ownpilot " does not exist[39m
+[31m[1merror[22m: database "leo " does not exist[39m
 [90m [2m❯[22m node_modules/.pnpm/pg-pool@3.13.0_pg@8.20.0/node_modules/pg-pool/index.js:[2m45:11[22m[39m
 [36m [2m❯[22m PostgresAdapter.initialize packages/gateway/src/db/adapters/postgres-adapter.ts:[2m90:20[22m[39m
     [90m 88|[39m
@@ -247121,7 +247121,7 @@ Most common reasons include:
 [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/1018]⎯[22m[39m
 
 [41m[1m FAIL [22m[49m packages/gateway/src/db/repositories/qa018.integration.test.ts[2m > [22mQA-018 Integration: Worker Priority and Starvation
-[31m[1merror[22m: database "ownpilot " does not exist[39m
+[31m[1merror[22m: database "leo " does not exist[39m
 [90m [2m❯[22m node_modules/.pnpm/pg-pool@3.13.0_pg@8.20.0/node_modules/pg-pool/index.js:[2m45:11[22m[39m
 [36m [2m❯[22m PostgresAdapter.initialize packages/gateway/src/db/adapters/postgres-adapter.ts:[2m90:20[22m[39m
     [90m 88|[39m
@@ -257714,7 +257714,7 @@ Number of calls: [1m0[22m
 [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[641/1018]⎯[22m[39m
 
 [41m[1m FAIL [22m[49m packages/gateway/src/routes/channels/auth.test.ts[2m > [22mChannel Auth Routes[2m > [22mGET /auth/users[2m > [22mshould pass filter params
-[31m[1mAssertionError[22m: expected "vi.fn()" to be called with arguments: [ { ownpilotUserId: 'default', …(4) } ][90m
+[31m[1mAssertionError[22m: expected "vi.fn()" to be called with arguments: [ { leoUserId: 'default', …(4) } ][90m
 
 Number of calls: [1m0[22m
 [31m[39m
@@ -257723,7 +257723,7 @@ Number of calls: [1m0[22m
     [90m280|[39m
     [90m281|[39m       [34mexpect[39m(mockChannelUsersRepo[33m.[39mlist)[33m.[39m[34mtoHaveBeenCalledWith[39m({
     [90m   |[39m                                         [31m^[39m
-    [90m282|[39m         ownpilotUserId[33m:[39m [32m'default'[39m[33m,[39m
+    [90m282|[39m         leoUserId[33m:[39m [32m'default'[39m[33m,[39m
     [90m283|[39m         platform[33m:[39m [32m'telegram'[39m[33m,[39m
 
 [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[642/1018]⎯[22m[39m
@@ -257738,7 +257738,7 @@ Number of calls: [1m0[22m
     [90m294|[39m
     [90m295|[39m       [34mexpect[39m(mockChannelUsersRepo[33m.[39mlist)[33m.[39m[34mtoHaveBeenCalledWith[39m(
     [90m   |[39m                                         [31m^[39m
-    [90m296|[39m         expect[33m.[39m[34mobjectContaining[39m({ ownpilotUserId[33m:[39m [32m'default'[39m })
+    [90m296|[39m         expect[33m.[39m[34mobjectContaining[39m({ leoUserId[33m:[39m [32m'default'[39m })
     [90m297|[39m       )[33m;[39m
 
 [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[643/1018]⎯[22m[39m
@@ -257796,7 +257796,7 @@ Number of calls: [1m0[22m
 
 [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[646/1018]⎯[22m[39m
 
-[41m[1m FAIL [22m[49m packages/gateway/src/routes/channels/auth.test.ts[2m > [22mChannel Auth Routes[2m > [22mPOST /auth/users/:id/approve[2m > [22mshould 404 (no approve) for a user owned by another OwnPilot user
+[41m[1m FAIL [22m[49m packages/gateway/src/routes/channels/auth.test.ts[2m > [22mChannel Auth Routes[2m > [22mPOST /auth/users/:id/approve[2m > [22mshould 404 (no approve) for a user owned by another LEO user
 [31m[1mAssertionError[22m: expected 500 to be 404 // Object.is equality[39m
 
 [32m- Expected[39m
@@ -257929,7 +257929,7 @@ Number of calls: [1m0[22m
 
 [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[653/1018]⎯[22m[39m
 
-[41m[1m FAIL [22m[49m packages/gateway/src/routes/channels/auth.test.ts[2m > [22mChannel Auth Routes[2m > [22mPOST /auth/users/:id/unverify[2m > [22mshould 404 (no unverify) for a user owned by another OwnPilot user
+[41m[1m FAIL [22m[49m packages/gateway/src/routes/channels/auth.test.ts[2m > [22mChannel Auth Routes[2m > [22mPOST /auth/users/:id/unverify[2m > [22mshould 404 (no unverify) for a user owned by another LEO user
 [31m[1mAssertionError[22m: expected 500 to be 404 // Object.is equality[39m
 
 [32m- Expected[39m
@@ -257986,7 +257986,7 @@ Number of calls: [1m0[22m
 
 [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[656/1018]⎯[22m[39m
 
-[41m[1m FAIL [22m[49m packages/gateway/src/routes/channels/auth.test.ts[2m > [22mChannel Auth Routes[2m > [22mDELETE /auth/users/:id[2m > [22mshould 404 (no delete) for a user owned by another OwnPilot user
+[41m[1m FAIL [22m[49m packages/gateway/src/routes/channels/auth.test.ts[2m > [22mChannel Auth Routes[2m > [22mDELETE /auth/users/:id[2m > [22mshould 404 (no delete) for a user owned by another LEO user
 [31m[1mAssertionError[22m: expected 500 to be 404 // Object.is equality[39m
 
 [32m- Expected[39m

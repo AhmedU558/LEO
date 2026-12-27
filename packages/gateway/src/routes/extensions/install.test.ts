@@ -21,7 +21,7 @@ vi.mock('../../ws/server.js', () => ({
 }));
 
 vi.mock('../../paths/index.js', () => ({
-  getDataDirectoryInfo: vi.fn(() => ({ root: '/tmp/ownpilot-test' })),
+  getDataDirectoryInfo: vi.fn(() => ({ root: '/tmp/leo-test' })),
 }));
 
 // PATH-001: install path must be within an allowed scan directory.
@@ -54,7 +54,7 @@ const mockExtService = {
   install: vi.fn(),
 };
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,

@@ -1,16 +1,11 @@
-import type {
-  SocialPost,
-  PublishRequest,
-  SocialAccount,
-  PublishResult,
-} from '@ownpilot/core/social';
+import type { SocialPost, PublishRequest, SocialAccount, PublishResult } from '@leo/core/social';
 import { SocialRepository } from '../../db/repositories/social.js';
 import { socialProviderRegistry } from './provider-registry.js';
 import { getValidCredentials } from './credentials.js';
 import { ExecutionTaskService } from '../execution-task-service.js';
 import { createWorkflowsRepository } from '../../db/repositories/workflows/index.js';
 import { randomUUID } from 'node:crypto';
-import { ActionLedger, PolicyEngine, RiskEngine } from '@ownpilot/core/security';
+import { ActionLedger, PolicyEngine, RiskEngine } from '@leo/core/security';
 
 export class SocialService {
   constructor(

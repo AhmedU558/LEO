@@ -31,7 +31,7 @@ vi.mock('../api', () => ({
 }));
 
 vi.mock('../constants/storage-keys', () => ({
-  STORAGE_KEYS: { AUTO_COMPACT_DISABLED: 'ownpilot_auto_compact_disabled' },
+  STORAGE_KEYS: { AUTO_COMPACT_DISABLED: 'leo_auto_compact_disabled' },
 }));
 
 import { chatApi } from '../api';
@@ -489,7 +489,7 @@ describe('ContextDetailModal', () => {
 
   it('shows auto-compact banner disabled notice when banner is off', () => {
     // Set auto-compact disabled in localStorage
-    localStorage.setItem('ownpilot_auto_compact_disabled', '1');
+    localStorage.setItem('leo_auto_compact_disabled', '1');
     (chatApi.getContextDetail as ReturnType<typeof vi.fn>).mockResolvedValue({
       breakdown: {
         maxContextTokens: 100_000,
@@ -515,7 +515,7 @@ describe('ContextDetailModal', () => {
   });
 
   it('re-enables auto-compact banner and hides notice', () => {
-    localStorage.setItem('ownpilot_auto_compact_disabled', '1');
+    localStorage.setItem('leo_auto_compact_disabled', '1');
     (chatApi.getContextDetail as ReturnType<typeof vi.fn>).mockResolvedValue({
       breakdown: {
         maxContextTokens: 100_000,
@@ -543,7 +543,7 @@ describe('ContextDetailModal', () => {
       reEnableBtn?.click();
     });
 
-    expect(localStorage.getItem('ownpilot_auto_compact_disabled')).toBeNull();
+    expect(localStorage.getItem('leo_auto_compact_disabled')).toBeNull();
   });
 
   it('shows last compaction summary when provided', () => {

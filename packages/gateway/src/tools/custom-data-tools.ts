@@ -9,7 +9,7 @@
  * to reach back into the routes/ layer for executors.
  */
 
-import { getDatabaseService } from '@ownpilot/core/services';
+import { getDatabaseService } from '@leo/core/services';
 import type { ColumnDefinition } from '../db/repositories/custom/data.js';
 import {
   assertUserAccessibleTable,

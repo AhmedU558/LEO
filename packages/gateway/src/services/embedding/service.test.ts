@@ -26,7 +26,7 @@ const mockConfigServicesRepo = {
   getFieldValue: vi.fn(),
 };
 // EmbeddingService now reads via ConfigCenter capability.
-vi.mock('@ownpilot/core/services', async (importOriginal) => ({
+vi.mock('@leo/core/services', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   getConfigCenter: () => ({
     getApiKey: (...args: unknown[]) => mockConfigServicesRepo.getApiKey(...args),
@@ -65,7 +65,7 @@ const mockFetch = vi.fn();
 vi.stubGlobal('fetch', mockFetch);
 
 // SSRF guard: the embedding service routes through safeFetch by default and only
-// uses plain fetch when OWNPILOT_ALLOW_LOCAL_EMBEDDING_URL=true. Mock safeFetch as
+// uses plain fetch when LEO_ALLOW_LOCAL_EMBEDDING_URL=true. Mock safeFetch as
 // a spy that delegates to the same fetch mock, so existing assertions still hold
 // AND we can assert which path was taken.
 const { mockSafeFetch } = vi.hoisted(() => ({ mockSafeFetch: vi.fn() }));
@@ -132,7 +132,7 @@ describe('EmbeddingService', () => {
 
     // Clean env
     delete process.env.OPENAI_API_KEY;
-    delete process.env.OWNPILOT_ALLOW_LOCAL_EMBEDDING_URL;
+    delete process.env.LEO_ALLOW_LOCAL_EMBEDDING_URL;
 
     // safeFetch (default path) delegates to the same fetch mock so existing
     // fetch assertions hold while still recording that safeFetch was used.
@@ -429,9 +429,9 @@ describe('EmbeddingService', () => {
       );
     });
 
-    it('uses plain fetch (not safeFetch) only when OWNPILOT_ALLOW_LOCAL_EMBEDDING_URL=true', async () => {
+    it('uses plain fetch (not safeFetch) only when LEO_ALLOW_LOCAL_EMBEDDING_URL=true', async () => {
       vi.useRealTimers();
-      process.env.OWNPILOT_ALLOW_LOCAL_EMBEDDING_URL = 'true';
+      process.env.LEO_ALLOW_LOCAL_EMBEDDING_URL = 'true';
       mockEmbeddingCacheRepo.lookup.mockResolvedValue(null);
       mockFetch.mockResolvedValue(mockFetchResponse([fakeEmbedding()]));
 

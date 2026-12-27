@@ -11,7 +11,7 @@
  *  - skill_check_updates   — diff installed vs latest npm
  */
 
-import { getErrorMessage } from '@ownpilot/core/services';
+import { getErrorMessage } from '@leo/core/services';
 import { getNpmInstaller } from '../../services/skill/npm-installer.js';
 import { getExtensionService } from '../../services/extension/service.js';
 import { extensionsRepo } from '../../db/repositories/extensions.js';
@@ -96,7 +96,7 @@ export async function executeListInstalled(args: Record<string, unknown>): Promi
       packages = packages.filter((p) => p.status === statusFilter);
     }
     if (formatFilter && formatFilter !== 'all') {
-      packages = packages.filter((p) => (p.manifest.format ?? 'ownpilot') === formatFilter);
+      packages = packages.filter((p) => (p.manifest.format ?? 'leo') === formatFilter);
     }
 
     return {
@@ -104,7 +104,7 @@ export async function executeListInstalled(args: Record<string, unknown>): Promi
       result: {
         count: packages.length,
         skills: packages.map((p) => {
-          const fmt = p.manifest.format ?? 'ownpilot';
+          const fmt = p.manifest.format ?? 'leo';
           const instructions =
             fmt === 'agentskills'
               ? (p.manifest.system_prompt || p.manifest.instructions || '').slice(0, 200)
@@ -146,7 +146,7 @@ export async function executeGetInfo(args: Record<string, unknown>): Promise<Exe
       return { success: false, error: `Skill not found: ${skillId}` };
     }
 
-    const fmt = pkg.manifest.format ?? 'ownpilot';
+    const fmt = pkg.manifest.format ?? 'leo';
     const instructions = pkg.manifest.system_prompt || pkg.manifest.instructions || undefined;
 
     return {

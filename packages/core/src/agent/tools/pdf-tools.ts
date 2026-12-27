@@ -294,7 +294,7 @@ export const createPdfExecutor: ToolExecutor = async (
         info: {
           Title: title,
           Author: author,
-          Creator: 'OwnPilot',
+          Creator: 'LEO',
         },
       });
 

@@ -6,14 +6,14 @@
  */
 
 import { randomUUID } from 'node:crypto';
-import { getChannelService } from '@ownpilot/core/channels';
+import { getChannelService } from '@leo/core/channels';
 import type {
   Notification,
   NotificationResult,
   NotificationPreferences,
   INotificationRouter,
-} from '@ownpilot/core/channels';
-import type { NotificationPriority } from '@ownpilot/core/channels';
+} from '@leo/core/channels';
+import type { NotificationPriority } from '@leo/core/channels';
 import { getLog } from './log.js';
 
 const log = getLog('NotificationRouter');

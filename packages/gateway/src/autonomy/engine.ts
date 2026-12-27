@@ -9,15 +9,15 @@
  * Follows the TriggerEngine singleton lifecycle pattern.
  */
 
-import { getEventSystem } from '@ownpilot/core/events';
-import { generateId, getErrorMessage, getLLMRouter } from '@ownpilot/core/services';
+import { getEventSystem } from '@leo/core/events';
+import { generateId, getErrorMessage, getLLMRouter } from '@leo/core/services';
 import type {
   IPulseService,
   PulseResult,
   PulseActionResult,
   PulseStats,
   AutonomyLogEntry,
-} from '@ownpilot/core/services';
+} from '@leo/core/services';
 import { gatherPulseContext, type PulseContext } from './context.js';
 import {
   evaluatePulseContext,

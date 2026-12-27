@@ -6,10 +6,10 @@ import { describe, it, expect } from 'vitest';
 import { buildToolContextBlock, injectToolContext } from './tool-context.js';
 
 describe('buildToolContextBlock', () => {
-  it('should include ownpilot tags', () => {
+  it('should include leo tags', () => {
     const block = buildToolContextBlock();
-    expect(block).toContain('<ownpilot>');
-    expect(block).toContain('</ownpilot>');
+    expect(block).toContain('<leo>');
+    expect(block).toContain('</leo>');
   });
 
   it('should mention MCP meta-tools', () => {
@@ -43,7 +43,7 @@ describe('injectToolContext', () => {
     expect(result[0]!.role).toBe('system');
     expect(result[0]!.content).toBe('You are helpful.'); // unchanged
     expect(result[1]!.role).toBe('user');
-    expect(result[1]!.content as string).toContain('<ownpilot>');
+    expect(result[1]!.content as string).toContain('<leo>');
     expect(result[1]!.content as string).toContain('Hello');
   });
 
@@ -56,7 +56,7 @@ describe('injectToolContext', () => {
 
     const result = injectToolContext(messages);
 
-    expect(result[0]!.content as string).toContain('<ownpilot>');
+    expect(result[0]!.content as string).toContain('<leo>');
     expect(result[2]!.content).toBe('Second'); // unchanged
   });
 

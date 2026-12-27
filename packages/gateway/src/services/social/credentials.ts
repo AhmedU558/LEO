@@ -1,4 +1,4 @@
-import type { SocialAccount } from '@ownpilot/core/social';
+import type { SocialAccount } from '@leo/core/social';
 import type { SocialRepository } from '../../db/repositories/social.js';
 import { socialProviderRegistry } from './provider-registry.js';
 

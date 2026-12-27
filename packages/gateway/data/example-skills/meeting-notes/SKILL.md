@@ -1,8 +1,8 @@
 ---
 name: meeting-notes
-description: OwnPilot official general skill for converting rough meeting notes, transcripts, and call summaries into decisions, action items, owners, risks, and follow-ups. Use when the user provides meeting content or asks for notes.
+description: LEO official general skill for converting rough meeting notes, transcripts, and call summaries into decisions, action items, owners, risks, and follow-ups. Use when the user provides meeting content or asks for notes.
 metadata:
-  author: OwnPilot Official
+  author: LEO Official
   version: "1.0.0"
 license: MIT
 ---

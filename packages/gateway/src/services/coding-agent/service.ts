@@ -28,9 +28,9 @@ import {
   type CreateCodingSessionInput,
   isBuiltinProvider,
   getCustomProviderName,
-} from '@ownpilot/core/services/coding-agent';
-import { getErrorMessage } from '@ownpilot/core/services';
-import { tryImport } from '@ownpilot/core/tools';
+} from '@leo/core/services/coding-agent';
+import { getErrorMessage } from '@leo/core/services';
+import { tryImport } from '@leo/core/tools';
 import { cliProvidersRepo, type CliProviderRecord } from '../../db/repositories/cli/providers.js';
 import {
   isBinaryInstalled,
@@ -376,8 +376,8 @@ class CodingAgentService implements ICodingAgentService {
         acpArgs,
       });
 
-      // Build MCP server config to inject OwnPilot's tools into the agent
-      const mcpServers = this.buildOwnPilotMcpConfig();
+      // Build MCP server config to inject LEO's tools into the agent
+      const mcpServers = this.buildLeoMcpConfig();
 
       return mgr.createAcpSession(input, userId, env, acpBinary, acpArgs, mcpServers);
     }
@@ -435,7 +435,7 @@ class CodingAgentService implements ICodingAgentService {
     sessionId: string,
     userId: string,
     timeoutMs?: number
-  ): Promise<import('@ownpilot/core').CodingAgentSession> {
+  ): Promise<import('@leo/core').CodingAgentSession> {
     const mgr = this.getSessionManager();
     if (!mgr) return Promise.reject(new Error('Session manager not available'));
     return mgr.waitForCompletion(sessionId, userId, timeoutMs);
@@ -478,11 +478,11 @@ class CodingAgentService implements ICodingAgentService {
   }
 
   /**
-   * Build MCP server config so the ACP agent can call OwnPilot's tools.
+   * Build MCP server config so the ACP agent can call LEO's tools.
    * Uses the existing streamable HTTP MCP endpoint with auth headers.
    */
-  private buildOwnPilotMcpConfig(): AcpMcpServerConfig[] {
-    const baseUrl = process.env.OWNPILOT_URL ?? 'http://localhost:8080';
+  private buildLeoMcpConfig(): AcpMcpServerConfig[] {
+    const baseUrl = process.env.LEO_URL ?? 'http://localhost:8080';
     const apiKey = process.env.API_KEYS?.split(',').filter(Boolean)[0];
     const headers: Record<string, string> = {};
     if (apiKey) {
@@ -491,7 +491,7 @@ class CodingAgentService implements ICodingAgentService {
 
     return [
       {
-        name: 'ownpilot',
+        name: 'leo',
         transport: 'http',
         url: `${baseUrl}/api/v1/mcp/serve`,
         ...(Object.keys(headers).length > 0 && { headers }),

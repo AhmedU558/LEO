@@ -21,7 +21,7 @@ import {
   CUSTOM_DATA_TOOLS,
   PERSONAL_DATA_TOOLS,
   DYNAMIC_TOOL_DEFINITIONS,
-} from '@ownpilot/core/tools';
+} from '@leo/core/tools';
 import {
   TRIGGER_TOOLS,
   PLAN_TOOLS,

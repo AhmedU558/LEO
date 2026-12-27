@@ -36,9 +36,9 @@ vi.mock('undici', async (importOriginal) => {
 // stays hermetic — without this, the first encrypt would auto-generate a
 // real key file under the user's data directory.
 // (data-encryption.test.ts manages this env var itself for key-resolution tests.)
-process.env.OWNPILOT_ENCRYPTION_KEY ??= 'gateway-test-suite-encryption-key';
+process.env.LEO_ENCRYPTION_KEY ??= 'gateway-test-suite-encryption-key';
 
-vi.mock('@ownpilot/core/sandbox', async (importOriginal) => {
+vi.mock('@leo/core/sandbox', async (importOriginal) => {
   const original = await importOriginal();
 
   const isIntegration = expect.getState().testPath?.includes('.integration.test.ts');

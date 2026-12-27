@@ -63,9 +63,9 @@ vi.mock('node:child_process', async (importOriginal) => {
   };
 });
 
-// Mock @ownpilot/core — only resetServiceRegistrySync is needed in afterEach
-vi.mock('@ownpilot/core/services', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@ownpilot/core')>()),
+// Mock @leo/core — only resetServiceRegistrySync is needed in afterEach
+vi.mock('@leo/core/services', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@leo/core')>()),
   resetServiceRegistrySync: vi.fn(),
 }));
 
@@ -80,7 +80,7 @@ import {
 } from './chat-provider.js';
 import { isBinaryInstalled } from '../binary-utils.js';
 import { platform } from 'node:os';
-import { ToolRegistry } from '@ownpilot/core/tools';
+import { ToolRegistry } from '@leo/core/tools';
 
 const IS_WIN = platform() === 'win32';
 
@@ -263,7 +263,7 @@ describe('CliChatProvider', () => {
 
       const provider = new CliChatProvider({
         binary: 'codex',
-        cwd: '/home/test/.ownpilot/workspace',
+        cwd: '/home/test/.leo/workspace',
       });
       await provider.complete({
         messages: [{ role: 'user', content: 'Hello' }],
@@ -273,7 +273,7 @@ describe('CliChatProvider', () => {
       if (!IS_WIN) {
         const spawnArgs = mockSpawn.mock.calls[0][1] as string[];
         const promptArg = spawnArgs.at(-1) as string;
-        expect(promptArg).toContain('/home/test/.ownpilot/workspace');
+        expect(promptArg).toContain('/home/test/.leo/workspace');
         expect(promptArg).toContain('CODEX.md');
         expect(promptArg).toContain('.mcp.json');
       }
@@ -338,7 +338,7 @@ describe('CliChatProvider', () => {
 
       const provider = new CliChatProvider({
         binary: 'gemini',
-        cwd: '/home/test/.ownpilot/workspace',
+        cwd: '/home/test/.leo/workspace',
       });
       await provider.complete({
         messages: [{ role: 'user', content: 'Hello' }],
@@ -348,7 +348,7 @@ describe('CliChatProvider', () => {
       if (!IS_WIN) {
         const spawnArgs = mockSpawn.mock.calls[0][1] as string[];
         const promptIdx = spawnArgs.indexOf('-p');
-        expect(spawnArgs[promptIdx + 1]).toContain('/home/test/.ownpilot/workspace');
+        expect(spawnArgs[promptIdx + 1]).toContain('/home/test/.leo/workspace');
         expect(spawnArgs[promptIdx + 1]).toContain('GEMINI.md');
         expect(spawnArgs[promptIdx + 1]).toContain('AGENTS.md');
       }
@@ -455,11 +455,11 @@ describe('CliChatProvider', () => {
       mockSpawn
         .mockReturnValueOnce(
           createMockProcess(
-            '{"type":"ownpilot_tool_intent","calls":[{"name":"core.list_tasks","arguments":{"status":"pending"}}]}'
+            '{"type":"leo_tool_intent","calls":[{"name":"core.list_tasks","arguments":{"status":"pending"}}]}'
           )
         )
         .mockReturnValueOnce(
-          createMockProcess('{"type":"ownpilot_final_response","content":"Pending tasks loaded."}')
+          createMockProcess('{"type":"leo_final_response","content":"Pending tasks loaded."}')
         );
 
       const provider = new CliChatProvider({
@@ -629,7 +629,7 @@ afterEach(async () => {
     { resetCodingAgentSessionManager },
     { resetBrowserService },
   ] = await Promise.all([
-    import('@ownpilot/core'),
+    import('@leo/core'),
     import('../metric/pulse.js'),
     import('../heartbeat/service.js'),
     import('../embedding/queue.js'),

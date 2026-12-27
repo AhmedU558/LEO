@@ -17,7 +17,7 @@ import {
 import type { ClientEvents, WSMessage, Channel } from './types.js';
 import { sessionManager } from './session.js';
 import { ClientEventHandler } from './events.js';
-import { getChannelService } from '@ownpilot/core/channels';
+import { getChannelService } from '@leo/core/channels';
 import { EventBusBridge, setEventBusBridge } from './event-bridge.js';
 import { setupLegacyEventForwarding } from './legacy-events.js';
 import {
@@ -146,11 +146,11 @@ function getCookieValue(cookieHeader: string | undefined, name: string): string 
 /**
  * Subprotocol-based bearer auth for clients that cannot set headers (the
  * standard `WebSocket` constructor — browsers and Node's undici impl).
- * Client offers `['ownpilot', 'ownpilot.auth.<base64url(token)>']`; the server
+ * Client offers `['leo', 'leo.auth.<base64url(token)>']`; the server
  * extracts the token from the auth entry and selects the plain companion
  * protocol in the handshake response so the token is never echoed back.
  */
-const WS_AUTH_PROTOCOL_PREFIX = 'ownpilot.auth.';
+const WS_AUTH_PROTOCOL_PREFIX = 'leo.auth.';
 
 function tokenFromProtocols(protocolHeader: string | undefined): string | null {
   if (!protocolHeader) return null;
@@ -191,7 +191,7 @@ function getWsAuth(request: IncomingMessage, url: URL): WsAuth {
       tokenFromProtocols(request.headers['sec-websocket-protocol']) ??
       // Deprecated fallback: query-param tokens leak into access logs,
       // browser history, and proxies. Prefer the Authorization header or
-      // the ownpilot.auth.* subprotocol. Gated behind WS_ALLOW_QUERY_TOKEN
+      // the leo.auth.* subprotocol. Gated behind WS_ALLOW_QUERY_TOKEN
       // for backward compat; default-off in production.
       (process.env.WS_ALLOW_QUERY_TOKEN === 'true' ? url.searchParams.get('token') : null),
     uiSessionToken: getCookieValue(request.headers.cookie, UI_SESSION_COOKIE),
@@ -394,7 +394,7 @@ export class WSGateway {
         }
 
         // Authenticate before upgrading: API key via Authorization header,
-        // ownpilot.auth.* subprotocol, deprecated query param, or HttpOnly UI session cookie.
+        // leo.auth.* subprotocol, deprecated query param, or HttpOnly UI session cookie.
         const auth = getWsAuth(request, url);
         if (!(await validateWsAuth(auth))) {
           log.warn('WebSocket connection rejected: invalid or missing token');

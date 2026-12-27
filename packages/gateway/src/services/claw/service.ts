@@ -13,9 +13,9 @@ import type {
   ClawHistoryEntry,
   CreateClawInput,
   UpdateClawInput,
-} from '@ownpilot/core/services/claw';
-import { generateId } from '@ownpilot/core/services';
-import { DEFAULT_CLAW_LIMITS, MAX_CLAW_DEPTH } from '@ownpilot/core/services/claw';
+} from '@leo/core/services/claw';
+import { generateId } from '@leo/core/services';
+import { DEFAULT_CLAW_LIMITS, MAX_CLAW_DEPTH } from '@leo/core/services/claw';
 import { getClawManager } from './manager.js';
 import { getClawsRepository } from '../../db/repositories/claws.js';
 
@@ -372,7 +372,7 @@ export class ClawServiceImpl implements IClawService {
 // Singleton
 // ============================================================================
 
-import { setClawService as setCoreClawService } from '@ownpilot/core/services/claw';
+import { setClawService as setCoreClawService } from '@leo/core/services/claw';
 
 let _service: ClawServiceImpl | null = null;
 
@@ -380,7 +380,7 @@ export function getClawService(): ClawServiceImpl {
   if (!_service) {
     _service = new ClawServiceImpl();
     // Mirror into the core capability accessor so callers using
-    // `import { getClawService } from '@ownpilot/core'` resolve the same
+    // `import { getClawService } from '@leo/core'` resolve the same
     // instance. Keeps the gateway-local accessor working for impl-typed
     // callers (it returns ClawServiceImpl, not just IClawService).
     setCoreClawService(_service);

@@ -10,7 +10,7 @@
  */
 
 import { randomUUID } from 'node:crypto';
-import type { NormalizedMessage } from '@ownpilot/core/services';
+import type { NormalizedMessage } from '@leo/core/services';
 import type { TriggerEngine } from './engine.js';
 import { getErrorMessage } from '../utils/common.js';
 
@@ -25,7 +25,7 @@ function makeComplete(
 ): (prompt: string) => Promise<string> {
   return async (prompt: string) => {
     const { createConfiguredAgent } = await import('../services/agent/runner-utils.js');
-    const { getLLMRouter } = await import('@ownpilot/core');
+    const { getLLMRouter } = await import('@leo/core');
     const { provider, model } = await getLLMRouter().pick({
       process: 'pulse',
       errorContext: label,
@@ -81,7 +81,7 @@ export function registerTriggerActionHandlers(triggerEngine: TriggerEngine): voi
   // chats get context injection, persistence, audit logging, and post-processing.
   triggerEngine.setChatHandler(async (message, _payload) => {
     const { getOrCreateChatAgent } = await import('../services/agent/service.js');
-    const { getLLMRouter } = await import('@ownpilot/core');
+    const { getLLMRouter } = await import('@leo/core');
     const resolved = await getLLMRouter().pick({ process: 'pulse' });
     const provider = resolved.provider ?? 'openai';
     const model = resolved.model ?? 'gpt-4o-mini';
@@ -95,7 +95,7 @@ export function registerTriggerActionHandlers(triggerEngine: TriggerEngine): voi
     // previous executions causing "Empty conversation context" errors.
     agent.reset();
 
-    const { getMessageBus } = await import('@ownpilot/core');
+    const { getMessageBus } = await import('@leo/core');
     const bus = getMessageBus();
     const conversationId = agent.getConversation().id;
     const normalized: NormalizedMessage = {
@@ -167,7 +167,7 @@ export function registerTriggerActionHandlers(triggerEngine: TriggerEngine): voi
       'You extract durable user facts as a JSON array. Output only JSON.'
     );
 
-    const { getPersonalMemoryStore, learnProfileFromText } = await import('@ownpilot/core');
+    const { getPersonalMemoryStore, learnProfileFromText } = await import('@leo/core');
     const store = await getPersonalMemoryStore(userId);
     const result = await learnProfileFromText(store, conversationText, complete);
 

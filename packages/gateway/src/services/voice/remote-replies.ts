@@ -3,7 +3,7 @@
  * instead of local Ollama. Same provider plumbing as analyze_image: the API key
  * and base URL come from LEO's provider config and never leave the gateway.
  */
-import { createProvider, type Message, type ProviderConfig } from '@ownpilot/core/agent';
+import { createProvider, type Message, type ProviderConfig } from '@leo/core/agent';
 import { getProviderApiKey, loadProviderConfig, NATIVE_PROVIDERS } from '../agent/cache.js';
 import { createSwitchingProvider } from '../agent/model-switching.js';
 

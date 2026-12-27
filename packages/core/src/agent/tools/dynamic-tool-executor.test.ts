@@ -117,11 +117,11 @@ function makeContext(overrides: Partial<ToolContext> = {}): ToolContext {
 // ---------------------------------------------------------------------------
 
 describe('executeDynamicTool', () => {
-  const OLD_ENV = process.env.OWNPILOT_TOOL_SANDBOX;
+  const OLD_ENV = process.env.LEO_TOOL_SANDBOX;
 
   beforeEach(() => {
     vi.clearAllMocks();
-    process.env.OWNPILOT_TOOL_SANDBOX = 'vm';
+    process.env.LEO_TOOL_SANDBOX = 'vm';
     mockMapPermissions.mockReturnValue({
       network: false,
       fsRead: false,
@@ -133,7 +133,7 @@ describe('executeDynamicTool', () => {
   });
 
   afterEach(() => {
-    process.env.OWNPILOT_TOOL_SANDBOX = OLD_ENV;
+    process.env.LEO_TOOL_SANDBOX = OLD_ENV;
   });
 
   // --- Success path ---
@@ -907,7 +907,7 @@ describe('executeDynamicTool', () => {
 });
 
 // =============================================================================
-// Worker-isolated path (OWNPILOT_TOOL_SANDBOX=worker)
+// Worker-isolated path (LEO_TOOL_SANDBOX=worker)
 // =============================================================================
 
 const mockRunInWorkerSandbox = vi.hoisted(() => vi.fn());
@@ -917,11 +917,11 @@ vi.mock('../../sandbox/worker-sandbox.js', () => ({
 }));
 
 describe('executeDynamicTool worker path', () => {
-  const OLD_ENV = process.env.OWNPILOT_TOOL_SANDBOX;
+  const OLD_ENV = process.env.LEO_TOOL_SANDBOX;
 
   beforeEach(() => {
     vi.clearAllMocks();
-    process.env.OWNPILOT_TOOL_SANDBOX = 'worker';
+    process.env.LEO_TOOL_SANDBOX = 'worker';
     mockRunInWorkerSandbox.mockResolvedValue({
       ok: true,
       value: { success: true, value: 'worker-result', executionTime: 15 },
@@ -929,7 +929,7 @@ describe('executeDynamicTool worker path', () => {
   });
 
   afterEach(() => {
-    process.env.OWNPILOT_TOOL_SANDBOX = OLD_ENV;
+    process.env.LEO_TOOL_SANDBOX = OLD_ENV;
   });
 
   it('returns success result from worker sandbox', async () => {

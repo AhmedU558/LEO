@@ -92,7 +92,7 @@ vi.mock('imapflow', () => ({
 
 const mockIsPathAllowedAsync = vi.hoisted(() => vi.fn().mockResolvedValue(true));
 
-vi.mock('@ownpilot/core/tools', async (importOriginal) => {
+vi.mock('@leo/core/tools', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -100,7 +100,7 @@ vi.mock('@ownpilot/core/tools', async (importOriginal) => {
   };
 });
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,

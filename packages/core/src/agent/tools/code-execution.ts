@@ -137,25 +137,21 @@ async function checkExecutionPermission(
   // undefined permissions: only allow in CLI/API context when explicit env flag is set
   // In web/chat context, treat as blocked to prevent security bypass
   if (permissions === undefined) {
-    if (
-      process.env.OWNPILOT_ALLOW_LOCAL_EXEC === '1' &&
-      !context.userId &&
-      !context.requestApproval
-    ) {
+    if (process.env.LEO_ALLOW_LOCAL_EXEC === '1' && !context.userId && !context.requestApproval) {
       // CLI or direct API with explicit opt-in env flag → backward compat
-      securityLog(`${category}: ALLOWED (CLI/API with OWNPILOT_ALLOW_LOCAL_EXEC=1)`);
+      securityLog(`${category}: ALLOWED (CLI/API with LEO_ALLOW_LOCAL_EXEC=1)`);
       return { allowed: true };
     }
     if (!context.userId && !context.requestApproval) {
       // CLI or direct API without explicit opt-in → block by default
-      securityLog(`${category}: BLOCKED (CLI/API without OWNPILOT_ALLOW_LOCAL_EXEC=1)`);
+      securityLog(`${category}: BLOCKED (CLI/API without LEO_ALLOW_LOCAL_EXEC=1)`);
       return {
         allowed: false,
         error: {
           content: {
-            error: `${category} is blocked: set OWNPILOT_ALLOW_LOCAL_EXEC=1 to enable local execution for CLI/API.`,
+            error: `${category} is blocked: set LEO_ALLOW_LOCAL_EXEC=1 to enable local execution for CLI/API.`,
             solution:
-              'Enable Execution Security in the dashboard or set the OWNPILOT_ALLOW_LOCAL_EXEC=1 environment variable.',
+              'Enable Execution Security in the dashboard or set the LEO_ALLOW_LOCAL_EXEC=1 environment variable.',
           },
           isError: true,
         },

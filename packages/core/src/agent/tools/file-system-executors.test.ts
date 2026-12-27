@@ -4,11 +4,11 @@ import { join } from 'node:path';
 import * as os from 'node:os';
 import { searchFilesExecutor } from './file-system-executors.js';
 
-// Real-fs coverage: the agent file tools' self-protection (isOwnPilotPath)
-// denies anything under the OwnPilot installation — including this repo's
+// Real-fs coverage: the agent file tools' self-protection (isLeoPath)
+// denies anything under the LEO installation — including this repo's
 // own .temp_files — so fixtures live in a test-owned os.tmpdir() workspace
 // (on the default allowlist). Removed in afterAll.
-const wsDir = join(os.tmpdir(), 'ownpilot-bughunt-43-test-ws');
+const wsDir = join(os.tmpdir(), 'leo-bughunt-43-test-ws');
 
 type ExecResult = { content: string; isError?: boolean };
 

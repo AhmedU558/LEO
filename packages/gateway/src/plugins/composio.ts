@@ -8,8 +8,8 @@
  * (Gmail, GitHub, Slack, Notion, Jira, and 500+ more).
  */
 
-import { createPlugin, type PluginCapability, type PluginPermission } from '@ownpilot/core/plugins';
-import type { ConfigFieldDefinition } from '@ownpilot/core/services';
+import { createPlugin, type PluginCapability, type PluginPermission } from '@leo/core/plugins';
+import type { ConfigFieldDefinition } from '@leo/core/services';
 import { composioService } from '../services/composio-service.js';
 import { getLog } from '../services/log.js';
 
@@ -308,7 +308,7 @@ export function buildComposioPlugin() {
       version: '1.0.0',
       description:
         '1000+ OAuth app integrations via Composio (Gmail, GitHub, Notion, Jira, Slack and more)',
-      author: { name: 'OwnPilot' },
+      author: { name: 'LEO' },
       capabilities: ['tools'] as PluginCapability[],
       permissions: ['network'] as PluginPermission[],
       icon: '\uD83D\uDD17',

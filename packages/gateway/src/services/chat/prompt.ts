@@ -5,14 +5,14 @@
  * buildToolCatalog, generateDemoResponse, tryGetMessageBus.
  */
 
-import { getBaseName, type ToolDefinition, type ExecutionPermissions } from '@ownpilot/core/tools';
+import { getBaseName, type ToolDefinition, type ExecutionPermissions } from '@leo/core/tools';
 import {
   hasDatabaseService,
   getDatabaseService,
   hasMessageBus,
   getMessageBus,
   type IMessageBus,
-} from '@ownpilot/core/services';
+} from '@leo/core/services';
 import { AI_META_TOOL_NAMES } from '../../config/defaults.js';
 
 export const PERM_LABELS: Record<string, string> = {
@@ -144,11 +144,11 @@ export function generateDemoResponse(message: string, provider: string, model: s
   }
 
   if (lower.includes('capabilities')) {
-    return `**OwnPilot Capabilities**\n\nThis is a privacy-first AI assistant platform. Currently in demo mode with ${name}.\n\n**Supported Providers:**\n- OpenAI (GPT-4o, o1, o1-mini)\n- Anthropic (Claude Sonnet 4, Opus 4)\n- Zhipu AI (GLM-4)\n- DeepSeek (DeepSeek-V3)\n- Groq (Llama 3.3)\n- Google AI (Gemini 1.5)\n- xAI (Grok 2)\n- And more!\n\n**Features:**\n- Multi-provider support\n- Tool/function calling\n- Conversation memory\n- Encrypted credential storage\n- Privacy-first design`;
+    return `**LEO Capabilities**\n\nThis is a privacy-first AI assistant platform. Currently in demo mode with ${name}.\n\n**Supported Providers:**\n- OpenAI (GPT-4o, o1, o1-mini)\n- Anthropic (Claude Sonnet 4, Opus 4)\n- Zhipu AI (GLM-4)\n- DeepSeek (DeepSeek-V3)\n- Groq (Llama 3.3)\n- Google AI (Gemini 1.5)\n- xAI (Grok 2)\n- And more!\n\n**Features:**\n- Multi-provider support\n- Tool/function calling\n- Conversation memory\n- Encrypted credential storage\n- Privacy-first design`;
   }
 
   if (lower.includes('tool')) {
-    return `**Tools in OwnPilot**\n\nTools allow the AI to perform actions:\n\n- **get_current_time**: Get current date/time\n- **calculate**: Perform calculations\n- **search_web**: Search the internet\n- **read_file**: Read local files\n\nTo use tools, configure your API key and the AI will automatically use them when needed.`;
+    return `**Tools in LEO**\n\nTools allow the AI to perform actions:\n\n- **get_current_time**: Get current date/time\n- **calculate**: Perform calculations\n- **search_web**: Search the internet\n- **read_file**: Read local files\n\nTo use tools, configure your API key and the AI will automatically use them when needed.`;
   }
 
   return `*Demo Mode Response*\n\nI received your message: "${message}"\n\nI'm currently running in demo mode with **${name}** (${model}). To get real AI responses, please configure your API key in the Settings page.\n\n---\n_This is a simulated response. Configure your API key for actual AI capabilities._`;

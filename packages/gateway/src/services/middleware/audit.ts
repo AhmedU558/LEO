@@ -4,8 +4,8 @@
  * Records usage tracking and request logging after message processing.
  */
 
-import type { MessageMiddleware } from '@ownpilot/core/services';
-import type { AIProvider } from '@ownpilot/core/costs';
+import type { MessageMiddleware } from '@leo/core/services';
+import type { AIProvider } from '@leo/core/costs';
 import { usageTracker } from '../usage-tracking.js';
 import { LogsRepository } from '../../db/repositories/index.js';
 import { logChatEvent } from '../../audit/index.js';

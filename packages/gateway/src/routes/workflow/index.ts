@@ -11,7 +11,7 @@ import { getUserId } from '../helpers.js';
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { streamSSE } from 'hono/streaming';
-import { silentCatch } from '@ownpilot/core/utils';
+import { silentCatch } from '@leo/core/utils';
 import { ERROR_CODES } from '../error-codes.js';
 import {
   apiResponse,

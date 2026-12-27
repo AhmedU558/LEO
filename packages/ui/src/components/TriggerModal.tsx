@@ -45,7 +45,7 @@ export function validateCron(cron: string): { valid: boolean; error?: string } {
 
     if (part === '*') continue;
     // 'L' = last day of month — accepted by the backend scheduler
-    // (@ownpilot/core validateCronExpression) for the Day field only
+    // (@leo/core validateCronExpression) for the Day field only
     if (part === 'L') {
       if (name !== 'Day')
         return { valid: false, error: `${name}: "L" is only supported in the Day field` };
@@ -62,7 +62,7 @@ export function validateCron(cron: string): { valid: boolean; error?: string } {
     for (const el of elements) {
       if (el.includes('-')) {
         // Range, optionally with a step suffix (n-m/s) — the same grammar the
-        // backend scheduler accepts and executes (@ownpilot/core
+        // backend scheduler accepts and executes (@leo/core
         // validateCronField + matchesCronElement).
         const [rangePart, stepPart] = el.split('/');
         const [a, b] = rangePart!.split('-').map(Number);

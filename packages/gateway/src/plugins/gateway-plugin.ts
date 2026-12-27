@@ -9,8 +9,8 @@
  * with `source: 'core'` and `trustLevel: 'trusted'`.
  */
 
-import { createPlugin } from '@ownpilot/core/plugins';
-import type { PluginManifest, Plugin } from '@ownpilot/core/plugins';
+import { createPlugin } from '@leo/core/plugins';
+import type { PluginManifest, Plugin } from '@leo/core/plugins';
 import {
   createMemoryToolProvider,
   createGoalToolProvider,
@@ -31,7 +31,7 @@ export function buildGatewayPlugin(userId = 'default'): {
 } {
   const builder = createPlugin()
     .id('gateway')
-    .name('OwnPilot Gateway')
+    .name('LEO Gateway')
     .version('1.0.0')
     .description(
       'Gateway service tools: memory, goals, custom data, personal data, triggers, and plans.'

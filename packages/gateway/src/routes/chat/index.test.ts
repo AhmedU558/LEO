@@ -214,7 +214,7 @@ vi.mock('../../db/seeds/default-agents.js', () => ({
   getDefaultAgents: vi.fn(() => []),
 }));
 
-vi.mock('@ownpilot/core/agent', () => ({
+vi.mock('@leo/core/agent', () => ({
   debugLog: {
     getRecent: vi.fn(() => []),
   },
@@ -260,7 +260,7 @@ vi.mock('@ownpilot/core/agent', () => ({
   Agent: vi.fn(),
 }));
 
-vi.mock('@ownpilot/core/services', () => ({
+vi.mock('@leo/core/services', () => ({
   hasServiceRegistry: vi.fn(() => true),
   getServiceRegistry: vi.fn(() => ({
     tryGet: vi.fn(() => null),
@@ -289,13 +289,13 @@ vi.mock('@ownpilot/core/services', () => ({
   }),
 }));
 
-vi.mock('@ownpilot/core/plugins', async (importOriginal) => ({
+vi.mock('@leo/core/plugins', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   getDefaultPluginRegistry: vi.fn(async () => ({ getAllTools: () => [] })),
 }));
 
-vi.mock('@ownpilot/core/costs', () => ({
-  // BUDGET-001: chat route's pre-spend check uses these from @ownpilot/core.
+vi.mock('@leo/core/costs', () => ({
+  // BUDGET-001: chat route's pre-spend check uses these from @leo/core.
   // Returning a tiny positive cost keeps the budget check on the happy path
   // in the pre-existing tests; the dedicated budget tests mock canSpend
   // directly to override the result.

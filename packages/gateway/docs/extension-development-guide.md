@@ -1,17 +1,17 @@
 # User Extension Development Guide
 
-Create, test, and distribute OwnPilot User Extensions — shareable bundles of tools, prompts, and triggers.
+Create, test, and distribute LEO User Extensions — shareable bundles of tools, prompts, and triggers.
 
 ## What is a User Extension?
 
-A User Extension is a self-contained bundle that adds capabilities to OwnPilot:
+A User Extension is a self-contained bundle that adds capabilities to LEO:
 
 - **Tools** — JavaScript functions the AI can call (sandboxed)
 - **System Prompt** — Instructions guiding the AI
 - **Triggers** — Scheduled/event-driven automation
 - **Required Services** — External API keys (Config Center)
 
-Extensions live in `extensions/` directory (default: `%LOCALAPPDATA%/OwnPilot/extensions/`).
+Extensions live in `extensions/` directory (default: `%LOCALAPPDATA%/LEO/extensions/`).
 
 ## extension.json Schema
 
@@ -89,7 +89,7 @@ POST   /api/v1/extensions/:id/reload   Reload from disk
 
 # AgentSkills.io Skills
 
-OwnPilot also supports the AgentSkills.io open standard — instruction-based knowledge packages.
+LEO also supports the AgentSkills.io open standard — instruction-based knowledge packages.
 
 ## SKILL.md Format
 
@@ -114,4 +114,4 @@ Skills use `SKILL.md` (uppercase) and are stored in `skills/` directory.
 | Format    | extension.json      | SKILL.md                      |
 | Content   | Executable JS tools | Instructions + knowledge      |
 | Execution | Sandbox JS code     | Agent uses existing tools     |
-| Standard  | OwnPilot native     | Open standard (25+ platforms) |
+| Standard  | LEO native          | Open standard (25+ platforms) |

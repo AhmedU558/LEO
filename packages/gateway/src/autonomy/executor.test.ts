@@ -24,8 +24,8 @@ const mockGoalService = {
   getActive: vi.fn(),
 };
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@ownpilot/core')>();
+vi.mock('@leo/core/services', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@leo/core')>();
   return {
     ...actual,
     getServiceRegistry: () => ({

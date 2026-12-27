@@ -72,8 +72,8 @@ vi.mock('../db/repositories/execution-permissions.js', () => ({
   },
 }));
 
-vi.mock('@ownpilot/core/services', async () => {
-  const actual = await vi.importActual<Record<string, unknown>>('@ownpilot/core/services');
+vi.mock('@leo/core/services', async () => {
+  const actual = await vi.importActual<Record<string, unknown>>('@leo/core/services');
   return {
     ...actual,
     getServiceRegistry: vi.fn(() => ({
@@ -92,8 +92,8 @@ vi.mock('@ownpilot/core/services', async () => {
   };
 });
 
-vi.mock('@ownpilot/core/scheduler', async () => {
-  const actual = await vi.importActual<Record<string, unknown>>('@ownpilot/core/scheduler');
+vi.mock('@leo/core/scheduler', async () => {
+  const actual = await vi.importActual<Record<string, unknown>>('@leo/core/scheduler');
   return { ...actual, getNextRunTime: vi.fn(() => new Date('2025-01-01T09:00:00Z')) };
 });
 

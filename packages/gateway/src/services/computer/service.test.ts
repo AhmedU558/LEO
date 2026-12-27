@@ -1,14 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ComputerService, COMPUTER_LIMITS } from './service.js';
-import type { ComputerAction, ComputerUseProvider, BrowserProvider } from '@ownpilot/core/computer';
-import { COMPUTER_VIEWPORT, COMPUTER_MAX_SCREENSHOT_BYTES } from '@ownpilot/core/computer';
+import type { ComputerAction, ComputerUseProvider, BrowserProvider } from '@leo/core/computer';
+import { COMPUTER_VIEWPORT, COMPUTER_MAX_SCREENSHOT_BYTES } from '@leo/core/computer';
 import {
   parseComputerProposal,
   type ComputerActionProposer,
   type ComputerModelObservation,
   type ComputerActionProposal,
-} from '@ownpilot/core/computer';
-import { PolicyEngine, RiskEngine, ActionLedger } from '@ownpilot/core/security';
+} from '@leo/core/computer';
+import { PolicyEngine, RiskEngine, ActionLedger } from '@leo/core/security';
 import { executionTaskContext, computerStepContext } from '../execution-task-context.js';
 
 const mocks = vi.hoisted(() => ({

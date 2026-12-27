@@ -2,7 +2,7 @@
  * Channel Users Repository (PostgreSQL)
  *
  * Maps platform identities (Telegram user, etc.)
- * to OwnPilot user IDs for cross-channel identity.
+ * to LEO user IDs for cross-channel identity.
  */
 
 import { randomUUID } from 'node:crypto';
@@ -14,7 +14,7 @@ import { BaseRepository, parseJsonField } from '../base.js';
 
 export interface ChannelUserEntity {
   id: string;
-  ownpilotUserId: string;
+  leoUserId: string;
   platform: string;
   platformUserId: string;
   platformUsername?: string;
@@ -31,7 +31,7 @@ export interface ChannelUserEntity {
 }
 
 interface CreateChannelUserInput {
-  ownpilotUserId?: string;
+  leoUserId?: string;
   platform: string;
   platformUserId: string;
   platformUsername?: string;
@@ -46,7 +46,7 @@ interface CreateChannelUserInput {
 
 interface ChannelUserRow {
   id: string;
-  ownpilot_user_id: string;
+  leo_user_id: string;
   platform: string;
   platform_user_id: string;
   platform_username: string | null;
@@ -65,7 +65,7 @@ interface ChannelUserRow {
 function rowToEntity(row: ChannelUserRow): ChannelUserEntity {
   return {
     id: row.id,
-    ownpilotUserId: row.ownpilot_user_id,
+    leoUserId: row.leo_user_id,
     platform: row.platform,
     platformUserId: row.platform_user_id,
     platformUsername: row.platform_username ?? undefined,
@@ -102,12 +102,12 @@ export class ChannelUsersRepository extends BaseRepository {
   }
 
   /**
-   * Find all channel users linked to an OwnPilot user.
+   * Find all channel users linked to a LEO user.
    */
-  async findByOwnpilotUser(ownpilotUserId: string): Promise<ChannelUserEntity[]> {
+  async findByLeoUser(leoUserId: string): Promise<ChannelUserEntity[]> {
     const rows = await this.query<ChannelUserRow>(
-      `SELECT * FROM channel_users WHERE ownpilot_user_id = $1 ORDER BY last_seen_at DESC`,
-      [ownpilotUserId]
+      `SELECT * FROM channel_users WHERE leo_user_id = $1 ORDER BY last_seen_at DESC`,
+      [leoUserId]
     );
     return rows.map(rowToEntity);
   }
@@ -128,11 +128,11 @@ export class ChannelUsersRepository extends BaseRepository {
   async create(input: CreateChannelUserInput): Promise<ChannelUserEntity> {
     const id = randomUUID();
     await this.execute(
-      `INSERT INTO channel_users (id, ownpilot_user_id, platform, platform_user_id, platform_username, display_name, avatar_url, status, metadata)
+      `INSERT INTO channel_users (id, leo_user_id, platform, platform_user_id, platform_username, display_name, avatar_url, status, metadata)
        VALUES ($1, $2, $3, $4, $5, $6, $7, 'active', $8)`,
       [
         id,
-        input.ownpilotUserId ?? 'default',
+        input.leoUserId ?? 'default',
         input.platform,
         input.platformUserId,
         input.platformUsername ?? null,
@@ -180,14 +180,14 @@ export class ChannelUsersRepository extends BaseRepository {
    */
   async markVerified(
     id: string,
-    ownpilotUserId: string,
+    leoUserId: string,
     method: ChannelUserEntity['verificationMethod']
   ): Promise<void> {
     await this.execute(
       `UPDATE channel_users SET is_verified = TRUE, verified_at = NOW(),
-        verification_method = $1, ownpilot_user_id = $2
+        verification_method = $1, leo_user_id = $2
        WHERE id = $3`,
-      [method, ownpilotUserId, id]
+      [method, leoUserId, id]
     );
   }
 
@@ -226,7 +226,7 @@ export class ChannelUsersRepository extends BaseRepository {
    * List all channel users, optionally filtered.
    */
   async list(options?: {
-    ownpilotUserId?: string;
+    leoUserId?: string;
     platform?: string;
     isVerified?: boolean;
     limit?: number;
@@ -238,9 +238,9 @@ export class ChannelUsersRepository extends BaseRepository {
 
     // Scope to a single owner when provided — the management UI must only ever
     // see the authenticated user's own linked channel accounts.
-    if (options?.ownpilotUserId) {
-      conditions.push(`ownpilot_user_id = $${paramIndex++}`);
-      params.push(options.ownpilotUserId);
+    if (options?.leoUserId) {
+      conditions.push(`leo_user_id = $${paramIndex++}`);
+      params.push(options.leoUserId);
     }
     if (options?.platform) {
       conditions.push(`platform = $${paramIndex++}`);

@@ -2,11 +2,11 @@
  * Channel Bridges Repository
  *
  * CRUD for channel_bridges table — stores cross-channel bridge configurations.
- * Implements the BridgeStore interface from @ownpilot/core.
+ * Implements the BridgeStore interface from @leo/core.
  */
 
-import { generateId } from '@ownpilot/core/services';
-import type { UCPBridgeConfig, BridgeDirection, BridgeStore } from '@ownpilot/core/channels';
+import { generateId } from '@leo/core/services';
+import type { UCPBridgeConfig, BridgeDirection, BridgeStore } from '@leo/core/channels';
 import { BaseRepository } from '../base.js';
 
 // ============================================================================
@@ -66,7 +66,7 @@ export class ChannelBridgesRepository extends BaseRepository implements BridgeSt
        JOIN channel_sessions cs
          ON cs.channel_plugin_id IN (b.source_channel_id, b.target_channel_id)
        JOIN channel_users cu ON cu.id = cs.channel_user_id
-       WHERE cu.ownpilot_user_id = $1
+       WHERE cu.leo_user_id = $1
        ORDER BY b.created_at DESC`,
       [userId]
     );
@@ -89,7 +89,7 @@ export class ChannelBridgesRepository extends BaseRepository implements BridgeSt
     const rows = await this.query<{ count: string }>(
       `SELECT COUNT(*) as count FROM channel_sessions cs
        JOIN channel_users cu ON cu.id = cs.channel_user_id
-       WHERE cs.channel_plugin_id IN ($1, $2) AND cu.ownpilot_user_id = $3`,
+       WHERE cs.channel_plugin_id IN ($1, $2) AND cu.leo_user_id = $3`,
       [bridge.sourceChannelId, bridge.targetChannelId, userId]
     );
     return parseInt(rows[0]?.count ?? '0', 10) > 0;

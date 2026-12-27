@@ -28,7 +28,7 @@ The selected architecture is:
                  │                 │
                  └────────┬────────┘
                           │
-                    OwnPilot Core
+                    LEO Core
                           │
         ┌─────────────────┼──────────────────┐
         │                 │                  │
@@ -49,7 +49,7 @@ The selected architecture is:
 
 ### Primary foundation
 
-**OwnPilot**
+**LEO**
 
 ### Primary computer-use implementation
 
@@ -77,7 +77,7 @@ The selected architecture is:
 
 | Repository                                 | Decision                  | Purpose                           |
 | ------------------------------------------ | ------------------------- | --------------------------------- |
-| ownpilot/OwnPilot                          | **ADOPT / HEAVILY ADAPT** | LEO agent foundation              |
+| Base platform                              | **ADOPT / HEAVILY ADAPT** | LEO agent foundation              |
 | QwenLM/open-computer-use                   | **ADOPT / ADAPT**         | Local computer control            |
 | e2b-dev/open-computer-use                  | **ADAPT / INTEGRATE**     | Cloud isolated computer           |
 | openai/realtime-voice-component            | **ADAPT**                 | Browser voice interface           |
@@ -94,11 +94,11 @@ The selected architecture is:
 
 ---
 
-# 3. OwnPilot Audit
+# 3. LEO Audit
 
 ## Repository
 
-`ownpilot/OwnPilot`
+`leo/LEO`
 
 ## Role
 
@@ -106,7 +106,7 @@ The selected architecture is:
 
 ## Why
 
-OwnPilot already provides a large portion of the infrastructure LEO needs:
+base platform already provides a large portion of the infrastructure LEO needs:
 
 - agent engine
 - tool orchestration
@@ -134,7 +134,7 @@ Its architecture is substantially closer to LEO's target than a conventional cha
 ## Architecture
 
 ```text
-OwnPilot
+LEO
 ├── Core
 │   └── Agent Engine
 ├── Gateway
@@ -157,7 +157,7 @@ OwnPilot
 
 ### Dynamic tools
 
-OwnPilot supports:
+LEO supports:
 
 - tool validation
 - tool source tracking
@@ -189,7 +189,7 @@ MCP can become the principal integration boundary for:
 
 ### Autonomous agents
 
-OwnPilot's autonomous-agent architecture includes:
+LEO's autonomous-agent architecture includes:
 
 - cron triggers
 - heartbeat execution
@@ -206,7 +206,7 @@ This is highly aligned with LEO's autonomous workflow model.
 
 ---
 
-# 4. OwnPilot Security Findings
+# 4. LEO Security Findings
 
 ## Authentication
 
@@ -248,7 +248,7 @@ LEO must use explicit identity and authorization.
 
 # 5. Credential Security
 
-OwnPilot provides:
+LEO provides:
 
 - encrypted credential storage
 - OAuth credentials
@@ -277,7 +277,7 @@ Credentials are accessed through controlled capabilities.
 
 # 6. Plugin Security
 
-OwnPilot's plugin API provides controlled access to:
+LEO's plugin API provides controlled access to:
 
 - isolated storage
 - restricted network
@@ -308,7 +308,7 @@ Plugins must be treated as untrusted extensions by default.
 
 # 7. SSRF Protection
 
-OwnPilot already contains significant SSRF protection:
+LEO already contains significant SSRF protection:
 
 - URL validation
 - DNS resolution
@@ -336,7 +336,7 @@ All external network access should pass through policy enforcement.
 
 # 8. Dynamic Code Execution
 
-OwnPilot includes:
+LEO includes:
 
 - static validation
 - execution permissions
@@ -381,7 +381,7 @@ Audit
 
 # 9. Action Ledger
 
-OwnPilot already provides tamper-evident audit mechanisms.
+LEO already provides tamper-evident audit mechanisms.
 
 LEO will extend this into a unified Action Ledger.
 
@@ -413,7 +413,7 @@ This becomes the authoritative history of autonomous actions.
 
 # 10. Rate Limiting
 
-OwnPilot provides a rate-limiting foundation.
+LEO provides a rate-limiting foundation.
 
 LEO must extend it across multiple dimensions:
 
@@ -446,16 +446,16 @@ External API limit
 
 ---
 
-# 11. OwnPilot Final Decision
+# 11. LEO Final Decision
 
 **ADOPT / HEAVILY ADAPT**
 
-OwnPilot remains the foundation.
+LEO remains the foundation.
 
 LEO should maintain a clean separation:
 
 ```text
-OwnPilot = agent infrastructure
+LEO = agent infrastructure
 
 LEO = product + policy + orchestration + specialized capabilities
 ```
@@ -1375,7 +1375,7 @@ LEO follows four rules.
 
 ## Rule 1 — Prefer mature infrastructure
 
-Use OwnPilot rather than rebuilding:
+Use LEO rather than rebuilding:
 
 - agents
 - memory
@@ -1461,7 +1461,7 @@ LEO Product UI
 # 30. What LEO Will Reuse
 
 ```text
-OwnPilot
+LEO
 ├── Agent infrastructure
 ├── Tool infrastructure
 ├── MCP
@@ -1547,7 +1547,7 @@ External repositories are implementation resources behind these boundaries.
 
 ## PRIMARY
 
-### OwnPilot
+### LEO
 
 **Role:** LEO core foundation.
 

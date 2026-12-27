@@ -26,11 +26,11 @@ vi.mock('@agentclientprotocol/sdk', () => ({
   ndJsonStream: (...args: unknown[]) => mockNdJsonStream(...args),
 }));
 
-vi.mock('@ownpilot/gateway/acp', () => ({
+vi.mock('@leo/gateway/acp', () => ({
   runAcpServer: (...args: unknown[]) => mockRunAcpServer(...args),
 }));
 
-vi.mock('@ownpilot/gateway/config', () => ({
+vi.mock('@leo/gateway/config', () => ({
   loadApiKeysToEnvironment: (...args: unknown[]) => mockLoadApiKeys(...args),
 }));
 

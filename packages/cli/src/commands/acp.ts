@@ -1,5 +1,5 @@
 /**
- * `ownpilot acp-serve` — run OwnPilot as an ACP (Agent Client Protocol)
+ * `leo acp-serve` — run LEO as an ACP (Agent Client Protocol)
  * agent over stdio.
  *
  * External tools that speak ACP (Zed IDE, custom integrations, etc.)
@@ -20,8 +20,8 @@
 
 import { Readable, Writable } from 'node:stream';
 import { ndJsonStream } from '@agentclientprotocol/sdk';
-import { runAcpServer } from '@ownpilot/gateway/acp';
-import { loadApiKeysToEnvironment } from '@ownpilot/gateway/config';
+import { runAcpServer } from '@leo/gateway/acp';
+import { loadApiKeysToEnvironment } from '@leo/gateway/config';
 
 interface AcpServeOptions {
   /**

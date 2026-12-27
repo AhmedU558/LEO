@@ -6,10 +6,10 @@
  * exposes ChannelPluginAPI for unified channel management.
  */
 
-import { createChannelPlugin } from '@ownpilot/core/channels';
-import type { PluginCapability, PluginPermission } from '@ownpilot/core/plugins';
-import { getConfigCenter } from '@ownpilot/core/services';
-import { getChannelService } from '@ownpilot/core/channels';
+import { createChannelPlugin } from '@leo/core/channels';
+import type { PluginCapability, PluginPermission } from '@leo/core/plugins';
+import { getConfigCenter } from '@leo/core/services';
+import { getChannelService } from '@leo/core/channels';
 import { SmsChannelAPI } from './sms-api.js';
 
 export function buildSmsChannelPlugin() {
@@ -19,7 +19,7 @@ export function buildSmsChannelPlugin() {
       name: 'SMS (Twilio)',
       version: '1.0.0',
       description: 'SMS messaging via Twilio — send and receive text messages',
-      author: { name: 'OwnPilot' },
+      author: { name: 'LEO' },
       capabilities: ['events'] as PluginCapability[],
       permissions: ['network'] as PluginPermission[],
       icon: '📱',

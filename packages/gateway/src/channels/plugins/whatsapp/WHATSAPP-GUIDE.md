@@ -62,10 +62,10 @@ SET data = jsonb_set(data::jsonb, '{allowed_users}', '"YOUR_PHONE_NUMBER, OTHER_
 WHERE service_name = 'whatsapp_baileys' AND is_default = true;
 
 -- Then restart container to reload config
-docker restart ownpilot
+docker restart leo
 ```
 
-Or via OwnPilot UI: Settings → Config Center → WhatsApp → Allowed Phone Numbers
+Or via LEO UI: Settings → Config Center → WhatsApp → Allowed Phone Numbers
 
 ## Anti-Ban Protections (P0 — All Active)
 
@@ -116,7 +116,7 @@ if (messageRaw.key.remoteJid?.includes('@lid') && messageRaw.key.remoteJidAlt) {
 }
 ```
 
-### How to activate in OwnPilot
+### How to activate in LEO
 
 In `whatsapp-api.ts`, find the `/* LID Resolution */` block comment in `handleIncomingMessage()`.
 Remove the `/*` and `*/` markers. No other changes needed — downstream code uses `remoteJid` variable.
@@ -134,7 +134,7 @@ CREATE TABLE whatsapp_lid_map (
 ```
 
 WAHA uses this pattern with SQLite (`Sqlite3LidPNRepository`). PostgreSQL equivalent
-would integrate with existing OwnPilot DB. Not needed until LID resolution is activated
+would integrate with existing LEO DB. Not needed until LID resolution is activated
 AND remoteJidAlt proves unreliable.
 
 ## Auto-Reply Pipeline
@@ -219,29 +219,29 @@ WARNING: High ban risk + API cost. Use channel_users.isVerified as gate.
 
 ## Connection & Session
 
-- **Auth:** Multi-file auth state at `OWNPILOT_DATA_DIR/whatsapp-sessions/{pluginId}/`
+- **Auth:** Multi-file auth state at `LEO_DATA_DIR/whatsapp-sessions/{pluginId}/`
 - **Reconnect:** Exponential backoff (3s base, 10s for 440) + jitter, max 10 attempts, max 2min delay
-- **Session persistence:** Volume mount `ownpilot-znahub_ownpilot-data:/app/data`
+- **Session persistence:** Volume mount `leo-znahub_leo-data:/app/data`
 - **QR scan:** Only needed on first connect or after logout. Broadcast via WebSocket to UI.
 
 ## Docker Deployment
 
 ```bash
 # Build
-docker build -t localhost:5000/ownpilot:latest .
+docker build -t localhost:5000/leo:latest .
 
 # Push
-docker push localhost:5000/ownpilot:latest
+docker push localhost:5000/leo:latest
 
 # Run
-docker run -d --name ownpilot \
-  --network ownpilot-znahub_default \
+docker run -d --name leo \
+  --network leo-znahub_default \
   -p 8080:8080 \
-  -v ownpilot-znahub_ownpilot-data:/app/data \
-  -e DATABASE_URL="postgresql://ownpilot:YOUR_DB_PASSWORD@ownpilot-postgres:5432/ownpilot" \
-  -e OWNPILOT_DATA_DIR=/app/data \
+  -v leo-znahub_leo-data:/app/data \
+  -e DATABASE_URL="postgresql://leo:YOUR_DB_PASSWORD@leo-postgres:5432/leo" \
+  -e LEO_DATA_DIR=/app/data \
   -e NODE_ENV=production \
-  localhost:5000/ownpilot:latest
+  localhost:5000/leo:latest
 ```
 
 ## Key Files
@@ -264,8 +264,8 @@ Analysis reports from 6 specialist agents (2026-03-04):
 - `/tmp/analysis-ban-bestpractice.md` — Consolidated P0 anti-ban checklist
 - `/tmp/analysis-evolution-group-api.md` — 16 group endpoints, findChats, Prisma pagination
 - `/tmp/analysis-waha-group-api.md` — NestJS controllers, dot-notation filters, webhooks
-- `/tmp/analysis-ownpilot-code-review.md` — Critical fixes (getMessage, typing, logger)
-- `/tmp/analysis-ownpilot-autoreply-chain.md` — Full auto-reply event chain analysis
+- `/tmp/analysis-leo-code-review.md` — Critical fixes (getMessage, typing, logger)
+- `/tmp/analysis-leo-autoreply-chain.md` — Full auto-reply event chain analysis
 - `/tmp/analysis-evolution-lid-handling.md` — LID swap strategy, remoteJidAlt
 - `/tmp/analysis-waha-lid-handling.md` — LID utilities, SQLite store, jidsFromKey
 

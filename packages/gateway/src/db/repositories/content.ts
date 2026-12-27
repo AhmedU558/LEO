@@ -1,5 +1,5 @@
 import { BaseRepository } from './base.js';
-import type { ContentItem, PlatformVariant } from '@ownpilot/core/content';
+import type { ContentItem, PlatformVariant } from '@leo/core/content';
 
 export class ContentRepository extends BaseRepository {
   async insertItem(item: ContentItem): Promise<void> {

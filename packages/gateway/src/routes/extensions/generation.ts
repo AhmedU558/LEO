@@ -5,8 +5,8 @@
  */
 
 import { Hono } from 'hono';
-import { createProvider, getProviderConfig as coreGetProviderConfig } from '@ownpilot/core/agent';
-import type { AIProvider } from '@ownpilot/core/costs';
+import { createProvider, getProviderConfig as coreGetProviderConfig } from '@leo/core/agent';
+import type { AIProvider } from '@leo/core/costs';
 import { validateManifest, type ExtensionManifest } from '../../services/extension/types.js';
 import { serializeExtensionMarkdown } from '../../services/extension/markdown.js';
 import { parseAgentSkillsMd } from '../../services/skill/agentskills-parser.js';
@@ -34,7 +34,7 @@ const NATIVE_PROVIDERS = new Set([
 // AI Generation Prompt
 // ============================================================================
 
-const EXTENSION_GENERATION_PROMPT = `You are an expert at generating OwnPilot User Extension manifests.
+const EXTENSION_GENERATION_PROMPT = `You are an expert at generating LEO User Extension manifests.
 
 An extension is a JSON file (extension.json) that bundles tools, system prompts, and metadata into a shareable package.
 
@@ -106,7 +106,7 @@ NOTE: \`require()\` is NOT available. Use the built-in \`crypto\`, \`utils\`, an
 Tool code MUST return an object: \`{ content: { ... } }\`
 On error: \`{ content: { error: "message" } }\`
 
-## OwnPilot SDK — Call Built-in Tools
+## LEO SDK — Call Built-in Tools
 
 Extension tools can orchestrate ANY of the 150+ built-in tools. This is the most powerful feature:
 

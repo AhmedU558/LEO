@@ -15,7 +15,7 @@
  */
 
 import type { MiddlewareHandler } from 'hono';
-import { hasAuditService, getAuditService } from '@ownpilot/core/services';
+import { hasAuditService, getAuditService } from '@leo/core/services';
 import { recordHttpRequest } from '../services/metric/service.js';
 
 /**

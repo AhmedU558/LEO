@@ -12,19 +12,19 @@
  * Actual cycle execution is delegated to ClawRunner.
  */
 
-import { getErrorMessage } from '@ownpilot/core/services';
+import { getErrorMessage } from '@leo/core/services';
 import {
   CLAW_RECENT_FAILURES_MAX,
   CLAW_PLAN_HISTORY_MAX,
   CLAW_NEXT_INTENT_MAX,
-} from '@ownpilot/core/services/claw';
+} from '@leo/core/services/claw';
 import type {
   ClawSession,
   ClawCycleResult,
   ClawEscalation,
   ClawTask,
   ClawPlanHistoryEntry,
-} from '@ownpilot/core/services/claw';
+} from '@leo/core/services/claw';
 import { ClawRunner } from '../runner.js';
 import { getClawsRepository } from '../../../db/repositories/claws.js';
 import {
@@ -33,7 +33,7 @@ import {
 } from '../../../workspace/file-workspace.js';
 import { getLog } from '../../log.js';
 import { scaffoldClawDir, runRetentionCleanup, ensureConversationRow } from '../manager-helpers.js';
-import { safeCost, safeDuration } from '@ownpilot/core/utils';
+import { safeCost, safeDuration } from '@leo/core/utils';
 // Extracted helpers — see manager/ subdirectory
 import { emitManagerEvent, broadcastClawUpdate } from './events.js';
 // Extracted helpers — see sibling files
@@ -889,7 +889,7 @@ export class ClawManager {
   /**
    * Hot-reload runner config so changes from REST PUT take effect immediately.
    */
-  updateClawConfig(clawId: string, config: import('@ownpilot/core').ClawConfig): void {
+  updateClawConfig(clawId: string, config: import('@leo/core').ClawConfig): void {
     const managed = this.claws.get(clawId);
     if (!managed) return;
     managed.session.config = config;

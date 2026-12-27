@@ -2,7 +2,7 @@
 
 <#
 .SYNOPSIS
-    OwnPilot version bump wrapper.
+    LEO version bump wrapper.
 
 .DESCRIPTION
     Delegates to scripts/bump-version.mjs so PowerShell, Bash, and pnpm all use

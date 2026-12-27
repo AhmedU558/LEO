@@ -1,7 +1,7 @@
 const fs = require('fs');
 const mockCode = `
 
-vi.mock('@ownpilot/core/sandbox', async (importOriginal) => {
+vi.mock('@leo/core/sandbox', async (importOriginal) => {
   const original = await importOriginal();
   
   const isIntegration = expect.getState().testPath?.includes('.integration.test.ts');

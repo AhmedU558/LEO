@@ -6,7 +6,7 @@
  * Used by registerAllGatewayProviders() to register them in bulk.
  */
 
-import type { ToolProvider } from '@ownpilot/core/tools';
+import type { ToolProvider } from '@leo/core/tools';
 import {
   createMemoryToolProvider,
   createGoalToolProvider,

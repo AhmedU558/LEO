@@ -9,9 +9,9 @@
  * waits for completion, and returns the persisted result.
  */
 
-import type { CodingAgentProvider } from '@ownpilot/core/services/coding-agent';
-import type { ToolDefinition } from '@ownpilot/core/tools';
-import { getErrorMessage } from '@ownpilot/core/services';
+import type { CodingAgentProvider } from '@leo/core/services/coding-agent';
+import type { ToolDefinition } from '@leo/core/tools';
+import { getErrorMessage } from '@leo/core/services';
 import { getCodingAgentService } from '../services/coding-agent/service.js';
 import { getCodingAgentSessionManager } from '../services/coding-agent/sessions.js';
 import { codingAgentResultsRepo } from '../db/repositories/coding-agent/results.js';
@@ -189,7 +189,7 @@ const listTaskResultsDef: ToolDefinition = {
 const orchestrateCodingTaskDef: ToolDefinition = {
   name: 'orchestrate_coding_task',
   workflowUsable: true,
-  description: `Start a multi-step coding orchestration. OwnPilot's AI analyzer chains CLI tool sessions together — it spawns a session, analyzes the output, decides the next step, and continues until the goal is achieved.
+  description: `Start a multi-step coding orchestration. LEO's AI analyzer chains CLI tool sessions together — it spawns a session, analyzes the output, decides the next step, and continues until the goal is achieved.
 
 Use this for complex tasks that require multiple rounds of work:
 - "Build a REST API with auth, tests, and docs"

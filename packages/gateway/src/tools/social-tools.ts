@@ -9,9 +9,9 @@
  * refused, so a post can never go out without a person approving that exact text.
  */
 
-import type { ToolDefinition } from '@ownpilot/core/tools';
-import { getErrorMessage } from '@ownpilot/core/services';
-import type { MediaAsset } from '@ownpilot/core/media';
+import type { ToolDefinition } from '@leo/core/tools';
+import { getErrorMessage } from '@leo/core/services';
+import type { MediaAsset } from '@leo/core/media';
 import { SocialRepository } from '../db/repositories/social.js';
 import { SocialService } from '../services/social/service.js';
 import { isLinkedInPage } from '../services/social/providers/linkedin.js';

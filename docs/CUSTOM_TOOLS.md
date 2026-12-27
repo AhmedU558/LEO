@@ -33,7 +33,7 @@ The custom tools system bridges three layers of the LEO stack:
 
 ```
 +---------------------+       +---------------------+       +---------------------+
-|   @ownpilot/core    |       |  @ownpilot/gateway   |       |    @ownpilot/ui      |
+|   @leo/core    |       |  @leo/gateway   |       |    @leo/ui      |
 |                     |       |                     |       |                     |
 | DynamicToolRegistry |<----->| CustomToolsRepo     |<----->| CustomToolsPage.tsx |
 | SandboxExecutor     |       | REST routes         |       | Create / Test / UI  |

@@ -3,7 +3,7 @@ name: git-workflow
 description: Guides you through Git workflows — branching strategies, commit conventions, merge conflict resolution, and release management. Use when working with Git repositories or when the user asks about version control best practices.
 license: MIT
 metadata:
-  author: ownpilot
+  author: leo
   version: "1.0.0"
 allowed-tools: Bash(git:*)
 ---

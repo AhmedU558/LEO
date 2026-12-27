@@ -29,7 +29,7 @@ const fakeEmbeddingService = {
   isAvailable: mockIsAvailable,
   generateBatchEmbeddings: mockGenerateBatch,
 };
-vi.mock('@ownpilot/core/services', () => ({
+vi.mock('@leo/core/services', () => ({
   getServiceRegistry: () => ({
     get: (token: { key: string }) => {
       if (token.key === 'embedding') return fakeEmbeddingService;
@@ -40,7 +40,7 @@ vi.mock('@ownpilot/core/services', () => ({
   Services: { Embedding: { key: 'embedding' } },
 }));
 
-vi.mock('@ownpilot/core/events', () => ({
+vi.mock('@leo/core/events', () => ({
   getEventSystem: () => ({ on: mockEventSystemOn }),
 }));
 

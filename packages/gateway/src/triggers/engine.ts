@@ -22,12 +22,12 @@ import {
   type ITriggerService,
   type IGoalService,
   type IMemoryService,
-} from '@ownpilot/core/services';
-import { getNextRunTime } from '@ownpilot/core/scheduler';
-import { getEventSystem } from '@ownpilot/core/events';
-import { runInWorkerSandbox } from '@ownpilot/core/sandbox';
-import { createPluginId } from '@ownpilot/core/types';
-import type { Unsubscribe } from '@ownpilot/core/events';
+} from '@leo/core/services';
+import { getNextRunTime } from '@leo/core/scheduler';
+import { getEventSystem } from '@leo/core/events';
+import { runInWorkerSandbox } from '@leo/core/sandbox';
+import { createPluginId } from '@leo/core/types';
+import type { Unsubscribe } from '@leo/core/events';
 import { executionPermissionsRepo } from '../db/repositories/execution-permissions.js';
 import { downgradePromptToBlocked } from '../services/permission/utils.js';
 import { getLog } from '../services/log.js';

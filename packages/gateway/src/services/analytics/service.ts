@@ -3,8 +3,8 @@ import type {
   MetricData,
   LearningRecommendation,
   UsageStats,
-} from '@ownpilot/core/analytics';
-import { ActionLedger } from '@ownpilot/core/security';
+} from '@leo/core/analytics';
+import { ActionLedger } from '@leo/core/security';
 
 export class AnalyticsService implements AnalyticsEngine {
   private metrics: MetricData[] = [];

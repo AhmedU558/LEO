@@ -5,7 +5,7 @@
  */
 
 import { spawn, type ChildProcess } from 'node:child_process';
-import { createSanitizedEnv } from '@ownpilot/core/sandbox';
+import { createSanitizedEnv } from '@leo/core/sandbox';
 import { HELPER_SCRIPT } from './helper-script.js';
 
 const START_MS = 25_000;

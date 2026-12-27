@@ -10,7 +10,7 @@ export function buildAgentCopilotSection(contextData?: Record<string, unknown>):
 
   parts.push(`\n### Agent Configuration Assistant
 
-You are helping the user configure an OwnPilot agent. Focus on practical guidance for:
+You are helping the user configure a LEO agent. Focus on practical guidance for:
 
 **System Prompt Best Practices**
 - Be specific about the agent's role and scope — vague prompts produce inconsistent behavior

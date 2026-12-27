@@ -30,18 +30,18 @@ import {
   type RuntimeContext,
   type CreateTriggerInput,
   type TriggerAction,
-} from '@ownpilot/core/services';
-import { getClawService } from '@ownpilot/core/services/claw';
-import { getCodingAgentService } from '@ownpilot/core/services/coding-agent';
+} from '@leo/core/services';
+import { getClawService } from '@leo/core/services/claw';
+import { getCodingAgentService } from '@leo/core/services/coding-agent';
 import { getTriggerEngine } from '../triggers/engine.js';
-import type { ExecutionStep } from '@ownpilot/core/agentic';
-import { getEventSystem } from '@ownpilot/core/events';
-import { calculateCost, type AIProvider } from '@ownpilot/core/costs';
+import type { ExecutionStep } from '@leo/core/agentic';
+import { getEventSystem } from '@leo/core/events';
+import { calculateCost, type AIProvider } from '@leo/core/costs';
 import { executeTool } from '../services/tool/executor.js';
 import { executionPermissionsRepo } from '../db/repositories/execution-permissions.js';
 import { downgradePromptToBlocked } from '../services/permission/utils.js';
 
-import { createPluginId } from '@ownpilot/core/types';
+import { createPluginId } from '@leo/core/types';
 import { getOrCreateChatAgent } from '../services/agent/service.js';
 
 const log = getLog('AgenticExecutor');
@@ -747,7 +747,7 @@ export class AgenticGatewayExecutor {
     }
 
     try {
-      // Dynamically import sandbox executor (it's in @ownpilot/core/sandbox).
+      // Dynamically import sandbox executor (it's in @leo/core/sandbox).
       // Signature is runInSandbox(pluginId, code, options) returning a Result —
       // the previous double-cast inverted the arguments
       // (passing `code` as the pluginId and the options object as the code), so
@@ -755,7 +755,7 @@ export class AgenticGatewayExecutor {
       // Use the Worker-isolated sandbox so maxMemory is enforced — agentic
       // sandbox_code is LLM-generated and untrusted; a runaway allocation must
       // crash the worker, not the gateway. It needs no host-state bridges here.
-      const { runInWorkerSandbox } = await import('@ownpilot/core/sandbox');
+      const { runInWorkerSandbox } = await import('@leo/core/sandbox');
       const outcome = await runInWorkerSandbox(createPluginId('agentic'), code, {
         limits: { maxExecutionTime: (params.timeoutMs as number) ?? 30_000 },
       });

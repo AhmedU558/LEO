@@ -1,7 +1,7 @@
 /**
- * @ownpilot/gateway
+ * @leo/gateway
  *
- * HTTP API gateway for OwnPilot
+ * HTTP API gateway for LEO
  *
  * @packageDocumentation
  */
@@ -82,7 +82,7 @@ export { seedConfigServices } from './db/seeds/config-services-seed.js';
 export { initializePlugins, getDefaultPluginRegistry } from './plugins/index.js';
 
 // ACP (Agent Client Protocol) server — lets external IDEs/tools drive
-// OwnPilot as if it were any other ACP-compliant agent.
+// LEO as if it were any other ACP-compliant agent.
 export { runAcpServer, AcpServerAgent } from './acp/acp-server.js';
 
 // Config defaults (shared with CLI)

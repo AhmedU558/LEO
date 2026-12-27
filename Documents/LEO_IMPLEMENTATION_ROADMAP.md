@@ -6,7 +6,7 @@
 **Document:** Implementation Roadmap  
 **Version:** 1.0  
 **Status:** Implementation Baseline  
-**Foundation:** OwnPilot  
+**Foundation:** LEO  
 **Primary Implementation Agent:** Antigravity  
 **Date:** September 18, 2026
 
@@ -84,7 +84,7 @@ No major subsystem should bypass this lifecycle.
 LEO will use:
 
 ```text
-OwnPilot
+LEO
    +
 LEO Product Layer
    +
@@ -94,7 +94,7 @@ LEO Provider Layer
 
 ```
 
-OwnPilot remains responsible for reusable foundational infrastructure.
+LEO remains responsible for reusable foundational infrastructure.
 
 LEO owns product-specific behavior.
 
@@ -128,7 +128,7 @@ Create the LEO development foundation without changing product behavior unnecess
 
 ## Tasks
 
-1. Fork/adapt OwnPilot.
+1. Fork/adapt LEO.
 2. Create LEO repository.
 3. Establish monorepo.
 4. Establish package boundaries.
@@ -2073,7 +2073,7 @@ Update documentation
 
 Antigravity must not:
 
-- rewrite OwnPilot unnecessarily
+- rewrite LEO unnecessarily
 - bypass policy for convenience
 - put secrets in source code
 - hardcode provider credentials
@@ -2269,7 +2269,7 @@ That document will be the **actual instruction set for Antigravity** and will co
 - provider integration rules
 - acceptance tests
 - checkpoints
-- instructions for inspecting OwnPilot before modifying it
+- instructions for inspecting LEO before modifying it
 - rules for using the audited open-source repositories
 - explicit "do not do this" constraints
 - Phase 0 implementation prompt

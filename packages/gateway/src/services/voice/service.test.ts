@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { VoiceService } from './service.js';
 
-vi.mock('@ownpilot/core/security', async (importOriginal) => {
+vi.mock('@leo/core/security', async (importOriginal) => {
   const actual = await importOriginal<any>();
   return {
     ...actual,
@@ -23,8 +23,8 @@ vi.mock('@ownpilot/core/security', async (importOriginal) => {
   };
 });
 
-import { ActionLedger } from '@ownpilot/core/security';
-import type { IToolService } from '@ownpilot/core/services';
+import { ActionLedger } from '@leo/core/security';
+import type { IToolService } from '@leo/core/services';
 
 describe('VoiceService - QA-022 / QA-004 Regression', () => {
   it.each([false, true])('uses the tool-service result contract (isError=%s)', async (isError) => {

@@ -8,7 +8,7 @@
  * Security layers:
  * 1. Binary allowlist: only catalog + custom provider tools can execute
  * 2. Per-tool policies: allowed/prompt/blocked per user
- * 3. Environment sanitization: strip OwnPilot secrets
+ * 3. Environment sanitization: strip LEO secrets
  * 4. Process isolation: spawn() with args array (no shell injection)
  */
 
@@ -18,8 +18,8 @@ import type {
   CliToolExecutionResult,
   CliToolPolicy,
   CliInstallMethod,
-} from '@ownpilot/core/services';
-import { getErrorMessage } from '@ownpilot/core/services';
+} from '@leo/core/services';
+import { getErrorMessage } from '@leo/core/services';
 import { CLI_TOOLS_BY_NAME } from './tools-catalog.js';
 import { discoverTools, clearDiscoveryCache } from './tools-discovery.js';
 import { cliToolPoliciesRepo } from '../../db/repositories/cli/tool-policies.js';

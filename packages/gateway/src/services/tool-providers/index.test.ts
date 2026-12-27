@@ -22,7 +22,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 // ---------------------------------------------------------------------------
 
 const mocks = vi.hoisted(() => {
-  // --- @ownpilot/core tool definition arrays ---
+  // --- @leo/core tool definition arrays ---
   const memoryToolDef1 = {
     name: 'create_memory',
     description: 'Store information in persistent memory',
@@ -146,7 +146,7 @@ const mocks = vi.hoisted(() => {
 // Module mocks
 // ---------------------------------------------------------------------------
 
-vi.mock('@ownpilot/core/tools', async (importOriginal) => ({
+vi.mock('@leo/core/tools', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   MEMORY_TOOLS: mocks.MEMORY_TOOLS,
   GOAL_TOOLS: mocks.GOAL_TOOLS,

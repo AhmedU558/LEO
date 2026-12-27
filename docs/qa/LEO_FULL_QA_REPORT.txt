@@ -32,7 +32,7 @@ Fresh report-code-health scan:
 
 The health-script file inventory differs from Vitest collection (771 suite files); inventory is not an executed-test count. Architecture is TypeScript/Turborepo: core agent/tool/security/sandbox primitives; Hono gateway with PostgreSQL repositories; React 19 UI with installed Vite 8.0.16; Commander CLI. The supplied Vite 7 description is stale.
 
-The architecture has been unified: mature OwnPilot approvals/audit/voice/worker/browser infrastructure has been fully integrated with LEO security services. New routes overwrite old contracts; new service types do not match core exports. The ActionLedger is separate from the existing cryptographic audit module in packages/core/src/audit, which already exports verifyAuditLog/verifyEventChecksum/verifyEventChain.
+The architecture has been unified: mature LEO approvals/audit/voice/worker/browser infrastructure has been fully integrated with LEO security services. New routes overwrite old contracts; new service types do not match core exports. The ActionLedger is separate from the existing cryptographic audit module in packages/core/src/audit, which already exports verifyAuditLog/verifyEventChecksum/verifyEventChain.
 
 Builds wrote normal ignored outputs/cache files; temporary logs and probe scripts are under the OS temporary directory. Only the two requested Markdown files are intended repository changes. Nothing was committed.
 
@@ -82,7 +82,7 @@ pnpm audit --json
 
 Fresh failure breakdown:
 
-- Core: local-executor.test.ts four Python spawn EPERM failures; conversation-store-ensure-init.test.ts two EPERM mkdir failures under the user's .ownpilot/memory directory. No unrestricted retry wrote there. These six checks remain NOT VERIFIED behaviorally.
+- Core: local-executor.test.ts four Python spawn EPERM failures; conversation-store-ensure-init.test.ts two EPERM mkdir failures under the user's .leo/memory directory. No unrestricted retry wrote there. These six checks remain NOT VERIFIED behaviorally.
 - Gateway: workflow-service.test.ts 10/86 fail; autonomy.test.ts 57/62 fail; voice.test.ts 22/22 fail; agents/index.test.ts 8/47 fail; workflows/approvals.test.ts 1/41 fail; escape-hatches.test.ts 1/11 fails; app.test.ts and subpath-smoke.test.ts fail before collection.
 - Gateway's three unhandled errors are TypeError: repo.rejectByWorkflow is not a function in workflow test mocks. The method **does exist in source**; do not misreport that mock error as a missing production method.
 - UI: AnalyticsPage.test.tsx 6/6 fail with useToast must be used within ToastProvider. The page was replaced while the test still exercises the old API/provider contract; this test failure is distinct from the App.tsx parser blocker.
@@ -247,7 +247,7 @@ Findings include executed reproductions and source-confirmed defects. Each evide
 - **Status:** FAIL (evidence below distinguishes executed reproduction from source review)
 - **File/path:** packages/gateway/src/routes/index.ts; packages/gateway/src/routes/register/v2.ts; packages/core/package.json; packages/gateway/src/config/defaults.ts
 - **Function/class:** route exports and package exports
-- **Evidence:** Gateway tsc produced 71 diagnostics. Routes re-export autonomyRoutes and voiceRoutes twice; v2 imports duplicate identifiers. @ownpilot/core/{analytics,autonomy,computer,social,voice} exports are absent; LOCAL_WORKSPACE_ID is imported but not defined. node packages/gateway/dist/server.js exits 1: SyntaxError: Duplicate export of 'autonomyRoutes'.
+- **Evidence:** Gateway tsc produced 71 diagnostics. Routes re-export autonomyRoutes and voiceRoutes twice; v2 imports duplicate identifiers. @leo/core/{analytics,autonomy,computer,social,voice} exports are absent; LOCAL_WORKSPACE_ID is imported but not defined. node packages/gateway/dist/server.js exits 1: SyntaxError: Duplicate export of 'autonomyRoutes'.
 - **Reproduction steps:** Compile core then gateway with installed TypeScript; run emitted gateway server with local test-only environment.
 - **Expected behavior:** Gateway compiles and starts before accepting traffic.
 - **Actual behavior:** Compilation fails and Node stops during module linking, before DB startup.
@@ -359,7 +359,7 @@ Findings include executed reproductions and source-confirmed defects. Each evide
 - **Status:** FAIL (evidence below distinguishes executed reproduction from source review)
 - **File/path:** packages/core/src/agent/tools/dynamic-tool-executor.ts:32; packages/gateway/src/services/workflow/executors/utils.ts:42; packages/gateway/src/services/extension/sandbox.ts
 - **Function/class:** executeDynamicTool / safeVmEval / extension sandbox
-- **Evidence:** Dynamic tools default to createSandbox (node:vm); Worker path is opt-in via OWNPILOT_TOOL_SANDBOX=worker. Source explicitly notes VM cannot enforce maxMemory. Workflow expressions also execute vm.runInContext in gateway process. Benign dynamic-tool execution was reproduced.
+- **Evidence:** Dynamic tools default to createSandbox (node:vm); Worker path is opt-in via LEO_TOOL_SANDBOX=worker. Source explicitly notes VM cannot enforce maxMemory. Workflow expressions also execute vm.runInContext in gateway process. Benign dynamic-tool execution was reproduced.
 - **Reproduction steps:** Inspect default environment branch and run an inert custom tool. No destructive heap-exhaustion or sandbox-escape payload was executed.
 - **Expected behavior:** Untrusted code executes outside the core process with enforceable memory/CPU/time and narrow IPC capabilities.
 - **Actual behavior:** Default untrusted code executes in the host process; declared VM memory limit is not an isolation boundary.
@@ -663,7 +663,7 @@ Findings include executed reproductions and source-confirmed defects. Each evide
 - **Status:** FAIL (evidence below distinguishes executed reproduction from source review)
 - **File/path:** docs/implementation/LEO_POLICY_ENGINE.md; docs/implementation/LEO_ACTION_LEDGER.md; docs/implementation/LEO_CREDENTIAL_SECURITY.md; docs/PRODUCTION_RUNBOOK.md; .env.example
 - **Function/class:** security contracts / runbook / escape-hatch documentation
-- **Evidence:** Policy docs list lease/credential/resource/approval checks absent in engine; ledger docs prohibit history mutation while runtime allows it; credential docs prohibit the reproduced key leak. Runbook suggests scheduler horizontal scaling with locks, while core scheduler uses process-local runningTasks. escape-hatches test fails because OWNPILOT_ALLOW_LOCAL_LLM_URL is absent from .env.example. Versioned commit v1.1 remains package version 0.8.3.
+- **Evidence:** Policy docs list lease/credential/resource/approval checks absent in engine; ledger docs prohibit history mutation while runtime allows it; credential docs prohibit the reproduced key leak. Runbook suggests scheduler horizontal scaling with locks, while core scheduler uses process-local runningTasks. escape-hatches test fails because LEO_ALLOW_LOCAL_LLM_URL is absent from .env.example. Versioned commit v1.1 remains package version 0.8.3.
 - **Reproduction steps:** Compare cited docs with corresponding source and run config/escape-hatches.test.ts. Do not interpret aspirational documents as implementation evidence.
 - **Expected behavior:** Documentation clearly separates implemented behavior, requirements and unsupported deployment modes.
 - **Actual behavior:** Security/deployment claims overstate current behavior; configuration registry and example drift.
@@ -718,7 +718,7 @@ Not recommended as new features: memory extraction/consolidation, metrics, job q
 | Core sandbox comment describes worker-based process isolation | worker_threads are not separate OS processes; default dynamic path is VM. |
 | v1.1 production performance/rate-limit commit label | HEAD changes ledger indexes and agent caching, with cache regression; package version remains 0.8.3. |
 | Supplied Vite 7 architecture summary | Actual package is Vite 8.0.16. |
-| Escape-hatch registry documents OWNPILOT_ALLOW_LOCAL_LLM_URL | .env.example omits it; existing parity test fails. |
+| Escape-hatch registry documents LEO_ALLOW_LOCAL_LLM_URL | .env.example omits it; existing parity test fails. |
 
 ## 25. Recommended Next Development Sequence
 

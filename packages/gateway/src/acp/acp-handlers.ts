@@ -2,7 +2,7 @@
  * ACP Client Handlers
  *
  * Implements the ACP Client interface — the methods the ACP agent calls
- * back to OwnPilot for:
+ * back to LEO for:
  *   - session/update: receive streaming output
  *   - session/request_permission: ask user before dangerous ops
  *   - fs/read_text_file, fs/write_text_file: controlled file access

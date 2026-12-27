@@ -485,14 +485,14 @@ describe('Claw CLI Commands', () => {
       expect(calledUrl).not.toContain('token=');
       expect(calledUrl).not.toContain('secret-key');
       expect(calledProtocols).toEqual([
-        'ownpilot',
-        `ownpilot.auth.${Buffer.from('secret-key', 'utf-8').toString('base64url')}`,
+        'leo',
+        `leo.auth.${Buffer.from('secret-key', 'utf-8').toString('base64url')}`,
       ]);
     });
 
     it('omits protocols entirely when no token is configured', async () => {
-      const savedKey = process.env.OWNPILOT_API_KEY;
-      delete process.env.OWNPILOT_API_KEY;
+      const savedKey = process.env.LEO_API_KEY;
+      delete process.env.LEO_API_KEY;
       try {
         const fake = makeFakeWs();
         let calledProtocols: string[] | undefined = ['sentinel'];
@@ -509,7 +509,7 @@ describe('Claw CLI Commands', () => {
 
         expect(calledProtocols).toBeUndefined();
       } finally {
-        if (savedKey !== undefined) process.env.OWNPILOT_API_KEY = savedKey;
+        if (savedKey !== undefined) process.env.LEO_API_KEY = savedKey;
       }
     });
 

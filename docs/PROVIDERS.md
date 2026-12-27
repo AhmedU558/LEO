@@ -67,11 +67,11 @@ The provider system is organized into layers that separate concern cleanly:
 
 **Key packages:**
 
-| Package             | Path                           | Purpose                                          |
-| ------------------- | ------------------------------ | ------------------------------------------------ |
-| `@ownpilot/core`    | `packages/core/src/agent/`     | Provider types, implementations, router, configs |
-| `@ownpilot/gateway` | `packages/gateway/src/routes/` | REST API routes for provider management          |
-| `@ownpilot/ui`      | `packages/ui/src/`             | React UI for provider/model management           |
+| Package        | Path                           | Purpose                                          |
+| -------------- | ------------------------------ | ------------------------------------------------ |
+| `@leo/core`    | `packages/core/src/agent/`     | Provider types, implementations, router, configs |
+| `@leo/gateway` | `packages/gateway/src/routes/` | REST API routes for provider management          |
+| `@leo/ui`      | `packages/ui/src/`             | React UI for provider/model management           |
 
 ---
 
@@ -255,7 +255,7 @@ Handles native OpenAI API calls (GPT-4o, GPT-5, o3, o4-mini, etc.).
 **Usage:**
 
 ```typescript
-import { OpenAIProvider } from '@ownpilot/core';
+import { OpenAIProvider } from '@leo/core';
 
 const provider = new OpenAIProvider({
   provider: 'openai',
@@ -628,7 +628,7 @@ The `shouldFallback()` method determines whether to try the next provider:
 ### Usage
 
 ```typescript
-import { createProviderWithFallbacks } from '@ownpilot/core';
+import { createProviderWithFallbacks } from '@leo/core';
 
 // Primary: Anthropic, Fallbacks: OpenAI then DeepSeek
 const provider = createProviderWithFallbacks(
@@ -899,7 +899,7 @@ export interface ProviderPreset {
 ### Preset Usage
 
 ```typescript
-import { createProviderConfigFromPreset, getDefaultModelConfig } from '@ownpilot/core';
+import { createProviderConfigFromPreset, getDefaultModelConfig } from '@leo/core';
 
 // Create a provider config from a preset
 const config = createProviderConfigFromPreset('deepseek', 'sk-...');
@@ -966,7 +966,7 @@ import {
   getAllAggregatorProviders, // Get all aggregator configs
   isAggregatorProvider, // Check if an ID is an aggregator
   getAggregatorModels, // Get models for a specific aggregator
-} from '@ownpilot/core';
+} from '@leo/core';
 ```
 
 ---
@@ -1378,7 +1378,7 @@ The `isRetryableError()` function checks for:
 ### withRetry Usage
 
 ```typescript
-import { withRetry } from '@ownpilot/core';
+import { withRetry } from '@leo/core';
 
 const result = await withRetry(
   async () => {

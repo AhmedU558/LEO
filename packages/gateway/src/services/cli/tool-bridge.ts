@@ -5,7 +5,7 @@
  * 1. Injecting tool definitions into the prompt as structured text
  * 2. Instructing the model to output a strict JSON envelope
  * 3. Parsing CLI output into either tool intents or a final response
- * 4. Executing tools via OwnPilot's ToolRegistry
+ * 4. Executing tools via LEO's ToolRegistry
  * 5. Re-invoking the CLI with results until the model stops calling tools
  *
  * This makes CLI providers (Claude CLI, Codex CLI, Gemini CLI) support
@@ -13,8 +13,8 @@
  * instead of native function calling.
  */
 
-import type { ToolDefinition, ToolResult, ToolCall, ToolRegistry } from '@ownpilot/core/tools';
-import type { Message } from '@ownpilot/core/agent';
+import type { ToolDefinition, ToolResult, ToolCall, ToolRegistry } from '@leo/core/tools';
+import type { Message } from '@leo/core/agent';
 import { getLog } from '../log.js';
 
 const log = getLog('ToolBridge');
@@ -30,9 +30,9 @@ const MAX_TOOL_ROUNDS = 8;
 const MAX_REPAIR_ATTEMPTS = 2;
 
 /** Envelope type names used by the CLI bridge contract */
-const TOOL_INTENT_TYPE = 'ownpilot_tool_intent';
-const FINAL_RESPONSE_TYPE = 'ownpilot_final_response';
-const TOOL_RESULTS_TYPE = 'ownpilot_tool_results';
+const TOOL_INTENT_TYPE = 'leo_tool_intent';
+const FINAL_RESPONSE_TYPE = 'leo_final_response';
+const TOOL_RESULTS_TYPE = 'leo_tool_results';
 
 // =============================================================================
 // Types
@@ -47,7 +47,7 @@ interface ToolBridgeConfig {
   conversationId: string;
   /** User ID for tool execution context */
   userId?: string;
-  /** Shared OwnPilot workspace path used by the CLI */
+  /** Shared LEO workspace path used by the CLI */
   workspaceDir?: string;
   /** Maximum tool-calling rounds (default: 8) */
   maxRounds?: number;
@@ -111,7 +111,7 @@ export function buildToolPromptSection(
 
   if (workspaceDir) {
     lines.push(
-      `You are running inside the shared OwnPilot workspace at: ${workspaceDir}`,
+      `You are running inside the shared LEO workspace at: ${workspaceDir}`,
       'Stay in this workspace for chat tasks.',
       'Read and follow the local instruction files here: AGENTS.md, .mcp.json, and provider-specific markdown files.',
       ''
@@ -126,7 +126,7 @@ export function buildToolPromptSection(
     'You may call multiple tools in a single response by adding more entries to calls.',
     'After tool calls, you will receive tool results and must again respond with exactly one valid JSON object.',
     '',
-    'CRITICAL: Never call OwnPilot HTTP endpoints directly (for example /api/v1/tasks or /api/v1/mcp/serve).',
+    'CRITICAL: Never call LEO HTTP endpoints directly (for example /api/v1/tasks or /api/v1/mcp/serve).',
     'CRITICAL: Do not describe tools instead of using them. Return a tool intent JSON object when tool use is needed.',
     'IMPORTANT: Only call tools when necessary. When you have enough information, respond directly without tool calls.',
     '',
@@ -264,7 +264,7 @@ function parseBridgeEnvelope(output: string): ParsedBridgeResponse {
     kind: 'invalid',
     toolCalls: [],
     cleanContent: '',
-    error: 'Expected a valid OwnPilot bridge JSON object',
+    error: 'Expected a valid LEO bridge JSON object',
   };
 }
 
@@ -367,7 +367,7 @@ async function completeWithRepair(
       {
         role: 'user',
         content:
-          `Your last response did not follow the OwnPilot bridge contract. ` +
+          `Your last response did not follow the LEO bridge contract. ` +
           `Reply again with exactly one valid JSON object and no surrounding prose. ` +
           `Use either {"type":"${TOOL_INTENT_TYPE}","calls":[...]} or ` +
           `{"type":"${FINAL_RESPONSE_TYPE}","content":"..."}.`,
@@ -523,7 +523,7 @@ export function appendToolResults(
   // Add tool results as a user message
   const resultsText = formatToolResults(results);
   const workspaceReminder = workspaceDir
-    ? `Stay in the shared OwnPilot workspace at ${workspaceDir} and keep following the local instruction files before continuing.\n\n`
+    ? `Stay in the shared LEO workspace at ${workspaceDir} and keep following the local instruction files before continuing.\n\n`
     : '';
   newMessages.push({
     role: 'user',

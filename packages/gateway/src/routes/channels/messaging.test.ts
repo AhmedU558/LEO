@@ -17,8 +17,8 @@ const mockGetChannel = vi.fn();
 const mockGetStatus = vi.fn();
 const mockGetPlatform = vi.fn();
 
-vi.mock('@ownpilot/core/channels', async () => {
-  const actual = await vi.importActual<Record<string, unknown>>('@ownpilot/core/channels');
+vi.mock('@leo/core/channels', async () => {
+  const actual = await vi.importActual<Record<string, unknown>>('@leo/core/channels');
   return {
     ...actual,
     getChannelService: vi.fn().mockReturnValue({
@@ -28,8 +28,8 @@ vi.mock('@ownpilot/core/channels', async () => {
   };
 });
 
-vi.mock('@ownpilot/core/plugins', async () => {
-  const actual = await vi.importActual<Record<string, unknown>>('@ownpilot/core/plugins');
+vi.mock('@leo/core/plugins', async () => {
+  const actual = await vi.importActual<Record<string, unknown>>('@leo/core/plugins');
   return {
     ...actual,
     getDefaultPluginRegistry: vi.fn().mockReturnValue({
@@ -42,8 +42,8 @@ vi.mock('@ownpilot/core/plugins', async () => {
   };
 });
 
-vi.mock('@ownpilot/core/services', async () => {
-  const actual = await vi.importActual<Record<string, unknown>>('@ownpilot/core/services');
+vi.mock('@leo/core/services', async () => {
+  const actual = await vi.importActual<Record<string, unknown>>('@leo/core/services');
   return {
     ...actual,
     // chatId fallback resolution now goes through ConfigCenter; route to the

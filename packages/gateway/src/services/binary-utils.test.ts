@@ -27,7 +27,7 @@ vi.mock('node:child_process', async (importOriginal) => {
   };
 });
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -255,7 +255,7 @@ describe('createSanitizedEnv', () => {
   beforeEach(() => {
     process.env = {
       ...originalEnv,
-      OWNPILOT_SECRET: 'secret',
+      LEO_SECRET: 'secret',
       DATABASE_URL: 'postgres://...',
       JWT_SECRET: 'jwt',
       SESSION_SECRET: 'sess',
@@ -280,9 +280,9 @@ describe('createSanitizedEnv', () => {
     process.env = originalEnv;
   });
 
-  it('removes OWNPILOT_ variables', () => {
+  it('removes LEO_ variables', () => {
     const env = createSanitizedEnv('unknown');
-    expect(env.OWNPILOT_SECRET).toBeUndefined();
+    expect(env.LEO_SECRET).toBeUndefined();
   });
 
   it('removes DATABASE_ variables', () => {

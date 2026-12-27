@@ -4,7 +4,7 @@
 
 import type { Context } from 'grammy';
 import { Bot, webhookCallback } from 'grammy';
-import { getLog } from '@ownpilot/core/services';
+import { getLog } from '@leo/core/services';
 import type { TelegramConfig, IncomingMessage, OutgoingMessage } from './types.js';
 
 const log = getLog('Telegram');
@@ -65,7 +65,7 @@ export class TelegramBot {
       }
 
       await ctx.reply(
-        'Welcome to OwnPilot Bot! 🤖\n\n' +
+        'Welcome to LEO Bot! 🤖\n\n' +
           'I am your AI assistant. Send me a message and I will help you.\n\n' +
           'Commands:\n' +
           '/start - Show this welcome message\n' +
@@ -79,7 +79,7 @@ export class TelegramBot {
       if (!this.isUserAllowed(ctx)) return;
 
       await ctx.reply(
-        'OwnPilot Bot Help\n\n' +
+        'LEO Bot Help\n\n' +
           'Just send me a message and I will respond using AI.\n\n' +
           'Tips:\n' +
           '• Be specific in your questions\n' +

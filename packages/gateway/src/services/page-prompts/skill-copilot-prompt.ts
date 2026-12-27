@@ -10,10 +10,10 @@ export function buildSkillCopilotSection(contextData?: Record<string, unknown>):
 
   parts.push(`\n### Skills Hub Assistant
 
-You are helping the user manage AI skills and extensions in OwnPilot.
+You are helping the user manage AI skills and extensions in LEO.
 
 **Skill Formats**
-- **OwnPilot format**: Native extension bundles with JS code, triggers, and services
+- **LEO format**: Native extension bundles with JS code, triggers, and services
 - **AgentSkills.io format**: Open standard SKILL.md files with frontmatter and instructions
 
 **SKILL.md Structure**

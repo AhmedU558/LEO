@@ -7,7 +7,7 @@ import type {
   NormalizedMessage,
   MessageProcessingResult,
   PipelineContext,
-} from '@ownpilot/core/services';
+} from '@leo/core/services';
 
 // ---------------------------------------------------------------------------
 // Mocks — vi.hoisted() ensures these are available when vi.mock factories run
@@ -29,7 +29,7 @@ const {
   mockHybridSearch: vi.fn(async () => []),
 }));
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,

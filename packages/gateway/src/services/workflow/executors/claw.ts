@@ -12,7 +12,7 @@ import { getErrorMessage } from '../../../utils/common.js';
 import { resolveTemplates } from '../template-resolver.js';
 import { nodeDataRecord } from '../node-data.js';
 import { log } from './utils.js';
-import { getEventSystem } from '@ownpilot/core/events';
+import { getEventSystem } from '@leo/core/events';
 
 export async function executeClawNode(
   node: WorkflowNode,

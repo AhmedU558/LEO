@@ -6,7 +6,7 @@
  */
 
 import { createInterface } from 'node:readline';
-import { initializeAdapter, settingsRepo, getDatabasePath } from '@ownpilot/gateway/db';
+import { initializeAdapter, settingsRepo, getDatabasePath } from '@leo/gateway/db';
 
 // Database key prefixes
 const API_KEY_PREFIX = 'api_key:';
@@ -321,7 +321,7 @@ export async function configList(): Promise<void> {
   }
 
   console.log(`\n📁 Database location: ${getDatabasePath()}`);
-  console.log('💡 Use "ownpilot config set <key>" to configure');
+  console.log('💡 Use "leo config set <key>" to configure');
   console.log('');
 }
 
@@ -336,9 +336,9 @@ export async function setup(): Promise<void> {
   console.log('\n✅ PostgreSQL database initialized!');
   console.log(`   Location: ${getDatabasePath()}`);
   console.log('\nNext steps:');
-  console.log('   ownpilot config set openai-api-key     # Add your OpenAI key');
-  console.log('   ownpilot config set anthropic-api-key  # Add your Anthropic key');
-  console.log('   ownpilot start                         # Start the gateway');
+  console.log('   leo config set openai-api-key     # Add your OpenAI key');
+  console.log('   leo config set anthropic-api-key  # Add your Anthropic key');
+  console.log('   leo start                         # Start the gateway');
   console.log('');
   console.log('💡 Or configure via the web UI at http://localhost:8080/settings');
   console.log('');

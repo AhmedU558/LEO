@@ -26,7 +26,7 @@ export function CTA() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
             <Button
               size="lg"
-              onClick={() => window.open('https://github.com/ownpilot/ownpilot', '_blank')}
+              onClick={() => window.open('https://github.com/AhmedU558/LEO', '_blank')}
               className="group text-base"
             >
               <Github className="w-5 h-5" />
@@ -36,9 +36,7 @@ export function CTA() {
             <Button
               size="lg"
               variant="secondary"
-              onClick={() =>
-                window.open('https://github.com/ownpilot/ownpilot#quick-start', '_blank')
-              }
+              onClick={() => window.open('https://github.com/AhmedU558/LEO#quick-start', '_blank')}
               className="text-base"
             >
               Quick Start →

@@ -14,8 +14,8 @@
  */
 
 import type { JobRecord } from '../../db/repositories/jobs.js';
-import { getToolService } from '@ownpilot/core/services';
-import type { IToolService } from '@ownpilot/core/services';
+import { getToolService } from '@leo/core/services';
+import type { IToolService } from '@leo/core/services';
 import type {
   NodeResult,
   WorkflowNode,

@@ -1,10 +1,10 @@
 #!/usr/bin/env pwsh
 <#
 .SYNOPSIS
-    OwnPilot - Startup Script for Windows
+    LEO - Startup Script for Windows
 
 .DESCRIPTION
-    Starts the OwnPilot platform with gateway API and optional UI.
+    Starts the LEO platform with gateway API and optional UI.
 
 .PARAMETER Mode
     Startup mode: 'dev' (default), 'prod', or 'docker'
@@ -184,15 +184,15 @@ function Start-DevMode {
     Write-Info ""
 
     if ($NoUI) {
-        pnpm --filter @ownpilot/gateway dev
+        pnpm --filter @leo/gateway dev
         return
     }
 
     Write-Info "Starting gateway. Open a SECOND terminal for the UI:`n"
-    Write-Info "  pnpm --filter @ownpilot/ui dev`n"
+    Write-Info "  pnpm --filter @leo/ui dev`n"
     Write-Info "Gateway logs:"
     Write-Info "".PadRight(50, '-')
-    pnpm --filter @ownpilot/gateway dev
+    pnpm --filter @leo/gateway dev
 }
 
 # Start in production mode
@@ -206,7 +206,7 @@ function Start-ProdMode {
 
     # Serve gateway
     $env:PORT = $Port
-    pnpm --filter @ownpilot/gateway start
+    pnpm --filter @leo/gateway start
 }
 
 # Start with Docker

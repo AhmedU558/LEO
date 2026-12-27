@@ -23,7 +23,7 @@ export const channelAuthRoutes = new Hono();
  */
 async function getOwnedChannelUserById(id: string, ownerUserId: string) {
   const user = await channelUsersRepo.getById(id);
-  if (!user || user.ownpilotUserId !== ownerUserId) return null;
+  if (!user || user.leoUserId !== ownerUserId) return null;
   return user;
 }
 
@@ -66,7 +66,7 @@ channelAuthRoutes.get('/status/:platform/:platformUserId', async (c) => {
   const user = await channelUsersRepo.findByPlatform(platform, platformUserId);
 
   // Only return data for the authenticated user's own linked accounts
-  if (user && user.ownpilotUserId !== userId) {
+  if (user && user.leoUserId !== userId) {
     return apiError(c, { code: ERROR_CODES.NOT_FOUND, message: 'Not found' }, 404);
   }
 
@@ -98,7 +98,7 @@ channelAuthRoutes.post('/block/:platform/:platformUserId', async (c) => {
   const userId = getUserId(c);
   const { platform, platformUserId } = c.req.param();
   const target = await channelUsersRepo.findByPlatform(platform, platformUserId);
-  if (!target || target.ownpilotUserId !== userId) {
+  if (!target || target.leoUserId !== userId) {
     return apiError(c, { code: ERROR_CODES.NOT_FOUND, message: 'User not found' }, 404);
   }
   const service = getChannelVerificationService();
@@ -115,7 +115,7 @@ channelAuthRoutes.post('/unblock/:platform/:platformUserId', async (c) => {
   const userId = getUserId(c);
   const { platform, platformUserId } = c.req.param();
   const target = await channelUsersRepo.findByPlatform(platform, platformUserId);
-  if (!target || target.ownpilotUserId !== userId) {
+  if (!target || target.leoUserId !== userId) {
     return apiError(c, { code: ERROR_CODES.NOT_FOUND, message: 'User not found' }, 404);
   }
   const service = getChannelVerificationService();
@@ -136,7 +136,7 @@ channelAuthRoutes.get('/users', async (c) => {
 
   const users = await channelUsersRepo.list({
     // Scope to the authenticated owner — never expose other users' linked accounts.
-    ownpilotUserId: userId,
+    leoUserId: userId,
     platform: platform ?? undefined,
     isVerified: verified !== undefined ? verified === 'true' : undefined,
     limit,
@@ -146,7 +146,7 @@ channelAuthRoutes.get('/users', async (c) => {
   return apiResponse(c, {
     users: users.map((u) => ({
       id: u.id,
-      ownpilotUserId: u.ownpilotUserId,
+      leoUserId: u.leoUserId,
       platform: u.platform,
       platformUserId: u.platformUserId,
       platformUsername: u.platformUsername,

@@ -11,8 +11,8 @@
  */
 
 import { randomBytes } from 'node:crypto';
-import type { ToolRegistry, ToolExecutor, ToolExecutionResult } from '@ownpilot/core/tools';
-import { getConfigCenter } from '@ownpilot/core/services';
+import type { ToolRegistry, ToolExecutor, ToolExecutionResult } from '@leo/core/tools';
+import { getConfigCenter } from '@leo/core/services';
 import { configServicesRepo } from '../../db/repositories/config-services.js';
 import { resolveDefaultProviderAndModel } from '../../services/app-settings.js';
 import { getProviderApiKey, loadProviderConfig } from '../../services/agent/cache.js';
@@ -487,7 +487,7 @@ export async function callLocalPiperTTS(
     // randomBytes (CSPRNG) for the temp-file suffix — non-cryptographic PRNGs are
     // non-cryptographic PRNG and the suffix is part of a filesystem path
     // an attacker could try to predict.
-    `ownpilot_piper_${Date.now()}_${randomBytes(8).toString('hex')}.wav`
+    `leo_piper_${Date.now()}_${randomBytes(8).toString('hex')}.wav`
   );
   const command = config.localTtsCommand || 'piper';
   const args = ['--model', config.localTtsModel, '--output_file', outputPath];

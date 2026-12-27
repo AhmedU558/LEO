@@ -874,7 +874,7 @@ describe('PluginIsolatedNetwork', () => {
 
       const callArgs = vi.mocked(globalThis.fetch).mock.calls[0];
       const sentHeaders = callArgs[1]?.headers as Record<string, string>;
-      expect(sentHeaders['User-Agent']).toBe('OwnPilot-Plugin/plugin-a');
+      expect(sentHeaders['User-Agent']).toBe('LEO-Plugin/plugin-a');
     });
 
     it('should reject responses exceeding max size via content-length', async () => {

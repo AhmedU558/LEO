@@ -784,7 +784,7 @@ autonomyRoutes.get('/pulse/stats', async (c) => {
 // =============================================================================
 
 import { AutonomyService } from '../services/autonomy/service.js';
-import type { AutonomousTask } from '@ownpilot/core/autonomy';
+import type { AutonomousTask } from '@leo/core/autonomy';
 
 const autonomyService = new AutonomyService();
 const allTasks: AutonomousTask[] = [];

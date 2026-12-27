@@ -2,7 +2,7 @@ import { Badge } from '@/components/ui/Badge';
 
 const packages = [
   {
-    name: '@ownpilot/core',
+    name: '@leo/core',
     size: '~62K LOC',
     files: '160+ files',
     color: 'border-purple-500/30 bg-purple-500/5',
@@ -20,7 +20,7 @@ const packages = [
     ],
   },
   {
-    name: '@ownpilot/gateway',
+    name: '@leo/gateway',
     size: '~76K LOC',
     files: '388 test files',
     color: 'border-blue-500/30 bg-blue-500/5',
@@ -38,7 +38,7 @@ const packages = [
     ],
   },
   {
-    name: '@ownpilot/ui',
+    name: '@leo/ui',
     size: '~40K LOC',
     files: '58+ pages',
     color: 'border-emerald-500/30 bg-emerald-500/5',
@@ -54,7 +54,7 @@ const packages = [
     ],
   },
   {
-    name: '@ownpilot/cli',
+    name: '@leo/cli',
     size: 'CLI tools',
     files: '340 tests',
     color: 'border-orange-500/30 bg-orange-500/5',

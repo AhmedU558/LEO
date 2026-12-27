@@ -22,10 +22,10 @@ import {
   type ChannelUserVerifiedData,
   type ChannelUserPendingData,
   type ChannelUserFirstSeenData,
-} from '@ownpilot/core/channels';
-import { getEventBus, createEvent } from '@ownpilot/core/events';
-import { ChannelEvents } from '@ownpilot/core/channels';
-import type { PluginRegistry, Plugin } from '@ownpilot/core/plugins';
+} from '@leo/core/channels';
+import { getEventBus, createEvent } from '@leo/core/events';
+import { ChannelEvents } from '@leo/core/channels';
+import type { PluginRegistry, Plugin } from '@leo/core/plugins';
 import {
   hasSessionService,
   getSessionService,
@@ -33,8 +33,8 @@ import {
   getMessageBus,
   getConfigCenter,
   getLLMRouter,
-} from '@ownpilot/core/services';
-import type { ISessionService, IMessageBus } from '@ownpilot/core/services';
+} from '@leo/core/services';
+import type { ISessionService, IMessageBus } from '@leo/core/services';
 
 import {
   channelUsersRepo,
@@ -601,8 +601,8 @@ export class ChannelServiceImpl implements IChannelService {
               await api.sendMessage({
                 platformChatId: message.platformChatId,
                 text:
-                  `👋 This OwnPilot assistant has not been activated yet.\n\n` +
-                  `If you are the owner, open the OwnPilot console or web UI (Channels) ` +
+                  `👋 This LEO assistant has not been activated yet.\n\n` +
+                  `If you are the owner, open the LEO console or web UI (Channels) ` +
                   `to get your pairing key, then send:\n/connect YOUR-KEY`,
               });
             } catch (err) {
@@ -865,7 +865,7 @@ export class ChannelServiceImpl implements IChannelService {
             source: 'channel',
             platform: message.platform,
             channelUserId: channelUser.id,
-            ownpilotUserId: channelUser.ownpilotUserId,
+            leoUserId: channelUser.leoUserId,
             displayName: message.sender.displayName,
           },
         });
@@ -906,7 +906,7 @@ export class ChannelServiceImpl implements IChannelService {
       const sessionSvc = tryGetSessionService();
       if (sessionSvc) {
         const unified = sessionSvc.getOrCreate({
-          userId: channelUser.ownpilotUserId,
+          userId: channelUser.leoUserId,
           source: 'channel',
           channelPluginId: message.channelPluginId,
           platformChatId: message.platformChatId,
@@ -1044,7 +1044,7 @@ export class ChannelServiceImpl implements IChannelService {
         errMsg
       );
       const userMessage = isProviderError
-        ? 'No AI provider configured. Please set up an API key (e.g. OpenAI, Anthropic) in OwnPilot Settings or Config Center.'
+        ? 'No AI provider configured. Please set up an API key (e.g. OpenAI, Anthropic) in LEO Settings or Config Center.'
         : 'Sorry, I encountered an internal error. Please try again.';
 
       // Surface the error to the user. If a progress ("Thinking...") placeholder
@@ -1085,7 +1085,7 @@ export class ChannelServiceImpl implements IChannelService {
       conversationId: string | null;
       context?: Record<string, unknown>;
     },
-    channelUser: { ownpilotUserId: string },
+    channelUser: { leoUserId: string },
     progress?: { update(text: string): void }
   ): Promise<string> {
     return processViaBusImpl(
@@ -1219,7 +1219,7 @@ export class ChannelServiceImpl implements IChannelService {
       if (api) {
         await api.sendMessage({
           platformChatId: message.platformChatId,
-          text: `✅ Ownership confirmed! You are now the owner of this OwnPilot channel. You can start chatting with the AI assistant.`,
+          text: `✅ Ownership confirmed! You are now the owner of this LEO channel. You can start chatting with the AI assistant.`,
           replyToId: message.id,
         });
       }
@@ -1240,7 +1240,7 @@ export class ChannelServiceImpl implements IChannelService {
         await api.sendMessage({
           platformChatId: message.platformChatId,
           text: tokenResult.success
-            ? `Verified! You are now connected as an OwnPilot user.`
+            ? `Verified! You are now connected as a LEO user.`
             : `Verification failed. Please try again with a valid token.`,
           replyToId: message.id,
         });
@@ -1252,7 +1252,7 @@ export class ChannelServiceImpl implements IChannelService {
     if (api) {
       await api.sendMessage({
         platformChatId: message.platformChatId,
-        text: `Invalid key. Please check the OwnPilot console for the correct pairing key and try again with /connect YOUR-KEY`,
+        text: `Invalid key. Please check the LEO console for the correct pairing key and try again with /connect YOUR-KEY`,
         replyToId: message.id,
       });
     }

@@ -1,11 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import * as path from 'node:path';
-import {
-  getOwnPilotRoot,
-  isOwnPilotPath,
-  assertNotOwnPilotPath,
-  _resetCache,
-} from './self-protection.js';
+import { getLeoRoot, isLeoPath, assertNotLeoPath, _resetCache } from './self-protection.js';
 
 describe('Self-Protection Module', () => {
   beforeEach(() => {
@@ -13,84 +8,84 @@ describe('Self-Protection Module', () => {
   });
 
   // =========================================================================
-  // getOwnPilotRoot
+  // getLeoRoot
   // =========================================================================
 
-  describe('getOwnPilotRoot', () => {
+  describe('getLeoRoot', () => {
     it('returns a valid path', () => {
-      const root = getOwnPilotRoot();
+      const root = getLeoRoot();
       expect(root).not.toBeNull();
       expect(typeof root).toBe('string');
     });
 
     it('returns the same value on repeated calls (cached)', () => {
-      const root1 = getOwnPilotRoot();
-      const root2 = getOwnPilotRoot();
+      const root1 = getLeoRoot();
+      const root2 = getLeoRoot();
       expect(root1).toBe(root2);
     });
 
     it('root directory contains package.json', () => {
-      const root = getOwnPilotRoot();
+      const root = getLeoRoot();
       expect(root).not.toBeNull();
       // The root exists and has a package.json — verified by the function itself
     });
 
     it('returns an absolute path', () => {
-      const root = getOwnPilotRoot();
+      const root = getLeoRoot();
       expect(root).not.toBeNull();
       expect(path.isAbsolute(root!)).toBe(true);
     });
   });
 
   // =========================================================================
-  // isOwnPilotPath
+  // isLeoPath
   // =========================================================================
 
-  describe('isOwnPilotPath', () => {
-    it('blocks source files within OwnPilot root', () => {
-      const root = getOwnPilotRoot()!;
-      expect(isOwnPilotPath(path.join(root, 'packages', 'core', 'src', 'index.ts'))).toBe(true);
+  describe('isLeoPath', () => {
+    it('blocks source files within LEO root', () => {
+      const root = getLeoRoot()!;
+      expect(isLeoPath(path.join(root, 'packages', 'core', 'src', 'index.ts'))).toBe(true);
     });
 
     it('blocks package.json at root', () => {
-      const root = getOwnPilotRoot()!;
-      expect(isOwnPilotPath(path.join(root, 'package.json'))).toBe(true);
+      const root = getLeoRoot()!;
+      expect(isLeoPath(path.join(root, 'package.json'))).toBe(true);
     });
 
     it('blocks .git directory', () => {
-      const root = getOwnPilotRoot()!;
-      expect(isOwnPilotPath(path.join(root, '.git', 'config'))).toBe(true);
+      const root = getLeoRoot()!;
+      expect(isLeoPath(path.join(root, '.git', 'config'))).toBe(true);
     });
 
-    it('blocks node_modules within OwnPilot', () => {
-      const root = getOwnPilotRoot()!;
-      expect(isOwnPilotPath(path.join(root, 'node_modules', 'vitest', 'index.js'))).toBe(true);
+    it('blocks node_modules within LEO', () => {
+      const root = getLeoRoot()!;
+      expect(isLeoPath(path.join(root, 'node_modules', 'vitest', 'index.js'))).toBe(true);
     });
 
     it('blocks the root directory itself', () => {
-      const root = getOwnPilotRoot()!;
-      expect(isOwnPilotPath(root)).toBe(true);
+      const root = getLeoRoot()!;
+      expect(isLeoPath(root)).toBe(true);
     });
 
     it('allows /tmp paths', () => {
-      expect(isOwnPilotPath('/tmp/user-workspace/file.txt')).toBe(false);
+      expect(isLeoPath('/tmp/user-workspace/file.txt')).toBe(false);
     });
 
     it('allows home directory paths', () => {
       const home = process.env.HOME ?? process.env.USERPROFILE ?? '/home/user';
-      // Only blocked if home is inside OwnPilot root, which it shouldn't be
-      if (!home.startsWith(getOwnPilotRoot()!)) {
-        expect(isOwnPilotPath(path.join(home, 'Documents', 'file.txt'))).toBe(false);
+      // Only blocked if home is inside LEO root, which it shouldn't be
+      if (!home.startsWith(getLeoRoot()!)) {
+        expect(isLeoPath(path.join(home, 'Documents', 'file.txt'))).toBe(false);
       }
     });
 
     it('allows unrelated workspace paths', () => {
-      expect(isOwnPilotPath('/var/data/workspaces/user1/project/file.ts')).toBe(false);
+      expect(isLeoPath('/var/data/workspaces/user1/project/file.ts')).toBe(false);
     });
 
     it('blocks path traversal attempts after resolution', () => {
-      const root = getOwnPilotRoot()!;
-      // Construct a traversal that resolves back into OwnPilot root
+      const root = getLeoRoot()!;
+      // Construct a traversal that resolves back into LEO root
       const traversal = path.join(
         root,
         'packages',
@@ -99,54 +94,52 @@ describe('Self-Protection Module', () => {
         path.basename(root),
         'package.json'
       );
-      expect(isOwnPilotPath(traversal)).toBe(true);
+      expect(isLeoPath(traversal)).toBe(true);
     });
 
-    it('blocks paths with .. that resolve into OwnPilot', () => {
-      const root = getOwnPilotRoot()!;
+    it('blocks paths with .. that resolve into LEO', () => {
+      const root = getLeoRoot()!;
       const parent = path.dirname(root);
       const basename = path.basename(root);
       const sneaky = path.join(parent, 'some-other-dir', '..', basename, 'tsconfig.json');
-      expect(isOwnPilotPath(sneaky)).toBe(true);
+      expect(isLeoPath(sneaky)).toBe(true);
     });
 
     it('allows paths that look similar but are outside', () => {
-      const root = getOwnPilotRoot()!;
+      const root = getLeoRoot()!;
       const parent = path.dirname(root);
       const fakePath = path.join(parent, path.basename(root) + '-fork', 'package.json');
-      expect(isOwnPilotPath(fakePath)).toBe(false);
+      expect(isLeoPath(fakePath)).toBe(false);
     });
 
     it('handles Windows-style paths', () => {
-      const root = getOwnPilotRoot()!;
+      const root = getLeoRoot()!;
       // Even with forward slashes, should still detect
       const forwardSlash = root.replace(/\\/g, '/') + '/packages/core/src/index.ts';
       // path.resolve normalizes these
-      expect(isOwnPilotPath(forwardSlash)).toBe(true);
+      expect(isLeoPath(forwardSlash)).toBe(true);
     });
   });
 
   // =========================================================================
-  // assertNotOwnPilotPath
+  // assertNotLeoPath
   // =========================================================================
 
-  describe('assertNotOwnPilotPath', () => {
-    it('throws for OwnPilot paths', () => {
-      const root = getOwnPilotRoot()!;
-      expect(() => assertNotOwnPilotPath(path.join(root, 'package.json'))).toThrow(
-        'Access to OwnPilot system files is not allowed'
+  describe('assertNotLeoPath', () => {
+    it('throws for LEO paths', () => {
+      const root = getLeoRoot()!;
+      expect(() => assertNotLeoPath(path.join(root, 'package.json'))).toThrow(
+        'Access to LEO system files is not allowed'
       );
     });
 
     it('does not throw for external paths', () => {
-      expect(() => assertNotOwnPilotPath('/tmp/safe-file.txt')).not.toThrow();
+      expect(() => assertNotLeoPath('/tmp/safe-file.txt')).not.toThrow();
     });
 
     it('throws for the root directory itself', () => {
-      const root = getOwnPilotRoot()!;
-      expect(() => assertNotOwnPilotPath(root)).toThrow(
-        'Access to OwnPilot system files is not allowed'
-      );
+      const root = getLeoRoot()!;
+      expect(() => assertNotLeoPath(root)).toThrow('Access to LEO system files is not allowed');
     });
   });
 });

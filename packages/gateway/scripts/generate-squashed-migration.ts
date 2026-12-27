@@ -66,7 +66,7 @@ const { UI_SESSIONS_TABLES_SQL, UI_SESSIONS_MIGRATIONS_SQL, UI_SESSIONS_INDEXES_
 
 // Build the squashed SQL file
 // Order: TABLES (CREATE TABLE IF NOT EXISTS) → MIGRATIONS (ALTER TABLE) → INDEXES (CREATE INDEX)
-const header = `-- OwnPilot PostgreSQL Schema
+const header = `-- LEO PostgreSQL Schema
 -- Squashed migration: single file for Docker first-time init.
 -- Generated from TypeScript schema modules (source of truth).
 -- Do not edit manually — regenerate via: tsx scripts/generate-squashed-migration.ts

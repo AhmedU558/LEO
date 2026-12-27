@@ -46,7 +46,7 @@ function buildEvent(
     timestamp: new Date().toISOString(),
     type: 'system.start' as const,
     severity: 'info' as const,
-    actor: { type: 'system' as const, id: 'system', name: 'OwnPilot' },
+    actor: { type: 'system' as const, id: 'system', name: 'LEO' },
     resource: { type: 'system', id: 'gateway' },
     outcome: 'success' as const,
     details: {},

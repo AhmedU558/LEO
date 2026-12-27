@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { SocialProvider } from '@ownpilot/core/social';
+import type { SocialProvider } from '@leo/core/social';
 
 // One shared logger, so each test sees exactly what the registry logged.
 const log = vi.hoisted(() => ({ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() }));

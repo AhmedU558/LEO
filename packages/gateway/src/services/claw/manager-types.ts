@@ -2,8 +2,8 @@
  * Type definitions for ClawManager.
  */
 
-import type { ClawSession } from '@ownpilot/core/services/claw';
-import type { EventHandler } from '@ownpilot/core/events';
+import type { ClawSession } from '@leo/core/services/claw';
+import type { EventHandler } from '@leo/core/events';
 import type { ClawRunner } from './runner.js';
 
 // ============================================================================

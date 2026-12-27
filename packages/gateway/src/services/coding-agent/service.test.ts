@@ -35,12 +35,12 @@ vi.mock('node:child_process', async (importOriginal) => {
 // reads keys via mockGetApiKey instead of throwing on uninitialized
 // capability.
 const mockTryImport = vi.fn();
-vi.mock('@ownpilot/core/tools', async (importOriginal) => {
+vi.mock('@leo/core/tools', async (importOriginal) => {
   const actual = (await importOriginal()) as Record<string, unknown>;
   return { ...actual, tryImport: (name: string) => mockTryImport(name) };
 });
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const actual = (await importOriginal()) as Record<string, unknown>;
   return {
     ...actual,
@@ -430,7 +430,7 @@ describe('CodingAgentService', () => {
     });
 
     it('strips sensitive env vars from child process', async () => {
-      process.env.OWNPILOT_SECRET = 'should-be-stripped';
+      process.env.LEO_SECRET = 'should-be-stripped';
       process.env.DATABASE_URL = 'should-be-stripped';
       process.env.ADMIN_KEY = 'should-be-stripped';
 
@@ -446,13 +446,13 @@ describe('CodingAgentService', () => {
       // Check env passed to spawn
       const spawnCall = mockSpawn.mock.calls[0];
       const env = spawnCall[2].env as Record<string, string>;
-      expect(env.OWNPILOT_SECRET).toBeUndefined();
+      expect(env.LEO_SECRET).toBeUndefined();
       expect(env.DATABASE_URL).toBeUndefined();
       expect(env.ADMIN_KEY).toBeUndefined();
       expect(env.CODEX_API_KEY).toBe('sk-test');
 
       // Cleanup
-      delete process.env.OWNPILOT_SECRET;
+      delete process.env.LEO_SECRET;
       delete process.env.DATABASE_URL;
       delete process.env.ADMIN_KEY;
     });

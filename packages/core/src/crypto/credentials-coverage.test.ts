@@ -30,7 +30,7 @@ vi.mock('node:fs/promises', () => ({
   unlink: (...args: unknown[]) => mockUnlink(...(args as [string])),
 }));
 
-const TEST_PATH = '/tmp/ownpilot-cov-test/credentials.enc';
+const TEST_PATH = '/tmp/leo-cov-test/credentials.enc';
 const PASSWORD = 'test-password-long-enough';
 
 function makeStore(): CredentialStore {

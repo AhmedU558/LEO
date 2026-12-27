@@ -8,8 +8,8 @@
  *  - claw_update_config  — mutate this claw's own DB config (self-modification)
  */
 
-import { getErrorMessage } from '@ownpilot/core/services';
-import { silentCatch } from '@ownpilot/core/utils';
+import { getErrorMessage } from '@leo/core/services';
+import { silentCatch } from '@leo/core/utils';
 import { getClawContext } from '../../services/claw/context.js';
 
 type ExecResult = { success: boolean; result?: unknown; error?: string };

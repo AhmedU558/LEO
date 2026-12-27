@@ -45,7 +45,7 @@ import {
   buildArtifactInstructions,
 } from './tool-picker/instructions';
 
-const PROMPTS_KEY = 'ownpilot-saved-prompts';
+const PROMPTS_KEY = 'leo-saved-prompts';
 
 function loadPrompts(): SavedPrompt[] {
   try {

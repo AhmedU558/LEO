@@ -5,15 +5,15 @@
  */
 
 import { serve } from '@hono/node-server';
-import { createApp, type GatewayConfig } from '@ownpilot/gateway/app';
-import { initializeScheduler } from '@ownpilot/gateway/scheduler';
-import { initializePlugins } from '@ownpilot/gateway/plugins';
+import { createApp, type GatewayConfig } from '@leo/gateway/app';
+import { initializeScheduler } from '@leo/gateway/scheduler';
+import { initializePlugins } from '@leo/gateway/plugins';
 import {
   loadApiKeysToEnvironment,
   RATE_LIMIT_MAX_REQUESTS,
   RATE_LIMIT_WINDOW_MS,
-} from '@ownpilot/gateway/config';
-import { settingsRepo } from '@ownpilot/gateway/db';
+} from '@leo/gateway/config';
+import { settingsRepo } from '@leo/gateway/db';
 import { replaceShutdownSignalHandlers } from './shutdown-signals.js';
 
 // Database settings keys for gateway config
@@ -104,7 +104,7 @@ export async function startServer(options: ServerOptions): Promise<void> {
     console.warn('⚠️  Scheduler initialization failed:', err instanceof Error ? err.message : err);
   }
 
-  console.log('\n🚀 Starting OwnPilot Server...\n');
+  console.log('\n🚀 Starting LEO Server...\n');
   console.log(`   Port:       ${port}`);
   console.log(`   Host:       ${host}`);
   console.log(`   Auth:       ${config.auth?.type ?? 'none'}`);

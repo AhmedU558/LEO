@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-vi.mock('@ownpilot/core/events', () => ({
+vi.mock('@leo/core/events', () => ({
   getEventBus: vi.fn(),
   createEvent: vi.fn((...args: unknown[]) => args),
 }));
@@ -15,7 +15,7 @@ vi.mock('../../db/repositories/channels/users.js', () => ({
   channelUsersRepo: {},
 }));
 
-import { getEventBus } from '@ownpilot/core/events';
+import { getEventBus } from '@leo/core/events';
 import { ChannelVerificationService, getChannelVerificationService } from './verification.js';
 import type { ChannelVerificationRepository } from '../../db/repositories/channels/verification.js';
 import type { ChannelUsersRepository } from '../../db/repositories/channels/users.js';
@@ -50,7 +50,7 @@ function createMockUsersRepo() {
 function makeChannelUser(overrides: Record<string, unknown> = {}) {
   return {
     id: 'cu-1',
-    ownpilotUserId: 'owner-1',
+    leoUserId: 'owner-1',
     platform: 'telegram',
     platformUserId: 'tg-123',
     displayName: 'Alice',
@@ -66,7 +66,7 @@ function makeChannelUser(overrides: Record<string, unknown> = {}) {
 function makeTokenEntity(overrides: Record<string, unknown> = {}) {
   return {
     id: 'tok-1',
-    ownpilotUserId: 'owner-1',
+    leoUserId: 'owner-1',
     token: 'ABC123',
     expiresAt: new Date(Date.now() + 600_000),
     ...overrides,
@@ -155,7 +155,7 @@ describe('ChannelVerificationService', () => {
 
       expect(result).toEqual({
         success: true,
-        ownpilotUserId: 'owner-1',
+        leoUserId: 'owner-1',
       });
     });
 
@@ -196,7 +196,7 @@ describe('ChannelVerificationService', () => {
         platformUserId,
         displayName,
         platformUsername: 'alice_tg',
-        ownpilotUserId: tokenEntity.ownpilotUserId,
+        leoUserId: tokenEntity.leoUserId,
       });
     });
 
@@ -213,7 +213,7 @@ describe('ChannelVerificationService', () => {
 
       expect(mockUsersRepo.markVerified).toHaveBeenCalledWith(
         'cu-42',
-        tokenEntity.ownpilotUserId,
+        tokenEntity.leoUserId,
         'pin'
       );
     });
@@ -262,7 +262,7 @@ describe('ChannelVerificationService', () => {
 
       expect(result).toEqual({
         success: true,
-        ownpilotUserId: tokenEntity.ownpilotUserId,
+        leoUserId: tokenEntity.leoUserId,
       });
     });
 
@@ -396,23 +396,23 @@ describe('ChannelVerificationService', () => {
       expect(result.isVerified).toBe(true);
     });
 
-    it('should use default ownpilotUserId when not specified', async () => {
+    it('should use default leoUserId when not specified', async () => {
       mockUsersRepo.findOrCreate.mockResolvedValue(makeChannelUser({ isVerified: false }));
 
       await service.verifyViaWhitelist('telegram', 'tg-123', 'Alice');
 
       expect(mockUsersRepo.findOrCreate).toHaveBeenCalledWith(
-        expect.objectContaining({ ownpilotUserId: 'default' })
+        expect.objectContaining({ leoUserId: 'default' })
       );
     });
 
-    it('should use provided ownpilotUserId when specified', async () => {
+    it('should use provided leoUserId when specified', async () => {
       mockUsersRepo.findOrCreate.mockResolvedValue(makeChannelUser({ isVerified: false }));
 
       await service.verifyViaWhitelist('telegram', 'tg-123', 'Alice', 'custom-owner');
 
       expect(mockUsersRepo.findOrCreate).toHaveBeenCalledWith(
-        expect.objectContaining({ ownpilotUserId: 'custom-owner' })
+        expect.objectContaining({ leoUserId: 'custom-owner' })
       );
     });
   });
@@ -422,12 +422,12 @@ describe('ChannelVerificationService', () => {
   // =========================================================================
 
   describe('resolveUser', () => {
-    it('should return ownpilotUserId when verified and not blocked', async () => {
+    it('should return leoUserId when verified and not blocked', async () => {
       mockUsersRepo.findByPlatform.mockResolvedValue(
         makeChannelUser({
           isVerified: true,
           isBlocked: false,
-          ownpilotUserId: 'owner-42',
+          leoUserId: 'owner-42',
         })
       );
 

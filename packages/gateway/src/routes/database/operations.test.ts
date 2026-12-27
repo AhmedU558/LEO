@@ -27,7 +27,7 @@ vi.mock('../../db/adapters/types.js', () => ({
 }));
 
 vi.mock('../../paths/index.js', () => ({
-  getDatabasePath: vi.fn(() => '/tmp/ownpilot.db'),
+  getDatabasePath: vi.fn(() => '/tmp/leo.db'),
 }));
 
 vi.mock('fs', async (importOriginal) => {
@@ -40,8 +40,8 @@ vi.mock('fs/promises', () => ({
   stat: (...args: unknown[]) => mockStat(...(args as [])),
 }));
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@ownpilot/core')>()),
+vi.mock('@leo/core/services', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@leo/core')>()),
   resetServiceRegistrySync: vi.fn(),
 }));
 
@@ -79,7 +79,7 @@ describe('Operation Routes', () => {
     mockGetDatabaseConfig.mockReturnValue({
       postgresHost: 'localhost',
       postgresPort: 5432,
-      postgresDatabase: 'ownpilot',
+      postgresDatabase: 'leo',
     });
 
     mockGetAdapterSync.mockReturnValue({
@@ -115,7 +115,7 @@ describe('Operation Routes', () => {
       expect(json.data.type).toBe('postgres');
       expect(json.data.host).toBe('localhost');
       expect(json.data.port).toBe(5432);
-      expect(json.data.database).toBe('ownpilot');
+      expect(json.data.database).toBe('leo');
       expect(json.data.stats).toMatchObject({
         databaseSize: '8 MB',
         tableCount: 15,
@@ -160,7 +160,7 @@ describe('Operation Routes', () => {
       const res = await app.request('/db/status');
       const json = await res.json();
       expect(json.data.legacyData).toMatchObject({
-        path: '/tmp/ownpilot.db',
+        path: '/tmp/leo.db',
         migratable: true,
       });
     });
@@ -413,7 +413,7 @@ afterEach(async () => {
     { resetCodingAgentSessionManager },
     { resetBrowserService },
   ] = await Promise.all([
-    import('@ownpilot/core').catch(() => ({ resetServiceRegistrySync: vi.fn() })),
+    import('@leo/core').catch(() => ({ resetServiceRegistrySync: vi.fn() })),
     import('../../services/metric/pulse.js').catch(() => ({ resetPulseMetricsService: vi.fn() })),
     import('../../services/heartbeat/service.js').catch(() => ({ resetHeartbeatService: vi.fn() })),
     import('../../services/embedding/queue.js').catch(() => ({ resetEmbeddingQueue: vi.fn() })),

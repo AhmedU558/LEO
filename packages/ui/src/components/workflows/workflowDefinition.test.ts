@@ -139,14 +139,14 @@ describe('buildWorkflowDefinition', () => {
       makeNode('toolNode', {
         label: 'Search',
         toolName: 'web.search',
-        toolArgs: { q: 'ownpilot' },
+        toolArgs: { q: 'leo' },
       }),
     ]);
 
     expect(definition.nodes[0]).toMatchObject({
       tool: 'web.search',
       label: 'Search',
-      args: { q: 'ownpilot' },
+      args: { q: 'leo' },
     });
   });
 
@@ -728,14 +728,14 @@ describe('convertDefinitionToReactFlow', () => {
     const result = convertDefinitionToReactFlow(
       {
         name: 'Test',
-        nodes: [{ id: 'n1', tool: 'mcp.github.list_issues', args: { repo: 'ownpilot' } }],
+        nodes: [{ id: 'n1', tool: 'mcp.github.list_issues', args: { repo: 'leo' } }],
         edges: [],
       },
       ['mcp.github.list_issues']
     );
     expect(result.nodes[0]!.type).toBe('toolNode');
     expect((result.nodes[0]!.data as any).toolName).toBe('mcp.github.list_issues');
-    expect((result.nodes[0]!.data as any).toolArgs).toEqual({ repo: 'ownpilot' });
+    expect((result.nodes[0]!.data as any).toolArgs).toEqual({ repo: 'leo' });
   });
 
   it('handles tool name resolution with missing dots', () => {

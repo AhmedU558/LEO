@@ -24,7 +24,7 @@ vi.mock('fs', async (importOriginal) => {
 });
 
 vi.mock('../../paths/index.js', () => ({
-  getDatabasePath: vi.fn(() => '/tmp/ownpilot.db'),
+  getDatabasePath: vi.fn(() => '/tmp/leo.db'),
 }));
 
 const mockIsConnected = vi.fn();

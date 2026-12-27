@@ -59,7 +59,7 @@ describe('metric/service', () => {
       recordHttpRequest('GET', '/api/v1/tasks', 200, 15);
       const metrics = renderMetrics();
       expect(metrics).toContain(
-        'ownpilot_http_requests_total{method="GET",path="/api/v1/tasks",status="200"} 1'
+        'leo_http_requests_total{method="GET",path="/api/v1/tasks",status="200"} 1'
       );
     });
 
@@ -68,9 +68,9 @@ describe('metric/service', () => {
       recordHttpRequest('POST', '/api/v1/test', 201, 20);
       const metrics = renderMetrics();
 
-      expect(sampleValue(metrics, 'ownpilot_http_requests_total{', 'path="/api/v1/test"')).toBe(2);
+      expect(sampleValue(metrics, 'leo_http_requests_total{', 'path="/api/v1/test"')).toBe(2);
       // One series, not two.
-      expect(countOccurrences(metrics, 'ownpilot_http_requests_total{method="POST"')).toBe(1);
+      expect(countOccurrences(metrics, 'leo_http_requests_total{method="POST"')).toBe(1);
     });
 
     it('skips health endpoints', () => {
@@ -95,7 +95,7 @@ describe('metric/service', () => {
         recordHttpRequest('GET', `/api/v1/r${i}`, 200, 5);
       }
       const afterCap = renderMetrics();
-      expect(countOccurrences(afterCap, 'ownpilot_http_requests_total{')).toBe(1001);
+      expect(countOccurrences(afterCap, 'leo_http_requests_total{')).toBe(1001);
       expect(afterCap).toContain('path="__other__"');
 
       // The property that matters: further distinct routes do not grow the map.
@@ -103,11 +103,9 @@ describe('metric/service', () => {
         recordHttpRequest('GET', `/api/v1/r${i}`, 200, 5);
       }
       const afterFlood = renderMetrics();
-      expect(countOccurrences(afterFlood, 'ownpilot_http_requests_total{')).toBe(1001);
+      expect(countOccurrences(afterFlood, 'leo_http_requests_total{')).toBe(1001);
       // They are counted, just aggregated.
-      expect(sampleValue(afterFlood, 'ownpilot_http_requests_total{', 'path="__other__"')).toBe(
-        2000
-      );
+      expect(sampleValue(afterFlood, 'leo_http_requests_total{', 'path="__other__"')).toBe(2000);
     });
   });
 
@@ -118,11 +116,11 @@ describe('metric/service', () => {
       recordHttpRequest('POST', '/api/v1/c', 500, 10);
       const metrics = renderMetrics();
 
-      expect(countOccurrences(metrics, '# HELP ownpilot_http_requests_total')).toBe(1);
-      expect(countOccurrences(metrics, '# TYPE ownpilot_http_requests_total')).toBe(1);
-      expect(countOccurrences(metrics, '# HELP ownpilot_http_request_duration_ms')).toBe(1);
-      expect(countOccurrences(metrics, '# HELP ownpilot_active_agents')).toBe(1);
-      expect(countOccurrences(metrics, '# TYPE ownpilot_active_agents')).toBe(1);
+      expect(countOccurrences(metrics, '# HELP leo_http_requests_total')).toBe(1);
+      expect(countOccurrences(metrics, '# TYPE leo_http_requests_total')).toBe(1);
+      expect(countOccurrences(metrics, '# HELP leo_http_request_duration_ms')).toBe(1);
+      expect(countOccurrences(metrics, '# HELP leo_active_agents')).toBe(1);
+      expect(countOccurrences(metrics, '# TYPE leo_active_agents')).toBe(1);
     });
 
     it('escapes quotes and backslashes in label values', () => {
@@ -146,8 +144,8 @@ describe('metric/service', () => {
       expect(sampleValue(metrics, '_bucket{le="25",', key)).toBe(1);
       expect(sampleValue(metrics, '_bucket{le="50",', key)).toBe(1);
       expect(sampleValue(metrics, '_bucket{le="+Inf",', key)).toBe(1);
-      expect(sampleValue(metrics, 'ownpilot_http_request_duration_ms_count{', key)).toBe(1);
-      expect(sampleValue(metrics, 'ownpilot_http_request_duration_ms_sum{', key)).toBe(12);
+      expect(sampleValue(metrics, 'leo_http_request_duration_ms_count{', key)).toBe(1);
+      expect(sampleValue(metrics, 'leo_http_request_duration_ms_sum{', key)).toBe(12);
     });
 
     it('keeps buckets monotonically non-decreasing', () => {
@@ -164,7 +162,7 @@ describe('metric/service', () => {
         previous = value;
       }
       expect(sampleValue(metrics, '_bucket{le="+Inf",', key)).toBe(2);
-      expect(sampleValue(metrics, 'ownpilot_http_request_duration_ms_count{', key)).toBe(2);
+      expect(sampleValue(metrics, 'leo_http_request_duration_ms_count{', key)).toBe(2);
     });
 
     it('counts observations slower than the largest bucket', () => {
@@ -175,8 +173,8 @@ describe('metric/service', () => {
       // Falls into no bucket, but must still appear in +Inf and _count.
       expect(sampleValue(metrics, '_bucket{le="10000",', key)).toBe(0);
       expect(sampleValue(metrics, '_bucket{le="+Inf",', key)).toBe(1);
-      expect(sampleValue(metrics, 'ownpilot_http_request_duration_ms_count{', key)).toBe(1);
-      expect(sampleValue(metrics, 'ownpilot_http_request_duration_ms_sum{', key)).toBe(60_000);
+      expect(sampleValue(metrics, 'leo_http_request_duration_ms_count{', key)).toBe(1);
+      expect(sampleValue(metrics, 'leo_http_request_duration_ms_sum{', key)).toBe(60_000);
     });
 
     it('tracks _sum per route rather than globally', () => {
@@ -185,10 +183,10 @@ describe('metric/service', () => {
       const metrics = renderMetrics();
 
       expect(
-        sampleValue(metrics, 'ownpilot_http_request_duration_ms_sum{', 'path="GET_/api/v1/one"')
+        sampleValue(metrics, 'leo_http_request_duration_ms_sum{', 'path="GET_/api/v1/one"')
       ).toBe(100);
       expect(
-        sampleValue(metrics, 'ownpilot_http_request_duration_ms_sum{', 'path="GET_/api/v1/two"')
+        sampleValue(metrics, 'leo_http_request_duration_ms_sum{', 'path="GET_/api/v1/two"')
       ).toBe(7);
     });
   });
@@ -196,8 +194,8 @@ describe('metric/service', () => {
   describe('agent metrics', () => {
     it('includes active agent gauges', () => {
       const metrics = renderMetrics();
-      expect(sampleValue(metrics, 'ownpilot_active_agents{', 'type="total"')).toBe(2);
-      expect(sampleValue(metrics, 'ownpilot_active_agents{', 'type="claw"')).toBe(1);
+      expect(sampleValue(metrics, 'leo_active_agents{', 'type="total"')).toBe(2);
+      expect(sampleValue(metrics, 'leo_active_agents{', 'type="claw"')).toBe(1);
     });
   });
 

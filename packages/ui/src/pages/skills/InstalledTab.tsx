@@ -29,11 +29,11 @@ interface InstalledTabProps {
 type SortKey = 'name' | 'date' | 'status';
 
 function getFormat(pkg: ExtensionInfo): string {
-  return ((pkg.manifest as Record<string, unknown>).format as string | undefined) ?? 'ownpilot';
+  return ((pkg.manifest as Record<string, unknown>).format as string | undefined) ?? 'leo';
 }
 
 function FormatBadge({ fmt }: { fmt: string }) {
-  const color = FORMAT_BADGE_COLORS[fmt] ?? FORMAT_BADGE_COLORS.ownpilot;
+  const color = FORMAT_BADGE_COLORS[fmt] ?? FORMAT_BADGE_COLORS.leo;
   const label = FORMAT_LABELS[fmt] ?? fmt;
   return <span className={`px-2 py-0.5 text-xs rounded-full font-medium ${color}`}>{label}</span>;
 }
@@ -81,12 +81,8 @@ export function InstalledTab({ initialFormat, onCountChange }: InstalledTabProps
   const [isLoading, setIsLoading] = useState(true);
   const [selectedPackage, setSelectedPackage] = useState<ExtensionInfo | null>(null);
   const [statusFilter, setStatusFilter] = useState<'all' | 'enabled' | 'disabled'>('all');
-  const [formatFilter, setFormatFilter] = useState<'all' | 'agentskills' | 'ownpilot'>(
-    initialFormat === 'ownpilot'
-      ? 'ownpilot'
-      : initialFormat === 'agentskills'
-        ? 'agentskills'
-        : 'all'
+  const [formatFilter, setFormatFilter] = useState<'all' | 'agentskills' | 'leo'>(
+    initialFormat === 'leo' ? 'leo' : initialFormat === 'agentskills' ? 'agentskills' : 'all'
   );
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState<SortKey>('name');
@@ -223,7 +219,7 @@ export function InstalledTab({ initialFormat, onCountChange }: InstalledTabProps
       total: packages.length,
       enabled: packages.filter((p) => p.status === 'enabled').length,
       agentskills: packages.filter((p) => getFormat(p) === 'agentskills').length,
-      ownpilot: packages.filter((p) => getFormat(p) === 'ownpilot').length,
+      leo: packages.filter((p) => getFormat(p) === 'leo').length,
     }),
     [packages]
   );
@@ -265,12 +261,12 @@ export function InstalledTab({ initialFormat, onCountChange }: InstalledTabProps
         <div className="relative">
           <select
             value={formatFilter}
-            onChange={(e) => setFormatFilter(e.target.value as 'all' | 'agentskills' | 'ownpilot')}
+            onChange={(e) => setFormatFilter(e.target.value as 'all' | 'agentskills' | 'leo')}
             className="appearance-none pl-3 pr-7 py-1.5 text-xs bg-bg-tertiary dark:bg-dark-bg-tertiary border border-border dark:border-dark-border rounded-lg text-text-secondary dark:text-dark-text-secondary focus:outline-none focus:ring-2 focus:ring-primary/50 cursor-pointer"
           >
             <option value="all">All Formats</option>
             <option value="agentskills">SKILL.md</option>
-            <option value="ownpilot">Extension</option>
+            <option value="leo">Extension</option>
           </select>
           <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-3 h-3 text-text-muted pointer-events-none" />
         </div>
@@ -373,7 +369,7 @@ export function InstalledTab({ initialFormat, onCountChange }: InstalledTabProps
             <span className="font-medium text-blue-500">{stats.agentskills}</span> SKILL.md
           </span>
           <span>
-            <span className="font-medium text-purple-500">{stats.ownpilot}</span> Extension
+            <span className="font-medium text-purple-500">{stats.leo}</span> Extension
           </span>
         </div>
       )}

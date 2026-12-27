@@ -96,7 +96,7 @@ let unregisterTunnelSignals: (() => void) | null = null;
  */
 export async function tunnelStartNgrok(options: { token?: string; port?: string }): Promise<void> {
   if (activeTunnel) {
-    console.error('A tunnel is already running. Stop it first with: ownpilot tunnel stop');
+    console.error('A tunnel is already running. Stop it first with: leo tunnel stop');
     return void process.exit(1);
   }
 
@@ -115,7 +115,7 @@ export async function tunnelStartNgrok(options: { token?: string; port?: string 
     ngrok = await import('@ngrok/ngrok');
   } catch {
     console.error(
-      'ngrok SDK not found. Install it with:\n  pnpm add @ngrok/ngrok\n\nOr use Cloudflare tunnel instead:\n  ownpilot tunnel start cloudflare'
+      'ngrok SDK not found. Install it with:\n  pnpm add @ngrok/ngrok\n\nOr use Cloudflare tunnel instead:\n  leo tunnel start cloudflare'
     );
     process.exit(1);
   }
@@ -146,7 +146,7 @@ export async function tunnelStartNgrok(options: { token?: string; port?: string 
     console.error(`ngrok tunnel failed: ${msg}`);
     if (msg.includes('authtoken')) {
       console.error(
-        '\nYou may need to provide an ngrok auth token:\n  ownpilot tunnel start ngrok --token YOUR_TOKEN\n\nGet a free token at: https://dashboard.ngrok.com/get-started/your-authtoken'
+        '\nYou may need to provide an ngrok auth token:\n  leo tunnel start ngrok --token YOUR_TOKEN\n\nGet a free token at: https://dashboard.ngrok.com/get-started/your-authtoken'
       );
     }
     process.exit(1);
@@ -161,7 +161,7 @@ export async function tunnelStartCloudflare(options: {
   port?: string;
 }): Promise<void> {
   if (activeTunnel) {
-    console.error('A tunnel is already running. Stop it first with: ownpilot tunnel stop');
+    console.error('A tunnel is already running. Stop it first with: leo tunnel stop');
     return void process.exit(1);
   }
 
@@ -308,7 +308,7 @@ async function waitForTunnelShutdown(): Promise<void> {
 
 // Auth-header builder lives in `./gateway-client.ts` so every CLI subcommand
 // that talks to the gateway attaches the same `Authorization: Bearer …`
-// from OWNPILOT_API_KEY / OWNPILOT_JWT.
+// from LEO_API_KEY / LEO_JWT.
 
 import { gatewayHeaders } from './gateway-client.js';
 
@@ -350,8 +350,8 @@ async function registerWebhookUrl(tunnelUrl: string, port: number): Promise<void
 
   if (!(await verifyGatewayFingerprint(baseUrl))) {
     console.warn(
-      `Refusing to register webhook: ${baseUrl} did not respond as an OwnPilot gateway.\n` +
-        `Start the gateway first (\`ownpilot server --port ${port}\`) before running the tunnel command.`
+      `Refusing to register webhook: ${baseUrl} did not respond as a LEO gateway.\n` +
+        `Start the gateway first (\`leo server --port ${port}\`) before running the tunnel command.`
     );
     return;
   }

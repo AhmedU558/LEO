@@ -401,7 +401,7 @@ export function DatabaseTabContent({
                         const url = URL.createObjectURL(blob);
                         const a = document.createElement('a');
                         a.href = url;
-                        a.download = `ownpilot-export-${new Date().toISOString().split('T')[0]}.json`;
+                        a.download = `leo-export-${new Date().toISOString().split('T')[0]}.json`;
                         a.click();
                         URL.revokeObjectURL(url);
                       } catch {

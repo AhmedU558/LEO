@@ -10,7 +10,7 @@ vi.mock('../agent/cache.js', () => ({
 
 const complete = vi.fn();
 const createProvider = vi.fn((_config: unknown) => ({ complete }));
-vi.mock('@ownpilot/core/agent', () => ({
+vi.mock('@leo/core/agent', () => ({
   createProvider: (config: unknown) => createProvider(config),
 }));
 

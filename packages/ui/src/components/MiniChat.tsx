@@ -37,7 +37,7 @@ const RIGHT_MARGIN = 24;
 /** Global header height (h-12 = 48px) + gap */
 const TOP_RESERVED = 60;
 
-const SIZE_STORAGE_KEY = 'ownpilot-mini-chat-size';
+const SIZE_STORAGE_KEY = 'leo-mini-chat-size';
 
 interface ChatSize {
   width: number;

@@ -3,7 +3,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import type { ClawConfig, ClawSession, ClawCycleResult } from '@ownpilot/core/services/claw';
+import type { ClawConfig, ClawSession, ClawCycleResult } from '@leo/core/services/claw';
 
 // ---------------------------------------------------------------------------
 // Mocks
@@ -48,7 +48,7 @@ vi.mock('../../workspace/file-workspace.js', () => ({
   writeSessionWorkspaceFile: vi.fn(),
 }));
 
-vi.mock('@ownpilot/core/events', async (importOriginal) => {
+vi.mock('@leo/core/events', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -56,7 +56,7 @@ vi.mock('@ownpilot/core/events', async (importOriginal) => {
   };
 });
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
