@@ -49,7 +49,7 @@ vi.mock('node:fs/promises', () => ({
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
-const TEST_PATH = '/tmp/ownpilot-test/credentials.enc';
+const TEST_PATH = '/tmp/leo-test/credentials.enc';
 const PASSWORD = 'test-password-long-enough';
 const OTHER_PASSWORD = 'another-password-long-enough';
 
@@ -286,7 +286,7 @@ describe('CredentialStore', () => {
       }
     });
 
-    it('should decrypt OWNPILOT_VERIFIED verifier to validate password', async () => {
+    it('should decrypt LEO_VERIFIED verifier to validate password', async () => {
       // This is an integration check: real crypto roundtrip
       const store = makeStore();
       await store.initialize(PASSWORD);

@@ -12,8 +12,8 @@
  */
 
 import { randomUUID } from 'node:crypto';
-import { getErrorMessage } from '@ownpilot/core/services';
-import { validateToolCode } from '@ownpilot/core/sandbox';
+import { getErrorMessage } from '@leo/core/services';
+import { validateToolCode } from '@leo/core/sandbox';
 import { getClawContext } from '../../services/claw/context.js';
 import { validatePackageName, validateToolName, truncateScriptOutput } from './validation.js';
 import { buildSandboxEnv } from './sandbox-env.js';

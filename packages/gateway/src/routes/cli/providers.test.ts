@@ -59,7 +59,7 @@ const sampleProvider = {
   createdAt: '2026-01-01T00:00:00Z',
 };
 
-/** A provider owned by a DIFFERENT OwnPilot user (for IDOR checks). */
+/** A provider owned by a DIFFERENT LEO user (for IDOR checks). */
 const foreignProvider = { ...sampleProvider, userId: 'someone-else' };
 
 // ---------------------------------------------------------------------------

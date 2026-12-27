@@ -1,5 +1,5 @@
 /**
- * Utility types for OwnPilot
+ * Utility types for LEO
  */
 
 import { silentCatch } from '../utils/ignore-error.js';

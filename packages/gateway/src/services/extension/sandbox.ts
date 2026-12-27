@@ -1,4 +1,4 @@
-﻿import { executeIsolatedJavaScript } from '@ownpilot/core/sandbox';
+﻿import { executeIsolatedJavaScript } from '@leo/core/sandbox';
 
 export class ExtensionSandboxManager {
   setCallToolHandler(_handler: (...args: any[]) => Promise<any>) {}

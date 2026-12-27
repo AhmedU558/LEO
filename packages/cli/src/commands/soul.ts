@@ -44,7 +44,7 @@ export async function soulList(): Promise<void> {
 
 export async function soulGet(agentId: string): Promise<void> {
   if (!agentId) {
-    console.error('Usage: ownpilot soul get <agentId>');
+    console.error('Usage: leo soul get <agentId>');
     return;
   }
   const soul = (await api(`/souls/${agentId}`)) as Record<string, unknown>;
@@ -53,7 +53,7 @@ export async function soulGet(agentId: string): Promise<void> {
 
 export async function soulDelete(agentId: string): Promise<void> {
   if (!agentId) {
-    console.error('Usage: ownpilot soul delete <agentId>');
+    console.error('Usage: leo soul delete <agentId>');
     return;
   }
   await api(`/souls/${agentId}`, 'DELETE');
@@ -62,7 +62,7 @@ export async function soulDelete(agentId: string): Promise<void> {
 
 export async function soulFeedback(agentId: string, type: string, content: string): Promise<void> {
   if (!agentId || !type || !content) {
-    console.error('Usage: ownpilot soul feedback <agentId> <type> <content>');
+    console.error('Usage: leo soul feedback <agentId> <type> <content>');
     console.error('  Types: praise, correction, directive, personality_tweak');
     return;
   }
@@ -72,7 +72,7 @@ export async function soulFeedback(agentId: string, type: string, content: strin
 
 export async function soulVersions(agentId: string): Promise<void> {
   if (!agentId) {
-    console.error('Usage: ownpilot soul versions <agentId>');
+    console.error('Usage: leo soul versions <agentId>');
     return;
   }
   const versions = (await api(`/souls/${agentId}/versions`)) as Array<{
@@ -125,7 +125,7 @@ export async function crewList(): Promise<void> {
 
 export async function crewGet(id: string): Promise<void> {
   if (!id) {
-    console.error('Usage: ownpilot crew get <id>');
+    console.error('Usage: leo crew get <id>');
     return;
   }
   const crew = (await api(`/crews/${id}`)) as Record<string, unknown>;
@@ -134,7 +134,7 @@ export async function crewGet(id: string): Promise<void> {
 
 export async function crewPause(id: string): Promise<void> {
   if (!id) {
-    console.error('Usage: ownpilot crew pause <id>');
+    console.error('Usage: leo crew pause <id>');
     return;
   }
   await api(`/crews/${id}/pause`, 'POST');
@@ -143,7 +143,7 @@ export async function crewPause(id: string): Promise<void> {
 
 export async function crewResume(id: string): Promise<void> {
   if (!id) {
-    console.error('Usage: ownpilot crew resume <id>');
+    console.error('Usage: leo crew resume <id>');
     return;
   }
   await api(`/crews/${id}/resume`, 'POST');
@@ -152,7 +152,7 @@ export async function crewResume(id: string): Promise<void> {
 
 export async function crewDisband(id: string): Promise<void> {
   if (!id) {
-    console.error('Usage: ownpilot crew disband <id>');
+    console.error('Usage: leo crew disband <id>');
     return;
   }
   await api(`/crews/${id}`, 'DELETE');
@@ -211,7 +211,7 @@ export async function msgList(): Promise<void> {
 
 export async function msgSend(to: string, content: string): Promise<void> {
   if (!to || !content) {
-    console.error('Usage: ownpilot msg send <agentId> <content>');
+    console.error('Usage: leo msg send <agentId> <content>');
     return;
   }
   await api('/agent-messages', 'POST', { to, content });
@@ -220,7 +220,7 @@ export async function msgSend(to: string, content: string): Promise<void> {
 
 export async function msgAgent(agentId: string): Promise<void> {
   if (!agentId) {
-    console.error('Usage: ownpilot msg agent <agentId>');
+    console.error('Usage: leo msg agent <agentId>');
     return;
   }
   const messages = (await api(`/agent-messages/agent/${agentId}?limit=20`)) as Array<{
@@ -292,7 +292,7 @@ export async function heartbeatStats(agentId?: string): Promise<void> {
 
 export async function heartbeatAgent(agentId: string): Promise<void> {
   if (!agentId) {
-    console.error('Usage: ownpilot heartbeat agent <agentId>');
+    console.error('Usage: leo heartbeat agent <agentId>');
     return;
   }
   const logs = (await api(`/heartbeat-logs/agent/${agentId}?limit=20`)) as Array<{

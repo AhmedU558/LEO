@@ -19,7 +19,7 @@ import {
   getToolService as getCoreToolService,
   type IWorkflowService,
   type IToolService,
-} from '@ownpilot/core/services';
+} from '@leo/core/services';
 import { getErrorMessage } from '../../utils/common.js';
 import {
   topologicalSort,

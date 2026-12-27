@@ -67,14 +67,14 @@ export function SidebarChatProvider({ children }: { children: ReactNode }) {
   const [contextType, setContextTypeState] = useState<string | null>(null);
   const [provider, setProviderState] = useState<string>(() => {
     try {
-      return localStorage.getItem('ownpilot-default-provider') ?? '';
+      return localStorage.getItem('leo-default-provider') ?? '';
     } catch {
       return '';
     }
   });
   const [model, setModelState] = useState<string>(() => {
     try {
-      return localStorage.getItem('ownpilot-default-model') ?? '';
+      return localStorage.getItem('leo-default-model') ?? '';
     } catch {
       return '';
     }
@@ -115,7 +115,7 @@ export function SidebarChatProvider({ children }: { children: ReactNode }) {
     if (config.preferBridge) {
       try {
         const providerNames = JSON.parse(
-          localStorage.getItem('ownpilot-provider-names') ?? '{}'
+          localStorage.getItem('leo-provider-names') ?? '{}'
         ) as Record<string, unknown>;
         const bridgeEntry = Object.entries(providerNames).find(
           ([_id, name]) => typeof name === 'string' && name.startsWith('bridge-')
@@ -129,7 +129,7 @@ export function SidebarChatProvider({ children }: { children: ReactNode }) {
       }
     } else {
       try {
-        const defaultProvider = localStorage.getItem('ownpilot-default-provider') ?? '';
+        const defaultProvider = localStorage.getItem('leo-default-provider') ?? '';
         if (defaultProvider) {
           setProviderState(defaultProvider);
           providerRef.current = defaultProvider;
@@ -217,7 +217,7 @@ export function SidebarChatProvider({ children }: { children: ReactNode }) {
       const currentProvider = providerRef.current;
       const providerDisplayName = (() => {
         try {
-          const names = JSON.parse(localStorage.getItem('ownpilot-provider-names') ?? '{}');
+          const names = JSON.parse(localStorage.getItem('leo-provider-names') ?? '{}');
           return (names[currentProvider] ?? currentProvider) as string;
         } catch {
           return currentProvider;

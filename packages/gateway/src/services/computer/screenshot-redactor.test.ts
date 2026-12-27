@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import sharp from 'sharp';
 import { StructuralScreenshotRedactor } from './screenshot-redactor.js';
-import type { ScreenshotRedactor, ComputerRedactionLayout } from '@ownpilot/core/computer';
+import type { ScreenshotRedactor, ComputerRedactionLayout } from '@leo/core/computer';
 
 const redactor = new StructuralScreenshotRedactor();
 async function input(color = '#ff00ff'): Promise<Parameters<ScreenshotRedactor['redact']>[0]> {

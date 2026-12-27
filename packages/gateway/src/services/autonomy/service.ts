@@ -3,8 +3,8 @@ import type {
   AutonomyStatus,
   AutonomyEvent,
   AutonomyEngine,
-} from '@ownpilot/core/autonomy';
-import { PolicyEngine, RiskEngine, ActionLedger } from '@ownpilot/core/security';
+} from '@leo/core/autonomy';
+import { PolicyEngine, RiskEngine, ActionLedger } from '@leo/core/security';
 
 export class AutonomyService implements AutonomyEngine {
   private policyEngine = new PolicyEngine();

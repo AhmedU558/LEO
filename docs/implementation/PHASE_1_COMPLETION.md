@@ -6,7 +6,7 @@
 - **Typecheck:** PASS
 - **Lint:** PASS
 - **Tests:** PASS (Minor pre-existing React `act` warnings in UI documented but do not break builds).
-- **Integration strategy:** Migrated `ownpilot_repo` into `D:\LEO` retaining full upstream git history and `.git` configuration, seamlessly merging it into the root LEO monorepo namespace.
+- **Integration strategy:** Migrated `leo_repo` into `D:\LEO` retaining full upstream git history and `.git` configuration, seamlessly merging it into the root LEO monorepo namespace.
 - **Commits:**
   - `fix(core): remove duplicate scheduler notification implementations`
   - `chore: establish LEO repository foundation`
@@ -23,7 +23,7 @@
 - **Approvals:** Defined strict parameter-binding for explicit user overrides with robust cancellation invalidation logic in `packages/core/src/security/approvals.ts`.
 - **Capability leases:** Temporary grant validation (`ACTIVE`, `EXPIRED`, `REVOKED`) logic instantiated.
 - **Credentials:** Security invariants for credential encapsulation formalized.
-- **Host execution:** Review and constraints documented for the `OWNPILOT_ALLOW_LOCAL_EXEC` escape hatch.
+- **Host execution:** Review and constraints documented for the `LEO_ALLOW_LOCAL_EXEC` escape hatch.
 - **Action Ledger:** Schema mapping completed for tamper-evident history logs.
 - **Security tests:** Planned invariant checks documented, testing scaffolding pending full integration.
 
@@ -48,11 +48,11 @@
 
 ## SECURITY FINDINGS
 
-- OwnPilot's `OWNPILOT_ALLOW_LOCAL_EXEC` flag poses a severe risk for an exposed deployment and must be guarded by explicit Policy Engine evaluations and Risk overrides, disabling it implicitly.
+- LEO's `LEO_ALLOW_LOCAL_EXEC` flag poses a severe risk for an exposed deployment and must be guarded by explicit Policy Engine evaluations and Risk overrides, disabling it implicitly.
 
 ## REMAINING BLOCKERS
 
-- Full enforcement mappings of the LEO Capability strings to existing OwnPilot Tool registry endpoints needs to be implemented.
+- Full enforcement mappings of the LEO Capability strings to existing base platform Tool registry endpoints needs to be implemented.
 - The `PolicyEngine` must be hooked into the existing Gateway middleware pipeline to secure the API boundary effectively.
 
 ## ARCHITECTURAL DECISIONS

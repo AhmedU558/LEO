@@ -2,13 +2,13 @@
  * Skill Tool Definitions
  *
  * 14 AI-callable tools for discovering, installing, introspecting, and
- * tracking learning from skills (AgentSkills.io format and OwnPilot native).
+ * tracking learning from skills (AgentSkills.io format and LEO native).
  * Definitions only — executor implementations live alongside in
  * `lifecycle-executors.ts`, `introspection-executors.ts`,
  * `learning-executors.ts`.
  */
 
-import type { ToolDefinition } from '@ownpilot/core/tools';
+import type { ToolDefinition } from '@leo/core/tools';
 
 const searchSkillsTool: ToolDefinition = {
   name: 'skill_search',
@@ -47,7 +47,7 @@ const installSkillTool: ToolDefinition = {
     properties: {
       packageName: {
         type: 'string',
-        description: 'NPM package name (e.g., "@agentskills/weather", "ownpilot-weather")',
+        description: 'NPM package name (e.g., "@agentskills/weather", "leo-weather")',
       },
     },
     required: ['packageName'],
@@ -60,7 +60,7 @@ const listInstalledSkillsTool: ToolDefinition = {
   workflowUsable: true,
   description:
     'List all installed skills/extensions with their status, format, tools, and capabilities. ' +
-    'format is "agentskills" (SKILL.md instruction-based) or "ownpilot" (native tool bundle). ' +
+    'format is "agentskills" (SKILL.md instruction-based) or "leo" (native tool bundle). ' +
     'Use this to see what skills are available and which tools they provide.',
   parameters: {
     type: 'object',
@@ -73,7 +73,7 @@ const listInstalledSkillsTool: ToolDefinition = {
       },
       format: {
         type: 'string',
-        enum: ['agentskills', 'ownpilot', 'all'],
+        enum: ['agentskills', 'leo', 'all'],
         description: 'Filter by format',
         default: 'all',
       },

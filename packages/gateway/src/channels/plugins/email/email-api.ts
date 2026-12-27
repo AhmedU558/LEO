@@ -10,7 +10,7 @@ import type {
   ChannelConnectionStatus,
   ChannelOutgoingMessage,
   ChannelPlatform,
-} from '@ownpilot/core/channels';
+} from '@leo/core/channels';
 import { getLog } from '../../../services/log.js';
 
 const log = getLog('Email');
@@ -138,7 +138,7 @@ export class EmailChannelAPI implements ChannelPluginAPI {
     }
 
     const toAddress = message.platformChatId; // email address is the chat ID
-    const subject = (message.options?.subject as string) ?? 'Re: OwnPilot';
+    const subject = (message.options?.subject as string) ?? 'Re: LEO';
     const text = message.text;
 
     try {

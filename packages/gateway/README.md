@@ -1,12 +1,12 @@
 # Gateway Package
 
-The API gateway for OwnPilot - a unified REST API built with [Hono](https://hono.dev/) providing access to all OwnPilot services.
+The API gateway for LEO - a unified REST API built with [Hono](https://hono.dev/) providing access to all LEO services.
 
 ## Overview
 
 The gateway serves as the central entry point for all client applications (UI, CLI, mobile) providing:
 
-- **RESTful API endpoints** for all OwnPilot features
+- **RESTful API endpoints** for all LEO features
 - **Authentication & authorization** via JWT/API keys
 - **Request/response standardization** with consistent error handling
 - **Database access layer** with repositories pattern

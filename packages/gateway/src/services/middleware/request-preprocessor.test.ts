@@ -49,8 +49,8 @@ vi.mock('../../db/repositories/index.js', () => ({
   }),
 }));
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@ownpilot/core')>();
+vi.mock('@leo/core/services', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@leo/core')>();
   return {
     ...actual,
     getServiceRegistry: mockGetServiceRegistry,
@@ -80,7 +80,7 @@ function mockExtensionService(
         id: e.id,
         name: e.name,
         description: e.description,
-        format: e.format ?? 'ownpilot',
+        format: e.format ?? 'leo',
         category: e.category,
         toolNames: e.toolNames ?? [],
         keywords: e.keywords,
@@ -663,7 +663,7 @@ describe('createRequestPreprocessorMiddleware', () => {
   // ---- Extension service integration (covers getIndexAsync extension path) ----
 
   it('builds extension index via getServiceRegistry and logs partial ext selection', async () => {
-    const { Services } = await import('@ownpilot/core');
+    const { Services } = await import('@leo/core');
 
     const mockExtService = {
       getEnabledMetadata: vi.fn(() => [
@@ -671,7 +671,7 @@ describe('createRequestPreprocessorMiddleware', () => {
           id: 'email-ext',
           name: 'Email Manager',
           description: 'Send and receive emails',
-          format: 'ownpilot',
+          format: 'leo',
           toolNames: ['send_email'],
           keywords: ['email'],
         },
@@ -679,7 +679,7 @@ describe('createRequestPreprocessorMiddleware', () => {
           id: 'task-ext',
           name: 'Task Manager',
           description: 'Manage tasks and todo lists',
-          format: 'ownpilot',
+          format: 'leo',
           toolNames: ['add_task'],
           keywords: ['task'],
         },
@@ -886,7 +886,7 @@ describe('createRequestPreprocessorMiddleware', () => {
   // ---- buildMcpIndex coverage ----
 
   it('buildMcpIndex: indexes connected server with tools and descriptions', async () => {
-    const { Services } = await import('@ownpilot/core');
+    const { Services } = await import('@leo/core');
 
     mockMcpService.getStatus.mockReturnValue(
       new Map([
@@ -923,7 +923,7 @@ describe('createRequestPreprocessorMiddleware', () => {
   });
 
   it('buildMcpIndex: skips disconnected servers', async () => {
-    const { Services } = await import('@ownpilot/core');
+    const { Services } = await import('@leo/core');
 
     mockMcpService.getStatus.mockReturnValue(new Map([['offline', { connected: false }]]));
     mockMcpService.getServerTools.mockReturnValue([]);
@@ -951,7 +951,7 @@ describe('createRequestPreprocessorMiddleware', () => {
   });
 
   it('buildMcpIndex: returns empty when mcpService is undefined', async () => {
-    const { Services } = await import('@ownpilot/core');
+    const { Services } = await import('@leo/core');
 
     mockGetServiceRegistry.mockReturnValue({
       get: vi.fn((token: unknown) => {
@@ -975,7 +975,7 @@ describe('createRequestPreprocessorMiddleware', () => {
   });
 
   it('buildMcpIndex: limits description keywords to 5 per tool', async () => {
-    const { Services } = await import('@ownpilot/core');
+    const { Services } = await import('@leo/core');
 
     mockMcpService.getStatus.mockReturnValue(new Map([['bigserver', { connected: true }]]));
     mockMcpService.getServerTools.mockReturnValue([
@@ -1031,7 +1031,7 @@ describe('createRequestPreprocessorMiddleware', () => {
   });
 
   it('buildMcpIndex: indexes tool without description', async () => {
-    const { Services } = await import('@ownpilot/core');
+    const { Services } = await import('@leo/core');
 
     mockMcpService.getStatus.mockReturnValue(new Map([['myserver', { connected: true }]]));
     mockMcpService.getServerTools.mockReturnValue([{ name: 'list_repos' }]); // no description
@@ -1080,7 +1080,7 @@ describe('createRequestPreprocessorMiddleware', () => {
   });
 
   it('logs table and MCP counts in parts (intentHint included)', async () => {
-    const { Services } = await import('@ownpilot/core');
+    const { Services } = await import('@leo/core');
 
     mockCustomDataRepoInst.listTables.mockResolvedValue([
       {

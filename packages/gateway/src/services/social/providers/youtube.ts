@@ -5,8 +5,8 @@
   SocialPost,
   PublishResult,
   PlatformError,
-} from '@ownpilot/core/social';
-import type { MediaAsset } from '@ownpilot/core/media';
+} from '@leo/core/social';
+import type { MediaAsset } from '@leo/core/media';
 import { toWebByteStream } from '../../../utils/web-stream.js';
 
 interface YouTubeConfig {

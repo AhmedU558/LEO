@@ -339,7 +339,7 @@ describe('OpenAICompatibleProvider', () => {
   // -------------------------------------------------------------------------
   describe('complete', () => {
     it('blocks a private/internal base URL (SSRF) when local LLMs are not opted in', async () => {
-      delete process.env.OWNPILOT_ALLOW_LOCAL_LLM_URL;
+      delete process.env.LEO_ALLOW_LOCAL_LLM_URL;
       const fetchMock = mockFetchResponse({ choices: [{ message: { content: 'hi' } }] });
       vi.stubGlobal('fetch', fetchMock);
       const provider = new OpenAICompatibleProvider({
@@ -354,8 +354,8 @@ describe('OpenAICompatibleProvider', () => {
       expect(fetchMock).not.toHaveBeenCalled();
     });
 
-    it('allows a private base URL when OWNPILOT_ALLOW_LOCAL_LLM_URL=true (Ollama/LM Studio)', async () => {
-      process.env.OWNPILOT_ALLOW_LOCAL_LLM_URL = 'true';
+    it('allows a private base URL when LEO_ALLOW_LOCAL_LLM_URL=true (Ollama/LM Studio)', async () => {
+      process.env.LEO_ALLOW_LOCAL_LLM_URL = 'true';
       try {
         const fetchMock = mockFetchResponse({ choices: [{ message: { content: 'hi' } }] });
         vi.stubGlobal('fetch', fetchMock);
@@ -369,7 +369,7 @@ describe('OpenAICompatibleProvider', () => {
         expect(result.ok).toBe(true);
         expect(fetchMock).toHaveBeenCalled();
       } finally {
-        delete process.env.OWNPILOT_ALLOW_LOCAL_LLM_URL;
+        delete process.env.LEO_ALLOW_LOCAL_LLM_URL;
       }
     });
 

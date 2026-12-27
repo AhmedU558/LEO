@@ -6,8 +6,8 @@
  * without blocking memory creation.
  */
 
-import { getEmbeddingService } from '@ownpilot/core/services';
-import { getEventSystem } from '@ownpilot/core/events';
+import { getEmbeddingService } from '@leo/core/services';
+import { getEventSystem } from '@leo/core/events';
 import { getLog } from '../log.js';
 import { createMemoriesRepository } from '../../db/repositories/memories.js';
 import {

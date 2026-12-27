@@ -6,9 +6,9 @@
  *   - generate_image: Provider-agnostic image generation via Config Center
  */
 
-import type { ToolRegistry, ToolExecutor, ToolExecutionResult } from '@ownpilot/core/tools';
-import { createProvider, type ProviderConfig, type Message } from '@ownpilot/core/agent';
-import { getConfigCenter } from '@ownpilot/core/services';
+import type { ToolRegistry, ToolExecutor, ToolExecutionResult } from '@leo/core/tools';
+import { createProvider, type ProviderConfig, type Message } from '@leo/core/agent';
+import { getConfigCenter } from '@leo/core/services';
 import { resolveDefaultProviderAndModel } from '../../services/app-settings.js';
 import {
   getProviderApiKey,

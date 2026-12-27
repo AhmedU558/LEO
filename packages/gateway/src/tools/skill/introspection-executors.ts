@@ -12,7 +12,7 @@
 
 import { readFileSync, existsSync } from 'fs';
 import { join, resolve } from 'path';
-import { getErrorMessage } from '@ownpilot/core/services';
+import { getErrorMessage } from '@leo/core/services';
 import { getExtensionService } from '../../services/extension/service.js';
 import {
   parseSkillMdFrontmatter,
@@ -38,7 +38,7 @@ export async function executeParseContent(args: Record<string, unknown>): Promis
     }
 
     // For agentskills format: instructions are already parsed in the manifest
-    const fmt = pkg.manifest.format ?? 'ownpilot';
+    const fmt = pkg.manifest.format ?? 'leo';
     if (fmt === 'agentskills') {
       const inMemoryInstructions = pkg.manifest.system_prompt || pkg.manifest.instructions;
       if (inMemoryInstructions) {

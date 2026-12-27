@@ -20,7 +20,7 @@ import {
   type WorkflowParameter,
 } from '../db/repositories/browser-workflows.js';
 import { apiResponse, apiError, ERROR_CODES, getPaginationParams } from './helpers.js';
-import { getErrorMessage } from '@ownpilot/core/services';
+import { getErrorMessage } from '@leo/core/services';
 import {
   validateBody,
   browserNavigateSchema,

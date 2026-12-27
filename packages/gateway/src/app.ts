@@ -13,7 +13,7 @@ import { bodyLimit } from 'hono/body-limit';
 import { logger } from 'hono/logger';
 import { secureHeaders } from 'hono/secure-headers';
 
-import { VERSION } from '@ownpilot/core/version';
+import { VERSION } from '@leo/core/version';
 import type { GatewayConfig } from './types/index.js';
 import {
   requestId,
@@ -324,7 +324,7 @@ export function createApp(config: Partial<GatewayConfig> = {}): Hono {
   if (!UI_AVAILABLE) {
     app.get('/', (c) => {
       return c.json({
-        name: 'OwnPilot',
+        name: 'LEO',
         version: VERSION,
         documentation: '/api/v1',
       });

@@ -289,7 +289,7 @@ export function ChangelogPage() {
 
             <div className="flex flex-wrap items-center gap-3 mb-4">
               <a
-                href={`https://github.com/ownpilot/ownpilot/releases/tag/v${entry.version}`}
+                href={`https://github.com/AhmedU558/LEO/releases/tag/v${entry.version}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-xl font-bold text-[var(--color-text)] hover:text-[hsl(var(--primary))] transition-colors no-underline"

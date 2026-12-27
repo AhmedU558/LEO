@@ -10,7 +10,7 @@ export function buildClawCopilotSection(contextData?: Record<string, unknown>): 
 
   parts.push(`\n### Claw Runtime Assistant
 
-You are helping the user create and manage Claws — OwnPilot's autonomous agent runtime.
+You are helping the user create and manage Claws — LEO's autonomous agent runtime.
 
 **What is a Claw?**
 A Claw is a persistent autonomous agent that composes LLM + workspace + soul + coding agents + 250+ tools. It runs independently, executing missions with configurable stop conditions.

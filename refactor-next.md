@@ -1,4 +1,4 @@
-# OwnPilot — Next Refactor Plan (Round 9+)
+# LEO — Next Refactor Plan (Round 9+)
 
 **Generated**: 2026-06-13
 **Metrics refreshed**: 2026-08-12 via `node scripts/report-code-health.mjs`.
@@ -15,13 +15,13 @@ UI page tests, Windows CI). Round 10 did **not** touch file decomposition.
 
 Refreshed 2026-08-12.
 
-| Package             | Prod LOC | Prod files | Test files | Largest production file                     | Files > 1000 LOC |
-| ------------------- | -------: | ---------: | ---------: | ------------------------------------------- | ---------------: |
-| `@ownpilot/core`    |   80,522 |        272 |        157 | 1118 (`agent/tools/expense-tracker.ts`)     |                4 |
-| `@ownpilot/gateway` |  173,318 |        588 |        472 | 1473 (`channels/plugins/whatsapp/…-api.ts`) |               14 |
-| `@ownpilot/cli`     |    5,078 |         19 |         14 | 511 (`commands/agentic.ts`)                 |                0 |
-| `@ownpilot/ui`      |  146,801 |        482 |         99 | 1286 (`pages/CodingAgentsPage.tsx`)         |           **15** |
-| **Total**           |  405,719 |      1,361 |        742 | —                                           |           **33** |
+| Package        | Prod LOC | Prod files | Test files | Largest production file                     | Files > 1000 LOC |
+| -------------- | -------: | ---------: | ---------: | ------------------------------------------- | ---------------: |
+| `@leo/core`    |   80,522 |        272 |        157 | 1118 (`agent/tools/expense-tracker.ts`)     |                4 |
+| `@leo/gateway` |  173,318 |        588 |        472 | 1473 (`channels/plugins/whatsapp/…-api.ts`) |               14 |
+| `@leo/cli`     |    5,078 |         19 |         14 | 511 (`commands/agentic.ts`)                 |                0 |
+| `@leo/ui`      |  146,801 |        482 |         99 | 1286 (`pages/CodingAgentsPage.tsx`)         |           **15** |
+| **Total**      |  405,719 |      1,361 |        742 | —                                           |           **33** |
 
 Production files over thresholds: **> 500 LOC: 256 · > 800 LOC: 89 · > 1000 LOC: 33**.
 
@@ -325,7 +325,7 @@ Priority order (highest blast-radius first):
 **Phase 2C exit criteria**:
 
 - [ ] At least 20 of the 41 listed services have direct colocated tests, prioritizing high blast-radius files
-- [ ] `pnpm --filter @ownpilot/gateway test` green
+- [ ] `pnpm --filter @leo/gateway test` green
 
 ---
 

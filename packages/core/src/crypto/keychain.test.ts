@@ -358,9 +358,7 @@ describe('deleteSecret platform-specific', () => {
     // `cmdkey /delete:` only clears a Credential Manager entry this module
     // never creates, which left the master key on disk after a "successful"
     // delete.
-    expect(mockUnlinkSync).toHaveBeenCalledWith(
-      `${process.env.LOCALAPPDATA ?? ''}\\OwnPilot\\cred.dat`
-    );
+    expect(mockUnlinkSync).toHaveBeenCalledWith(`${process.env.LOCALAPPDATA ?? ''}\\LEO\\cred.dat`);
   });
 
   it('handles linux delete failure gracefully', async () => {

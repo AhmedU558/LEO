@@ -52,7 +52,7 @@ const mockSyncProviders = vi.hoisted(() =>
   }))
 );
 
-vi.mock('@ownpilot/core/agent', async (importOriginal) => {
+vi.mock('@leo/core/agent', async (importOriginal) => {
   const original = await importOriginal<Record<string, unknown>>();
   return {
     ...original,

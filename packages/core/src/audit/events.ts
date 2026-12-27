@@ -256,5 +256,5 @@ export interface AuditIntegrityResult {
 export const SYSTEM_ACTOR: AuditActor = {
   type: 'system',
   id: 'system',
-  name: 'OwnPilot',
+  name: 'LEO',
 };

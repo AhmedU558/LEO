@@ -22,7 +22,7 @@ import {
 import { mcpApi } from '../api';
 import type { McpServerInfo } from '../api/endpoints/mcp';
 
-export function OwnPilotServerSection() {
+export function LeoServerSection() {
   const [info, setInfo] = useState<McpServerInfo | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

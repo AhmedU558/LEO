@@ -15,11 +15,11 @@ import {
   injectMemoryIntoPrompt,
   type ResolvedAuth,
   buildSoulPrompt,
-} from '@ownpilot/core/agent';
-import { ToolRegistry, getBaseName } from '@ownpilot/core/tools';
-import { hasProviderService, getProviderService } from '@ownpilot/core/services';
-import type { AIProvider } from '@ownpilot/core/costs';
-import { unsafeToolId } from '@ownpilot/core/types';
+} from '@leo/core/agent';
+import { ToolRegistry, getBaseName } from '@leo/core/tools';
+import { hasProviderService, getProviderService } from '@leo/core/services';
+import type { AIProvider } from '@leo/core/costs';
+import { unsafeToolId } from '@leo/core/types';
 import { agentsRepo, type AgentRecord } from '../../db/repositories/index.js';
 import {
   resolveDefaultProviderAndModel,
@@ -75,7 +75,7 @@ import {
   MAX_AGENT_CACHE_SIZE,
   MAX_CHAT_AGENT_CACHE_SIZE,
 } from './cache.js';
-import { getLLMRouter, getConfigCenter } from '@ownpilot/core/services';
+import { getLLMRouter, getConfigCenter } from '@leo/core/services';
 import {
   AGENT_DEFAULT_MAX_TOKENS,
   AGENT_DEFAULT_TEMPERATURE,
@@ -426,7 +426,7 @@ export async function getOrCreateChatAgent(
   workspaceId?: string
 ): Promise<Agent> {
   // CLI providers are NOT cached — each request may need fresh MCP session state
-  // while still reusing the persistent ~/.ownpilot/workspace directory.
+  // while still reusing the persistent ~/.leo/workspace directory.
   if (isCliChatProvider(provider)) {
     return createChatAgentInstance(
       provider,
@@ -640,7 +640,7 @@ async function createChatAgentInstance(
 
     const useNativeMcp = cliBinary === 'claude';
 
-    // All CLI chat providers run from the persistent ~/.ownpilot/workspace directory.
+    // All CLI chat providers run from the persistent ~/.leo/workspace directory.
     // We always rewrite .mcp.json with a fresh session token/correlationId so any
     // workspace MCP discovery is authenticated. Claude uses this as its native path;
     // Gemini/Codex still rely primarily on ToolBridge.

@@ -2,7 +2,7 @@
 
 **Date:** 2026-06-02
 **Scope:** Fixes for the Critical + High findings from `SECURITY-REPORT.md` (scan 2026-06-01).
-**Verification:** `@ownpilot/core` + `@ownpilot/gateway` typecheck clean; 1,720 tests pass across all touched suites (incl. new regressions). core full suite 9,377 pass.
+**Verification:** `@leo/core` + `@leo/gateway` typecheck clean; 1,720 tests pass across all touched suites (incl. new regressions). core full suite 9,377 pass.
 
 ---
 

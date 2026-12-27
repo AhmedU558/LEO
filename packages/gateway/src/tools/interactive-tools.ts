@@ -10,8 +10,8 @@
  *   <!--SUGGESTIONS#START-->[{"title":"A","detail":"B"}]<!--SUGGESTIONS#END-->
  */
 
-import type { ToolDefinition } from '@ownpilot/core/tools';
-import { getErrorMessage } from '@ownpilot/core/services';
+import type { ToolDefinition } from '@leo/core/tools';
+import { getErrorMessage } from '@leo/core/services';
 
 // =============================================================================
 // Tool Definitions

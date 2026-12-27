@@ -6,7 +6,7 @@
  */
 
 import { BaseRepository } from '../base.js';
-import type { UsageRecord } from '@ownpilot/core/costs';
+import type { UsageRecord } from '@leo/core/costs';
 
 // ── Row Type ────────────────────────────────────────────────────────────────
 

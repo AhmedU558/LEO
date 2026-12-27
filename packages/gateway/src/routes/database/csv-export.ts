@@ -245,7 +245,7 @@ csvExportRoutes.get('/export/csv/:table', async (c) => {
     }
 
     const csvContent = csvLines.join('\n');
-    const filename = `ownpilot-${tableName}-${new Date().toISOString().split('T')[0]}.csv`;
+    const filename = `leo-${tableName}-${new Date().toISOString().split('T')[0]}.csv`;
 
     c.header('Content-Type', 'text/csv');
     c.header('Content-Disposition', `attachment; filename="${filename}"`);

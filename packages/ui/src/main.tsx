@@ -13,6 +13,7 @@ if (typeof crypto !== 'undefined' && typeof crypto.randomUUID !== 'function') {
   });
 }
 
+import './utils/legacy-storage';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';

@@ -6,7 +6,7 @@
  */
 
 import { BaseRepository, parseJsonField } from './base.js';
-import { generateId } from '@ownpilot/core/services';
+import { generateId } from '@leo/core/services';
 
 // =============================================================================
 // Types

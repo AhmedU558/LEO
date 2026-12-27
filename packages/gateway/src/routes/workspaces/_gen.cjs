@@ -1,6 +1,6 @@
 const fs = require('fs'),
   p = require('path'),
-  d = 'D:/Codebox/PROJECTS/OwnPilot/packages/gateway/src/routes/workspaces';
+  d = 'D:/Codebox/PROJECTS/LEO/packages/gateway/src/routes/workspaces';
 function w(n, c) {
   fs.writeFileSync(p.join(d, n), c);
 }
@@ -20,7 +20,7 @@ c.push('');
 c.push('import { describe, it, expect, beforeEach, vi } from ' + q('vitest') + ';');
 c.push('import { Hono } from ' + q('hono') + ';');
 c.push('');
-c.push('vi.mock(' + q('@ownpilot/core') + ', () => ({');
+c.push('vi.mock(' + q('@leo/core') + ', () => ({');
 c.push('  getOrchestrator: vi.fn(),');
 c.push('  isDockerAvailable: vi.fn(),');
 c.push('}));');

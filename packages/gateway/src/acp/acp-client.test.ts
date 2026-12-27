@@ -102,7 +102,7 @@ const defaultOptions: AcpClientOptions = {
   cwd: '/home/user/project',
   env: { PATH: '/usr/bin' },
   ownerSessionId: 'ses-owner-1',
-  clientName: 'ownpilot-test',
+  clientName: 'leo-test',
   clientVersion: '1.0.0',
 };
 
@@ -202,7 +202,7 @@ describe('AcpClient', () => {
 
     it('passes MCP servers to agent', async () => {
       await client.createSession({
-        mcpServers: [{ name: 'ownpilot', transport: 'http', url: 'http://localhost:3000/mcp' }],
+        mcpServers: [{ name: 'leo', transport: 'http', url: 'http://localhost:3000/mcp' }],
       });
 
       const callArgs = mockAgent.newSession.mock.calls[0][0];
@@ -210,7 +210,7 @@ describe('AcpClient', () => {
       expect(callArgs.mcpServers[0]).toEqual(
         expect.objectContaining({
           type: 'http',
-          name: 'ownpilot',
+          name: 'leo',
           url: 'http://localhost:3000/mcp',
         })
       );

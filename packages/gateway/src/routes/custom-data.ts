@@ -25,7 +25,7 @@ import {
   assertUserAccessibleTable,
   CustomDataServiceError,
 } from '../services/custom/data-service.js';
-import { getDatabaseService } from '@ownpilot/core/services';
+import { getDatabaseService } from '@leo/core/services';
 import { wsGateway } from '../ws/server.js';
 
 export const customDataRoutes = new Hono();

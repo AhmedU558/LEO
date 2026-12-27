@@ -1027,7 +1027,7 @@ Has a partial unique index: only one entry per `service_name` where `is_default 
 
 **Encryption at rest**: `data` is stored as an AES-256-GCM envelope
 (`{"__enc":"v1","iv":...,"tag":...,"ct":...}`) because it holds secrets such as
-provider API keys. The key comes from `OWNPILOT_ENCRYPTION_KEY` (SHA-256-derived)
+provider API keys. The key comes from `LEO_ENCRYPTION_KEY` (SHA-256-derived)
 or an auto-generated key file at `<data>/credentials/data-encryption.key`.
 Legacy plaintext rows are re-encrypted automatically at gateway startup.
 See `packages/gateway/src/db/data-encryption.ts`.
@@ -1596,7 +1596,7 @@ Re-exports all repository classes, factory functions, singleton instances, and T
 
 **File:** `packages/gateway/src/db/data-stores.ts`
 
-Data stores implement the `DataStore<T>` interface from `@ownpilot/core`, providing a clean abstraction layer between the core package and PostgreSQL repositories. Each store wraps a repository and handles type mapping (database row types to core domain types).
+Data stores implement the `DataStore<T>` interface from `@leo/core`, providing a clean abstraction layer between the core package and PostgreSQL repositories. Each store wraps a repository and handles type mapping (database row types to core domain types).
 
 ### 7.1 Available Stores
 
@@ -1903,17 +1903,17 @@ docker compose -f docker-compose.db.yml up -d
 
 Configuration:
 
-| Parameter      | Default                  | Description                 |
-| -------------- | ------------------------ | --------------------------- |
-| Image          | `postgres:16-alpine`     | PostgreSQL 16 on Alpine     |
-| Container name | `ownpilot-db`            | Docker container name       |
-| Host port      | `25432`                  | Maps to container port 5432 |
-| Username       | `ownpilot`               | PostgreSQL user             |
-| Password       | `ownpilot_secret`        | PostgreSQL password         |
-| Database       | `ownpilot`               | PostgreSQL database name    |
-| Volume         | `ownpilot-postgres-data` | Persistent data             |
+| Parameter      | Default              | Description                 |
+| -------------- | -------------------- | --------------------------- |
+| Image          | `postgres:16-alpine` | PostgreSQL 16 on Alpine     |
+| Container name | `leo-db`             | Docker container name       |
+| Host port      | `25432`              | Maps to container port 5432 |
+| Username       | `leo`                | PostgreSQL user             |
+| Password       | `leo_secret`         | PostgreSQL password         |
+| Database       | `leo`                | PostgreSQL database name    |
+| Volume         | `leo-postgres-data`  | Persistent data             |
 
-Health check: `pg_isready -U ownpilot -d ownpilot` (every 10s, 5 retries).
+Health check: `pg_isready -U leo -d leo` (every 10s, 5 retries).
 
 ### 11.2 Full Stack
 
@@ -1942,9 +1942,9 @@ The gateway service depends on the PostgreSQL service with a health check condit
 | `DATABASE_URL`       | No       | (built from parts below) | Full PostgreSQL connection string |
 | `POSTGRES_HOST`      | No       | `localhost`              | PostgreSQL hostname               |
 | `POSTGRES_PORT`      | No       | `25432`                  | PostgreSQL port                   |
-| `POSTGRES_USER`      | No       | `ownpilot`               | PostgreSQL username               |
-| `POSTGRES_PASSWORD`  | No       | `ownpilot_secret`        | PostgreSQL password               |
-| `POSTGRES_DB`        | No       | `ownpilot`               | PostgreSQL database name          |
+| `POSTGRES_USER`      | No       | `leo`                    | PostgreSQL username               |
+| `POSTGRES_PASSWORD`  | No       | `leo_secret`             | PostgreSQL password               |
+| `POSTGRES_DB`        | No       | `leo`                    | PostgreSQL database name          |
 | `POSTGRES_POOL_SIZE` | No       | `10`                     | Maximum connection pool size      |
 | `DB_VERBOSE`         | No       | `false`                  | Enable verbose SQL logging        |
 
@@ -1963,5 +1963,5 @@ In production (`NODE_ENV=production`), the system logs a warning if no explicit 
 For local development with the provided Docker Compose setup:
 
 ```
-postgresql://ownpilot:ownpilot_secret@localhost:25432/ownpilot
+postgresql://leo:leo_secret@localhost:25432/leo
 ```

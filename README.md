@@ -21,7 +21,7 @@ v0.8.3
 
 Claw autonomous agents, soul agents, crews, an AI agent creator, tool orchestration, multi-provider support, MCP integration, a voice pipeline, browser automation, IoT edge device control, and Telegram + WhatsApp connectivity.
 
-LEO is built on [OwnPilot](https://github.com/ownpilot/OwnPilot) and is distributed under the same [MIT License](LICENSE).
+LEO is distributed under the [MIT License](LICENSE). It started from an MIT-licensed open-source project, whose copyright notice is kept there.
 
 ---
 
@@ -33,10 +33,10 @@ LEO is built on [OwnPilot](https://github.com/ownpilot/OwnPilot) and is distribu
 - [Setup Guide](SETUP.md) — Detailed installation instructions
 - [Project Structure](#project-structure)
 - [Packages](#packages)
-  - [Core](#core-ownpilotcore)
-  - [Gateway](#gateway-ownpilotgateway)
-  - [UI](#ui-ownpilotui)
-  - [CLI](#cli-ownpilotcli)
+  - [Core](#core-leocore)
+  - [Gateway](#gateway-leogateway)
+  - [UI](#ui-leoui)
+  - [CLI](#cli-leocli)
 - [AI Providers](#ai-providers)
 - [Agent System](#agent-system)
 - [Soul Agents](#soul-agents)
@@ -170,8 +170,8 @@ LEO is built on [OwnPilot](https://github.com/ownpilot/OwnPilot) and is distribu
 ### Skills Platform
 
 - **Enhanced Lifecycle** — Sandboxed skill execution with granular permissions (network, filesystem, database, shell, email, scheduling)
-- **npm Dependencies** — Skills can declare and install npm packages via `ownpilot skill install`
-- **CLI Management** — `ownpilot skill` commands for install, list, info, search, update, remove
+- **npm Dependencies** — Skills can declare and install npm packages via `leo skill install`
+- **CLI Management** — `leo skill` commands for install, list, info, search, update, remove
 - **Permission Review** — PermissionReviewModal UI for approving skill capabilities before activation
 
 ### Edge Devices (IoT)
@@ -375,13 +375,13 @@ AI provider API keys are configured via the **Config Center UI** (Settings page)
 
 ```bash
 # Initialize database
-ownpilot setup
+leo setup
 
 # Start server
-ownpilot start
+leo start
 
 # Configure API keys (stored in database, not .env)
-ownpilot config set openai-api-key sk-...
+leo config set openai-api-key sk-...
 ```
 
 API keys and settings are stored in the PostgreSQL database. The web UI **Config Center** (Settings page) provides a graphical alternative to CLI configuration.
@@ -463,7 +463,7 @@ LEO/
 
 ## Packages
 
-### Core (`@ownpilot/core`)
+### Core (`@leo/core`)
 
 The foundational runtime library. Contains the AI engine, tool system, plugin architecture, security primitives, and cryptography. Minimal dependencies (only `googleapis` for Google OAuth).
 
@@ -487,7 +487,7 @@ The foundational runtime library. Contains the AI engine, tool system, plugin ar
 | `edge/`            | Edge device types (sensors, actuators, telemetry, commands)                                      |
 | `types/`           | Result<T,E> pattern, branded types, error classes, type guards                                   |
 
-### Gateway (`@ownpilot/gateway`)
+### Gateway (`@leo/gateway`)
 
 The API server built on [Hono](https://hono.dev/). Handles HTTP/WebSocket communication, database operations, agent execution, MCP integration, plugin management, and channel connectivity.
 
@@ -514,7 +514,7 @@ The API server built on [Hono](https://hono.dev/). Handles HTTP/WebSocket commun
 
 **Repositories (73):** a representative sample — agents, conversations, messages, tasks, notes, bookmarks, calendar, contacts, memories, goals, triggers, plans, expenses, custom-data, custom-tools, plugins, channels, channel-messages, channel-users, channel-sessions, channel-verification, costs, settings, config-services, pomodoro, habits, captures, workspaces, model-configs, execution-permissions, logs, mcp-servers, extensions, local-providers, heartbeats, embedding-cache, workflows, autonomy-log, coding-agent-results, cli-providers, cli-tool-policies, claws, artifacts, channel-bridges, browser-workflows, edge-devices, edge-commands, edge-telemetry, souls, crews, agent-messages, and more.
 
-### UI (`@ownpilot/ui`)
+### UI (`@leo/ui`)
 
 Modern web interface built with React 19, Vite 8, and Tailwind CSS 4. Minimal dependencies — no Redux/Zustand, no axios, no component library.
 
@@ -571,34 +571,34 @@ Modern web interface built with React 19, Vite 8, and Tailwind CSS 4. Minimal de
 - `useTheme` — Dark/light/system theme with localStorage persistence
 - `useWebSocket` — WebSocket connection with auto-reconnect and event subscriptions
 
-### CLI (`@ownpilot/cli`)
+### CLI (`@leo/cli`)
 
 Command-line interface built with Commander.js and @inquirer/prompts.
 
 ```bash
-ownpilot setup                    # Initialize database
-ownpilot start                    # Start server + bot
-ownpilot server                   # Start HTTP API server only
-ownpilot bot                      # Start Telegram bot only
+leo setup                    # Initialize database
+leo start                    # Start server + bot
+leo server                   # Start HTTP API server only
+leo bot                      # Start Telegram bot only
 
 # Configuration (stored in PostgreSQL)
-ownpilot config set <key> [value] # Set credential or setting
-ownpilot config get <key>         # Retrieve (masked for secrets)
-ownpilot config delete <key>      # Remove
-ownpilot config list              # List all with status
+leo config set <key> [value] # Set credential or setting
+leo config get <key>         # Retrieve (masked for secrets)
+leo config delete <key>      # Remove
+leo config list              # List all with status
 
 # Workspace management
-ownpilot workspace list
-ownpilot workspace create
-ownpilot workspace delete [id]
-ownpilot workspace switch [id]
+leo workspace list
+leo workspace create
+leo workspace delete [id]
+leo workspace switch [id]
 
 # Channel management
-ownpilot channel list
-ownpilot channel add
-ownpilot channel remove [id]
-ownpilot channel connect [id]
-ownpilot channel disconnect [id]
+leo channel list
+leo channel add
+leo channel remove [id]
+leo channel connect [id]
+leo channel disconnect [id]
 ```
 
 **Configuration keys:** `<provider>-api-key` (e.g., `openai-api-key`, `anthropic-api-key`), `default_ai_provider`, `default_ai_model`, `telegram_bot_token`, `gateway_api_keys`, `gateway_jwt_secret`, `gateway_auth_type`, `gateway_rate_limit_max`, `gateway_rate_limit_window_ms`.
@@ -607,7 +607,7 @@ ownpilot channel disconnect [id]
 
 ## AI Providers
 
-All API keys are managed via the **Config Center UI** (Settings page) or the `ownpilot config set` CLI command. They are stored in the PostgreSQL database, not in environment variables.
+All API keys are managed via the **Config Center UI** (Settings page) or the `leo config set` CLI command. They are stored in the PostgreSQL database, not in environment variables.
 
 ### Supported Providers
 
@@ -971,9 +971,9 @@ Edge Device (ESP32/RPi/Arduino)
   │
   │ MQTT (lightweight pub/sub)
   │
-  ├── ownpilot/{userId}/devices/{deviceId}/telemetry   → Server
-  ├── ownpilot/{userId}/devices/{deviceId}/commands     ← Server
-  └── ownpilot/{userId}/devices/{deviceId}/status       → Server (LWT)
+  ├── leo/{userId}/devices/{deviceId}/telemetry   → Server
+  ├── leo/{userId}/devices/{deviceId}/commands     ← Server
+  └── leo/{userId}/devices/{deviceId}/status       → Server (LWT)
   │
 Mosquitto Broker ←→ LEO Gateway (EdgeMqttClient)
 ```
@@ -1155,7 +1155,7 @@ Full PostgreSQL backup and restore through the web UI or API.
 
 ### Credential Management
 
-API keys and settings are stored in the PostgreSQL database via the Config Center system. The web UI settings page and `ownpilot config` CLI both write to the same database.
+API keys and settings are stored in the PostgreSQL database via the Config Center system. The web UI settings page and `leo config` CLI both write to the same database.
 
 Keys are loaded into `process.env` at server startup for provider SDK compatibility.
 
@@ -1454,7 +1454,7 @@ Error responses include error codes from a standardized `ERROR_CODES` enum.
 
 ### Environment Variables
 
-> **Note:** AI provider API keys (OpenAI, Anthropic, etc.) and channel tokens (Telegram) are **not** configured via environment variables. Use the Config Center UI or `ownpilot config set` CLI after setup.
+> **Note:** AI provider API keys (OpenAI, Anthropic, etc.) and channel tokens (Telegram) are **not** configured via environment variables. Use the Config Center UI or `leo config set` CLI after setup.
 
 ```bash
 # ─── Server ────────────────────────────────────────
@@ -1471,9 +1471,9 @@ NODE_ENV=development
 # Option 2: Individual settings
 POSTGRES_HOST=localhost
 POSTGRES_PORT=25432
-POSTGRES_USER=ownpilot
-POSTGRES_PASSWORD=ownpilot_secret     # Change in production
-POSTGRES_DB=ownpilot
+POSTGRES_USER=leo
+POSTGRES_PASSWORD=leo_secret     # Change in production
+POSTGRES_DB=leo
 # POSTGRES_POOL_SIZE=10
 # DB_VERBOSE=false
 
@@ -1492,7 +1492,7 @@ POSTGRES_DB=ownpilot
 # ADMIN_API_KEY=                # Admin key for debug endpoints (production)
 
 # ─── Data Storage ─────────────────────────────────
-# OWNPILOT_DATA_DIR=            # Override platform-specific data directory
+# LEO_DATA_DIR=            # Override platform-specific data directory
 
 # ─── Logging ──────────────────────────────────────
 LOG_LEVEL=info
@@ -1555,14 +1555,14 @@ Open **http://localhost:8080** — the gateway serves the bundled React UI, REST
 A multi-arch image (amd64 + arm64) is published to GitHub Container Registry on every release:
 
 ```bash
-docker pull ghcr.io/ownpilot/ownpilot:latest
+docker pull ghcr.io/ahmedu558/leo:latest
 
 docker run -d \
-  --name ownpilot \
+  --name leo \
   -p 8080:8080 \
-  -e DATABASE_URL=postgresql://user:pass@host:5432/ownpilot \
+  -e DATABASE_URL=postgresql://user:pass@host:5432/leo \
   -e NODE_ENV=production \
-  ghcr.io/ownpilot/ownpilot:latest
+  ghcr.io/ahmedu558/leo:latest
 ```
 
 Health check: `GET http://localhost:8080/health`
@@ -1587,7 +1587,7 @@ Open **http://localhost:8199** for development. Vite automatically proxies API c
 
 ```bash
 pnpm build        # Build all packages (includes UI static assets)
-ownpilot start    # Start production server on port 8080
+leo start    # Start production server on port 8080
 ```
 
 ---
@@ -1663,29 +1663,29 @@ pnpm release:tag            # creates v<version>
 pnpm release:publish        # pushes the current branch and tag; GitHub Actions builds the release
 ```
 
-Release automation is tag-driven. Pushing a `v*` tag runs `.github/workflows/release.yml`, builds the multi-arch Docker image, publishes `ghcr.io/ownpilot/ownpilot`, and creates the GitHub Release.
+Release automation is tag-driven. Pushing a `v*` tag runs `.github/workflows/release.yml`, builds the multi-arch Docker image, publishes `ghcr.io/ahmedu558/leo`, and creates the GitHub Release.
 
 Before publishing the next version, run `pnpm version:minor` (or `:patch`), rename the `[Unreleased]` changelog heading to the new version with today's date, and rerun `pnpm release:check`.
 
 ### Tech Stack
 
-| Layer          | Technology                                    |
-| -------------- | --------------------------------------------- |
-| **Monorepo**   | pnpm 10.29 workspaces + Turborepo 2.10        |
-| **Language**   | TypeScript 5.9 (strict, ES2023, NodeNext)     |
-| **Runtime**    | Node.js 22+                                   |
-| **API Server** | Hono 4.12                                     |
-| **Web UI**     | React 19 + Vite 8 + Tailwind CSS 4            |
-| **Database**   | PostgreSQL (with pgvector)                    |
-| **Telegram**   | Grammy 1.41                                   |
-| **CLI**        | Commander.js 14                               |
-| **MCP**        | @modelcontextprotocol/sdk                     |
-| **Testing**    | Vitest 4.1 (729 test files)                   |
-| **Linting**    | ESLint 10 (flat config)                       |
-| **Formatting** | Prettier 3.9                                  |
-| **Container**  | Docker multi-arch (ghcr.io/ownpilot/ownpilot) |
-| **Git Hooks**  | Husky (pre-commit: lint + typecheck)          |
-| **CI**         | GitHub Actions (Node 22, Ubuntu)              |
+| Layer          | Technology                                |
+| -------------- | ----------------------------------------- |
+| **Monorepo**   | pnpm 10.29 workspaces + Turborepo 2.10    |
+| **Language**   | TypeScript 5.9 (strict, ES2023, NodeNext) |
+| **Runtime**    | Node.js 22+                               |
+| **API Server** | Hono 4.12                                 |
+| **Web UI**     | React 19 + Vite 8 + Tailwind CSS 4        |
+| **Database**   | PostgreSQL (with pgvector)                |
+| **Telegram**   | Grammy 1.41                               |
+| **CLI**        | Commander.js 14                           |
+| **MCP**        | @modelcontextprotocol/sdk                 |
+| **Testing**    | Vitest 4.1 (729 test files)               |
+| **Linting**    | ESLint 10 (flat config)                   |
+| **Formatting** | Prettier 3.9                              |
+| **Container**  | Docker multi-arch (ghcr.io/ahmedu558/leo) |
+| **Git Hooks**  | Husky (pre-commit: lint + typecheck)      |
+| **CI**         | GitHub Actions (Node 22, Ubuntu)          |
 
 ### Architecture Patterns
 

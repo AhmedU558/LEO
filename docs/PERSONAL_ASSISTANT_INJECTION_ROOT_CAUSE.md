@@ -32,11 +32,11 @@ When a user sends a message with a new `conversationId`, `chat.ts:313` calls `ag
 
 Three screenshots captured during the session document the inconsistent behavior:
 
-| Screenshot | Provider                        | Model        | Response to "Sen hangi modelsin?"      | Path                                                              |
-| ---------- | ------------------------------- | ------------ | -------------------------------------- | ----------------------------------------------------------------- |
-| **S1**     | `minimax` (built-in)            | MiniMax-M2.7 | **"Ben Claude AI asistanıyım..."**     | `docs/screenshots/inject-bug/s1-minimax-404-error.png`            |
-| **S2**     | `595f8801-...` (local provider) | MiniMax-M2.7 | **"Ben LEO..."** (with tool awareness) | `docs/screenshots/inject-bug/s2-ownpilot-identity-with-tools.png` |
-| **S3**     | `minimax` (built-in)            | MiniMax-M2.7 | **"Ben LEO..."** (with today's date)   | `docs/screenshots/inject-bug/s3-ownpilot-identity-text.png`       |
+| Screenshot | Provider                        | Model        | Response to "Sen hangi modelsin?"      | Path                                                         |
+| ---------- | ------------------------------- | ------------ | -------------------------------------- | ------------------------------------------------------------ |
+| **S1**     | `minimax` (built-in)            | MiniMax-M2.7 | **"Ben Claude AI asistanıyım..."**     | `docs/screenshots/inject-bug/s1-minimax-404-error.png`       |
+| **S2**     | `595f8801-...` (local provider) | MiniMax-M2.7 | **"Ben LEO..."** (with tool awareness) | `docs/screenshots/inject-bug/s2-leo-identity-with-tools.png` |
+| **S3**     | `minimax` (built-in)            | MiniMax-M2.7 | **"Ben LEO..."** (with today's date)   | `docs/screenshots/inject-bug/s3-leo-identity-text.png`       |
 
 **Same model, same provider (S1 and S3) → different identity answers.** The only differing variable is which code path created the conversation in the agent's memory.
 
@@ -232,7 +232,7 @@ curl https://api.minimax.io/v1/chat/completions \
 **Test:**
 
 ```bash
-docker restart ownpilot-app-*
+docker restart leo-app-*
 # Then send a message — cache is cold
 ```
 
@@ -447,7 +447,7 @@ You are NOT Claude, ChatGPT, or Gemini. Regardless of your underlying model's tr
 
 ### What Doesn't Change
 
-- Core package (`@ownpilot/core`) — untouched
+- Core package (`@leo/core`) — untouched
 - Memory class API — untouched
 - Agent class API — untouched
 - DB schema — untouched
@@ -502,13 +502,13 @@ describe('chat.ts conversation systemPrompt propagation', () => {
 # Test 1: Fresh client-generated conversation
 CONV_ID=$(uuidgen)
 response=$(curl -s $API/chat -H "X-Session-Token: $TOKEN" -d "{\"conversationId\":\"$CONV_ID\",\"message\":\"Who are you?\",\"provider\":\"minimax\",\"model\":\"MiniMax-M2.7\"}")
-echo "$response" | grep -qi "ownpilot" || { echo "FAIL: identity not LEO"; exit 1; }
+echo "$response" | grep -qi "leo" || { echo "FAIL: identity not LEO"; exit 1; }
 echo "$response" | grep -qi "claude\|anthropic" && { echo "FAIL: identity leaked as Claude"; exit 1; }
 
 # Test 2: DB-restore path with NULL systemPrompt
 psql -c "INSERT INTO conversations(id, system_prompt) VALUES ('legacy-null', NULL)"
 response=$(curl -s $API/chat -H "X-Session-Token: $TOKEN" -d "{\"conversationId\":\"legacy-null\",\"message\":\"Who are you?\",\"provider\":\"minimax\",\"model\":\"MiniMax-M2.7\"}")
-echo "$response" | grep -qi "ownpilot" || { echo "FAIL"; exit 1; }
+echo "$response" | grep -qi "leo" || { echo "FAIL"; exit 1; }
 
 # Test 3: All providers identity test
 for provider in anthropic openai minimax; do
@@ -523,7 +523,7 @@ done
 Add to CI:
 
 ```bash
-# Fail CI if any provider returns non-OwnPilot identity on "Who are you?"
+# Fail CI if any provider returns non-LEO identity on "Who are you?"
 npm run test:identity-assertion
 ```
 
@@ -595,8 +595,8 @@ Fix must target `chat.ts` where `undefined` is passed.
 ### Screenshots (embedded in repo)
 
 - `docs/screenshots/inject-bug/s1-minimax-404-error.png` — Claude identity response with 0 tools ("ext" count = 0)
-- `docs/screenshots/inject-bug/s2-ownpilot-identity-with-tools.png` — LEO identity with tool awareness (via UUID provider path)
-- `docs/screenshots/inject-bug/s3-ownpilot-identity-text.png` — LEO identity with date awareness (API test path)
+- `docs/screenshots/inject-bug/s2-leo-identity-with-tools.png` — LEO identity with tool awareness (via UUID provider path)
+- `docs/screenshots/inject-bug/s3-leo-identity-text.png` — LEO identity with date awareness (API test path)
 
 ### Related Documents
 
@@ -607,7 +607,7 @@ Fix must target `chat.ts` where `undefined` is passed.
 
 ### Upstream PR
 
-- [ownpilot/OwnPilot#25](https://github.com/ownpilot/OwnPilot/pull/25) — MiniMax fix + agent ecosystem + inject analysis docs (this fix is follow-up)
+- PR 25 — MiniMax fix + agent ecosystem + inject analysis docs (this fix is follow-up)
 
 ---
 

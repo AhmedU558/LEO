@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# OwnPilot - Startup Script for Linux/Mac
+# LEO - Startup Script for Linux/Mac
 #
 # Usage:
 #   ./start.sh              # Development mode with UI
@@ -51,7 +51,7 @@ EOF
 
 # Help
 show_help() {
-    echo "OwnPilot - Startup Script"
+    echo "LEO - Startup Script"
     echo ""
     echo "Usage: $0 [options]"
     echo ""
@@ -231,7 +231,7 @@ start_dev_mode() {
     trap cleanup SIGINT SIGTERM
 
     # Start gateway
-    PORT=$PORT pnpm --filter @ownpilot/gateway dev &
+    PORT=$PORT pnpm --filter @leo/gateway dev &
     GATEWAY_PID=$!
 
     if [[ "$NO_UI" != true ]]; then
@@ -239,7 +239,7 @@ start_dev_mode() {
         sleep 2
 
         # Start UI
-        UI_PORT=$UI_PORT pnpm --filter @ownpilot/ui dev &
+        UI_PORT=$UI_PORT pnpm --filter @leo/ui dev &
         UI_PID=$!
     fi
 
@@ -258,7 +258,7 @@ start_prod_mode() {
     cd "$SCRIPT_DIR"
 
     # Serve gateway
-    PORT=$PORT pnpm --filter @ownpilot/gateway start
+    PORT=$PORT pnpm --filter @leo/gateway start
 }
 
 # Start with Docker

@@ -54,7 +54,7 @@ const { ChannelUsersRepository, createChannelUsersRepository } = await import('.
 function makeUserRow(overrides: Record<string, unknown> = {}) {
   return {
     id: 'cu-1',
-    ownpilot_user_id: 'default',
+    leo_user_id: 'default',
     platform: 'telegram',
     platform_user_id: '12345',
     platform_username: null,
@@ -108,27 +108,27 @@ describe('ChannelUsersRepository', () => {
     });
   });
 
-  // ---- findByOwnpilotUser ----
+  // ---- findByLeoUser ----
 
-  describe('findByOwnpilotUser', () => {
-    it('returns all channel users for an ownpilot user', async () => {
+  describe('findByLeoUser', () => {
+    it('returns all channel users for a leo user', async () => {
       mockAdapter.query.mockResolvedValueOnce([
         makeUserRow({ id: 'cu-1', platform: 'telegram' }),
         makeUserRow({ id: 'cu-2', platform: 'telegram' }),
       ]);
 
-      const result = await repo.findByOwnpilotUser('user-1');
+      const result = await repo.findByLeoUser('user-1');
 
       expect(result).toHaveLength(2);
       const sql = mockAdapter.query.mock.calls[0][0] as string;
-      expect(sql).toContain('ownpilot_user_id = $1');
+      expect(sql).toContain('leo_user_id = $1');
       expect(sql).toContain('ORDER BY last_seen_at DESC');
     });
 
     it('returns empty array when no users found', async () => {
       mockAdapter.query.mockResolvedValueOnce([]);
 
-      const result = await repo.findByOwnpilotUser('user-unknown');
+      const result = await repo.findByLeoUser('user-unknown');
 
       expect(result).toEqual([]);
     });
@@ -175,7 +175,7 @@ describe('ChannelUsersRepository', () => {
         ['generated-uuid', 'default', 'telegram', '12345', null, null, null, '{}']
       );
       expect(result.id).toBe('generated-uuid');
-      expect(result.ownpilotUserId).toBe('default');
+      expect(result.leoUserId).toBe('default');
     });
 
     it('passes all optional fields', async () => {
@@ -183,7 +183,7 @@ describe('ChannelUsersRepository', () => {
       mockAdapter.queryOne.mockResolvedValueOnce(
         makeUserRow({
           id: 'generated-uuid',
-          ownpilot_user_id: 'user-1',
+          leo_user_id: 'user-1',
           platform_username: 'alice_tg',
           display_name: 'Alice',
           avatar_url: 'https://avatar.png',
@@ -192,7 +192,7 @@ describe('ChannelUsersRepository', () => {
       );
 
       const result = await repo.create({
-        ownpilotUserId: 'user-1',
+        leoUserId: 'user-1',
         platform: 'telegram',
         platformUserId: '12345',
         platformUsername: 'alice_tg',
@@ -296,7 +296,7 @@ describe('ChannelUsersRepository', () => {
   // ---- markVerified ----
 
   describe('markVerified', () => {
-    it('marks a user as verified with method and ownpilot user', async () => {
+    it('marks a user as verified with method and leo user', async () => {
       mockAdapter.execute.mockResolvedValueOnce({ changes: 1 });
 
       await repo.markVerified('cu-1', 'user-1', 'pin');
@@ -308,7 +308,7 @@ describe('ChannelUsersRepository', () => {
       const sql = mockAdapter.execute.mock.calls[0][0] as string;
       expect(sql).toContain('verified_at = NOW()');
       expect(sql).toContain('verification_method = $1');
-      expect(sql).toContain('ownpilot_user_id = $2');
+      expect(sql).toContain('leo_user_id = $2');
     });
   });
 

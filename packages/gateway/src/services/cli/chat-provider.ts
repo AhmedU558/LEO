@@ -17,17 +17,12 @@
  */
 
 import { spawn, type ChildProcess } from 'node:child_process';
-import type { IProvider, ProviderHealthResult } from '@ownpilot/core/agent';
-import type {
-  CompletionRequest,
-  CompletionResponse,
-  StreamChunk,
-  Message,
-} from '@ownpilot/core/agent';
-import type { AIProvider } from '@ownpilot/core/costs';
-import type { Result } from '@ownpilot/core/types';
-import { ok, err } from '@ownpilot/core/types';
-import { InternalError } from '@ownpilot/core/types';
+import type { IProvider, ProviderHealthResult } from '@leo/core/agent';
+import type { CompletionRequest, CompletionResponse, StreamChunk, Message } from '@leo/core/agent';
+import type { AIProvider } from '@leo/core/costs';
+import type { Result } from '@leo/core/types';
+import { ok, err } from '@leo/core/types';
+import { InternalError } from '@leo/core/types';
 import { createSanitizedEnv, isBinaryInstalled, MAX_OUTPUT_SIZE } from '../binary-utils.js';
 import { getLog } from '../log.js';
 import {
@@ -91,7 +86,7 @@ interface CliChatProviderConfig {
   toolBridge?: ToolBridgeAttachment;
   /** When true, inject MCP tool context into chat messages (assumes MCP is configured on the CLI) */
   mcpToolContext?: boolean;
-  /** Working directory for CLI process — set to OwnPilot workspace for MCP auto-discovery */
+  /** Working directory for CLI process — set to LEO workspace for MCP auto-discovery */
   cwd?: string;
   /** Correlation ID for linking MCP tool calls to the chat SSE stream */
   correlationId?: string;
@@ -99,8 +94,8 @@ interface CliChatProviderConfig {
 
 /** Attachment for ToolBridge support on a CLI provider */
 interface ToolBridgeAttachment {
-  tools: import('@ownpilot/core').ToolRegistry;
-  toolDefinitions: readonly import('@ownpilot/core').ToolDefinition[];
+  tools: import('@leo/core').ToolRegistry;
+  toolDefinitions: readonly import('@leo/core').ToolDefinition[];
   conversationId: string;
   userId?: string;
   maxRounds?: number;

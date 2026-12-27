@@ -23,7 +23,7 @@ describe('IsolatedStorage quota accounting (net usage, real fs)', () => {
   let storage: IsolatedStorage;
 
   beforeAll(async () => {
-    root = await mkdtemp(join(tmpdir(), 'ownpilot-storage-quota-'));
+    root = await mkdtemp(join(tmpdir(), 'leo-storage-quota-'));
     storage = new IsolatedStorage(root, 1 / 1024); // 1 MiB quota
     await storage.createUserStorage('u1');
   });

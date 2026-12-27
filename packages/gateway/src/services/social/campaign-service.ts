@@ -3,7 +3,7 @@ import type {
   CampaignTarget,
   CreateCampaignRequest,
   CampaignStatus,
-} from '@ownpilot/core/social';
+} from '@leo/core/social';
 import { SocialRepository } from '../../db/repositories/social.js';
 import { ContentService } from '../content/service.js';
 import { SocialService } from './service.js';

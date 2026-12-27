@@ -11,8 +11,8 @@
  */
 
 import { randomUUID } from 'node:crypto';
-import type { ChannelIncomingMessage } from '@ownpilot/core/channels';
-import { getChannelService, hasChannelService } from '@ownpilot/core/channels';
+import type { ChannelIncomingMessage } from '@leo/core/channels';
+import { getChannelService, hasChannelService } from '@leo/core/channels';
 import { getLog } from '../../../services/log.js';
 
 const log = getLog('Email-Webhook');

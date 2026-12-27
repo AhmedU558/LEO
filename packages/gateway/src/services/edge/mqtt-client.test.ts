@@ -66,34 +66,34 @@ import {
 
 describe('topic helpers', () => {
   it('telemetryTopic builds correct topic', () => {
-    expect(telemetryTopic('user1', 'device1')).toBe('ownpilot/user1/devices/device1/telemetry');
+    expect(telemetryTopic('user1', 'device1')).toBe('leo/user1/devices/device1/telemetry');
   });
 
   it('commandTopic builds correct topic', () => {
-    expect(commandTopic('user1', 'device1')).toBe('ownpilot/user1/devices/device1/commands');
+    expect(commandTopic('user1', 'device1')).toBe('leo/user1/devices/device1/commands');
   });
 
   it('statusTopic builds correct topic', () => {
-    expect(statusTopic('user1', 'device1')).toBe('ownpilot/user1/devices/device1/status');
+    expect(statusTopic('user1', 'device1')).toBe('leo/user1/devices/device1/status');
   });
 
   it('telemetryWildcard returns correct wildcard', () => {
-    expect(telemetryWildcard()).toBe('ownpilot/+/devices/+/telemetry');
+    expect(telemetryWildcard()).toBe('leo/+/devices/+/telemetry');
   });
 
   it('statusWildcard returns correct wildcard', () => {
-    expect(statusWildcard()).toBe('ownpilot/+/devices/+/status');
+    expect(statusWildcard()).toBe('leo/+/devices/+/status');
   });
 });
 
 describe('parseTopicIds', () => {
   it('parses userId and deviceId from valid topic', () => {
-    const result = parseTopicIds('ownpilot/user1/devices/device1/telemetry');
+    const result = parseTopicIds('leo/user1/devices/device1/telemetry');
     expect(result).toEqual({ userId: 'user1', deviceId: 'device1' });
   });
 
   it('parses from status topic', () => {
-    const result = parseTopicIds('ownpilot/user-42/devices/sensor-abc/status');
+    const result = parseTopicIds('leo/user-42/devices/sensor-abc/status');
     expect(result).toEqual({ userId: 'user-42', deviceId: 'sensor-abc' });
   });
 
@@ -102,15 +102,15 @@ describe('parseTopicIds', () => {
   });
 
   it('returns null for missing devices segment', () => {
-    expect(parseTopicIds('ownpilot/user1/device1/telemetry')).toBeNull();
+    expect(parseTopicIds('leo/user1/device1/telemetry')).toBeNull();
   });
 
   it('returns null for too few segments', () => {
-    expect(parseTopicIds('ownpilot/user1')).toBeNull();
+    expect(parseTopicIds('leo/user1')).toBeNull();
   });
 
   it('returns null for empty userId', () => {
-    expect(parseTopicIds('ownpilot//devices/device1/telemetry')).toBeNull();
+    expect(parseTopicIds('leo//devices/device1/telemetry')).toBeNull();
   });
 
   it('redacts credentials while preserving broker path and query', () => {
@@ -224,33 +224,29 @@ describe('EdgeMqttClient', () => {
   it('dispatches message to exact topic handler', () => {
     connectWithMock(client, mockMqttClient);
     const handler = vi.fn();
-    client.subscribe('ownpilot/user1/devices/d1/telemetry', handler);
+    client.subscribe('leo/user1/devices/d1/telemetry', handler);
 
-    mockMqttClient._emit(
-      'message',
-      'ownpilot/user1/devices/d1/telemetry',
-      Buffer.from('{"temp":22}')
-    );
+    mockMqttClient._emit('message', 'leo/user1/devices/d1/telemetry', Buffer.from('{"temp":22}'));
 
-    expect(handler).toHaveBeenCalledWith('ownpilot/user1/devices/d1/telemetry', { temp: 22 });
+    expect(handler).toHaveBeenCalledWith('leo/user1/devices/d1/telemetry', { temp: 22 });
   });
 
   it('dispatches message to wildcard + handler', () => {
     connectWithMock(client, mockMqttClient);
     const handler = vi.fn();
-    client.subscribe('ownpilot/+/devices/+/telemetry', handler);
+    client.subscribe('leo/+/devices/+/telemetry', handler);
 
-    mockMqttClient._emit('message', 'ownpilot/user1/devices/d1/telemetry', Buffer.from('hello'));
+    mockMqttClient._emit('message', 'leo/user1/devices/d1/telemetry', Buffer.from('hello'));
 
-    expect(handler).toHaveBeenCalledWith('ownpilot/user1/devices/d1/telemetry', 'hello');
+    expect(handler).toHaveBeenCalledWith('leo/user1/devices/d1/telemetry', 'hello');
   });
 
   it('dispatches message to # wildcard handler', () => {
     connectWithMock(client, mockMqttClient);
     const handler = vi.fn();
-    client.subscribe('ownpilot/#', handler);
+    client.subscribe('leo/#', handler);
 
-    mockMqttClient._emit('message', 'ownpilot/user1/devices/d1/status', 'online');
+    mockMqttClient._emit('message', 'leo/user1/devices/d1/status', 'online');
 
     expect(handler).toHaveBeenCalled();
   });
@@ -280,9 +276,9 @@ describe('EdgeMqttClient', () => {
   it('does NOT dispatch to non-matching topic', () => {
     connectWithMock(client, mockMqttClient);
     const handler = vi.fn();
-    client.subscribe('ownpilot/user1/devices/d1/telemetry', handler);
+    client.subscribe('leo/user1/devices/d1/telemetry', handler);
 
-    mockMqttClient._emit('message', 'ownpilot/user1/devices/d1/status', 'online');
+    mockMqttClient._emit('message', 'leo/user1/devices/d1/status', 'online');
 
     expect(handler).not.toHaveBeenCalled();
   });
@@ -413,7 +409,7 @@ describe('EdgeMqttClient', () => {
 
     it('passes separately configured credentials to the MQTT client', async () => {
       (client as any).connectFn = mockMqttConnect;
-      process.env.MQTT_USERNAME = 'ownpilot';
+      process.env.MQTT_USERNAME = 'leo';
       process.env.MQTT_PASSWORD = 'super-secret';
 
       await client.connect('mqtt://broker.example:1883');
@@ -421,7 +417,7 @@ describe('EdgeMqttClient', () => {
       expect(mockMqttConnect).toHaveBeenCalledWith(
         'mqtt://broker.example:1883',
         expect.objectContaining({
-          username: 'ownpilot',
+          username: 'leo',
           password: 'super-secret',
         })
       );
@@ -447,7 +443,7 @@ describe('EdgeMqttClient', () => {
     it('connect event resets reconnectDelay and resubscribes topics (lines 110, 120-125)', () => {
       // Pre-populate handlers map so resubscribe loop finds a topic
       const handler = vi.fn();
-      (client as any).handlers.set('ownpilot/+/devices/+/telemetry', new Set([handler]));
+      (client as any).handlers.set('leo/+/devices/+/telemetry', new Set([handler]));
 
       connectWithMock(client, mockMqttClient);
 
@@ -458,7 +454,7 @@ describe('EdgeMqttClient', () => {
       // line 121: delay reset to 1000
       expect((client as any).reconnectDelay).toBe(1000);
       // lines 124-125: resubscribed the topic
-      expect(mockMqttClient.subscribe).toHaveBeenCalledWith('ownpilot/+/devices/+/telemetry');
+      expect(mockMqttClient.subscribe).toHaveBeenCalledWith('leo/+/devices/+/telemetry');
     });
 
     it('error event logs warning (line 136)', () => {
@@ -555,9 +551,9 @@ describe('EdgeMqttClient', () => {
       // A stale event from the OLD client must NOT reach handlers or schedule
       // another reconnect now that it has been replaced.
       const staleHandler = vi.fn();
-      client.subscribe('ownpilot/+/devices/+/telemetry', staleHandler);
+      client.subscribe('leo/+/devices/+/telemetry', staleHandler);
       const timersBefore = vi.getTimerCount();
-      mockMqttClient._emit('message', 'ownpilot/u1/devices/d1/telemetry', 'stale');
+      mockMqttClient._emit('message', 'leo/u1/devices/d1/telemetry', 'stale');
       mockMqttClient._emit('close');
       expect(staleHandler).not.toHaveBeenCalled();
       expect(vi.getTimerCount()).toBe(timersBefore);
@@ -590,11 +586,11 @@ describe('EdgeMqttClient', () => {
       const throwingHandler = vi.fn(() => {
         throw new Error('wildcard handler blew up');
       });
-      client.subscribe('ownpilot/+/devices/+/telemetry', throwingHandler);
+      client.subscribe('leo/+/devices/+/telemetry', throwingHandler);
 
       // Dispatch a specific topic that matches via wildcard (not exact)
       // The exact topic is NOT subscribed — only the pattern is
-      mockMqttClient._emit('message', 'ownpilot/user1/devices/dev1/telemetry', 'data');
+      mockMqttClient._emit('message', 'leo/user1/devices/dev1/telemetry', 'data');
 
       expect(throwingHandler).toHaveBeenCalled();
       expect(mockLog.warn).toHaveBeenCalledWith(expect.stringContaining('handler error'));

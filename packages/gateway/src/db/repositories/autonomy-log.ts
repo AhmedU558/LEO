@@ -6,8 +6,8 @@
  */
 
 import { BaseRepository, parseJsonField } from './base.js';
-import { generateId } from '@ownpilot/core/services';
-import type { PulseActionResult, AutonomyLogEntry, PulseStats } from '@ownpilot/core/services';
+import { generateId } from '@leo/core/services';
+import type { PulseActionResult, AutonomyLogEntry, PulseStats } from '@leo/core/services';
 
 // ============================================================================
 // Row type (DB shape)

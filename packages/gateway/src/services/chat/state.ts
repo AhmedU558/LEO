@@ -6,7 +6,7 @@
  * Now: chat-history.ts → chat-state.ts (leaf, no cycle)
  */
 
-import type { ExecutionPermissions } from '@ownpilot/core/tools';
+import type { ExecutionPermissions } from '@leo/core/tools';
 
 /** Add value to a Set, evicting the oldest entry when at capacity (insertion-order LRU). */
 export function boundedSetAdd<T>(set: Set<T>, value: T, maxSize: number): void {

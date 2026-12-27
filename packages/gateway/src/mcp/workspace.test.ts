@@ -41,8 +41,8 @@ describe('ensureWorkspace', () => {
       .mock.calls.find((c) => (c[0] as string).includes('.mcp.json'));
     expect(mcpCall).toBeDefined();
     const content = JSON.parse(mcpCall![1] as string);
-    expect(content.mcpServers.ownpilot.url).toBe('http://myhost:9090/api/v1/mcp/serve');
-    expect(content.mcpServers.ownpilot.type).toBe('http');
+    expect(content.mcpServers.leo.url).toBe('http://myhost:9090/api/v1/mcp/serve');
+    expect(content.mcpServers.leo.type).toBe('http');
   });
 
   it('should write CLAUDE.md', async () => {
@@ -52,7 +52,7 @@ describe('ensureWorkspace', () => {
       .mocked(writeFile)
       .mock.calls.find((c) => (c[0] as string).includes('CLAUDE.md'));
     expect(claudeCall).toBeDefined();
-    expect(claudeCall![1] as string).toContain('OwnPilot');
+    expect(claudeCall![1] as string).toContain('LEO');
     expect(claudeCall![1] as string).toContain('MCP');
   });
 
@@ -72,8 +72,8 @@ describe('ensureWorkspace', () => {
       .mocked(writeFile)
       .mock.calls.find((c) => (c[0] as string).includes('CODEX.md'));
     expect(codexCall).toBeDefined();
-    expect(codexCall![1] as string).toContain('OwnPilot');
-    expect(codexCall![1] as string).toContain('shared OwnPilot workspace');
+    expect(codexCall![1] as string).toContain('LEO');
+    expect(codexCall![1] as string).toContain('shared LEO workspace');
   });
 
   it('should write AGENTS.md with minimal tool guide', async () => {
@@ -84,7 +84,7 @@ describe('ensureWorkspace', () => {
       .mock.calls.find((c) => (c[0] as string).includes('AGENTS.md'));
     expect(agentsCall).toBeDefined();
     const content = agentsCall![1] as string;
-    expect(content).toContain('OwnPilot');
+    expect(content).toContain('LEO');
     expect(content).toContain('MCP');
     expect(content).toContain('add_task');
     expect(content).toContain('list_tasks');
@@ -97,8 +97,8 @@ describe('ensureWorkspace', () => {
       .mocked(writeFile)
       .mock.calls.find((c) => (c[0] as string).includes('.mcp.json'));
     const content = JSON.parse(mcpCall![1] as string);
-    expect(content.mcpServers.ownpilot.url).toContain('correlationId=test-corr-123');
-    expect(content.mcpServers.ownpilot.httpUrl).toContain('correlationId=test-corr-123');
+    expect(content.mcpServers.leo.url).toContain('correlationId=test-corr-123');
+    expect(content.mcpServers.leo.httpUrl).toContain('correlationId=test-corr-123');
   });
 
   it('should include session token as X-Session-Token header when provided', async () => {
@@ -111,7 +111,7 @@ describe('ensureWorkspace', () => {
       .mocked(writeFile)
       .mock.calls.find((c) => (c[0] as string).includes('.mcp.json'));
     const content = JSON.parse(mcpCall![1] as string);
-    expect(content.mcpServers.ownpilot.headers).toEqual({
+    expect(content.mcpServers.leo.headers).toEqual({
       'X-Session-Token': 'mcp-token-abc',
     });
   });
@@ -123,7 +123,7 @@ describe('ensureWorkspace', () => {
       .mocked(writeFile)
       .mock.calls.find((c) => (c[0] as string).includes('.mcp.json'));
     const content = JSON.parse(mcpCall![1] as string);
-    expect(content.mcpServers.ownpilot.headers).toBeUndefined();
+    expect(content.mcpServers.leo.headers).toBeUndefined();
   });
 
   it('should write 4 files total', async () => {
@@ -143,14 +143,14 @@ describe('ensureWorkspace', () => {
     expect(paths.some((p) => p.endsWith('CODEX.md'))).toBe(true);
   });
 
-  it('should remove stale ownpilot entries from global gemini/codex configs', async () => {
+  it('should remove stale leo entries from global gemini/codex configs', async () => {
     vi.mocked(existsSync).mockImplementation((path) => {
       const value = String(path);
       return value.includes('.gemini') || value.includes('.codex') ? true : false;
     });
     vi.mocked(readFile).mockResolvedValue(
       JSON.stringify({
-        mcpServers: { ownpilot: { url: 'http://old' }, other: { url: 'http://keep' } },
+        mcpServers: { leo: { url: 'http://old' }, other: { url: 'http://keep' } },
       })
     );
 
@@ -168,7 +168,7 @@ describe('ensureWorkspace', () => {
       .mocked(writeFile)
       .mock.calls.find((c) => (c[0] as string).includes('.mcp.json'));
     const content = JSON.parse(mcpCall![1] as string);
-    expect(content.mcpServers.ownpilot.url).toContain('localhost:8080');
+    expect(content.mcpServers.leo.url).toContain('localhost:8080');
   });
 
   it('should return mcpConfigPath', async () => {
@@ -186,7 +186,7 @@ describe('createTempWorkspace', () => {
   it('should create workspace in temp dir', async () => {
     const result = await createTempWorkspace();
 
-    expect(result.dir).toContain('ownpilot');
+    expect(result.dir).toContain('leo');
     expect(typeof result.cleanup).toBe('function');
   });
 
@@ -208,7 +208,7 @@ describe('getWorkspaceDir', () => {
 
   it('should return default dir in home', () => {
     const dir = getWorkspaceDir();
-    expect(dir).toContain('.ownpilot');
+    expect(dir).toContain('.leo');
     expect(dir).toContain('workspace');
   });
 });

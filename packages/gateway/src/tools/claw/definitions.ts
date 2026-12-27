@@ -9,7 +9,7 @@
  * in `claw-tools.ts` as well.
  */
 
-import type { ToolDefinition } from '@ownpilot/core/tools';
+import type { ToolDefinition } from '@leo/core/tools';
 
 const clawInstallPackageDef: ToolDefinition = {
   name: 'claw_install_package',
@@ -288,7 +288,7 @@ Your Working Memory is also injected into every cycle message, but use this tool
 
 const clawEmitEventDef: ToolDefinition = {
   name: 'claw_emit_event',
-  description: `Emit a custom event to the OwnPilot EventBus.
+  description: `Emit a custom event to the LEO EventBus.
 This can trigger other claws (in event mode), fire triggers, start workflows, or notify other systems.
 Use this to coordinate with other parts of the system.
 

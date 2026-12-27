@@ -5,7 +5,7 @@
  * `dist/sandbox/sandbox-worker.js`. Under source-mode vitest that file doesn't
  * exist, so the whole suite skips. Run it after building:
  *
- *   pnpm --filter @ownpilot/core build && pnpm --filter @ownpilot/core test -- --run integration
+ *   pnpm --filter @leo/core build && pnpm --filter @leo/core test -- --run integration
  *
  * This is the acceptance test for memory enforcement: a runaway allocation must
  * kill the worker, NOT the host process.
@@ -231,7 +231,7 @@ describe.skipIf(!DIST_BUILT)('WorkerSandbox real-worker integration (build-gated
   it(
     'executeDynamicTool routes a real custom tool through the worker when opted in',
     async () => {
-      process.env.OWNPILOT_TOOL_SANDBOX = 'worker';
+      process.env.LEO_TOOL_SANDBOX = 'worker';
       try {
         const mod = (await import(pathToFileURL(DTE_DIST).href)) as {
           executeDynamicTool: (
@@ -261,7 +261,7 @@ describe.skipIf(!DIST_BUILT)('WorkerSandbox real-worker integration (build-gated
           key: 'resolved-key',
         });
       } finally {
-        delete process.env.OWNPILOT_TOOL_SANDBOX;
+        delete process.env.LEO_TOOL_SANDBOX;
       }
     },
     WORKER_TEST_TIMEOUT

@@ -5,7 +5,7 @@
  * EdgeMqttClient for device communication, and WS broadcasts on mutations.
  */
 
-import { getLog } from '@ownpilot/core/services';
+import { getLog } from '@leo/core/services';
 import type {
   EdgeDevice,
   EdgeCommand,
@@ -15,8 +15,8 @@ import type {
   EdgeDeviceQuery,
   EdgeCommandInput,
   EdgeDeviceStatus,
-} from '@ownpilot/core/edge';
-import type { IEdgeService } from '@ownpilot/core/services';
+} from '@leo/core/edge';
+import type { IEdgeService } from '@leo/core/services';
 import {
   EdgeDevicesRepository,
   EdgeCommandsRepository,

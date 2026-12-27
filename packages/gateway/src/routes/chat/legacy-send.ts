@@ -7,7 +7,7 @@
 
 import type { Context } from 'hono';
 import type { ChatRequest } from '../../types/index.js';
-import type { AIProvider } from '@ownpilot/core/costs';
+import type { AIProvider } from '@leo/core/costs';
 import { apiError, ERROR_CODES, getErrorMessage } from '../helpers.js';
 import { getSessionInfo } from '../agents/index.js';
 import { runInSessionLane } from '../../services/agent/session-lane.js';
@@ -26,7 +26,7 @@ import {
   traceError as recordTraceError,
   getTraceSummary,
 } from '../../tracing/index.js';
-import { debugLog } from '@ownpilot/core/agent';
+import { debugLog } from '@leo/core/agent';
 import {
   extractSuggestions,
   extractMemoriesFromResponse,

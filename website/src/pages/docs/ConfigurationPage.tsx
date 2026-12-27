@@ -6,19 +6,19 @@ import { Link } from 'react-router';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 const CLI_CONFIG = `# Set configuration values
-ownpilot config set openai-api-key sk-...
-ownpilot config set anthropic-api-key sk-ant-...
-ownpilot config set auth-type jwt
-ownpilot config set jwt-secret $(openssl rand -base64 64)
+leo config set openai-api-key sk-...
+leo config set anthropic-api-key sk-ant-...
+leo config set auth-type jwt
+leo config set jwt-secret $(openssl rand -base64 64)
 
 # Get a configuration value
-ownpilot config get openai-api-key
+leo config get openai-api-key
 
 # List all configuration keys
-ownpilot config list
+leo config list
 
 # Delete a configuration key
-ownpilot config delete old-key`;
+leo config delete old-key`;
 
 const CONFIG_API = `# Get all configuration (keys only — values masked for secrets)
 GET /api/v1/config
@@ -54,9 +54,9 @@ UI_PORT=8199                 # Vite dev server port (dev mode only)
 # Database
 POSTGRES_HOST=localhost       # PostgreSQL hostname
 POSTGRES_PORT=25432           # PostgreSQL port (Docker maps 5432→25432)
-POSTGRES_USER=ownpilot        # Database user
+POSTGRES_USER=leo        # Database user
 POSTGRES_PASSWORD=secret      # Database password (use Docker secret or vault)
-POSTGRES_DB=ownpilot          # Database name
+POSTGRES_DB=leo          # Database name
 
 # Authentication
 AUTH_TYPE=none                # none | api-key | jwt
@@ -85,7 +85,7 @@ TELEGRAM_CHAT_ID=123456789
 
 # Edge / IoT
 MQTT_BROKER_URL=mqtt://localhost:1883
-MQTT_USERNAME=ownpilot
+MQTT_USERNAME=leo
 MQTT_PASSWORD=secret
 
 # Encryption (auto-generated on first run if not set)
@@ -97,7 +97,7 @@ COMPOSIO_API_KEY=...`;
 const CONFIG_PRIORITY = `# Configuration resolution priority (highest to lowest):
 #
 # 1. CLI flags (e.g., --port 9090)
-# 2. Database (Config Center / ownpilot config set)
+# 2. Database (Config Center / leo config set)
 # 3. Environment variables (.env file or system env)
 # 4. Built-in defaults (e.g., PORT=8080, AUTH_TYPE=none)
 #
@@ -139,10 +139,10 @@ POST /api/v1/config/routing
   "workflow":  { "provider": "openai",    "model": "gpt-4o-mini" }
 }`;
 
-const WORKSPACE_CONFIG = `# Workspace configuration (ownpilot workspace commands)
-ownpilot workspace init          # Initialize a workspace in current directory
-ownpilot workspace status        # Show current workspace info
-ownpilot workspace set-default   # Set as the default workspace
+const WORKSPACE_CONFIG = `# Workspace configuration (leo workspace commands)
+leo workspace init          # Initialize a workspace in current directory
+leo workspace status        # Show current workspace info
+leo workspace set-default   # Set as the default workspace
 
 # Workspace stores agent-specific files and state
 # Each claw agent gets an isolated workspace directory`;
@@ -265,7 +265,7 @@ export function ConfigurationPage() {
             <td>
               <code>POSTGRES_USER</code>
             </td>
-            <td>ownpilot</td>
+            <td>leo</td>
             <td>Yes</td>
             <td>Database user</td>
           </tr>
@@ -281,7 +281,7 @@ export function ConfigurationPage() {
             <td>
               <code>POSTGRES_DB</code>
             </td>
-            <td>ownpilot</td>
+            <td>leo</td>
             <td>No</td>
             <td>Database name</td>
           </tr>

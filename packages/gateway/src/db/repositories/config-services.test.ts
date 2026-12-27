@@ -78,13 +78,13 @@ describe('ConfigServicesRepository', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     // Pin the at-rest encryption key so tests are hermetic (no key file IO)
-    process.env.OWNPILOT_ENCRYPTION_KEY = 'config-services-test-key';
+    process.env.LEO_ENCRYPTION_KEY = 'config-services-test-key';
     resetDataEncryptionKeyCache();
     repo = new ConfigServicesRepository();
   });
 
   afterAll(() => {
-    delete process.env.OWNPILOT_ENCRYPTION_KEY;
+    delete process.env.LEO_ENCRYPTION_KEY;
     resetDataEncryptionKeyCache();
   });
 
@@ -164,12 +164,12 @@ describe('ConfigServicesRepository', () => {
 
     it('degrades to an empty entry when the encryption key is wrong', async () => {
       // Encrypt under a different key, then load with the test key
-      process.env.OWNPILOT_ENCRYPTION_KEY = 'some-other-key';
+      process.env.LEO_ENCRYPTION_KEY = 'some-other-key';
       resetDataEncryptionKeyCache();
       const foreignRow = makeEntryRow({
         data: JSON.stringify(encryptJsonData({ api_key: 'sk-unreachable' })),
       });
-      process.env.OWNPILOT_ENCRYPTION_KEY = 'config-services-test-key';
+      process.env.LEO_ENCRYPTION_KEY = 'config-services-test-key';
       resetDataEncryptionKeyCache();
 
       mockAdapter.query
@@ -220,7 +220,7 @@ describe('ConfigServicesRepository', () => {
     });
 
     it('skips the legacy scan entirely when encryption is disabled', async () => {
-      process.env.OWNPILOT_DISABLE_DATA_ENCRYPTION = '1';
+      process.env.LEO_DISABLE_DATA_ENCRYPTION = '1';
       try {
         mockAdapter.query.mockResolvedValueOnce([]).mockResolvedValueOnce([]);
 
@@ -229,7 +229,7 @@ describe('ConfigServicesRepository', () => {
         // Only the two refreshCache queries — no legacy scan
         expect(mockAdapter.query).toHaveBeenCalledTimes(2);
       } finally {
-        delete process.env.OWNPILOT_DISABLE_DATA_ENCRYPTION;
+        delete process.env.LEO_DISABLE_DATA_ENCRYPTION;
       }
     });
   });

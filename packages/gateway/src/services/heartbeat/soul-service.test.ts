@@ -148,19 +148,19 @@ const {
 // Module mocks
 // ---------------------------------------------------------------------------
 
-vi.mock('@ownpilot/core/agent', async (importOriginal) => ({
+vi.mock('@leo/core/agent', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   HeartbeatRunner: MockHeartbeatRunner,
   AgentCommunicationBus: MockAgentCommunicationBus,
   BudgetTracker: MockBudgetTracker,
 }));
 
-vi.mock('@ownpilot/core/events', async (importOriginal) => ({
+vi.mock('@leo/core/events', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   getEventSystem: mockGetEventSystem,
 }));
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const mockLLMRouter = {
     pick: async (opts: { explicitProvider?: string; explicitModel?: string }) => {
       if (opts.explicitProvider && opts.explicitModel) {
@@ -653,7 +653,7 @@ describe('heartbeat engine — processMessage()', () => {
     initRunner();
     mockGetSessionWorkspacePath.mockClear();
 
-    const { getExecContext } = await import('@ownpilot/core');
+    const { getExecContext } = await import('@leo/core');
     let observedWorkspaceDir: string | undefined;
     mockChat.mockImplementation(async () => {
       observedWorkspaceDir = getExecContext()?.workspaceDir;
@@ -670,7 +670,7 @@ describe('heartbeat engine — processMessage()', () => {
     initRunner();
     mockGetSessionWorkspacePath.mockClear();
 
-    const { getExecContext } = await import('@ownpilot/core');
+    const { getExecContext } = await import('@leo/core');
     let observedWorkspaceDir: string | undefined;
     mockChat.mockImplementation(async () => {
       observedWorkspaceDir = getExecContext()?.workspaceDir;
@@ -690,7 +690,7 @@ describe('heartbeat engine — processMessage()', () => {
       throw new Error('invalid workspace id');
     });
 
-    const { getExecContext } = await import('@ownpilot/core');
+    const { getExecContext } = await import('@leo/core');
     let observedWorkspaceDir: string | undefined;
     mockChat.mockImplementation(async () => {
       observedWorkspaceDir = getExecContext()?.workspaceDir;

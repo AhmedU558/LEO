@@ -4,15 +4,10 @@
  */
 
 import { Hono } from 'hono';
-import type {
-  Plugin,
-  PluginCapability,
-  PluginPermission,
-  PluginStatus,
-} from '@ownpilot/core/plugins';
-import { getConfigCenter } from '@ownpilot/core/services';
-import { getPluginService } from '@ownpilot/core/services';
-import type { ConfigFieldDefinition } from '@ownpilot/core/services';
+import type { Plugin, PluginCapability, PluginPermission, PluginStatus } from '@leo/core/plugins';
+import { getConfigCenter } from '@leo/core/services';
+import { getPluginService } from '@leo/core/services';
+import type { ConfigFieldDefinition } from '@leo/core/services';
 import {
   apiResponse,
   apiError,
@@ -26,7 +21,7 @@ import { pluginsRepo } from '../db/repositories/plugins.js';
 import { getLog } from '../services/log.js';
 import { wsGateway } from '../ws/server.js';
 import { hasConfiguredData } from '../services/config/entry-validation.js';
-import { getEventSystem } from '@ownpilot/core/events';
+import { getEventSystem } from '@leo/core/events';
 import { getClientIp } from '../utils/client-ip.js';
 
 const log = getLog('Plugins');

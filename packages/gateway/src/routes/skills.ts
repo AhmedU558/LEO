@@ -11,7 +11,7 @@ import { getUserId } from './helpers.js';
 import { Hono, type Context } from 'hono';
 import { z } from 'zod';
 import { apiResponse, apiError, ERROR_CODES, getIntParam } from './helpers.js';
-import { getErrorMessage } from '@ownpilot/core/services';
+import { getErrorMessage } from '@leo/core/services';
 import { getGatewayExtensionService } from '../services/extension/accessor.js';
 import { getNpmInstaller } from '../services/skill/npm-installer.js';
 import {

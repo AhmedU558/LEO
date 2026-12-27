@@ -106,10 +106,10 @@ const SAFE_READONLY_PREFIXES = [
  * only read-only-safe and explicitly-permissioned tools are reachable, which
  * closes powerful-but-unblocked tools (start_claw, channel send, memory/goal/
  * trigger mutation, etc.) from being invoked by sandbox code with zero
- * permissions. Opt in with OWNPILOT_STRICT_CALLTOOL=true.
+ * permissions. Opt in with LEO_STRICT_CALLTOOL=true.
  */
 function strictCallToolEnabled(): boolean {
-  return process.env.OWNPILOT_STRICT_CALLTOOL === 'true';
+  return process.env.LEO_STRICT_CALLTOOL === 'true';
 }
 
 /**
@@ -152,7 +152,7 @@ export function isToolCallAllowed(
     if (!isSafeReadOnly) {
       return {
         allowed: false,
-        reason: `Tool '${toolName}' is blocked in strict callTool mode (OWNPILOT_STRICT_CALLTOOL): custom tools may only call read-only or explicitly-permissioned tools`,
+        reason: `Tool '${toolName}' is blocked in strict callTool mode (LEO_STRICT_CALLTOOL): custom tools may only call read-only or explicitly-permissioned tools`,
       };
     }
   }

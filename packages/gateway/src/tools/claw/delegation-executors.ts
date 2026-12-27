@@ -8,8 +8,8 @@
  *  - claw_send_agent_message  — deliver a message to another claw's inbox
  */
 
-import { getErrorMessage, generateId } from '@ownpilot/core/services';
-import { MAX_CLAW_DEPTH, type ClawSandboxMode } from '@ownpilot/core/services/claw';
+import { getErrorMessage, generateId } from '@leo/core/services';
+import { MAX_CLAW_DEPTH, type ClawSandboxMode } from '@leo/core/services/claw';
 import { getClawContext } from '../../services/claw/context.js';
 
 type ExecResult = { success: boolean; result?: unknown; error?: string };

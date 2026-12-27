@@ -15,19 +15,19 @@
  * - Supports both cyclic and single-shot modes
  */
 
-import { getErrorMessage } from '@ownpilot/core/services';
-import { CLAW_REFLECTION_THRESHOLD, CLAW_TASK_STALL_THRESHOLD } from '@ownpilot/core/services/claw';
-import type { Agent } from '@ownpilot/core/agent';
-import type { ToolCall } from '@ownpilot/core/tools';
+import { getErrorMessage } from '@leo/core/services';
+import { CLAW_REFLECTION_THRESHOLD, CLAW_TASK_STALL_THRESHOLD } from '@leo/core/services/claw';
+import type { Agent } from '@leo/core/agent';
+import type { ToolCall } from '@leo/core/tools';
 import type {
   ClawConfig,
   ClawSession,
   ClawCycleResult,
   ClawToolCall,
-} from '@ownpilot/core/services/claw';
-import { DEFAULT_CLAW_AUTONOMY_POLICY } from '@ownpilot/core/services/claw';
-import type { RuntimeContext } from '@ownpilot/core/services';
-import { getRuntimeContext } from '@ownpilot/core/services';
+} from '@leo/core/services/claw';
+import { DEFAULT_CLAW_AUTONOMY_POLICY } from '@leo/core/services/claw';
+import type { RuntimeContext } from '@leo/core/services';
+import { getRuntimeContext } from '@leo/core/services';
 import { getLog } from '../log.js';
 import { buildEnhancedSystemPrompt } from '../../assistant/orchestrator.js';
 import {

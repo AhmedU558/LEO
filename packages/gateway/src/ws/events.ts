@@ -1,7 +1,7 @@
 /**
  * Gateway Event System
  *
- * Backed by unified EventSystem from @ownpilot/core.
+ * Backed by unified EventSystem from @leo/core.
  * GatewayEventEmitter wraps a ScopedBus with 'gateway' prefix.
  * ClientEventHandler wraps HookBus with 'client:' prefix.
  *
@@ -9,12 +9,7 @@
  * so they flow through the global bus as gateway.channel.connected.
  */
 
-import {
-  getEventSystem,
-  type IScopedBus,
-  type IHookBus,
-  type TypedEvent,
-} from '@ownpilot/core/events';
+import { getEventSystem, type IScopedBus, type IHookBus, type TypedEvent } from '@leo/core/events';
 import type { ServerEvents, ClientEvents } from './types.js';
 
 type EventHandler<T = unknown> = (data: T) => void | Promise<void>;

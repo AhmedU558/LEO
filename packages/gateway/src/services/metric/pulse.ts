@@ -12,12 +12,12 @@
  * Architecture: event-driven, fully decoupled from ClawManager and HeartbeatRunner.
  */
 
-import { getEventSystem } from '@ownpilot/core/events';
-import type { EventHandler } from '@ownpilot/core/events';
-import { ClawCircuitBreaker, ClawMetricsCollector } from '@ownpilot/core/agent';
-import type { ClawCycleSummary } from '@ownpilot/core/agent';
+import { getEventSystem } from '@leo/core/events';
+import type { EventHandler } from '@leo/core/events';
+import { ClawCircuitBreaker, ClawMetricsCollector } from '@leo/core/agent';
+import type { ClawCycleSummary } from '@leo/core/agent';
 import { getLog } from '../log.js';
-import type { ClawState } from '@ownpilot/core/services/claw';
+import type { ClawState } from '@leo/core/services/claw';
 
 const log = getLog('PulseMetricsService');
 

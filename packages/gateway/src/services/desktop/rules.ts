@@ -62,7 +62,7 @@ const BLOCKED: Array<[RegExp, string]> = [
     'Code editors can run programs, so LEO does not use them.',
   ],
   [
-    /^(claude|chatgpt|codex|ownpilot|leo)$/i,
+    /^(claude|chatgpt|codex|leo|leo)$/i,
     'LEO does not use other AI assistants or approve its own requests.',
   ],
   [

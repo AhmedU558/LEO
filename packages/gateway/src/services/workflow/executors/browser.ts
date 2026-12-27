@@ -1,11 +1,11 @@
 import type { WorkflowNode, NodeResult } from '../../../db/repositories/workflows/index.js';
 import { ComputerService } from '../../computer/service.js';
-import type { ComputerAction } from '@ownpilot/core/computer';
+import type { ComputerAction } from '@leo/core/computer';
 import {
   OpenAIComputerActionProposer,
   OpenAIComputerCompletionEvaluator,
-} from '@ownpilot/core/computer';
-import { getAggregatorProvider } from '@ownpilot/core';
+} from '@leo/core/computer';
+import { getAggregatorProvider } from '@leo/core';
 import { runComputerVisionLoop } from '../../computer/vision-loop.js';
 import { StructuralScreenshotRedactor } from '../../computer/screenshot-redactor.js';
 import { getApiKey, resolveDefaultProviderAndModel } from '../../app-settings.js';

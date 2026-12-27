@@ -445,17 +445,17 @@ export function getStorage(basePath?: string, maxStorageGB?: number): IsolatedSt
     // Default to env-configured path or platform-specific data directory
     const defaultPath =
       process.env.SANDBOX_BASE_PATH ||
-      (process.env.OWNPILOT_DATA_DIR
-        ? join(process.env.OWNPILOT_DATA_DIR, 'workspaces')
+      (process.env.LEO_DATA_DIR
+        ? join(process.env.LEO_DATA_DIR, 'workspaces')
         : process.platform === 'win32'
           ? join(
               process.env.LOCALAPPDATA ?? join(homedir(), 'AppData', 'Local'),
-              'ownpilot',
+              'leo',
               'workspaces'
             )
           : join(
               process.env.XDG_DATA_HOME ?? join(homedir(), '.local', 'share'),
-              'ownpilot',
+              'leo',
               'workspaces'
             ));
 

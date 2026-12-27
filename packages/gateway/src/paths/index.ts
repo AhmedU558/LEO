@@ -4,8 +4,8 @@
  * Manages application data directories with proper separation from code.
  * Uses platform-specific conventions for data storage.
  *
- * Windows: %LOCALAPPDATA%\OwnPilot
- * Linux/Mac: ~/.ownpilot
+ * Windows: %LOCALAPPDATA%\LEO
+ * Linux/Mac: ~/.leo
  *
  * Directory structure:
  * - config/       User preferences and settings (JSON)
@@ -21,12 +21,9 @@ import { existsSync, mkdirSync, chmodSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { homedir, platform } from 'node:os';
 import { getLog } from '../services/log.js';
+import { LEGACY_NAME, adoptLegacyDir, leoAppFolderIn, leoFolderIn } from '@leo/core/legacy-names';
 
 const log = getLog('Paths');
-
-// Application name for directory naming
-const APP_NAME = 'OwnPilot';
-const APP_NAME_UNIX = '.ownpilot';
 
 /**
  * All data directory types
@@ -68,12 +65,12 @@ let cachedPaths: DataPaths | null = null;
  *
  * IMPORTANT: User data is ALWAYS stored outside the codebase,
  * regardless of development or production mode.
- * Only explicit OWNPILOT_DATA_DIR override can change this.
+ * Only explicit LEO_DATA_DIR override can change this.
  */
 function getAppDataDir(): string {
   // Allow override via environment variable (for testing or custom setups)
-  if (process.env.OWNPILOT_DATA_DIR) {
-    return resolve(process.env.OWNPILOT_DATA_DIR);
+  if (process.env.LEO_DATA_DIR) {
+    return resolve(process.env.LEO_DATA_DIR);
   }
 
   // Always use platform-specific directories - never store in codebase
@@ -83,21 +80,21 @@ function getAppDataDir(): string {
     case 'win32': {
       // Windows: use LocalAppData
       const localAppData = process.env.LOCALAPPDATA ?? join(homedir(), 'AppData', 'Local');
-      return join(localAppData, APP_NAME);
+      return leoAppFolderIn(localAppData);
     }
     case 'darwin': {
       // macOS: use Application Support
-      return join(homedir(), 'Library', 'Application Support', APP_NAME);
+      return leoAppFolderIn(join(homedir(), 'Library', 'Application Support'));
     }
     default: {
       // Linux and others: use XDG or home directory
       const xdgData = process.env.XDG_DATA_HOME ?? join(homedir(), '.local', 'share');
       // Check if XDG is available
       if (existsSync(join(homedir(), '.local'))) {
-        return join(xdgData, 'ownpilot');
+        return adoptLegacyDir(join(xdgData, 'leo'), join(xdgData, LEGACY_NAME));
       }
       // Fallback to dotfile in home
-      return join(homedir(), APP_NAME_UNIX);
+      return leoFolderIn(homedir());
     }
   }
 }
@@ -239,7 +236,7 @@ export function getDataDirectoryInfo(): {
   platform: string;
 } {
   const paths = getDataPaths();
-  const isDefaultLocation = !process.env.OWNPILOT_DATA_DIR;
+  const isDefaultLocation = !process.env.LEO_DATA_DIR;
 
   return {
     root: paths.root,

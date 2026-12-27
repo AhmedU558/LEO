@@ -20,6 +20,7 @@ import { randomUUID } from 'node:crypto';
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 import { getLog } from '../services/get-log.js';
+import { leoFolderIn } from '../legacy-names.js';
 
 /**
  * Reject userId values that could escape the per-user partition via `path.join`.
@@ -253,7 +254,7 @@ export class PersonalMemoryStore {
     assertSafeUserId(userId);
     this.userId = userId;
     const homeDir = process.env.HOME ?? process.env.USERPROFILE ?? '.';
-    this.storageDir = storageDir ?? path.join(homeDir, '.ownpilot', 'personal', userId);
+    this.storageDir = storageDir ?? path.join(leoFolderIn(homeDir), 'personal', userId);
   }
 
   /**

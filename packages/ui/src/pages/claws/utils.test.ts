@@ -27,7 +27,7 @@ describe('claws utils', () => {
     });
 
     it('uses same-origin credentials for cookie authentication', async () => {
-      localStorage.setItem('ownpilot-session-token', 'abc123');
+      localStorage.setItem('leo-session-token', 'abc123');
 
       await authedFetch('/api/v1/claws');
 
@@ -46,7 +46,7 @@ describe('claws utils', () => {
     });
 
     it('preserves caller-supplied headers and request options', async () => {
-      localStorage.setItem('ownpilot-session-token', 'tok');
+      localStorage.setItem('leo-session-token', 'tok');
 
       await authedFetch('/api/v1/claws/x', {
         method: 'POST',

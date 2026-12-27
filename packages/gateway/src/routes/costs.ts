@@ -7,9 +7,9 @@ import { getUserId } from './helpers.js';
 
 import { Hono } from 'hono';
 import { getLog } from '../services/log.js';
-import { estimateCost, MODEL_PRICING, formatCost } from '@ownpilot/core/costs';
-import type { AIProvider } from '@ownpilot/core/costs';
-import type { BudgetConfig } from '@ownpilot/core/costs';
+import { estimateCost, MODEL_PRICING, formatCost } from '@leo/core/costs';
+import type { AIProvider } from '@leo/core/costs';
+import type { BudgetConfig } from '@leo/core/costs';
 import { usageTracker, budgetManager } from '../services/usage-tracking.js';
 import { getUsageRepository } from '../db/repositories/costs/usage.js';
 import {

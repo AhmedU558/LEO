@@ -199,7 +199,7 @@ export function printPairingBanner(channelName: string, key: string): void {
   const pad = (s: string) => `║  ${s.padEnd(50)}  ║`;
   log.info(`\n╔${line}╗`);
   log.info(pad(''));
-  log.info(pad(`  🔑  OwnPilot — Channel Setup`));
+  log.info(pad(`  🔑  LEO — Channel Setup`));
   log.info(pad(`      ${channelName}`));
   log.info(pad(''));
   log.info(pad('  No owner is configured for this channel yet.'));

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    OwnPilot Setup Script (Windows PowerShell)
+    LEO Setup Script (Windows PowerShell)
 
 .DESCRIPTION
     Complete setup: Docker, dependencies, database, and development server
@@ -27,9 +27,9 @@ param(
 # Configuration
 $NODE_MIN_VERSION = 22
 $POSTGRES_PORT = 25432
-$POSTGRES_USER = "ownpilot"
-$POSTGRES_PASSWORD = "ownpilot_secret"
-$POSTGRES_DB = "ownpilot"
+$POSTGRES_USER = "leo"
+$POSTGRES_PASSWORD = "leo_secret"
+$POSTGRES_DB = "leo"
 
 # Colors (PowerShell doesn't support ANSI natively on all terminals)
 function Write-Info { Write-Host "[INFO] " -NoNewline -ForegroundColor Cyan; Write-Host $args[0] }
@@ -149,7 +149,7 @@ function Initialize-EnvFile {
         Write-Success "Created .env from .env.example"
     } else {
         $envContent = @"
-# OwnPilot Environment
+# LEO Environment
 PORT=8080
 UI_PORT=8199
 HOST=127.0.0.1
@@ -180,34 +180,34 @@ function Start-Postgres {
     Write-Info "Starting PostgreSQL with Docker..."
 
     # Check if container already running
-    $running = docker ps --format '{{.Names}}' | Where-Object { $_ -eq "ownpilot-db" }
+    $running = docker ps --format '{{.Names}}' | Where-Object { $_ -eq "leo-db" }
     if ($running) {
         Write-Warn "PostgreSQL container already running"
         return
     }
 
     # Check if container exists but stopped
-    $exists = docker ps -a --format '{{.Names}}' | Where-Object { $_ -eq "ownpilot-db" }
+    $exists = docker ps -a --format '{{.Names}}' | Where-Object { $_ -eq "leo-db" }
     if ($exists) {
         Write-Info "Starting existing container..."
-        docker start ownpilot-db
+        docker start leo-db
     } else {
         # Create and start new container
         docker run -d `
-            --name ownpilot-db `
+            --name leo-db `
             --restart unless-stopped `
             -e POSTGRES_USER=$POSTGRES_USER `
             -e POSTGRES_PASSWORD=$POSTGRES_PASSWORD `
             -e POSTGRES_DB=$POSTGRES_DB `
             -p "${POSTGRES_PORT}:5432" `
-            -v ownpilot-postgres-data:/var/lib/postgresql/data `
+            -v leo-postgres-data:/var/lib/postgresql/data `
             pgvector/pgvector:pgvector:pg16
 
         # Wait for PostgreSQL to be ready
         Write-Info "Waiting for PostgreSQL to be ready..."
         $attempt = 0
         while ($attempt -lt 30) {
-            $ready = docker exec ownpilot-db pg_isready -U $POSTGRES_USER 2>$null
+            $ready = docker exec leo-db pg_isready -U $POSTGRES_USER 2>$null
             if ($LASTEXITCODE -eq 0) { break }
             Start-Sleep -Seconds 1
             $attempt++
@@ -273,7 +273,7 @@ function Start-Development {
 function Main {
     Write-Host ""
     Write-Host "========================================" -ForegroundColor Cyan
-    Write-Host "  OwnPilot Setup (Windows PowerShell)" -ForegroundColor Cyan
+    Write-Host "  LEO Setup (Windows PowerShell)" -ForegroundColor Cyan
     Write-Host "========================================" -ForegroundColor Cyan
     Write-Host ""
 

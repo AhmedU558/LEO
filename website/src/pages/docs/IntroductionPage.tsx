@@ -127,19 +127,18 @@ export function IntroductionPage() {
       </p>
       <ul>
         <li>
-          <code>@ownpilot/core</code> — AI engine, 250+ tools, plugins, sandbox, crypto, privacy
-          (~62K LOC)
-        </li>
-        <li>
-          <code>@ownpilot/gateway</code> — Hono HTTP API server, 120+ route modules, 45+ DB
-          repositories (~76K LOC)
-        </li>
-        <li>
-          <code>@ownpilot/ui</code> — React 19 + Vite 7 + Tailwind CSS 4 frontend, 57+ pages (~40K
+          <code>@leo/core</code> — AI engine, 250+ tools, plugins, sandbox, crypto, privacy (~62K
           LOC)
         </li>
         <li>
-          <code>@ownpilot/cli</code> — Commander.js CLI for server and configuration management
+          <code>@leo/gateway</code> — Hono HTTP API server, 120+ route modules, 45+ DB repositories
+          (~76K LOC)
+        </li>
+        <li>
+          <code>@leo/ui</code> — React 19 + Vite 7 + Tailwind CSS 4 frontend, 57+ pages (~40K LOC)
+        </li>
+        <li>
+          <code>@leo/cli</code> — Commander.js CLI for server and configuration management
         </li>
       </ul>
       <p>
@@ -179,8 +178,8 @@ export function IntroductionPage() {
 
       <h2>Quickstart</h2>
       <CodeBlock
-        code={`git clone https://github.com/ownpilot/ownpilot.git
-cd ownpilot
+        code={`git clone https://github.com/AhmedU558/LEO.git
+cd leo
 docker compose --profile postgres up -d
 # Open http://localhost:8080 — configure your first AI provider in Settings → Config Center`}
         language="bash"

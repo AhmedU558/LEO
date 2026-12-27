@@ -583,7 +583,7 @@ export class ToolRegistry {
   }
 
   /**
-   * Register tools from an OwnPilot extension with sandboxed trust level.
+   * Register tools from a LEO extension with sandboxed trust level.
    * Qualifies names with ext.{extensionId}.{toolName}.
    */
   registerExtTools(
@@ -603,7 +603,7 @@ export class ToolRegistry {
   }
 
   /**
-   * Unregister all tools from an OwnPilot extension.
+   * Unregister all tools from a LEO extension.
    */
   unregisterExtTools(extensionId: string): number {
     return this.unregisterPlugin(`ext:${extensionId}` as PluginId);

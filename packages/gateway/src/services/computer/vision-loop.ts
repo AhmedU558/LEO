@@ -1,5 +1,5 @@
 import { randomUUID, createHash } from 'node:crypto';
-import { validateComputerObjective } from '@ownpilot/core/computer';
+import { validateComputerObjective } from '@leo/core/computer';
 import type {
   ComputerCompletionEvaluator,
   ComputerActionProposer,
@@ -7,7 +7,7 @@ import type {
   ComputerVisionResult,
   ComputerVisionOutcome,
   ComputerActionResult,
-} from '@ownpilot/core/computer';
+} from '@leo/core/computer';
 import { ComputerService, type BoundComputerProposal } from './service.js';
 import {
   executionTaskContext,

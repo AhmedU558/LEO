@@ -5,7 +5,7 @@ import {
   EXECUTION_TASK_TERMINAL,
   type ExecutionTask,
   type ExecutionTaskState,
-} from '@ownpilot/core/services';
+} from '@leo/core/services';
 
 const columns = `id, user_id AS "userId", workspace_id AS "workspaceId", workflow_id AS "workflowId",
  workflow_run_id AS "workflowRunId", state, version, request_key AS "requestKey", request_hash AS "requestHash",

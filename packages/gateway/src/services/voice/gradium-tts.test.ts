@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const config: Record<string, string | undefined> = {};
-vi.mock('@ownpilot/core/services', () => ({
+vi.mock('@leo/core/services', () => ({
   getConfigCenter: () => ({
     getApiKey: () => config.api_key,
     getFieldValue: (_service: string, field: string) => config[field],

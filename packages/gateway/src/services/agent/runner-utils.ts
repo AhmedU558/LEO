@@ -12,25 +12,20 @@
  * Trust boundary: Shared agent-runner helpers cast between typed tool-call envelopes and the executor's expected input shape. The executor contract is the trust boundary; the cast documents the call-site type agreement.
  */
 
-import { Agent, createProvider, type ProviderConfig, type Message } from '@ownpilot/core/agent';
-import {
-  ToolRegistry,
-  registerAllTools,
-  qualifyToolName,
-  type ToolCall,
-} from '@ownpilot/core/tools';
-import { calculateCost } from '@ownpilot/core/costs';
-import type { AIProvider } from '@ownpilot/core/costs';
-import type { ToolId } from '@ownpilot/core/types';
-import { getErrorMessage } from '@ownpilot/core/services';
-import { silentCatch } from '@ownpilot/core/utils';
+import { Agent, createProvider, type ProviderConfig, type Message } from '@leo/core/agent';
+import { ToolRegistry, registerAllTools, qualifyToolName, type ToolCall } from '@leo/core/tools';
+import { calculateCost } from '@leo/core/costs';
+import type { AIProvider } from '@leo/core/costs';
+import type { ToolId } from '@leo/core/types';
+import { getErrorMessage } from '@leo/core/services';
+import { silentCatch } from '@leo/core/utils';
 import { getLog } from '../log.js';
 import { createSwitchingProvider } from './model-switching.js';
 import { resolveForProcess } from '../llm/model-routing.js';
 import { getProviderApiKey, loadProviderConfig, NATIVE_PROVIDERS } from './cache.js';
 import { resolveAuthForRequest } from '../auth/oauth-flow.js';
-import { getLLMRouter, getConfigCenter } from '@ownpilot/core/services';
-import { estimateCost } from '@ownpilot/core/costs';
+import { getLLMRouter, getConfigCenter } from '@leo/core/services';
+import { estimateCost } from '@leo/core/costs';
 import { budgetManager } from '../usage-tracking.js';
 import {
   registerGatewayTools,

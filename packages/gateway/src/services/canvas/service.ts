@@ -6,14 +6,14 @@
  * renders agent-driven canvas changes live.
  */
 
-import { getLog } from '@ownpilot/core/services';
+import { getLog } from '@leo/core/services';
 import type {
   ICanvasService,
   CanvasElement,
   AddCanvasElementInput,
   UpdateCanvasElementInput,
   CanvasOpAction,
-} from '@ownpilot/core/services';
+} from '@leo/core/services';
 import { CanvasRepository } from '../../db/repositories/canvas.js';
 import { wsGateway } from '../../ws/server.js';
 

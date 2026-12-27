@@ -15,7 +15,7 @@ Ensure that NODE_ENV=production is set.
 ## Docker Deployment
 
 1. Build the production image:
-   \docker build -t ownpilot/leo:latest .\
+   \docker build -t leo/leo:latest .\
 2. Run via Docker Compose (using \docker-compose.prod.yml\):
    \docker-compose -f docker-compose.prod.yml up -d\
 

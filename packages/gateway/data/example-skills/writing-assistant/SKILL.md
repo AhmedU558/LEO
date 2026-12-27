@@ -2,7 +2,7 @@
 name: writing-assistant
 description: Helps improve writing quality — emails, documents, blog posts, and technical content. Provides editing, tone adjustment, structure suggestions, and grammar fixes. Use when the user asks to write, edit, review, or improve any text content.
 metadata:
-  author: ownpilot
+  author: leo
   version: "1.0.0"
 ---
 

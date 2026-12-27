@@ -35,7 +35,7 @@ import {
   getPlanService,
   type IDatabaseService,
   type ServiceMemoryEntry,
-} from '@ownpilot/core/services';
+} from '@leo/core/services';
 import { getLog } from '../log.js';
 
 // Re-export types and briefing utilities for backward compatibility
@@ -271,7 +271,7 @@ export class DashboardService {
       lastExecutionSummary: null,
     };
     try {
-      const { AgenticOrchestrator } = await import('@ownpilot/core/agentic');
+      const { AgenticOrchestrator } = await import('@leo/core/agentic');
       const orchestrator = new AgenticOrchestrator();
       const [stats, executions] = await Promise.all([
         orchestrator.getStats(),

@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const catalog: Record<string, { baseUrl?: string; models: unknown[] }> = {};
 const createFallbackProvider = vi.fn((config: unknown) => config);
-vi.mock('@ownpilot/core/agent', () => ({
+vi.mock('@leo/core/agent', () => ({
   getProviderConfig: (id: string) => catalog[id] ?? null,
   createFallbackProvider: (config: unknown) => createFallbackProvider(config),
 }));

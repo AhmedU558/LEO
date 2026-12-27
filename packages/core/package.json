@@ -1,7 +1,7 @@
 {
-  "name": "@ownpilot/core",
+  "name": "@leo/core",
   "version": "0.8.3",
-  "description": "OwnPilot Core - Secure AI agent engine and tool framework",
+  "description": "LEO Core - Secure AI agent engine and tool framework",
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -221,6 +221,12 @@
         "default": "./dist/analytics/index.js"
       }
     },
+    "./legacy-names": {
+      "import": {
+        "types": "./dist/legacy-names.d.ts",
+        "default": "./dist/legacy-names.js"
+      }
+    },
     "./version": {
       "import": {
         "types": "./dist/version.d.ts",
@@ -257,10 +263,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/ownpilot/ownpilot.git",
+    "url": "https://github.com/AhmedU558/LEO.git",
     "directory": "packages/core"
   },
-  "homepage": "https://ownpilot.com",
+  "homepage": "https://github.com/AhmedU558/LEO",
   "keywords": [
     "ai",
     "gateway",
@@ -270,7 +276,7 @@
     "audit",
     "plugin"
   ],
-  "author": "OwnPilot",
+  "author": "LEO",
   "license": "MIT",
   "dependencies": {
     "undici": ">=8.12.2"

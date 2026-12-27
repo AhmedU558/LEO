@@ -5,12 +5,12 @@
  * context management module (agent-context.ts) can import it without
  * creating a circular dependency.
  *
- * Depends only on @ownpilot/core (getLLMRouter) and the SessionInfo type —
+ * Depends only on @leo/core (getLLMRouter) and the SessionInfo type —
  * no gateway-internal imports, so it has no circular dependency risk.
  */
 
-import type { Agent } from '@ownpilot/core/agent';
-import { getLLMRouter } from '@ownpilot/core/services';
+import type { Agent } from '@leo/core/agent';
+import { getLLMRouter } from '@leo/core/services';
 import type { SessionInfo } from '../../types/index.js';
 
 /**

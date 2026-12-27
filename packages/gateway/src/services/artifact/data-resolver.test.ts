@@ -10,7 +10,7 @@
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { resolveBinding, resolveAllBindings } from './data-resolver.js';
-import type { DataBinding } from '@ownpilot/core/services';
+import type { DataBinding } from '@leo/core/services';
 
 // ============================================================================
 // Mocks
@@ -38,8 +38,8 @@ vi.mock('../../db/repositories/index.js', () => ({
   }),
 }));
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@ownpilot/core')>();
+vi.mock('@leo/core/services', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@leo/core')>();
   return {
     ...actual,
     getLog: () => ({ debug: vi.fn() }),

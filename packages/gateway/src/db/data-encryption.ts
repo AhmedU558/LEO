@@ -6,13 +6,13 @@
  * is a plain JSON object so it can live in JSONB columns unchanged.
  *
  * Key resolution order:
- *  1. OWNPILOT_ENCRYPTION_KEY env var — any non-empty string; the actual
+ *  1. LEO_ENCRYPTION_KEY env var — any non-empty string; the actual
  *     AES key is derived via SHA-256 so passphrases of any length work.
  *  2. Auto-generated key file <data>/credentials/data-encryption.key
  *     (32 random bytes, base64, mode 0600). Created on first use so
  *     encryption is on by default with zero setup.
  *
- * Escape hatch: OWNPILOT_DISABLE_DATA_ENCRYPTION=1 writes plaintext.
+ * Escape hatch: LEO_DISABLE_DATA_ENCRYPTION=1 writes plaintext.
  * Reads always decrypt envelopes when possible, regardless of the flag.
  *
  * If the key is lost (key file deleted, env var changed), encrypted values
@@ -64,7 +64,7 @@ let cachedKey: Buffer | null = null;
 export function getDataEncryptionKey(): Buffer {
   if (cachedKey) return cachedKey;
 
-  const envKey = process.env.OWNPILOT_ENCRYPTION_KEY?.trim();
+  const envKey = process.env.LEO_ENCRYPTION_KEY?.trim();
   if (envKey) {
     cachedKey = createHash('sha256').update(envKey).digest();
     return cachedKey;
@@ -102,7 +102,7 @@ export function resetDataEncryptionKeyCache(): void {
  * Whether encrypt-on-write is enabled (default: yes).
  */
 export function isDataEncryptionEnabled(): boolean {
-  const flag = process.env.OWNPILOT_DISABLE_DATA_ENCRYPTION;
+  const flag = process.env.LEO_DISABLE_DATA_ENCRYPTION;
   return flag !== '1' && flag !== 'true';
 }
 

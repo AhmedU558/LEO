@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS user_extensions (
   version TEXT NOT NULL DEFAULT '1.0.0',
   description TEXT,
   category TEXT NOT NULL DEFAULT 'general',
-  format TEXT NOT NULL DEFAULT 'ownpilot',
+  format TEXT NOT NULL DEFAULT 'leo',
   icon TEXT,
   author_name TEXT,
   manifest JSONB NOT NULL DEFAULT '{}',

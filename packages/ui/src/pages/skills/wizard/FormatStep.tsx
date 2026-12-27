@@ -1,6 +1,6 @@
 import { BookOpen, Wrench } from '../../../components/icons';
 
-export type SkillFormat = 'agentskills' | 'ownpilot';
+export type SkillFormat = 'agentskills' | 'leo';
 
 interface FormatStepProps {
   selected: SkillFormat | null;
@@ -32,7 +32,7 @@ const OPTIONS: {
     badgeLabel: 'Recommended',
   },
   {
-    id: 'ownpilot',
+    id: 'leo',
     icon: Wrench,
     title: 'Extension',
     subtitle: 'LEO native format',

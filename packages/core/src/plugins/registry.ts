@@ -28,6 +28,7 @@ import type {
   PluginPublicAPI,
   PluginStorage,
 } from './types.js';
+import { leoFolderIn } from '../legacy-names.js';
 
 const log = getLog('PluginRegistry');
 
@@ -49,7 +50,7 @@ export class PluginRegistry {
 
   constructor(storageDir?: string) {
     const homeDir = process.env.HOME ?? process.env.USERPROFILE ?? '.';
-    this.storageDir = storageDir ?? path.join(homeDir, '.ownpilot', 'plugins');
+    this.storageDir = storageDir ?? path.join(leoFolderIn(homeDir), 'plugins');
   }
 
   /** Run an async function under the registry lock to prevent concurrent mutations */

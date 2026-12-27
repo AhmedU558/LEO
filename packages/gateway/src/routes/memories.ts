@@ -10,7 +10,7 @@ import { getUserId } from './helpers.js';
 
 import { Hono } from 'hono';
 import { MemoryServiceError } from '../services/memory-service.js';
-import { getMemoryService } from '@ownpilot/core/services';
+import { getMemoryService } from '@leo/core/services';
 import {
   apiResponse,
   apiError,

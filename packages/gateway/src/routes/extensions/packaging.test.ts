@@ -14,7 +14,7 @@ import { errorHandler } from '../../middleware/error-handler.js';
 // Mocks
 // ---------------------------------------------------------------------------
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -186,9 +186,9 @@ describe('Extensions Packaging Routes', () => {
       expect(content).toContain('# Instructions');
     });
 
-    it('ZIP contains extension.json for ownpilot format', async () => {
+    it('ZIP contains extension.json for leo format', async () => {
       mockExtService.getById.mockReturnValue(
-        makeExt({ manifest: { format: 'ownpilot', name: 'My Tool', tools: [] } })
+        makeExt({ manifest: { format: 'leo', name: 'My Tool', tools: [] } })
       );
 
       const res = await app.request('/ext/ext-1/package');
@@ -199,7 +199,7 @@ describe('Extensions Packaging Routes', () => {
 
     it('extension.json does not include _security field', async () => {
       mockExtService.getById.mockReturnValue(
-        makeExt({ manifest: { format: 'ownpilot', name: 'Tool', _security: { secret: 'abc' } } })
+        makeExt({ manifest: { format: 'leo', name: 'Tool', _security: { secret: 'abc' } } })
       );
 
       const res1 = await app.request('/ext/ext-1/package');

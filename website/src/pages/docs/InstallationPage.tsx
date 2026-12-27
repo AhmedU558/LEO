@@ -106,8 +106,8 @@ npm install -g pnpm`}
 
       <h2>Clone the repository</h2>
       <CodeBlock
-        code={`git clone https://github.com/ownpilot/ownpilot.git
-cd ownpilot`}
+        code={`git clone https://github.com/AhmedU558/LEO.git
+cd leo`}
         language="bash"
       />
 
@@ -164,21 +164,21 @@ cd ownpilot`}
             <td>
               <code>POSTGRES_USER</code>
             </td>
-            <td>ownpilot</td>
+            <td>leo</td>
             <td>Database user</td>
           </tr>
           <tr>
             <td>
               <code>POSTGRES_PASSWORD</code>
             </td>
-            <td>ownpilot_secret</td>
+            <td>leo_secret</td>
             <td>Database password</td>
           </tr>
           <tr>
             <td>
               <code>POSTGRES_DB</code>
             </td>
-            <td>ownpilot</td>
+            <td>leo</td>
             <td>Database name</td>
           </tr>
           <tr>
@@ -211,20 +211,20 @@ cd ownpilot`}
         code={`docker compose --profile postgres up -d
 
 # Verify it's ready
-docker exec ownpilot-db pg_isready -U ownpilot`}
+docker exec leo-db pg_isready -U leo`}
         language="bash"
       />
 
       <h3>Option B: Manual Docker</h3>
       <CodeBlock
         code={`docker run -d \\
-  --name ownpilot-db \\
+  --name leo-db \\
   --restart unless-stopped \\
-  -e POSTGRES_USER=ownpilot \\
-  -e POSTGRES_PASSWORD=ownpilot_secret \\
-  -e POSTGRES_DB=ownpilot \\
+  -e POSTGRES_USER=leo \\
+  -e POSTGRES_PASSWORD=leo_secret \\
+  -e POSTGRES_DB=leo \\
   -p 25432:5432 \\
-  -v ownpilot-postgres-data:/var/lib/postgresql/data \\
+  -v leo-postgres-data:/var/lib/postgresql/data \\
   pgvector/pgvector:pg16`}
         language="bash"
       />
@@ -265,13 +265,13 @@ netstat -ano | findstr :8080`}
       <h3>PostgreSQL connection failed</h3>
       <CodeBlock
         code={`# Check container status
-docker ps | grep ownpilot
+docker ps | grep leo
 
 # Check logs
-docker logs ownpilot-db
+docker logs leo-db
 
 # Restart container
-docker restart ownpilot-db`}
+docker restart leo-db`}
         language="bash"
       />
 

@@ -79,7 +79,7 @@ const mockBudgetManager = {
   emit: vi.fn(),
 };
 
-vi.mock('@ownpilot/core/costs', async (importOriginal) => {
+vi.mock('@leo/core/costs', async (importOriginal) => {
   const original = await importOriginal<Record<string, unknown>>();
   return {
     ...original,
@@ -290,7 +290,7 @@ describe('Cost Routes', () => {
     });
 
     it('returns 500 when estimateCost throws', async () => {
-      const { estimateCost } = await import('@ownpilot/core');
+      const { estimateCost } = await import('@leo/core');
       vi.mocked(estimateCost).mockImplementationOnce(() => {
         throw new Error('rate limited');
       });

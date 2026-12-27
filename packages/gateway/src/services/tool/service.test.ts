@@ -436,7 +436,7 @@ describe('ToolService', () => {
       const middleware = { name: 'test-mw', handler: () => {} };
 
       const svc = new ToolService();
-      svc.use(middleware as unknown as import('@ownpilot/core').ToolMiddleware);
+      svc.use(middleware as unknown as import('@leo/core').ToolMiddleware);
 
       expect(mockUse).toHaveBeenCalledOnce();
       expect(mockUse).toHaveBeenCalledWith(middleware);
@@ -447,8 +447,8 @@ describe('ToolService', () => {
       const mw2 = { name: 'mw2' };
 
       const svc = new ToolService();
-      svc.use(mw1 as unknown as import('@ownpilot/core').ToolMiddleware);
-      svc.use(mw2 as unknown as import('@ownpilot/core').ToolMiddleware);
+      svc.use(mw1 as unknown as import('@leo/core').ToolMiddleware);
+      svc.use(mw2 as unknown as import('@leo/core').ToolMiddleware);
 
       expect(mockUse).toHaveBeenCalledTimes(2);
       expect(mockUse).toHaveBeenNthCalledWith(1, mw1);

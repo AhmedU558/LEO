@@ -8,8 +8,8 @@
  *        log_habit, get_today_habits, get_habit_stats, archive_habit
  */
 
-import type { ToolDefinition } from '@ownpilot/core/tools';
-import { getErrorMessage } from '@ownpilot/core/services';
+import type { ToolDefinition } from '@leo/core/tools';
+import { getErrorMessage } from '@leo/core/services';
 import { HabitsRepository } from '../db/repositories/habits.js';
 import type { ToolExecutionResult } from '../services/tool/executor.js';
 import { wsGateway } from '../ws/server.js';

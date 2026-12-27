@@ -54,7 +54,7 @@ export function useSkipHome({
   defaultTab,
   onNavigate,
 }: UseSkipHomeOptions): UseSkipHomeResult {
-  const SKIP_HOME_KEY = `ownpilot:${pageName}:skipHome`;
+  const SKIP_HOME_KEY = `leo:${pageName}:skipHome`;
   const [skipHome, setSkipHome] = useState(() => {
     try {
       return localStorage.getItem(SKIP_HOME_KEY) === 'true';

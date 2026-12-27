@@ -10,24 +10,24 @@
 import { existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import type { Browser, Page, SerializedAXNode, BrowserContext } from 'puppeteer-core';
-import { hasPII, detectPII } from '@ownpilot/core/privacy';
-import { getLog, getConfigCenter } from '@ownpilot/core/services';
+import { hasPII, detectPII } from '@leo/core/privacy';
+import { getLog, getConfigCenter } from '@leo/core/services';
 import { isBlockedUrl, isPrivateUrlAsync } from '../utils/ssrf.js';
-import { PolicyEngine } from '@ownpilot/core/security';
+import { PolicyEngine } from '@leo/core/security';
 import type {
   ComputerSessionBinding,
   ComputerRedactionLayout,
   ComputerRedactionControl,
   ComputerControlKind,
-} from '@ownpilot/core/computer';
-import { COMPUTER_SENSITIVE_KINDS, disclosableText } from '@ownpilot/core/computer';
+} from '@leo/core/computer';
+import { COMPUTER_SENSITIVE_KINDS, disclosableText } from '@leo/core/computer';
 import {
   COMPUTER_VIEWPORT,
   COMPUTER_MAX_SCREENSHOT_BYTES,
   COMPUTER_KEYS,
   COMPUTER_HOTKEYS,
   validateComputerPoint,
-} from '@ownpilot/core/computer';
+} from '@leo/core/computer';
 
 const log = getLog('BrowserService');
 

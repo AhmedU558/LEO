@@ -111,7 +111,7 @@ function CompactProviderSelector() {
   // Provider name resolution (localStorage cache from ChatPage)
   const providerNamesCache = useMemo(() => {
     try {
-      return JSON.parse(localStorage.getItem('ownpilot-provider-names') ?? '{}') as Record<
+      return JSON.parse(localStorage.getItem('leo-provider-names') ?? '{}') as Record<
         string,
         string
       >;

@@ -10,7 +10,7 @@ This document defines the single tool-calling contract for CLI-backed chat provi
 
 ## Runtime Modes
 
-- Native MCP: provider calls the `ownpilot` MCP server directly.
+- Native MCP: provider calls the `leo` MCP server directly.
 - Structured bridge: provider returns a strict JSON envelope that the gateway executes.
 
 Both modes map to the same loop:
@@ -40,7 +40,7 @@ When native MCP is not available or not reliable enough, the provider must retur
 
 ```json
 {
-  "type": "ownpilot_tool_intent",
+  "type": "leo_tool_intent",
   "calls": [
     {
       "name": "use_tool",
@@ -59,7 +59,7 @@ When native MCP is not available or not reliable enough, the provider must retur
 
 ```json
 {
-  "type": "ownpilot_final_response",
+  "type": "leo_final_response",
   "content": "You have 3 pending tasks."
 }
 ```
@@ -70,7 +70,7 @@ The gateway feeds tool execution results back to the model as JSON:
 
 ```json
 {
-  "type": "ownpilot_tool_results",
+  "type": "leo_tool_results",
   "results": [
     {
       "toolCallId": "bridge_123",
@@ -84,9 +84,9 @@ The gateway feeds tool execution results back to the model as JSON:
 ## Validation Rules
 
 - The provider output must be one valid JSON object.
-- `ownpilot_tool_intent` must contain at least one valid call.
+- `leo_tool_intent` must contain at least one valid call.
 - Each call must include `name` and object `arguments`.
-- `ownpilot_final_response` must contain string `content`.
+- `leo_final_response` must contain string `content`.
 - If parsing fails, the gateway sends one or more repair turns asking for valid JSON only.
 
 ## Compatibility

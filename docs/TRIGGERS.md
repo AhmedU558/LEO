@@ -226,7 +226,7 @@ Standard 5-field cron: `minute hour day-of-month month day-of-week`
 | `0 2 * * *`    | Every day at 02:00               |
 | `0 21 * * *`   | Every day at 21:00               |
 
-**Validation:** Cron expressions are validated at creation time using the `validateCronExpression` utility from `@ownpilot/core`. Invalid expressions are rejected with a `400 INVALID_CRON` error. Additionally, the system verifies that the expression produces a valid next fire time -- if it does not, creation is blocked.
+**Validation:** Cron expressions are validated at creation time using the `validateCronExpression` utility from `@leo/core`. Invalid expressions are rejected with a `400 INVALID_CRON` error. Additionally, the system verifies that the expression produces a valid next fire time -- if it does not, creation is blocked.
 
 **Lifecycle:**
 

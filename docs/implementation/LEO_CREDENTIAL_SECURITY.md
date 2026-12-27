@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Adapts OwnPilot's credential infrastructure to strictly scope and hide sensitive material from the LLM execution boundary.
+Adapts LEO's credential infrastructure to strictly scope and hide sensitive material from the LLM execution boundary.
 
 ## Requirements
 

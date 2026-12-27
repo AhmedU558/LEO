@@ -7,8 +7,8 @@
 
 import { readFileSync, existsSync, rmSync } from 'fs';
 import { resolve } from 'path';
-import { getEventSystem } from '@ownpilot/core/events';
-import type { IExtensionService } from '@ownpilot/core/services';
+import { getEventSystem } from '@leo/core/events';
+import type { IExtensionService } from '@leo/core/services';
 import { extensionsRepo, type ExtensionRecord } from '../../db/repositories/extensions.js';
 import {
   validateManifest,
@@ -65,8 +65,8 @@ export interface ToolDefinitionForRegistry {
   extensionId: string;
   /** Original extension tool definition (for code execution) */
   extensionTool: ExtensionToolDefinition;
-  /** Format of the parent extension ('ownpilot' or 'agentskills') */
-  format?: 'ownpilot' | 'agentskills';
+  /** Format of the parent extension ('leo' or 'agentskills') */
+  format?: 'leo' | 'agentskills';
 }
 
 // =============================================================================
@@ -140,7 +140,7 @@ export class ExtensionService implements IExtensionService {
     }
 
     if (manifestPath.endsWith('.md')) {
-      // OwnPilot extension markdown format
+      // LEO extension markdown format
       try {
         manifest = parseExtensionMarkdown(rawContent);
       } catch (e) {
@@ -150,7 +150,7 @@ export class ExtensionService implements IExtensionService {
         );
       }
     } else {
-      // OwnPilot extension JSON format
+      // LEO extension JSON format
       let parsed: unknown;
       try {
         parsed = JSON.parse(rawContent);
@@ -210,7 +210,7 @@ export class ExtensionService implements IExtensionService {
     if (securityResult.warnings.length > 0) {
       log.warn('Extension installed with security warnings', {
         extensionId: manifest.id,
-        format: manifest.format ?? 'ownpilot',
+        format: manifest.format ?? 'leo',
         riskLevel: securityResult.riskLevel,
         warnings: securityResult.warnings,
       });
@@ -268,7 +268,7 @@ export class ExtensionService implements IExtensionService {
       version: manifest.version,
       description: manifest.description,
       category: manifest.category ?? 'other',
-      format: manifest.format ?? 'ownpilot',
+      format: manifest.format ?? 'leo',
       icon: manifest.icon,
       authorName: manifest.author?.name,
       manifest,
@@ -297,7 +297,7 @@ export class ExtensionService implements IExtensionService {
       extensionId: manifest.id,
       userId,
       name: manifest.name,
-      format: manifest.format ?? 'ownpilot',
+      format: manifest.format ?? 'leo',
     });
 
     log.info(`Installed extension "${manifest.name}" v${manifest.version}`, {
@@ -330,7 +330,7 @@ export class ExtensionService implements IExtensionService {
     const deleted = await extensionsRepo.delete(id);
 
     if (deleted) {
-      // Hard-delete the skill's files when they live in a writable, OwnPilot-managed
+      // Hard-delete the skill's files when they live in a writable, LEO-managed
       // scan directory (uploads, personal/workspace skills). Without this the manifest
       // stays on disk and the startup scanner keeps re-discovering it — a soft delete
       // that masquerades as a real one. Bundled (read-only) skills return null here and
@@ -497,8 +497,8 @@ export class ExtensionService implements IExtensionService {
     const defs: ToolDefinitionForRegistry[] = [];
 
     for (const pkg of enabled) {
-      // OwnPilot extensions: register their inline JS tools
-      const pkgFormat = (pkg.manifest.format ?? 'ownpilot') as 'ownpilot' | 'agentskills';
+      // LEO extensions: register their inline JS tools
+      const pkgFormat = (pkg.manifest.format ?? 'leo') as 'leo' | 'agentskills';
       for (const tool of pkg.manifest.tools) {
         defs.push({
           name: tool.name,
@@ -518,11 +518,11 @@ export class ExtensionService implements IExtensionService {
       // directs the LLM to run those scripts via execute_shell / _python /
       // _javascript. Installing a skill therefore implicitly elevates host
       // capability without operator consent. We now require the operator to
-      // explicitly opt in via OWNPILOT_ENABLE_SKILL_SCRIPTS=true. When the
+      // explicitly opt in via LEO_ENABLE_SKILL_SCRIPTS=true. When the
       // env is unset, skills still install (SKILL.md, instructions, manifest
       // tools all work) — but `script_paths` no longer auto-create callable
       // shell/python bridges.
-      const SKILL_SCRIPTS_ENABLED = process.env.OWNPILOT_ENABLE_SKILL_SCRIPTS === 'true';
+      const SKILL_SCRIPTS_ENABLED = process.env.LEO_ENABLE_SKILL_SCRIPTS === 'true';
       if (
         pkg.manifest.format === 'agentskills' &&
         pkg.manifest.script_paths?.length &&
@@ -655,7 +655,7 @@ export class ExtensionService implements IExtensionService {
       id: pkg.id,
       name: pkg.manifest.name,
       description: pkg.manifest.description,
-      format: pkg.manifest.format ?? 'ownpilot',
+      format: pkg.manifest.format ?? 'leo',
       category: pkg.manifest.category,
       toolNames: (pkg.manifest.tools ?? []).map((t) => t.name),
       keywords: pkg.manifest.keywords ?? pkg.manifest.tags,

@@ -1,11 +1,11 @@
 import sharp from 'sharp';
-import type { ScreenshotRedactor } from '@ownpilot/core/computer';
+import type { ScreenshotRedactor } from '@leo/core/computer';
 import {
   COMPUTER_VIEWPORT,
   COMPUTER_MAX_SCREENSHOT_BYTES,
   COMPUTER_SENSITIVE_KINDS,
   disclosableText,
-} from '@ownpilot/core/computer';
+} from '@leo/core/computer';
 
 /** Page-derived text is escaped before it enters the SVG mask. */
 function escapeXml(value: string): string {

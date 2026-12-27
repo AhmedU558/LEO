@@ -34,7 +34,7 @@ import { modelConfigsRepo } from '../../db/repositories/model-configs.js';
 import { channelSessionsRepo } from '../../db/repositories/channels/sessions.js';
 import { channelMessagesRepo } from '../../db/repositories/channels/messages.js';
 import { channelUsersRepo } from '../../db/repositories/channels/users.js';
-import { getChannelService, hasChannelService } from '@ownpilot/core/channels';
+import { getChannelService, hasChannelService } from '@leo/core/channels';
 import { wsGateway } from '../../ws/server.js';
 import { randomUUID } from 'node:crypto';
 import { getOwnerUserId, getOwnerChatId } from '../../services/pairing-service.js';
@@ -44,7 +44,7 @@ import {
   isValidKeepRecentMessages,
   MAX_KEEP_RECENT_MESSAGES,
 } from '../../services/agent/compaction-policy.js';
-import type { ChannelIncomingMessage } from '@ownpilot/core/channels';
+import type { ChannelIncomingMessage } from '@leo/core/channels';
 
 const log = getLog('ChatHistory');
 

@@ -5,9 +5,9 @@
  * in channel connect/disconnect/logout flows.
  */
 
-import { getEventBus, createEvent } from '@ownpilot/core/events';
-import { ChannelEvents, type ChannelConnectionEventData } from '@ownpilot/core/channels';
-import type { ChannelPlatform } from '@ownpilot/core/channels';
+import { getEventBus, createEvent } from '@leo/core/events';
+import { ChannelEvents, type ChannelConnectionEventData } from '@leo/core/channels';
+import type { ChannelPlatform } from '@leo/core/channels';
 import { wsGateway } from '../ws/server.js';
 import { getLog } from '../services/log.js';
 

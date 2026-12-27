@@ -13,7 +13,7 @@ import type {
   NormalizedMessage,
   MessageProcessingResult,
   PipelineContext,
-} from '@ownpilot/core/services';
+} from '@leo/core/services';
 
 // ============================================================================
 // Mocks — vi.hoisted() ensures variables are available in hoisted vi.mock()

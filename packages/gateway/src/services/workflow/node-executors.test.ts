@@ -131,8 +131,8 @@ const mockProvider = {
   complete: vi.fn(),
 };
 
-vi.mock('@ownpilot/core/agent', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@ownpilot/core')>();
+vi.mock('@leo/core/agent', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@leo/core')>();
   return {
     ...actual,
     createProvider: vi.fn(() => mockProvider),
@@ -905,7 +905,7 @@ describe('executeLlmNode', () => {
     await executeLlmNode(node, {}, {});
 
     // createProvider should have been called with the custom key
-    const { createProvider } = await import('@ownpilot/core');
+    const { createProvider } = await import('@leo/core');
     expect(createProvider).toHaveBeenCalledWith(
       expect.objectContaining({ apiKey: 'custom-key-123' })
     );
@@ -948,7 +948,7 @@ describe('executeLlmNode', () => {
 
     await executeLlmNode(node, {}, {});
 
-    const { createProvider } = await import('@ownpilot/core');
+    const { createProvider } = await import('@leo/core');
     expect(createProvider).toHaveBeenCalledWith(
       expect.objectContaining({ baseUrl: 'https://custom-api.example.com' })
     );

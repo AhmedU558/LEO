@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ToolContext } from '@ownpilot/core/tools';
+import type { ToolContext } from '@leo/core/tools';
 import type { AppWindow, Control } from './rules.js';
 
 const callHelper = vi.hoisted(() => vi.fn());

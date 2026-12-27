@@ -11,7 +11,7 @@ import { getUserId } from './helpers.js';
  */
 
 import { Hono } from 'hono';
-import { analyzeToolCode, calculateSecurityScore } from '@ownpilot/core/sandbox';
+import { analyzeToolCode, calculateSecurityScore } from '@leo/core/sandbox';
 import {
   scanPlatform,
   scanExtensions,

@@ -1,21 +1,22 @@
 #!/usr/bin/env node
 /**
- * OwnPilot CLI MCP Server
+ * LEO CLI MCP Server
  *
- * Standalone stdio MCP server that exposes OwnPilot's 4 meta-tools
+ * Standalone stdio MCP server that exposes LEO's 4 meta-tools
  * to CLI tools (Claude Code, Gemini CLI, Codex CLI).
  *
  * The CLIs spawn this as a child process via MCP stdio transport.
- * It proxies tool calls to OwnPilot's HTTP API.
+ * It proxies tool calls to LEO's HTTP API.
  *
  * Usage:
- *   OWNPILOT_URL=http://localhost:8080 node cli-mcp-server.js
+ *   LEO_URL=http://localhost:8080 node cli-mcp-server.js
  *
  * Environment:
- *   OWNPILOT_URL   — OwnPilot gateway base URL (default: http://localhost:8080)
- *   OWNPILOT_KEY   — Optional API key for authentication
+ *   LEO_URL   — LEO gateway base URL (default: http://localhost:8080)
+ *   LEO_KEY   — Optional API key for authentication
  */
 
+import '@leo/core/legacy-names';
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { ListToolsRequestSchema, CallToolRequestSchema } from '@modelcontextprotocol/sdk/types.js';
@@ -24,18 +25,18 @@ import { ListToolsRequestSchema, CallToolRequestSchema } from '@modelcontextprot
 // Config
 // =============================================================================
 
-const OWNPILOT_URL = process.env.OWNPILOT_URL || 'http://localhost:8080';
-const OWNPILOT_KEY = process.env.OWNPILOT_KEY || '';
+const LEO_URL = process.env.LEO_URL || 'http://localhost:8080';
+const LEO_KEY = process.env.LEO_KEY || '';
 
 // =============================================================================
-// Tool Definitions (matching OwnPilot's 4 meta-tools)
+// Tool Definitions (matching LEO's 4 meta-tools)
 // =============================================================================
 
 const TOOLS = [
   {
     name: 'search_tools',
     description:
-      'Search OwnPilot tools by keyword or intent. AND matching: "email send" finds send_email. Use "all" to list every tool. Returns parameter docs by default.',
+      'Search LEO tools by keyword or intent. AND matching: "email send" finds send_email. Use "all" to list every tool. Returns parameter docs by default.',
     inputSchema: {
       type: 'object' as const,
       properties: {
@@ -59,7 +60,7 @@ const TOOLS = [
   {
     name: 'get_tool_help',
     description:
-      'Get parameter docs for one or more OwnPilot tools by name. Accepts tool_name (single) or tool_names (array).',
+      'Get parameter docs for one or more LEO tools by name. Accepts tool_name (single) or tool_names (array).',
     inputSchema: {
       type: 'object' as const,
       properties: {
@@ -78,7 +79,7 @@ const TOOLS = [
   {
     name: 'use_tool',
     description:
-      'Execute any OwnPilot tool by its qualified name (namespace.tool_name). Core tools: "core.*", custom: "custom.*". Use search_tools first to discover available tools and their parameters.',
+      'Execute any LEO tool by its qualified name (namespace.tool_name). Core tools: "core.*", custom: "custom.*". Use search_tools first to discover available tools and their parameters.',
     inputSchema: {
       type: 'object' as const,
       properties: {
@@ -98,7 +99,7 @@ const TOOLS = [
   {
     name: 'batch_use_tool',
     description:
-      'Execute multiple OwnPilot tools in parallel. Faster than sequential use_tool calls. Max 20 per batch.',
+      'Execute multiple LEO tools in parallel. Faster than sequential use_tool calls. Max 20 per batch.',
     inputSchema: {
       type: 'object' as const,
       properties: {
@@ -121,20 +122,20 @@ const TOOLS = [
 ];
 
 // =============================================================================
-// HTTP Proxy to OwnPilot API
+// HTTP Proxy to LEO API
 // =============================================================================
 
-async function callOwnPilotTool(
+async function callLeoTool(
   toolName: string,
   args: Record<string, unknown>
 ): Promise<{ content: string; isError: boolean }> {
-  const url = `${OWNPILOT_URL}/api/v1/mcp/tool-call`;
+  const url = `${LEO_URL}/api/v1/mcp/tool-call`;
 
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
   };
-  if (OWNPILOT_KEY) {
-    headers['Authorization'] = `Bearer ${OWNPILOT_KEY}`;
+  if (LEO_KEY) {
+    headers['Authorization'] = `Bearer ${LEO_KEY}`;
   }
 
   try {
@@ -147,7 +148,7 @@ async function callOwnPilotTool(
     if (!response.ok) {
       const text = await response.text();
       return {
-        content: `OwnPilot API error (${response.status}): ${text}`,
+        content: `LEO API error (${response.status}): ${text}`,
         isError: true,
       };
     }
@@ -166,13 +167,13 @@ async function callOwnPilotTool(
     }
 
     return {
-      content: data.error?.message ?? 'Unknown error from OwnPilot',
+      content: data.error?.message ?? 'Unknown error from LEO',
       isError: true,
     };
   } catch (error) {
     const msg = error instanceof Error ? error.message : String(error);
     return {
-      content: `Failed to connect to OwnPilot at ${OWNPILOT_URL}: ${msg}`,
+      content: `Failed to connect to LEO at ${LEO_URL}: ${msg}`,
       isError: true,
     };
   }
@@ -185,7 +186,7 @@ async function callOwnPilotTool(
 function createServer(): Server {
   const server = new Server(
     {
-      name: 'ownpilot',
+      name: 'leo',
       version: '1.0.0',
     },
     {
@@ -205,7 +206,7 @@ function createServer(): Server {
     const { name, arguments: args } = request.params;
     const toolArgs = (args ?? {}) as Record<string, unknown>;
 
-    const result = await callOwnPilotTool(name, toolArgs);
+    const result = await callLeoTool(name, toolArgs);
 
     return {
       content: [{ type: 'text' as const, text: result.content }],
@@ -241,9 +242,9 @@ async function main(): Promise<void> {
 // Only auto-start when run directly (not during tests)
 if (!process.env.VITEST) {
   main().catch((error) => {
-    process.stderr.write(`OwnPilot MCP server error: ${error}\n`);
+    process.stderr.write(`LEO MCP server error: ${error}\n`);
     process.exit(1);
   });
 }
 
-export { createServer, callOwnPilotTool, TOOLS };
+export { createServer, callLeoTool, TOOLS };

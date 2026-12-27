@@ -40,7 +40,7 @@ import type {
 } from '../api/endpoints/mcp';
 
 // =============================================================================
-import { OwnPilotServerSection } from './McpServersPage.OwnPilotSection';
+import { LeoServerSection } from './McpServersPage.LeoSection';
 
 // =============================================================================
 // Status helpers
@@ -974,7 +974,7 @@ export function McpServersPage() {
       {activeTab === 'servers' && (
         <div className="max-w-3xl mx-auto p-6 space-y-8 flex-1 overflow-y-auto w-full">
           {/* Section 1: LEO as MCP Server */}
-          <OwnPilotServerSection />
+          <LeoServerSection />
 
           {/* Section 2: External MCP Servers (Client) */}
           <div className="space-y-4">

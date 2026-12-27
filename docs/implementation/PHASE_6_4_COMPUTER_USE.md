@@ -95,12 +95,12 @@ $env:LEO_QA_BROWSER='1'
 $env:PUPPETEER_EXECUTABLE_PATH='C:\Program Files\Google\Chrome\Application\chrome.exe'
 $env:pnpm_config_verify_deps_before_run='false'
 
-pnpm --filter @ownpilot/core test --maxWorkers=2
-pnpm --filter @ownpilot/ui test --maxWorkers=2
-pnpm --filter @ownpilot/gateway test --maxWorkers=2
-pnpm --filter @ownpilot/gateway typecheck
-pnpm --filter @ownpilot/gateway lint
-pnpm --filter @ownpilot/gateway build
+pnpm --filter @leo/core test --maxWorkers=2
+pnpm --filter @leo/ui test --maxWorkers=2
+pnpm --filter @leo/gateway test --maxWorkers=2
+pnpm --filter @leo/gateway typecheck
+pnpm --filter @leo/gateway lint
+pnpm --filter @leo/gateway build
 git diff --check
 git status --short
 ```
@@ -149,7 +149,7 @@ systems. Gateway PostgreSQL computer-flow tests use a deterministic actuator wit
 workflow runtime and approvals; separate provider tests exercise real Chrome.
 
 Required integration services and variables are listed above. The test setup supplies the fixed
-`OWNPILOT_ENCRYPTION_KEY` test value when absent. No real account credentials are required. The local
+`LEO_ENCRYPTION_KEY` test value when absent. No real account credentials are required. The local
 pnpm 11 wrapper warns about legacy package-level pnpm settings; dependencies and configuration were
 not changed. Normal Git hooks use the installed pnpm 10 toolchain.
 

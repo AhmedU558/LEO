@@ -18,11 +18,11 @@ const fakeEmbeddingServiceForMemory = {
   isAvailable: () => mockEmbeddingAvailable(),
   generateEmbedding: (...args: unknown[]) => mockGenerateEmbedding(...args),
 };
-vi.mock('@ownpilot/core/events', () => ({
+vi.mock('@leo/core/events', () => ({
   getEventSystem: () => ({ emit: mockEmit }),
 }));
 
-vi.mock('@ownpilot/core/services', () => ({
+vi.mock('@leo/core/services', () => ({
   getServiceRegistry: () => ({
     get: (token: { key: string }) => {
       if (token.key === 'embedding') return fakeEmbeddingServiceForMemory;
@@ -63,7 +63,7 @@ vi.mock('../db/repositories/memories.js', () => ({
 
 // Embedding queue is no longer directly imported — memory service emits events instead.
 
-// Mock embedding service (used via registry in @ownpilot/core mock above)
+// Mock embedding service (used via registry in @leo/core mock above)
 const mockEmbeddingAvailable = vi.fn().mockReturnValue(false);
 const mockGenerateEmbedding = vi.fn();
 

@@ -231,10 +231,10 @@ export function generateOpenApiSpec(app: Pick<Hono, 'routes'>, version: string):
   return {
     openapi: '3.1.0',
     info: {
-      title: 'OwnPilot Gateway API',
+      title: 'LEO Gateway API',
       version,
       description:
-        'Auto-generated inventory of OwnPilot HTTP endpoints. Schemas are minimal — every operation returns the standard ApiResponseEnvelope on success or ApiErrorEnvelope on failure. Path parameters are documented; request/response bodies are not (yet).',
+        'Auto-generated inventory of LEO HTTP endpoints. Schemas are minimal — every operation returns the standard ApiResponseEnvelope on success or ApiErrorEnvelope on failure. Path parameters are documented; request/response bodies are not (yet).',
     },
     servers: [{ url: '/', description: 'Same-origin (this gateway)' }],
     tags: [...tagSet].sort().map((name) => ({ name })),

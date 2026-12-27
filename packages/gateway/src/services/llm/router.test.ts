@@ -28,7 +28,7 @@ vi.mock('../agent/cache.js', () => ({
 }));
 
 const { installLLMRouter } = await import('./router.js');
-const { getLLMRouter } = await import('@ownpilot/core');
+const { getLLMRouter } = await import('@leo/core');
 
 describe('LLMRouter facade', () => {
   beforeAll(() => {

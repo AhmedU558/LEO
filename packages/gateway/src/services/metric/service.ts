@@ -39,9 +39,9 @@ interface Histogram {
 // Metric Stores
 // ============================================================================
 
-const METRIC_HTTP_REQUESTS = 'ownpilot_http_requests_total';
-const METRIC_HTTP_DURATION = 'ownpilot_http_request_duration_ms';
-const METRIC_ACTIVE_AGENTS = 'ownpilot_active_agents';
+const METRIC_HTTP_REQUESTS = 'leo_http_requests_total';
+const METRIC_HTTP_DURATION = 'leo_http_request_duration_ms';
+const METRIC_ACTIVE_AGENTS = 'leo_active_agents';
 
 /**
  * Routes that must never be recorded.

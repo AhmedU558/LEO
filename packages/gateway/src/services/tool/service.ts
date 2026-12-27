@@ -13,8 +13,8 @@
  *   await tools.execute('get_current_time', {});
  */
 
-import type { IToolService, ToolServiceResult } from '@ownpilot/core/services';
-import type { ToolDefinition, ToolMiddleware, ToolSource } from '@ownpilot/core/tools';
+import type { IToolService, ToolServiceResult } from '@leo/core/services';
+import type { ToolDefinition, ToolMiddleware, ToolSource } from '@leo/core/tools';
 import { getSharedToolRegistry, executeTool } from './executor.js';
 import type { ToolExecContext } from '../permission/utils.js';
 

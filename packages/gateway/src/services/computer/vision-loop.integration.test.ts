@@ -5,7 +5,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import { PostgresAdapter } from '../../db/adapters/postgres-adapter.js';
 import { initializeSchema } from '../../db/schema/index.js';
 import { EXECUTION_TASKS_SQL } from '../../db/schema/execution-tasks.js';
-import { ActionLedger } from '@ownpilot/core/security';
+import { ActionLedger } from '@leo/core/security';
 import { ActionLedgerRepository } from '../../db/repositories/action-ledger.js';
 import { JobsRepository } from '../../db/repositories/jobs.js';
 import {
@@ -16,8 +16,8 @@ import { ExecutionTaskService } from '../execution-task-service.js';
 import { JobQueueService } from '../job-queue-service.js';
 import { PuppeteerComputerUseProvider } from './computer-use-provider.js';
 import { getBrowserService } from '../browser-service.js';
-import { COMPUTER_VIEWPORT, type ComputerSessionBinding } from '@ownpilot/core/computer';
-import { setToolService, type IToolService } from '@ownpilot/core/services';
+import { COMPUTER_VIEWPORT, type ComputerSessionBinding } from '@leo/core/computer';
+import { setToolService, type IToolService } from '@leo/core/services';
 
 const fixture = vi.hoisted(() => ({
   model: vi.fn(),
@@ -30,8 +30,8 @@ vi.mock('../app-settings.js', async (original) => ({
   getApiKey: async () => 'synthetic-test-only',
   resolveDefaultProviderAndModel: async () => ({ provider: 'openai', model: 'fixture' }),
 }));
-vi.mock('@ownpilot/core/computer', async (original) => ({
-  ...(await original<typeof import('@ownpilot/core/computer')>()),
+vi.mock('@leo/core/computer', async (original) => ({
+  ...(await original<typeof import('@leo/core/computer')>()),
   OpenAIComputerActionProposer: class {
     metadata = { provider: 'test', model: 'fixture' };
     propose = fixture.model;

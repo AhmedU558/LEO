@@ -89,7 +89,7 @@ beforeEach(() => {
 
   // Snapshot and clean env
   savedEnv = { ...process.env };
-  delete process.env.OWNPILOT_DATA_DIR;
+  delete process.env.LEO_DATA_DIR;
   delete process.env.LOCALAPPDATA;
   delete process.env.XDG_DATA_HOME;
   delete process.env.DATA_DIR;
@@ -106,27 +106,27 @@ afterEach(() => {
 // ============================================================================
 
 describe('getAppDataDir() — via getDataPaths()', () => {
-  describe('OWNPILOT_DATA_DIR override', () => {
-    it('uses OWNPILOT_DATA_DIR when set', async () => {
-      process.env.OWNPILOT_DATA_DIR = '/custom/data/dir';
+  describe('LEO_DATA_DIR override', () => {
+    it('uses LEO_DATA_DIR when set', async () => {
+      process.env.LEO_DATA_DIR = '/custom/data/dir';
       const { getDataPaths } = await freshModule();
       const paths = getDataPaths();
       expect(paths.root).toBe('/custom/data/dir');
     });
 
-    it('ignores platform when OWNPILOT_DATA_DIR is set', async () => {
+    it('ignores platform when LEO_DATA_DIR is set', async () => {
       mockPlatform.mockReturnValue('win32');
-      process.env.OWNPILOT_DATA_DIR = '/override/path';
+      process.env.LEO_DATA_DIR = '/override/path';
       const { getDataPaths } = await freshModule();
       const paths = getDataPaths();
       expect(paths.root).toBe('/override/path');
     });
 
     it('uses env value as-is through resolve()', async () => {
-      process.env.OWNPILOT_DATA_DIR = '/my/custom/ownpilot';
+      process.env.LEO_DATA_DIR = '/my/custom/leo';
       const { getDataPaths } = await freshModule();
       const paths = getDataPaths();
-      expect(paths.root).toContain('my/custom/ownpilot');
+      expect(paths.root).toContain('my/custom/leo');
     });
   });
 
@@ -136,33 +136,33 @@ describe('getAppDataDir() — via getDataPaths()', () => {
       mockHomedir.mockReturnValue('/home/testuser');
     });
 
-    it('uses LOCALAPPDATA/OwnPilot when LOCALAPPDATA is set', async () => {
+    it('uses LOCALAPPDATA/LEO when LOCALAPPDATA is set', async () => {
       process.env.LOCALAPPDATA = 'C:/Users/testuser/AppData/Local';
       const { getDataPaths } = await freshModule();
       const paths = getDataPaths();
-      expect(paths.root).toBe('C:/Users/testuser/AppData/Local/OwnPilot');
+      expect(paths.root).toBe('C:/Users/testuser/AppData/Local/LEO');
     });
 
-    it('falls back to homedir/AppData/Local/OwnPilot when LOCALAPPDATA not set', async () => {
+    it('falls back to homedir/AppData/Local/LEO when LOCALAPPDATA not set', async () => {
       delete process.env.LOCALAPPDATA;
       const { getDataPaths } = await freshModule();
       const paths = getDataPaths();
-      expect(paths.root).toBe('/home/testuser/AppData/Local/OwnPilot');
+      expect(paths.root).toBe('/home/testuser/AppData/Local/LEO');
     });
 
-    it('root contains OwnPilot', async () => {
+    it('root contains LEO', async () => {
       process.env.LOCALAPPDATA = 'C:/AppData/Local';
       const { getDataPaths } = await freshModule();
       const paths = getDataPaths();
-      expect(paths.root).toContain('OwnPilot');
+      expect(paths.root).toContain('LEO');
     });
 
-    it('does not use .local or .ownpilot paths on win32', async () => {
+    it('does not use .local or .leo paths on win32', async () => {
       process.env.LOCALAPPDATA = 'C:/AppData/Local';
       const { getDataPaths } = await freshModule();
       const paths = getDataPaths();
       expect(paths.root).not.toContain('.local');
-      expect(paths.root).not.toContain('.ownpilot');
+      expect(paths.root).not.toContain('.leo');
     });
   });
 
@@ -172,10 +172,10 @@ describe('getAppDataDir() — via getDataPaths()', () => {
       mockHomedir.mockReturnValue('/home/testuser');
     });
 
-    it('uses ~/Library/Application Support/OwnPilot', async () => {
+    it('uses ~/Library/Application Support/LEO', async () => {
       const { getDataPaths } = await freshModule();
       const paths = getDataPaths();
-      expect(paths.root).toBe('/home/testuser/Library/Application Support/OwnPilot');
+      expect(paths.root).toBe('/home/testuser/Library/Application Support/LEO');
     });
 
     it('root includes a custom homedir value', async () => {
@@ -191,10 +191,10 @@ describe('getAppDataDir() — via getDataPaths()', () => {
       expect(paths.root).toContain('Application Support');
     });
 
-    it('root ends with OwnPilot', async () => {
+    it('root ends with LEO', async () => {
       const { getDataPaths } = await freshModule();
       const paths = getDataPaths();
-      expect(paths.root.endsWith('OwnPilot')).toBe(true);
+      expect(paths.root.endsWith('LEO')).toBe(true);
     });
   });
 
@@ -206,10 +206,10 @@ describe('getAppDataDir() — via getDataPaths()', () => {
       mockExistsSync.mockImplementation((p: string) => p === '/home/testuser/.local');
     });
 
-    it('uses ~/.local/share/ownpilot when .local exists', async () => {
+    it('uses ~/.local/share/leo when .local exists', async () => {
       const { getDataPaths } = await freshModule();
       const paths = getDataPaths();
-      expect(paths.root).toBe('/home/testuser/.local/share/ownpilot');
+      expect(paths.root).toBe('/home/testuser/.local/share/leo');
     });
 
     it('checks existsSync for the .local directory', async () => {
@@ -218,10 +218,10 @@ describe('getAppDataDir() — via getDataPaths()', () => {
       expect(mockExistsSync).toHaveBeenCalledWith('/home/testuser/.local');
     });
 
-    it('does not fall back to .ownpilot when .local exists', async () => {
+    it('does not fall back to .leo when .local exists', async () => {
       const { getDataPaths } = await freshModule();
       const paths = getDataPaths();
-      expect(paths.root).not.toContain('.ownpilot');
+      expect(paths.root).not.toContain('.leo');
     });
   });
 
@@ -234,16 +234,16 @@ describe('getAppDataDir() — via getDataPaths()', () => {
       mockExistsSync.mockImplementation((p: string) => p === '/home/testuser/.local');
     });
 
-    it('uses XDG_DATA_HOME/ownpilot when XDG_DATA_HOME is set and .local exists', async () => {
+    it('uses XDG_DATA_HOME/leo when XDG_DATA_HOME is set and .local exists', async () => {
       const { getDataPaths } = await freshModule();
       const paths = getDataPaths();
-      expect(paths.root).toBe('/custom/xdg/share/ownpilot');
+      expect(paths.root).toBe('/custom/xdg/share/leo');
     });
 
-    it('root ends with ownpilot suffix', async () => {
+    it('root ends with leo suffix', async () => {
       const { getDataPaths } = await freshModule();
       const paths = getDataPaths();
-      expect(paths.root.endsWith('ownpilot')).toBe(true);
+      expect(paths.root.endsWith('leo')).toBe(true);
     });
   });
 
@@ -254,10 +254,10 @@ describe('getAppDataDir() — via getDataPaths()', () => {
       mockExistsSync.mockReturnValue(false); // .local does not exist
     });
 
-    it('falls back to ~/.ownpilot when .local does not exist', async () => {
+    it('falls back to ~/.leo when .local does not exist', async () => {
       const { getDataPaths } = await freshModule();
       const paths = getDataPaths();
-      expect(paths.root).toBe('/home/testuser/.ownpilot');
+      expect(paths.root).toBe('/home/testuser/.leo');
     });
 
     it('does not include .local in root', async () => {
@@ -311,10 +311,10 @@ describe('getDataPaths()', () => {
     }
   });
 
-  it('root is the XDG ownpilot directory on linux with .local', async () => {
+  it('root is the XDG leo directory on linux with .local', async () => {
     const { getDataPaths } = await freshModule();
     const paths = getDataPaths();
-    expect(paths.root).toBe('/home/testuser/.local/share/ownpilot');
+    expect(paths.root).toBe('/home/testuser/.local/share/leo');
   });
 
   it('config is root/config', async () => {
@@ -562,7 +562,7 @@ describe('getDatabasePath()', () => {
 
 describe('initializeDataDirectories()', () => {
   // Use Linux + .local so ROOT is predictable
-  const ROOT = '/home/testuser/.local/share/ownpilot';
+  const ROOT = '/home/testuser/.local/share/leo';
 
   beforeEach(() => {
     mockPlatform.mockReturnValue('linux');
@@ -714,7 +714,7 @@ describe('initializeDataDirectories()', () => {
 
 describe('areDataDirectoriesInitialized()', () => {
   // Linux + .local for predictable paths
-  const ROOT = '/home/testuser/.local/share/ownpilot';
+  const ROOT = '/home/testuser/.local/share/leo';
   const CONFIG = `${ROOT}/config`;
   const DATA = `${ROOT}/data`;
   const WORKSPACE = `${ROOT}/workspace`;
@@ -912,21 +912,21 @@ describe('getDataDirectoryInfo()', () => {
     expect(getDataDirectoryInfo().credentials).toBe(getDataPaths().credentials);
   });
 
-  it('isDefaultLocation is true when OWNPILOT_DATA_DIR is not set', async () => {
-    delete process.env.OWNPILOT_DATA_DIR;
+  it('isDefaultLocation is true when LEO_DATA_DIR is not set', async () => {
+    delete process.env.LEO_DATA_DIR;
     const { getDataDirectoryInfo } = await freshModule();
     expect(getDataDirectoryInfo().isDefaultLocation).toBe(true);
   });
 
-  it('isDefaultLocation is false when OWNPILOT_DATA_DIR is set', async () => {
-    process.env.OWNPILOT_DATA_DIR = '/custom/ownpilot';
+  it('isDefaultLocation is false when LEO_DATA_DIR is set', async () => {
+    process.env.LEO_DATA_DIR = '/custom/leo';
     const { getDataDirectoryInfo } = await freshModule();
     expect(getDataDirectoryInfo().isDefaultLocation).toBe(false);
   });
 
-  it('isDefaultLocation is true when OWNPILOT_DATA_DIR is empty string (falsy)', async () => {
+  it('isDefaultLocation is true when LEO_DATA_DIR is empty string (falsy)', async () => {
     // Empty string is falsy: !'' === true, so isDefaultLocation should be true
-    process.env.OWNPILOT_DATA_DIR = '';
+    process.env.LEO_DATA_DIR = '';
     const { getDataDirectoryInfo } = await freshModule();
     expect(getDataDirectoryInfo().isDefaultLocation).toBe(true);
   });
@@ -1005,7 +1005,7 @@ describe('setDataPathEnvironment()', () => {
   it('DATA_DIR matches the XDG root on Linux with .local', async () => {
     const { setDataPathEnvironment } = await freshModule();
     setDataPathEnvironment();
-    expect(process.env.DATA_DIR).toBe('/home/testuser/.local/share/ownpilot');
+    expect(process.env.DATA_DIR).toBe('/home/testuser/.local/share/leo');
   });
 
   it('logs the environment configuration header', async () => {

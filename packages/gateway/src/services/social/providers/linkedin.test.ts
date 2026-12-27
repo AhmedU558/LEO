@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { SocialPost } from '@ownpilot/core/social';
-import type { MediaAsset } from '@ownpilot/core/media';
+import type { SocialPost } from '@leo/core/social';
+import type { MediaAsset } from '@leo/core/media';
 
 const download = vi.fn();
 vi.mock('../../storage/index.js', () => ({ storageProvider: { download } }));

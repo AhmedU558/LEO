@@ -8,8 +8,8 @@ import { ArrowLeft } from 'lucide-react';
 const DOCKER_COMPOSE = `version: "3.9"
 
 services:
-  ownpilot:
-    image: ghcr.io/ownpilot/ownpilot:latest
+  leo:
+    image: ghcr.io/ahmedu558/leo:latest
     restart: unless-stopped
     ports:
       - "8080:8080"
@@ -17,9 +17,9 @@ services:
       - PORT=8080
       - POSTGRES_HOST=postgres
       - POSTGRES_PORT=5432
-      - POSTGRES_USER=ownpilot
+      - POSTGRES_USER=leo
       - POSTGRES_PASSWORD=\${POSTGRES_PASSWORD}
-      - POSTGRES_DB=ownpilot
+      - POSTGRES_DB=leo
       - AUTH_TYPE=jwt
       - JWT_SECRET=\${JWT_SECRET}
       - NODE_ENV=production
@@ -31,13 +31,13 @@ services:
     image: pgvector/pgvector:pg16
     restart: unless-stopped
     environment:
-      - POSTGRES_USER=ownpilot
+      - POSTGRES_USER=leo
       - POSTGRES_PASSWORD=\${POSTGRES_PASSWORD}
-      - POSTGRES_DB=ownpilot
+      - POSTGRES_DB=leo
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ownpilot"]
+      test: ["CMD-SHELL", "pg_isready -U leo"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -47,16 +47,16 @@ volumes:
 
 const NGINX = `server {
     listen 80;
-    server_name ownpilot.example.com;
+    server_name leo.example.com;
     return 301 https://$host$request_uri;
 }
 
 server {
     listen 443 ssl http2;
-    server_name ownpilot.example.com;
+    server_name leo.example.com;
 
-    ssl_certificate /etc/letsencrypt/live/ownpilot.example.com/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/ownpilot.example.com/privkey.pem;
+    ssl_certificate /etc/letsencrypt/live/leo.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/leo.example.com/privkey.pem;
 
     location / {
         proxy_pass http://localhost:8080;
@@ -83,9 +83,8 @@ export function DeploymentPage() {
       </Badge>
       <h1>Deployment</h1>
       <p>
-        LEO ships as a multi-arch Docker image (amd64 + arm64) at{' '}
-        <code>ghcr.io/ownpilot/ownpilot</code>. A single container serves the API, bundled UI, and
-        WebSocket on port 8080.
+        LEO ships as a multi-arch Docker image (amd64 + arm64) at <code>ghcr.io/ahmedu558/leo</code>
+        . A single container serves the API, bundled UI, and WebSocket on port 8080.
       </p>
 
       <h2>Docker (Production)</h2>
@@ -157,7 +156,7 @@ docker compose -f docker-compose.prod.yml up -d`}
               <code>POSTGRES_USER</code>
             </td>
             <td>Yes</td>
-            <td>ownpilot</td>
+            <td>leo</td>
             <td>DB username</td>
           </tr>
           <tr>
@@ -173,7 +172,7 @@ docker compose -f docker-compose.prod.yml up -d`}
               <code>POSTGRES_DB</code>
             </td>
             <td>No</td>
-            <td>ownpilot</td>
+            <td>leo</td>
             <td>DB name</td>
           </tr>
           <tr>
@@ -224,12 +223,12 @@ docker compose -f docker-compose.prod.yml up -d`}
         For internet-facing deployments, place LEO behind nginx with Let's Encrypt TLS. WebSocket
         proxying and SSE (unbuffered) are both required.
       </p>
-      <CodeBlock code={NGINX} language="nginx" filename="ownpilot.conf" />
+      <CodeBlock code={NGINX} language="nginx" filename="leo.conf" />
 
       <h2>Reverse Proxy (Caddy)</h2>
       <CodeBlock
         code={`# Caddyfile
-ownpilot.example.com {
+leo.example.com {
     reverse_proxy localhost:8080
 }`}
         language="caddy"
@@ -239,8 +238,8 @@ ownpilot.example.com {
 
       <h2>Build from source (production)</h2>
       <CodeBlock
-        code={`git clone https://github.com/ownpilot/ownpilot.git
-cd ownpilot
+        code={`git clone https://github.com/AhmedU558/LEO.git
+cd leo
 pnpm install
 pnpm build
 NODE_ENV=production PORT=8080 node packages/gateway/dist/index.js`}
@@ -250,10 +249,10 @@ NODE_ENV=production PORT=8080 node packages/gateway/dist/index.js`}
       <h2>Database backup</h2>
       <CodeBlock
         code={`# Backup
-docker exec ownpilot-db pg_dump -U ownpilot ownpilot > backup-$(date +%Y%m%d).sql
+docker exec leo-db pg_dump -U leo leo > backup-$(date +%Y%m%d).sql
 
 # Restore
-docker exec -i ownpilot-db psql -U ownpilot ownpilot < backup-20260316.sql`}
+docker exec -i leo-db psql -U leo leo < backup-20260316.sql`}
         language="bash"
       />
 

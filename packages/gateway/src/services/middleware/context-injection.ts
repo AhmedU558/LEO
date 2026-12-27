@@ -13,12 +13,12 @@
  * is always per-request (routing differs per message).
  */
 
-import type { MessageMiddleware } from '@ownpilot/core/services';
-import { debugLog } from '@ownpilot/core/agent';
-import type { IExtensionService } from '@ownpilot/core/services';
-import { getMemoryService, hasMemoryService } from '@ownpilot/core/services';
-import { getTimeContext } from '@ownpilot/core/agent';
-import { getExtensionService } from '@ownpilot/core/services';
+import type { MessageMiddleware } from '@leo/core/services';
+import { debugLog } from '@leo/core/agent';
+import type { IExtensionService } from '@leo/core/services';
+import { getMemoryService, hasMemoryService } from '@leo/core/services';
+import { getTimeContext } from '@leo/core/agent';
+import { getExtensionService } from '@leo/core/services';
 import { buildEnhancedSystemPrompt } from '../../assistant/index.js';
 import { getErrorMessage } from '../../utils/common.js';
 import type { RequestRouting } from './request-preprocessor.js';

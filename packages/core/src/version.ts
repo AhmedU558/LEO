@@ -1,7 +1,7 @@
 /**
  * Version — derived from package.json so it stays in sync.
  *
- * Exposed as a separate sub-path (`@ownpilot/core/version`) so consumers
+ * Exposed as a separate sub-path (`@leo/core/version`) so consumers
  * don't need to import the entire core barrel just to read the build version.
  * Used by gateway health, openapi, and bootstrap diagnostics.
  */

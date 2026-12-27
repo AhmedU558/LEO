@@ -10,10 +10,10 @@
  * It wraps the Agent to provide a fully autonomous personal AI assistant.
  */
 
-import { getEventSystem } from '@ownpilot/core/events';
-import { getMemoryService, getGoalService, getTriggerService } from '@ownpilot/core/services';
-import { getBaseName, type ToolCall } from '@ownpilot/core/tools';
-import type { CliToolPolicy } from '@ownpilot/core/services';
+import { getEventSystem } from '@leo/core/events';
+import { getMemoryService, getGoalService, getTriggerService } from '@leo/core/services';
+import { getBaseName, type ToolCall } from '@leo/core/tools';
+import type { CliToolPolicy } from '@leo/core/services';
 import { getResourceRegistry } from '../services/resource/registry.js';
 import { getApprovalManager, assessRisk, type ActionCategory } from '../autonomy/index.js';
 import { getTriggerEngine } from '../triggers/engine.js';

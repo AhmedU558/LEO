@@ -42,9 +42,9 @@ import {
   appendToolResults,
   runToolBridgeLoop,
 } from './tool-bridge.js';
-import type { ToolDefinition, ToolResult } from '@ownpilot/core/tools';
-import type { Message } from '@ownpilot/core/agent';
-import { ToolRegistry } from '@ownpilot/core/tools';
+import type { ToolDefinition, ToolResult } from '@leo/core/tools';
+import type { Message } from '@leo/core/agent';
+import { ToolRegistry } from '@leo/core/tools';
 
 // =============================================================================
 // Test Data
@@ -103,17 +103,17 @@ describe('buildToolPromptSection', () => {
 
   it('should include tool_call format instructions', () => {
     const section = buildToolPromptSection(SAMPLE_TOOLS);
-    expect(section).toContain('ownpilot_tool_intent');
-    expect(section).toContain('ownpilot_final_response');
+    expect(section).toContain('leo_tool_intent');
+    expect(section).toContain('leo_final_response');
     expect(section).toContain('Available Tools');
   });
 
   it('should include workspace guidance when workspaceDir is provided', () => {
-    const section = buildToolPromptSection(SAMPLE_TOOLS, '/home/test/.ownpilot/workspace');
-    expect(section).toContain('/home/test/.ownpilot/workspace');
+    const section = buildToolPromptSection(SAMPLE_TOOLS, '/home/test/.leo/workspace');
+    expect(section).toContain('/home/test/.leo/workspace');
     expect(section).toContain('AGENTS.md');
     expect(section).toContain('.mcp.json');
-    expect(section).toContain('Never call OwnPilot HTTP endpoints directly');
+    expect(section).toContain('Never call LEO HTTP endpoints directly');
   });
 });
 
@@ -192,7 +192,7 @@ describe('formatToolResults', () => {
       { toolCallId: 'tc_1', content: 'Found 3 results', isError: false },
     ];
     const formatted = formatToolResults(results);
-    expect(formatted).toContain('"type": "ownpilot_tool_results"');
+    expect(formatted).toContain('"type": "leo_tool_results"');
     expect(formatted).toContain('tc_1');
     expect(formatted).toContain('Found 3 results');
     expect(formatted).toContain('"isError": false');
@@ -266,7 +266,7 @@ describe('appendToolResults', () => {
     expect(newMessages[2]!.role).toBe('assistant');
     expect(newMessages[2]!.content).toBe('Let me search...');
     expect(newMessages[3]!.role).toBe('user');
-    expect(newMessages[3]!.content as string).toContain('ownpilot_tool_results');
+    expect(newMessages[3]!.content as string).toContain('leo_tool_results');
     expect(newMessages[3]!.content as string).toContain('cats are cute');
   });
 });
@@ -300,7 +300,7 @@ describe('runToolBridgeLoop', () => {
   it('should complete in one round when no tool calls', async () => {
     const completeFn = vi
       .fn()
-      .mockResolvedValue('{"type":"ownpilot_final_response","content":"Hello! I can help you."}');
+      .mockResolvedValue('{"type":"leo_final_response","content":"Hello! I can help you."}');
 
     const result = await runToolBridgeLoop([{ role: 'user', content: 'Hi' }], completeFn, {
       tools: mockRegistry,
@@ -320,14 +320,14 @@ describe('runToolBridgeLoop', () => {
       // Round 1: model calls a tool
       .mockResolvedValueOnce(
         JSON.stringify({
-          type: 'ownpilot_tool_intent',
+          type: 'leo_tool_intent',
           calls: [{ name: 'core.search_web', arguments: { query: 'cats' } }],
         })
       )
       // Round 2: model responds with final answer
       .mockResolvedValueOnce(
         JSON.stringify({
-          type: 'ownpilot_final_response',
+          type: 'leo_final_response',
           content: 'Based on the search, cats are great pets!',
         })
       );
@@ -355,7 +355,7 @@ describe('runToolBridgeLoop', () => {
     // Always return a tool call
     const completeFn = vi.fn().mockResolvedValue(
       JSON.stringify({
-        type: 'ownpilot_tool_intent',
+        type: 'leo_tool_intent',
         calls: [{ name: 'core.search_web', arguments: { query: 'loop' } }],
       })
     );
@@ -397,7 +397,7 @@ describe('runToolBridgeLoop', () => {
       .fn()
       .mockResolvedValueOnce(
         JSON.stringify({
-          type: 'ownpilot_tool_intent',
+          type: 'leo_tool_intent',
           calls: [
             { name: 'core.search_web', arguments: { query: 'weather' } },
             { name: 'core.add_memory', arguments: { content: 'check weather daily' } },
@@ -406,7 +406,7 @@ describe('runToolBridgeLoop', () => {
       )
       .mockResolvedValueOnce(
         JSON.stringify({
-          type: 'ownpilot_final_response',
+          type: 'leo_final_response',
           content: 'Done! Weather is sunny and I saved your reminder.',
         })
       );
@@ -432,12 +432,12 @@ describe('runToolBridgeLoop', () => {
       .fn()
       .mockResolvedValueOnce(
         JSON.stringify({
-          type: 'ownpilot_tool_intent',
+          type: 'leo_tool_intent',
           calls: [{ name: 'core.search_web', arguments: { query: 'test' } }],
         })
       )
       .mockResolvedValueOnce(
-        JSON.stringify({ type: 'ownpilot_final_response', content: 'Final answer.' })
+        JSON.stringify({ type: 'leo_final_response', content: 'Final answer.' })
       );
 
     await runToolBridgeLoop([{ role: 'user', content: 'Search' }], completeFn, {
@@ -450,7 +450,7 @@ describe('runToolBridgeLoop', () => {
     const secondCallMessages = completeFn.mock.calls[1]![0] as Message[];
     const lastUserMsg = secondCallMessages[secondCallMessages.length - 1]!;
     expect(lastUserMsg.role).toBe('user');
-    expect(lastUserMsg.content as string).toContain('ownpilot_tool_results');
+    expect(lastUserMsg.content as string).toContain('leo_tool_results');
     expect(lastUserMsg.content as string).toContain('Results for: test');
   });
 
@@ -459,33 +459,33 @@ describe('runToolBridgeLoop', () => {
       .fn()
       .mockResolvedValueOnce(
         JSON.stringify({
-          type: 'ownpilot_tool_intent',
+          type: 'leo_tool_intent',
           calls: [{ name: 'core.search_web', arguments: { query: 'test' } }],
         })
       )
       .mockResolvedValueOnce(
-        JSON.stringify({ type: 'ownpilot_final_response', content: 'Final answer.' })
+        JSON.stringify({ type: 'leo_final_response', content: 'Final answer.' })
       );
 
     await runToolBridgeLoop([{ role: 'user', content: 'Search' }], completeFn, {
       tools: mockRegistry,
       toolDefinitions: SAMPLE_TOOLS,
       conversationId: 'test-conv',
-      workspaceDir: '/home/test/.ownpilot/workspace',
+      workspaceDir: '/home/test/.leo/workspace',
     });
 
     const firstCallMessages = completeFn.mock.calls[0]![0] as Message[];
-    expect(firstCallMessages[0]!.content as string).toContain('/home/test/.ownpilot/workspace');
+    expect(firstCallMessages[0]!.content as string).toContain('/home/test/.leo/workspace');
 
     const secondCallMessages = completeFn.mock.calls[1]![0] as Message[];
     const lastUserMsg = secondCallMessages[secondCallMessages.length - 1]!;
-    expect(lastUserMsg.content as string).toContain('/home/test/.ownpilot/workspace');
+    expect(lastUserMsg.content as string).toContain('/home/test/.leo/workspace');
   });
 
   it('should inject tool definitions into first call messages', async () => {
     const completeFn = vi
       .fn()
-      .mockResolvedValue('{"type":"ownpilot_final_response","content":"No tools needed."}');
+      .mockResolvedValue('{"type":"leo_final_response","content":"No tools needed."}');
 
     await runToolBridgeLoop(
       [
@@ -525,13 +525,13 @@ describe('runToolBridgeLoop', () => {
       .fn()
       .mockResolvedValueOnce(
         JSON.stringify({
-          type: 'ownpilot_tool_intent',
+          type: 'leo_tool_intent',
           calls: [{ name: 'core.fail_tool', arguments: {} }],
         })
       )
       .mockResolvedValueOnce(
         JSON.stringify({
-          type: 'ownpilot_final_response',
+          type: 'leo_final_response',
           content: 'I see the tool failed. Let me try something else.',
         })
       );
@@ -568,11 +568,11 @@ describe('runToolBridgeLoop', () => {
       .fn()
       .mockResolvedValueOnce(
         JSON.stringify({
-          type: 'ownpilot_tool_intent',
+          type: 'leo_tool_intent',
           calls: [{ name: 'core.search_web', arguments: { query: 'cats' } }],
         })
       )
-      .mockResolvedValueOnce(JSON.stringify({ type: 'ownpilot_final_response', content: 'Done.' }));
+      .mockResolvedValueOnce(JSON.stringify({ type: 'leo_final_response', content: 'Done.' }));
 
     await runToolBridgeLoop([{ role: 'user', content: 'Search cats' }], completeFn, {
       tools: mockRegistry,
@@ -605,12 +605,12 @@ describe('runToolBridgeLoop', () => {
       .mockResolvedValueOnce('I will use a tool now.')
       .mockResolvedValueOnce(
         JSON.stringify({
-          type: 'ownpilot_tool_intent',
+          type: 'leo_tool_intent',
           calls: [{ name: 'core.search_web', arguments: { query: 'cats' } }],
         })
       )
       .mockResolvedValueOnce(
-        JSON.stringify({ type: 'ownpilot_final_response', content: 'Cats summary.' })
+        JSON.stringify({ type: 'leo_final_response', content: 'Cats summary.' })
       );
 
     const result = await runToolBridgeLoop([{ role: 'user', content: 'Search cats' }], completeFn, {

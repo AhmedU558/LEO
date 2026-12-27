@@ -213,11 +213,11 @@ const WIZARDS: WizardDef[] = [
 ];
 
 function isCompleted(wizardId: string): boolean {
-  return localStorage.getItem(`ownpilot-wizard-${wizardId}`) === 'true';
+  return localStorage.getItem(`leo-wizard-${wizardId}`) === 'true';
 }
 
 function hasDraft(wizardId: string): boolean {
-  return localStorage.getItem(`ownpilot-wizard-draft:${wizardId}`) !== null;
+  return localStorage.getItem(`leo-wizard-draft:${wizardId}`) !== null;
 }
 
 // ============================================================================

@@ -2,7 +2,7 @@
  * Channels Routes Tests
  *
  * Integration tests for the channels API endpoints.
- * Mocks getChannelService() from @ownpilot/core and ChannelMessagesRepository.
+ * Mocks getChannelService() from @leo/core and ChannelMessagesRepository.
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -72,7 +72,7 @@ const mockRegistry = {
   getAll: vi.fn(() => [mockPlugin]),
 };
 
-vi.mock('@ownpilot/core/channels', async (importOriginal) => {
+vi.mock('@leo/core/channels', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -80,7 +80,7 @@ vi.mock('@ownpilot/core/channels', async (importOriginal) => {
   };
 });
 
-vi.mock('@ownpilot/core/plugins', async (importOriginal) => {
+vi.mock('@leo/core/plugins', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -88,7 +88,7 @@ vi.mock('@ownpilot/core/plugins', async (importOriginal) => {
   };
 });
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,

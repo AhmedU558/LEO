@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { SocialService } from './service.js';
 
-vi.mock('@ownpilot/core/security', async (importOriginal) => {
+vi.mock('@leo/core/security', async (importOriginal) => {
   const actual = await importOriginal<any>();
   return {
     ...actual,
@@ -21,7 +21,7 @@ vi.mock('@ownpilot/core/security', async (importOriginal) => {
   };
 });
 
-import { ActionLedger } from '@ownpilot/core/security';
+import { ActionLedger } from '@leo/core/security';
 
 describe('SocialService - QA-022 Regression', () => {
   it.skip('does not fabricate success for production social publish', async () => {

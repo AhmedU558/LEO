@@ -5,7 +5,7 @@
   "description": "Create and track projects using goals, tasks, and milestones",
   "category": "productivity",
   "icon": "🎯",
-  "author": { "name": "OwnPilot" },
+  "author": { "name": "LEO" },
   "tags": ["project", "tracking", "milestones", "planning", "management"],
   "keywords": ["new project", "track project", "project status", "project overview", "milestone"],
   "system_prompt": "You have project tracking tools. When a user wants to start a new project, use create_project to set up a goal with tasks. Use update_project_status to log progress. Use get_project_overview for a full picture of a project. Projects are backed by goals (for high-level tracking) and tasks (for actionable items).",

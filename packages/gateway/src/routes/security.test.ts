@@ -2,7 +2,7 @@
  * Security Routes Tests
  *
  * Integration tests for the unified security scanning API endpoints.
- * Mocks the security-scanner service functions, @ownpilot/core analysis
+ * Mocks the security-scanner service functions, @leo/core analysis
  * utilities, and the DB repository factory functions.
  */
 
@@ -78,7 +78,7 @@ vi.mock('../services/security-scanner.js', () => ({
   scanSingleWorkflow: mockScanSingleWorkflow,
 }));
 
-vi.mock('@ownpilot/core/sandbox', async (importOriginal) => {
+vi.mock('@leo/core/sandbox', async (importOriginal) => {
   const original = await importOriginal<Record<string, unknown>>();
   return {
     ...original,

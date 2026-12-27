@@ -253,9 +253,9 @@ describe('skill-security-audit', () => {
       expect(prompt).toContain('Instructions (injected as system prompt)');
     });
 
-    it('includes system_prompt for ownpilot format', () => {
+    it('includes system_prompt for leo format', () => {
       const manifest = makeManifest({
-        format: 'ownpilot',
+        format: 'leo',
         system_prompt: 'Always respond in JSON format.',
         instructions: undefined,
       });

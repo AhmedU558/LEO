@@ -5,14 +5,14 @@
  * send commands, read sensors, and control actuators.
  */
 
-import { type ToolDefinition } from '@ownpilot/core/tools';
+import { type ToolDefinition } from '@leo/core/tools';
 import {
   type EdgeDeviceStatus,
   type EdgeDeviceType,
   type EdgeSensor,
   type EdgeActuator,
-} from '@ownpilot/core/edge';
-import { getErrorMessage } from '@ownpilot/core/services';
+} from '@leo/core/edge';
+import { getErrorMessage } from '@leo/core/services';
 import { getEdgeService } from '../services/edge/service.js';
 
 // =============================================================================
@@ -160,7 +160,7 @@ const registerEdgeDeviceDef: ToolDefinition = {
   workflowUsable: false,
   description: `Register a new edge device in the system.
 The device must be configured to connect to the same MQTT broker
-and publish to ownpilot/{userId}/devices/{deviceId}/telemetry.`,
+and publish to leo/{userId}/devices/{deviceId}/telemetry.`,
   parameters: {
     type: 'object',
     properties: {
@@ -456,7 +456,7 @@ export async function executeEdgeTool(
             protocol: device.protocol,
             sensorCount: device.sensors.length,
             actuatorCount: device.actuators.length,
-            message: `Device "${device.name}" registered. Configure it to publish to MQTT topic: ownpilot/{userId}/devices/${device.id}/telemetry`,
+            message: `Device "${device.name}" registered. Configure it to publish to MQTT topic: leo/{userId}/devices/${device.id}/telemetry`,
           },
         };
       } catch (e) {

@@ -9,8 +9,8 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { VoiceSessionManager } from './session-manager.js';
 import { MockVoiceProvider } from './providers/mock-provider.js';
 import { VoiceService } from './service.js';
-import { ActionLedger } from '@ownpilot/core/security';
-import type { VoiceSessionEvent } from '@ownpilot/core/voice';
+import { ActionLedger } from '@leo/core/security';
+import type { VoiceSessionEvent } from '@leo/core/voice';
 
 describe('VoiceSessionManager', () => {
   let manager: VoiceSessionManager;

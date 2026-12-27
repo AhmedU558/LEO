@@ -12,7 +12,7 @@ import {
   getProviderConfig,
   type IProvider,
   type ProviderConfig,
-} from '@ownpilot/core/agent';
+} from '@leo/core/agent';
 import { modelConfigsRepo } from '../../db/repositories/model-configs.js';
 import { getConfiguredProviderIds } from '../app-settings.js';
 import { resolveAuthForRequest } from '../auth/oauth-flow.js';

@@ -4,7 +4,7 @@ import './styles/globals.css';
 import App from './App';
 
 // Initialize theme before render to prevent flash
-const stored = localStorage.getItem('ownpilot-theme');
+const stored = localStorage.getItem('leo-theme');
 let theme = 'system';
 try {
   const parsed = JSON.parse(stored ?? '{}') as { state?: { theme?: string } };

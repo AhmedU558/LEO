@@ -1,4 +1,4 @@
-import { getExtensionService as getCoreExtensionService } from '@ownpilot/core/services';
+import { getExtensionService as getCoreExtensionService } from '@leo/core/services';
 import type { ExtensionService } from './service.js';
 
 export function getGatewayExtensionService(): ExtensionService {

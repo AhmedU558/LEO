@@ -34,6 +34,7 @@ import {
   decryptContent,
   secureWipe,
 } from './encryption.js';
+import { leoFolderIn } from '../legacy-names.js';
 
 const log = getLog('SecureMemory');
 
@@ -56,7 +57,7 @@ export class SecureMemoryStore {
 
   constructor(config: SecureMemoryConfig = {}) {
     const homeDir = process.env.HOME ?? process.env.USERPROFILE ?? '.';
-    const dataDir = path.join(homeDir, '.ownpilot', 'memory');
+    const dataDir = path.join(leoFolderIn(homeDir), 'memory');
 
     this.config = {
       storageDir: config.storageDir ?? dataDir,

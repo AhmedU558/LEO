@@ -5,6 +5,8 @@
  * shareable bundles of tools, system prompts, triggers, and config requirements.
  */
 
+import { LEGACY_NAME } from '@leo/core/legacy-names';
+
 // =============================================================================
 // Manifest Types (parsed from extension.json)
 // =============================================================================
@@ -18,7 +20,7 @@ export interface ExtensionManifest {
   version: string;
   /** Description */
   description: string;
-  /** Package format: 'ownpilot' (native) or 'agentskills' (open standard) */
+  /** Package format: 'leo' (native) or 'agentskills' (open standard) */
   format?: ExtensionFormat;
   /** Author info */
   author?: { name: string; email?: string; url?: string };
@@ -85,8 +87,8 @@ export interface ExtensionManifest {
   };
 }
 
-/** Manifest format: 'ownpilot' = native tool bundles, 'agentskills' = open standard (SKILL.md) */
-export type ExtensionFormat = 'ownpilot' | 'agentskills';
+/** Manifest format: 'leo' = native tool bundles, 'agentskills' = open standard (SKILL.md) */
+export type ExtensionFormat = 'leo' | 'agentskills';
 
 /** Host requirements that gate whether an extension is active on this machine. */
 export interface ExtensionRequirements {
@@ -227,6 +229,8 @@ export function validateManifest(manifest: unknown): ValidationResult {
   }
 
   const m = manifest as Record<string, unknown>;
+  // Add-ons made before LEO got its name
+  if (m.format === LEGACY_NAME) m.format = 'leo';
 
   // Required top-level fields
   if (!m.id || typeof m.id !== 'string') {

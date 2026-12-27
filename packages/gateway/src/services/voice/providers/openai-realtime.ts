@@ -12,7 +12,7 @@ import type {
   VoiceProviderOptions,
   VoiceSessionStatus,
   VoiceMessage,
-} from '@ownpilot/core/voice';
+} from '@leo/core/voice';
 
 export interface OpenAIRealtimeConfig {
   apiKey?: string;

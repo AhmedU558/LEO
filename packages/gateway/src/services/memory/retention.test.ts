@@ -21,7 +21,7 @@ vi.mock('../log.js', () => ({
   getLog: () => ({ info: vi.fn(), warn: vi.fn(), debug: vi.fn(), error: vi.fn() }),
 }));
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => ({
+vi.mock('@leo/core/services', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   getErrorMessage: (e: unknown) => (e instanceof Error ? e.message : String(e)),
 }));

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Phase 1 establishes the LEO security and identity boundary on top of the OwnPilot foundation. Before proceeding with any agent features, the core invariants for authorization must be integrated.
+Phase 1 establishes the LEO security and identity boundary on top of the base platform foundation. Before proceeding with any agent features, the core invariants for authorization must be integrated.
 
 ## Core Architectural Principle
 
@@ -21,7 +21,7 @@ Approval
  ↓
 Execution Boundary
  ↓
-OwnPilot / Sandbox / Host
+LEO / Sandbox / Host
  ↓
 Action Ledger
 ```
@@ -34,7 +34,7 @@ Every security-sensitive operation must propagate the subject (User/Workspace) i
 
 ## Status
 
-- **OwnPilot Integration:** Completed in Phase 0.
+- **LEO Integration:** Completed in Phase 0.
 - **Identity Model:** Defines Users, Workspaces, and Sessions.
 - **Policy Engine:** Evaluating actions independently of the LLM.
 - **Risk Engine:** Deterministic risk boundaries.

@@ -14,7 +14,7 @@
 
 import { settingsRepo } from '../../db/repositories/settings/index.js';
 import { getLog } from '../log.js';
-import { getEventSystem } from '@ownpilot/core/events';
+import { getEventSystem } from '@leo/core/events';
 
 const log = getLog('LlmSemaphore');
 

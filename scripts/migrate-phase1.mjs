@@ -1,8 +1,8 @@
 /**
- * Phase 1 Migration: Fix single sub-path vi.mock('@ownpilot/core') calls.
+ * Phase 1 Migration: Fix single sub-path vi.mock('@leo/core') calls.
  *
  * For each file where the source imports from exactly ONE sub-path:
- *   1. Changes vi.mock('@ownpilot/core', ...) → vi.mock('@ownpilot/core/<sub>', ...)
+ *   1. Changes vi.mock('@leo/core', ...) → vi.mock('@leo/core/<sub>', ...)
  *   2. If the mock doesn't use importOriginal, adds it so unmocked exports survive
  *
  * Run: node scripts/migrate-phase1.mjs
@@ -46,29 +46,29 @@ for (const { file, subPath } of singleFiles) {
     continue;
   }
 
-  if (!/vi\.mock\((['"])@ownpilot\/core['"],/.test(content)) {
+  if (!/vi\.mock\((['"])@leo\/core['"],/.test(content)) {
     console.log(`  SKIP ${file} (already fixed)`);
     skipped++;
     continue;
   }
 
-  const newPath = `@ownpilot/core/${subPath}`;
+  const newPath = `@leo/core/${subPath}`;
 
   // Case 1: Already has importOriginal — just change the path
-  if (/vi\.mock\((['"])@ownpilot\/core['"],\s*async\s*\(\s*importOriginal/.test(content)) {
-    content = content.replace(/vi\.mock\((['"])@ownpilot\/core['"],/, `vi.mock('${newPath}',`);
+  if (/vi\.mock\((['"])@leo\/core['"],\s*async\s*\(\s*importOriginal/.test(content)) {
+    content = content.replace(/vi\.mock\((['"])@leo\/core['"],/, `vi.mock('${newPath}',`);
   }
   // Case 2: Simple factory `() => ({` — add importOriginal wrapper
-  else if (/vi\.mock\((['"])@ownpilot\/core['"],\s*\(\)\s*=>\s*\(\{/.test(content)) {
+  else if (/vi\.mock\((['"])@leo\/core['"],\s*\(\)\s*=>\s*\(\{/.test(content)) {
     content = content.replace(
-      /vi\.mock\((['"])@ownpilot\/core['"],\s*\(\)\s*=>\s*\(\{/,
+      /vi\.mock\((['"])@leo\/core['"],\s*\(\)\s*=>\s*\(\{/,
       `vi.mock('${newPath}', async (importOriginal) => ({\n  ...(await importOriginal<Record<string, unknown>>()),`
     );
   }
   // Case 3: Block factory `() => {` — add importOriginal + spread
-  else if (/vi\.mock\((['"])@ownpilot\/core['"],\s*\(\)\s*=>\s*\{/.test(content)) {
+  else if (/vi\.mock\((['"])@leo\/core['"],\s*\(\)\s*=>\s*\{/.test(content)) {
     content = content.replace(
-      /vi\.mock\((['"])@ownpilot\/core['"],\s*\(\)\s*=>\s*\{/,
+      /vi\.mock\((['"])@leo\/core['"],\s*\(\)\s*=>\s*\{/,
       `vi.mock('${newPath}', async (importOriginal) => {\n  const actual = await importOriginal<Record<string, unknown>>();\n  return {\n    ...actual,`
     );
     // The original return statement needs closing brace adjustment
@@ -76,12 +76,12 @@ for (const { file, subPath } of singleFiles) {
     // Actually this is tricky — just change path for block factories and
     // let tests reveal if importOriginal is needed
     content = readFileSync(fullPath, 'utf-8');
-    content = content.replace(/vi\.mock\((['"])@ownpilot\/core['"],/, `vi.mock('${newPath}',`);
+    content = content.replace(/vi\.mock\((['"])@leo\/core['"],/, `vi.mock('${newPath}',`);
     console.log(`  WARN ${file} uses block factory — path changed, manual review may be needed`);
   }
   // Case 4: Any other pattern — just change path
   else {
-    content = content.replace(/vi\.mock\((['"])@ownpilot\/core['"],/, `vi.mock('${newPath}',`);
+    content = content.replace(/vi\.mock\((['"])@leo\/core['"],/, `vi.mock('${newPath}',`);
   }
 
   writeFileSync(fullPath, content, 'utf-8');

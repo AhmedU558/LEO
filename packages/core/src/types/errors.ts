@@ -1,5 +1,5 @@
 /**
- * Structured error classes for OwnPilot
+ * Structured error classes for LEO
  * All errors are serializable and include metadata
  */
 

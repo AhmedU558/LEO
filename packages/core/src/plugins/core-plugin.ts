@@ -22,7 +22,7 @@ import type { PluginManifest, Plugin } from './types.js';
 export function buildCorePlugin(): { manifest: PluginManifest; implementation: Partial<Plugin> } {
   const builder = createPlugin()
     .id('core')
-    .name('OwnPilot Core')
+    .name('LEO Core')
     .version('1.0.0')
     .description(
       'Built-in core tools: file system, code execution, web fetch, data processing, utilities, and more.'

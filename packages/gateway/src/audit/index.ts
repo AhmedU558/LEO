@@ -6,7 +6,7 @@
  */
 
 import { join } from 'node:path';
-import { createAuditLogger, type AuditLogger, type AuditEventInput } from '@ownpilot/core/audit';
+import { createAuditLogger, type AuditLogger, type AuditEventInput } from '@leo/core/audit';
 import { getDataPaths } from '../paths/index.js';
 
 // Audit log path will be initialized lazily
@@ -199,7 +199,7 @@ export async function logSystemEvent(params: {
     resource: {
       type: 'system',
       id: 'gateway',
-      name: 'OwnPilot',
+      name: 'LEO',
     },
     outcome: params.error ? 'failure' : 'success',
     details: {

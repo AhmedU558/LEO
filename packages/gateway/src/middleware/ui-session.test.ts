@@ -153,7 +153,7 @@ describe('UI Session Middleware', () => {
       const app = createApp();
 
       const res = await app.request('/api/v1/test', {
-        headers: { Cookie: 'ownpilot_ui_session=valid-token' },
+        headers: { Cookie: 'leo_ui_session=valid-token' },
       });
       expect(res.status).toBe(200);
       const json = await res.json();
@@ -167,7 +167,7 @@ describe('UI Session Middleware', () => {
 
       const res = await app.request('/api/v1/test', {
         method: 'POST',
-        headers: { Cookie: 'ownpilot_ui_session=valid-token' },
+        headers: { Cookie: 'leo_ui_session=valid-token' },
       });
 
       expect(res.status).toBe(403);
@@ -180,7 +180,7 @@ describe('UI Session Middleware', () => {
       const res = await app.request('/api/v1/test', {
         method: 'POST',
         headers: {
-          Cookie: 'ownpilot_ui_session=valid-token',
+          Cookie: 'leo_ui_session=valid-token',
           Referer: 'not-a-valid-url',
         },
       });
@@ -195,7 +195,7 @@ describe('UI Session Middleware', () => {
       const res = await app.request('http://localhost/api/v1/test', {
         method: 'POST',
         headers: {
-          Cookie: 'ownpilot_ui_session=valid-token',
+          Cookie: 'leo_ui_session=valid-token',
           Origin: 'http://localhost',
         },
       });
@@ -214,7 +214,7 @@ describe('UI Session Middleware', () => {
         const res = await app.request('http://localhost:8080/api/v1/test', {
           method: 'POST',
           headers: {
-            Cookie: 'ownpilot_ui_session=valid-token',
+            Cookie: 'leo_ui_session=valid-token',
             Origin: 'http://localhost:8199',
           },
         });

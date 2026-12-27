@@ -1,7 +1,7 @@
 /**
  * Self-Protection Module
  *
- * Prevents agent tools from reading, writing, or deleting OwnPilot's own
+ * Prevents agent tools from reading, writing, or deleting LEO's own
  * source files. This is a critical security boundary — even fully autonomous
  * agents must NEVER modify the platform that runs them.
  */
@@ -14,9 +14,9 @@ let cachedRoot: string | undefined | null = null;
 
 /**
  * Walk up from a starting directory to find the monorepo root.
- * Looks for package.json with name "ownpilot-monorepo".
+ * Looks for package.json with name "leo-monorepo".
  */
-export function getOwnPilotRoot(): string | null {
+export function getLeoRoot(): string | null {
   if (cachedRoot !== null) {
     return cachedRoot ?? null;
   }
@@ -35,7 +35,7 @@ export function getOwnPilotRoot(): string | null {
     try {
       const content = fs.readFileSync(pkgPath, 'utf-8');
       const pkg = JSON.parse(content) as { name?: string };
-      if (pkg.name === 'ownpilot-monorepo') {
+      if (pkg.name === 'leo-monorepo') {
         cachedRoot = path.resolve(dir);
         return cachedRoot;
       }
@@ -50,12 +50,12 @@ export function getOwnPilotRoot(): string | null {
 }
 
 /**
- * Check if a target path falls within OwnPilot's own directory tree.
+ * Check if a target path falls within LEO's own directory tree.
  * Resolves the path to absolute before comparison.
- * Also blocks: node_modules and .git within the OwnPilot root.
+ * Also blocks: node_modules and .git within the LEO root.
  */
-export function isOwnPilotPath(targetPath: string): boolean {
-  const ownRoot = getOwnPilotRoot();
+export function isLeoPath(targetPath: string): boolean {
+  const ownRoot = getLeoRoot();
   if (!ownRoot) return false;
 
   const resolved = path.resolve(targetPath);
@@ -66,11 +66,11 @@ export function isOwnPilotPath(targetPath: string): boolean {
 }
 
 /**
- * Throw if the path is within OwnPilot's directory tree.
+ * Throw if the path is within LEO's directory tree.
  */
-export function assertNotOwnPilotPath(targetPath: string): void {
-  if (isOwnPilotPath(targetPath)) {
-    throw new Error('Access to OwnPilot system files is not allowed');
+export function assertNotLeoPath(targetPath: string): void {
+  if (isLeoPath(targetPath)) {
+    throw new Error('Access to LEO system files is not allowed');
   }
 }
 

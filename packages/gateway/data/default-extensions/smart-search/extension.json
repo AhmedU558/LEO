@@ -5,7 +5,7 @@
   "description": "Search across all your data — memories, notes, tasks, bookmarks, contacts, and custom data tables",
   "category": "utilities",
   "icon": "🔍",
-  "author": { "name": "OwnPilot" },
+  "author": { "name": "LEO" },
   "tags": ["search", "find", "lookup", "query", "cross-search"],
   "keywords": ["find", "search", "look up", "where did I", "do I have", "search everything"],
   "system_prompt": "You have smart search tools. When the user wants to find something but isn't sure where it is, use smart_search to look across all data sources (memories, notes, tasks, bookmarks, contacts, custom data). For deep research on a topic using local data, use research_topic. Always present results grouped by source.",

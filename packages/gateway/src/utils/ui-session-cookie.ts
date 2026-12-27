@@ -2,7 +2,7 @@ import type { Context } from 'hono';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { isSecureRequest } from './trusted-proxy.js';
 
-export const UI_SESSION_COOKIE = 'ownpilot_ui_session';
+export const UI_SESSION_COOKIE = 'leo_ui_session';
 
 interface UiSessionAuth {
   token?: string;

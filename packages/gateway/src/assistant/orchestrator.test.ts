@@ -39,7 +39,7 @@ const mockRegistryGet = vi.fn((service: string) => {
 
 const mockEventSystemEmit = vi.fn();
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -51,12 +51,12 @@ vi.mock('@ownpilot/core/services', async (importOriginal) => {
   };
 });
 
-vi.mock('@ownpilot/core/events', async (importOriginal) => {
+vi.mock('@leo/core/events', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return { ...actual, getEventSystem: vi.fn(() => ({ emit: mockEventSystemEmit })) };
 });
 
-vi.mock('@ownpilot/core/tools', async (importOriginal) => {
+vi.mock('@leo/core/tools', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return { ...actual, getBaseName: vi.fn((name: string) => name.split('.').pop() ?? name) };
 });

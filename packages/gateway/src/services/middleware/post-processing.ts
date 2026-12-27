@@ -6,8 +6,8 @@
  * avoid blocking the response.
  */
 
-import type { MessageMiddleware } from '@ownpilot/core/services';
-import type { ToolCall } from '@ownpilot/core/tools';
+import type { MessageMiddleware } from '@leo/core/services';
+import type { ToolCall } from '@leo/core/tools';
 import { extractMemories, updateGoalProgress, evaluateTriggers } from '../../assistant/index.js';
 import { getLog } from '../log.js';
 

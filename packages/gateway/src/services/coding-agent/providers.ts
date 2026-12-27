@@ -12,9 +12,9 @@ import {
   type CodingAgentPermissions,
   type CodingAgentSkill,
   DEFAULT_CODING_AGENT_PERMISSIONS,
-} from '@ownpilot/core/services/coding-agent';
-import { getErrorMessage, getConfigCenter } from '@ownpilot/core/services';
-import { tryImport } from '@ownpilot/core/tools';
+} from '@leo/core/services/coding-agent';
+import { getErrorMessage, getConfigCenter } from '@leo/core/services';
+import { tryImport } from '@leo/core/tools';
 import { type CliProviderRecord } from '../../db/repositories/cli/providers.js';
 import { validateCwd, createSanitizedEnv, spawnCliProcess } from '../binary-utils.js';
 import { getEffectiveAllowedDirs } from '../app-settings.js';

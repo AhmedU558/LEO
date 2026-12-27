@@ -22,7 +22,7 @@ const mockSettingsRepo = vi.hoisted(() => ({
 }));
 
 const mockInitializeAdapter = vi.hoisted(() => vi.fn().mockResolvedValue(undefined));
-const mockGetDatabasePath = vi.hoisted(() => vi.fn(() => '/test/db/ownpilot.db'));
+const mockGetDatabasePath = vi.hoisted(() => vi.fn(() => '/test/db/leo.db'));
 
 // readline question callback — overridden per-test when testing stdin path
 const mockQuestion = vi.hoisted(() =>
@@ -35,7 +35,7 @@ const mockRlOn = vi.hoisted(() => vi.fn().mockReturnThis());
 // Module mocks
 // ============================================================================
 
-vi.mock('@ownpilot/gateway/db', () => ({
+vi.mock('@leo/gateway/db', () => ({
   initializeAdapter: mockInitializeAdapter,
   settingsRepo: mockSettingsRepo,
   getDatabasePath: mockGetDatabasePath,
@@ -835,7 +835,7 @@ describe('Config CLI Commands', () => {
       expect(logOutput(logSpy)).toContain('/custom/path/db.db');
     });
 
-    it('prints a usage hint for "ownpilot config set"', async () => {
+    it('prints a usage hint for "leo config set"', async () => {
       await configList();
       expect(logOutput(logSpy)).toContain('config set');
     });
@@ -882,12 +882,12 @@ describe('Config CLI Commands', () => {
     });
 
     it('prints the database location from getDatabasePath()', async () => {
-      mockGetDatabasePath.mockReturnValueOnce('/tmp/test-ownpilot.db');
+      mockGetDatabasePath.mockReturnValueOnce('/tmp/test-leo.db');
       await setup();
-      expect(logOutput(logSpy)).toContain('/tmp/test-ownpilot.db');
+      expect(logOutput(logSpy)).toContain('/tmp/test-leo.db');
     });
 
-    it('prints next-step instructions mentioning "ownpilot config set"', async () => {
+    it('prints next-step instructions mentioning "leo config set"', async () => {
       await setup();
       expect(logOutput(logSpy)).toContain('config set');
     });

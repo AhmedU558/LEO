@@ -15,7 +15,7 @@ const mockGetServiceRegistry = vi.hoisted(() =>
   vi.fn(() => ({
     get: vi.fn(() => ({
       getToolDefinitions: vi.fn(() => [
-        { name: 'search', extensionId: 'smart-search', format: 'ownpilot' },
+        { name: 'search', extensionId: 'smart-search', format: 'leo' },
         { name: 'review', extensionId: 'code-review', format: 'agentskills' },
       ]),
     })),
@@ -43,14 +43,14 @@ const mockSetWorkspaceDir = vi.hoisted(() => vi.fn());
 // Module mocks
 // ============================================================================
 
-vi.mock('@ownpilot/core/agent', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@ownpilot/core')>()),
+vi.mock('@leo/core/agent', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@leo/core')>()),
   Agent: vi.fn().mockImplementation(function () {
     return { setDirectToolMode: vi.fn(), setPreflightCompactor: vi.fn() };
   }),
 }));
 
-vi.mock('@ownpilot/core/tools', async (importOriginal) => ({
+vi.mock('@leo/core/tools', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   ToolRegistry: vi.fn().mockImplementation(function () {
     return { setConfigCenter: vi.fn(), setWorkspaceDir: mockSetWorkspaceDir };
@@ -59,12 +59,12 @@ vi.mock('@ownpilot/core/tools', async (importOriginal) => ({
   qualifyToolName: mockQualifyToolName,
 }));
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => ({
+vi.mock('@leo/core/services', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   getServiceRegistry: mockGetServiceRegistry,
   getExtensionService: vi.fn(() => ({
     getToolDefinitions: vi.fn(() => [
-      { name: 'search', extensionId: 'smart-search', format: 'ownpilot' },
+      { name: 'search', extensionId: 'smart-search', format: 'leo' },
       { name: 'review', extensionId: 'code-review', format: 'agentskills' },
     ]),
   })),
@@ -102,7 +102,7 @@ vi.mock('@ownpilot/core/services', async (importOriginal) => ({
   getConfigCenter: () => mockGatewayConfigCenter,
 }));
 
-vi.mock('@ownpilot/core/costs', async (importOriginal) => ({
+vi.mock('@leo/core/costs', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   calculateCost: mockCalculateCost,
 }));
@@ -564,7 +564,7 @@ describe('agent-runner-utils', () => {
     });
 
     it('uses openai provider type for non-native providers', async () => {
-      const { Agent } = await import('@ownpilot/core');
+      const { Agent } = await import('@leo/core');
 
       // Configured non-native provider — has a providerConfig entry (so the
       // fail-fast guard passes) but is not in NATIVE_PROVIDERS, so it must
@@ -615,7 +615,7 @@ afterEach(async () => {
     { resetCodingAgentSessionManager },
     { resetBrowserService },
   ] = await Promise.all([
-    import('@ownpilot/core'),
+    import('@leo/core'),
     import('../metric/pulse.js'),
     import('../heartbeat/service.js'),
     import('../embedding/queue.js'),

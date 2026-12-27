@@ -12,7 +12,7 @@ import type {
   NodeResult,
   WorkflowLog,
 } from '../../db/repositories/workflows/index.js';
-import type { IToolService } from '@ownpilot/core/services';
+import type { IToolService } from '@leo/core/services';
 import type { WorkflowProgressEvent } from './types.js';
 import type { createWorkflowsRepository } from '../../db/repositories/workflows/index.js';
 

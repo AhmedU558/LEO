@@ -29,12 +29,12 @@ const mockGetEventSystem = vi.fn(() => ({
   })),
 }));
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return { ...actual, generateId: (...args: unknown[]) => mockGenerateId(...args) };
 });
 
-vi.mock('@ownpilot/core/agent', async (importOriginal) => {
+vi.mock('@leo/core/agent', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -42,7 +42,7 @@ vi.mock('@ownpilot/core/agent', async (importOriginal) => {
   };
 });
 
-vi.mock('@ownpilot/core/tools', async (importOriginal) => {
+vi.mock('@leo/core/tools', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -50,12 +50,12 @@ vi.mock('@ownpilot/core/tools', async (importOriginal) => {
   };
 });
 
-vi.mock('@ownpilot/core/costs', async (importOriginal) => {
+vi.mock('@leo/core/costs', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return { ...actual, getModelPricing: (...args: unknown[]) => mockGetModelPricing(...args) };
 });
 
-vi.mock('@ownpilot/core/events', async (importOriginal) => {
+vi.mock('@leo/core/events', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return { ...actual, getEventSystem: (...args: unknown[]) => mockGetEventSystem(...args) };
 });

@@ -67,7 +67,7 @@ describe('buildGatewayPlugin', () => {
   it('manifest has correct plugin id and name', () => {
     const { manifest } = buildGatewayPlugin();
     expect(manifest.id).toBe('gateway');
-    expect(manifest.name).toBe('OwnPilot Gateway');
+    expect(manifest.name).toBe('LEO Gateway');
   });
 
   it('manifest has version 1.0.0', () => {

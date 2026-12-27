@@ -11,7 +11,7 @@ import type {
   AuditLogEvent,
   LogFilter,
   LogStats,
-} from '@ownpilot/core/services';
+} from '@leo/core/services';
 import { createLogsRepository, type LogsRepository } from '../db/repositories/logs.js';
 import { getAuditLogger } from '../audit/index.js';
 import { getLog } from './log.js';
@@ -47,7 +47,7 @@ export class AuditService implements IAuditService {
   logAudit(event: AuditLogEvent): void {
     const logger = getAuditLogger();
     logger.log({
-      type: event.action as import('@ownpilot/core').AuditEventType,
+      type: event.action as import('@leo/core').AuditEventType,
       severity: 'info',
       actor: { type: 'user', id: event.userId },
       resource: { type: event.resource, id: event.resourceId ?? 'unknown' },

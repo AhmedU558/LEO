@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import type { ChannelIncomingMessage } from '@ownpilot/core/channels';
+import type { ChannelIncomingMessage } from '@leo/core/channels';
 import {
   baseNormalizer,
   createBaseNormalizer,

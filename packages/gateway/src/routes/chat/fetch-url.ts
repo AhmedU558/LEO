@@ -47,7 +47,7 @@ chatFetchUrlRoutes.get('/fetch-url', async (c) => {
   try {
     const resp = await safeFetch(parsedUrl.href, {
       timeoutMs: 10_000,
-      headers: { 'User-Agent': 'OwnPilot/1.0 URL Fetcher', Accept: 'text/html,text/plain,*/*' },
+      headers: { 'User-Agent': 'LEO/1.0 URL Fetcher', Accept: 'text/html,text/plain,*/*' },
     });
 
     if (!resp.ok) {

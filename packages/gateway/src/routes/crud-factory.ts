@@ -16,7 +16,7 @@ import { getUserId } from './helpers.js';
 import { Hono } from 'hono';
 import type { Context } from 'hono';
 import type { ZodSchema } from 'zod';
-import { getServiceRegistry, type ServiceToken } from '@ownpilot/core/services';
+import { getServiceRegistry, type ServiceToken } from '@leo/core/services';
 import {
   apiResponse,
   apiError,

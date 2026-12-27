@@ -30,11 +30,11 @@ vi.mock('@hono/node-server', () => ({
   serve: mockServe,
 }));
 
-vi.mock('@ownpilot/gateway/app', () => ({
+vi.mock('@leo/gateway/app', () => ({
   createApp: mockCreateApp,
 }));
 
-vi.mock('@ownpilot/gateway/config', () => ({
+vi.mock('@leo/gateway/config', () => ({
   loadApiKeysToEnvironment: mockLoadApiKeysToEnvironment,
   getDefaultProvider: mockGetDefaultProvider,
   isDemoModeFromSettings: mockIsDemoModeFromSettings,
@@ -45,8 +45,8 @@ vi.mock('@ownpilot/gateway/config', () => ({
 const mockStopScheduler = vi.hoisted(() => vi.fn().mockResolvedValue(undefined));
 const mockCloseAdapter = vi.hoisted(() => vi.fn().mockResolvedValue(undefined));
 
-vi.mock('@ownpilot/gateway', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@ownpilot/gateway')>()),
+vi.mock('@leo/gateway', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@leo/gateway')>()),
   stopScheduler: mockStopScheduler,
   closeAdapter: mockCloseAdapter,
 }));

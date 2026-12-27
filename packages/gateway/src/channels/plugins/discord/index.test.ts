@@ -67,12 +67,12 @@ const {
   };
 });
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return { ...actual, getConfigCenter: () => mockConfigServicesRepo };
 });
 
-vi.mock('@ownpilot/core/channels', async (importOriginal) => {
+vi.mock('@leo/core/channels', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -172,7 +172,7 @@ describe('buildDiscordChannelPlugin', () => {
     buildDiscordChannelPlugin();
     const tool = capturedTools.find((t) => t.definition?.name === 'channel_discord_send');
 
-    vi.doMock('@ownpilot/core', () => ({
+    vi.doMock('@leo/core', () => ({
       getChannelService: vi.fn(() => ({
         getChannel: vi.fn(() => null),
       })),

@@ -19,7 +19,7 @@ const mockSetResolvedAuth = vi.fn();
 const mockDeleteResolvedAuth = vi.fn();
 const mockGetProviderOAuthOverride = vi.fn();
 
-vi.mock('@ownpilot/core/agent', async (importOriginal) => ({
+vi.mock('@leo/core/agent', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   startDeviceAuthorization: (...args: unknown[]) => mockStart(...args),
   pollForToken: (...args: unknown[]) => mockPoll(...args),

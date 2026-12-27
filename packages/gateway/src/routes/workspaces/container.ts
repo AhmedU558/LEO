@@ -11,8 +11,8 @@ import { getUserId } from '../helpers.js';
 
 import { Hono } from 'hono';
 import { WorkspacesRepository } from '../../db/repositories/workspaces.js';
-import { getOrchestrator, type ContainerConfig } from '@ownpilot/core/workspace';
-import { isDockerAvailable } from '@ownpilot/core/sandbox';
+import { getOrchestrator, type ContainerConfig } from '@leo/core/workspace';
+import { isDockerAvailable } from '@leo/core/sandbox';
 import { apiResponse, apiError, ERROR_CODES, getIntParam, getErrorMessage } from '../helpers.js';
 
 const app = new Hono();

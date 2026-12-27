@@ -361,7 +361,7 @@ export function isDestructiveCommand(command: string): boolean {
 // Safe math expression evaluator (replaces new Function() usage)
 export { evaluateMathExpression } from './safe-math.js';
 
-export { getOwnPilotRoot } from './self-protection.js';
+export { getLeoRoot } from './self-protection.js';
 export * from './identity.js';
 export * from './capabilities.js';
 export * from './approvals.js';

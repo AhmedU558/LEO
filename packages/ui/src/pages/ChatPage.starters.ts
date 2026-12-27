@@ -5,7 +5,7 @@
  * prompts plus the localStorage-backed cache for personalized starters.
  */
 
-const STARTER_MENU_CACHE_KEY = 'ownpilot:chat:starter-menu:v1';
+const STARTER_MENU_CACHE_KEY = 'leo:chat:starter-menu:v1';
 export const STARTER_MENU_TTL_MS = 60 * 60 * 1000;
 
 export interface StarterPrompt {

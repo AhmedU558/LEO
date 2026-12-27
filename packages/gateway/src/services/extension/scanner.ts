@@ -190,8 +190,8 @@ export async function scanSingleDirectory(
   for (const dirName of entries) {
     // Detection order:
     // 1. SKILL.md (AgentSkills.io open standard — uppercase)
-    // 2. extension.json (OwnPilot native JSON)
-    // 3. extension.md (OwnPilot native markdown)
+    // 2. extension.json (LEO native JSON)
+    // 3. extension.md (LEO native markdown)
     // 4. skill.json / skill.md (legacy backward compat)
     const agentSkillsMdPath = join(scanDir, dirName, 'SKILL.md');
     const jsonPath = join(scanDir, dirName, 'extension.json');

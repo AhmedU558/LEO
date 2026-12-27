@@ -35,7 +35,7 @@ version: 2.0.0
 description: Get current weather and forecasts
 category: utilities
 icon: ⛅
-author: OwnPilot Community
+author: LEO Community
 tags: [weather, forecast, temperature]
 keywords: [weather, temp, rain]
 docs: https://example.com/docs
@@ -145,7 +145,7 @@ describe('parseExtensionMarkdown', () => {
       const manifest = parseExtensionMarkdown(FULL_MD);
       expect(manifest.category).toBe('utilities');
       expect(manifest.icon).toBe('⛅');
-      expect(manifest.author).toEqual({ name: 'OwnPilot Community' });
+      expect(manifest.author).toEqual({ name: 'LEO Community' });
       expect(manifest.tags).toEqual(['weather', 'forecast', 'temperature']);
       expect(manifest.keywords).toEqual(['weather', 'temp', 'rain']);
       expect(manifest.docs).toBe('https://example.com/docs');

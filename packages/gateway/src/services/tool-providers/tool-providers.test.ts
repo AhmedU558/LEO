@@ -6,7 +6,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import type { ToolProvider } from '@ownpilot/core/tools';
+import type { ToolProvider } from '@leo/core/tools';
 
 // ---------------------------------------------------------------------------
 // Mocks — prevent real service/repo calls
@@ -76,8 +76,8 @@ vi.mock('../../tools/index.js', () => ({
 }));
 
 // Need to mock MEMORY_TOOLS, GOAL_TOOLS, CUSTOM_DATA_TOOLS, PERSONAL_DATA_TOOLS from core
-vi.mock('@ownpilot/core/tools', async () => {
-  const actual = await vi.importActual<typeof import('@ownpilot/core')>('@ownpilot/core');
+vi.mock('@leo/core/tools', async () => {
+  const actual = await vi.importActual<typeof import('@leo/core')>('@leo/core');
   return {
     ...actual,
     MEMORY_TOOLS: [

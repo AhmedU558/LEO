@@ -7,7 +7,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { getEventSystem, resetEventSystem } from '@ownpilot/core/events';
+import { getEventSystem, resetEventSystem } from '@leo/core/events';
 import type { Trigger } from '../db/repositories/triggers.js';
 
 // ---------------------------------------------------------------------------
@@ -69,8 +69,8 @@ vi.mock('../db/repositories/execution-permissions.js', () => ({
   },
 }));
 
-vi.mock('@ownpilot/core/services', async () => {
-  const actual = await vi.importActual<typeof import('@ownpilot/core')>('@ownpilot/core');
+vi.mock('@leo/core/services', async () => {
+  const actual = await vi.importActual<typeof import('@leo/core')>('@leo/core');
   return {
     ...actual,
     getServiceRegistry: vi.fn(() => ({

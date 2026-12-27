@@ -29,7 +29,7 @@ import { getAllScanDirectories } from '../../services/extension/scanner.js';
 import { createLoginThrottle } from '../../utils/login-throttle.js';
 import { getClientIp } from '../../utils/client-ip.js';
 import { MS_PER_MINUTE } from '../../config/defaults.js';
-import { getEventSystem } from '@ownpilot/core/events';
+import { getEventSystem } from '@leo/core/events';
 
 export const installRoutes = new Hono();
 
@@ -360,7 +360,7 @@ installRoutes.post('/upload', async (c) => {
           {
             code: ERROR_CODES.EXECUTION_ERROR,
             message:
-              'ZIP extraction requires the adm-zip package. Install it: pnpm add adm-zip -w --filter @ownpilot/gateway',
+              'ZIP extraction requires the adm-zip package. Install it: pnpm add adm-zip -w --filter @leo/gateway',
           },
           500
         );

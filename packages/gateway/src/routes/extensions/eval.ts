@@ -8,8 +8,8 @@ import { getUserId } from '../helpers.js';
  */
 
 import { Hono } from 'hono';
-import { createProvider, getProviderConfig as coreGetProviderConfig } from '@ownpilot/core/agent';
-import type { AIProvider } from '@ownpilot/core/costs';
+import { createProvider, getProviderConfig as coreGetProviderConfig } from '@leo/core/agent';
+import type { AIProvider } from '@leo/core/costs';
 import { getGatewayExtensionService } from '../../services/extension/accessor.js';
 import {
   apiResponse,

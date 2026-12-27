@@ -3,7 +3,7 @@ import type {
   ComputerSessionBinding,
   ComputerAction,
   ComputerScreenshot,
-} from '@ownpilot/core/computer';
+} from '@leo/core/computer';
 import { getBrowserService } from '../browser-service.js';
 import { PuppeteerBrowserProvider } from './puppeteer-provider.js';
 import type { ExecutionTaskContext } from '../execution-task-context.js';

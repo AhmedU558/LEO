@@ -146,7 +146,7 @@ export function ToolsPage() {
       <CodeBlock
         code={`# Configure MCP servers via Settings → MCP
 # or via the CLI:
-ownpilot config set mcp-servers '[
+leo config set mcp-servers '[
   {
     "name": "filesystem",
     "type": "stdio",
@@ -199,13 +199,13 @@ ownpilot config set mcp-servers '[
       </p>
       <CodeBlock
         code={`# Install a skill
-ownpilot skill install ./my-skill.skill
+leo skill install ./my-skill.skill
 
 # List installed skills
-ownpilot skill list
+leo skill list
 
 # Update all skills
-ownpilot skill update`}
+leo skill update`}
         language="bash"
       />
 

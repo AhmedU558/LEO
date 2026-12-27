@@ -169,9 +169,7 @@ describe('Transfer Routes', () => {
         .mockResolvedValueOnce({ version: 'PostgreSQL 15.0' });
 
       const res = await app.request('/db/export');
-      expect(res.headers.get('Content-Disposition')).toMatch(
-        /attachment; filename="ownpilot-export-/
-      );
+      expect(res.headers.get('Content-Disposition')).toMatch(/attachment; filename="leo-export-/);
     });
 
     it('returns 500 when adapter.isConnected() returns false', async () => {

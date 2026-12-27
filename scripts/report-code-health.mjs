@@ -255,7 +255,7 @@ console.log(
     '> sitting at 82% via eight `manager-*.test.ts` files, and most other entries are\n' +
     '> prompt strings and workflow template data with no branching logic.\n' +
     '>\n' +
-    '> To find real gaps, run `pnpm --filter @ownpilot/gateway test:coverage` and sort\n' +
+    '> To find real gaps, run `pnpm --filter @leo/gateway test:coverage` and sort\n' +
     '> `coverage/coverage-final.json` by statement coverage. Doing that surfaced a\n' +
     '> different and more useful list — e.g. `workflow-node-job-handler.ts` at 9.2%,\n' +
     '> which this heuristic never flagged and which contained a live dispatch bug.'

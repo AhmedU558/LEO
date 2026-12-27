@@ -1,4 +1,4 @@
-# OwnPilot Dockerfile
+# LEO Dockerfile
 # Multi-stage build for optimal image size
 
 # ============================================
@@ -65,10 +65,10 @@ COPY --from=builder /app/packages/cli/dist ./packages/cli/dist
 COPY --from=builder /app/packages/ui/dist ./packages/ui/dist
 
 # Create non-root user
-RUN addgroup -g 1001 -S ownpilot && adduser -S ownpilot -u 1001 -G ownpilot
+RUN addgroup -g 1001 -S leo && adduser -S leo -u 1001 -G leo
 
 # Create data directory with proper ownership
-RUN mkdir -p /app/data && chown -R ownpilot:ownpilot /app/data
+RUN mkdir -p /app/data && chown -R leo:leo /app/data
 
 # Set environment variables
 ENV NODE_ENV=production
@@ -77,7 +77,7 @@ ENV HOST=0.0.0.0
 ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
 
 # Switch to non-root user
-USER ownpilot
+USER leo
 
 # Expose port
 EXPOSE 8080
@@ -87,8 +87,8 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=10s --retries=3 \
   CMD wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/health || exit 1
 
 # OCI labels for GHCR
-LABEL org.opencontainers.image.source="https://github.com/ownpilot/ownpilot"
-LABEL org.opencontainers.image.description="OwnPilot — Privacy-first personal AI assistant"
+LABEL org.opencontainers.image.source="https://github.com/AhmedU558/LEO"
+LABEL org.opencontainers.image.description="LEO — Privacy-first personal AI assistant"
 LABEL org.opencontainers.image.licenses="MIT"
 
 # Start the application

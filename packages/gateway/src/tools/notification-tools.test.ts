@@ -12,7 +12,7 @@ const mockChannelService = {
   send: vi.fn().mockResolvedValue(undefined),
 };
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -27,13 +27,13 @@ vi.mock('@ownpilot/core/services', async (importOriginal) => {
   };
 });
 
-vi.mock('@ownpilot/core/channels', async (importOriginal) => {
+vi.mock('@leo/core/channels', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return { ...actual, getChannelService: () => mockChannelService };
 });
 
 const mockChannelUsersRepo = {
-  findByOwnpilotUser: vi.fn().mockResolvedValue([]),
+  findByLeoUser: vi.fn().mockResolvedValue([]),
 };
 vi.mock('../db/repositories/channels/users.js', () => ({
   createChannelUsersRepository: () => mockChannelUsersRepo,
@@ -87,7 +87,7 @@ describe('notification-tools', () => {
 
   describe('sendTelegramMessage', () => {
     it('returns false when no Telegram user is linked', async () => {
-      mockChannelUsersRepo.findByOwnpilotUser.mockResolvedValueOnce([]);
+      mockChannelUsersRepo.findByLeoUser.mockResolvedValueOnce([]);
 
       const result = await sendTelegramMessage('user-1', 'Hello');
 
@@ -96,7 +96,7 @@ describe('notification-tools', () => {
     });
 
     it('returns false when no active session exists', async () => {
-      mockChannelUsersRepo.findByOwnpilotUser.mockResolvedValueOnce([
+      mockChannelUsersRepo.findByLeoUser.mockResolvedValueOnce([
         { id: 'cu-1', platform: 'telegram' },
       ]);
       mockSessionsRepo.listByUser.mockResolvedValueOnce([
@@ -110,7 +110,7 @@ describe('notification-tools', () => {
     });
 
     it('sends via channel service when Telegram user and session exist', async () => {
-      mockChannelUsersRepo.findByOwnpilotUser.mockResolvedValueOnce([
+      mockChannelUsersRepo.findByLeoUser.mockResolvedValueOnce([
         { id: 'cu-1', platform: 'telegram' },
       ]);
       mockSessionsRepo.listByUser.mockResolvedValueOnce([
@@ -127,7 +127,7 @@ describe('notification-tools', () => {
     });
 
     it('picks the first active session', async () => {
-      mockChannelUsersRepo.findByOwnpilotUser.mockResolvedValueOnce([
+      mockChannelUsersRepo.findByLeoUser.mockResolvedValueOnce([
         { id: 'cu-1', platform: 'telegram' },
       ]);
       mockSessionsRepo.listByUser.mockResolvedValueOnce([
@@ -144,7 +144,7 @@ describe('notification-tools', () => {
     });
 
     it('ignores non-telegram channel users', async () => {
-      mockChannelUsersRepo.findByOwnpilotUser.mockResolvedValueOnce([
+      mockChannelUsersRepo.findByLeoUser.mockResolvedValueOnce([
         { id: 'cu-1', platform: 'discord' },
         { id: 'cu-2', platform: 'slack' },
       ]);
@@ -154,7 +154,7 @@ describe('notification-tools', () => {
     });
 
     it('returns false on error', async () => {
-      mockChannelUsersRepo.findByOwnpilotUser.mockRejectedValueOnce(new Error('DB down'));
+      mockChannelUsersRepo.findByLeoUser.mockRejectedValueOnce(new Error('DB down'));
 
       const result = await sendTelegramMessage('user-1', 'Hello');
       expect(result).toBe(false);
@@ -191,7 +191,7 @@ describe('notification-tools', () => {
     });
 
     it('sends via Telegram with low urgency emoji by default', async () => {
-      mockChannelUsersRepo.findByOwnpilotUser.mockResolvedValueOnce([
+      mockChannelUsersRepo.findByLeoUser.mockResolvedValueOnce([
         { id: 'cu-1', platform: 'telegram' },
       ]);
       mockSessionsRepo.listByUser.mockResolvedValueOnce([
@@ -215,7 +215,7 @@ describe('notification-tools', () => {
     });
 
     it('uses warning emoji for high urgency', async () => {
-      mockChannelUsersRepo.findByOwnpilotUser.mockResolvedValueOnce([
+      mockChannelUsersRepo.findByLeoUser.mockResolvedValueOnce([
         { id: 'cu-1', platform: 'telegram' },
       ]);
       mockSessionsRepo.listByUser.mockResolvedValueOnce([
@@ -233,7 +233,7 @@ describe('notification-tools', () => {
     });
 
     it('uses info emoji for medium urgency', async () => {
-      mockChannelUsersRepo.findByOwnpilotUser.mockResolvedValueOnce([
+      mockChannelUsersRepo.findByLeoUser.mockResolvedValueOnce([
         { id: 'cu-1', platform: 'telegram' },
       ]);
       mockSessionsRepo.listByUser.mockResolvedValueOnce([
@@ -262,7 +262,7 @@ describe('notification-tools', () => {
     });
 
     it('reports both telegram and websocket deliveries', async () => {
-      mockChannelUsersRepo.findByOwnpilotUser.mockResolvedValueOnce([
+      mockChannelUsersRepo.findByLeoUser.mockResolvedValueOnce([
         { id: 'cu-1', platform: 'telegram' },
       ]);
       mockSessionsRepo.listByUser.mockResolvedValueOnce([
@@ -286,7 +286,7 @@ describe('notification-tools', () => {
     it('defaults userId to "default" when not provided', async () => {
       await executeNotificationTool('send_user_notification', { message: 'test' });
 
-      expect(mockChannelUsersRepo.findByOwnpilotUser).toHaveBeenCalledWith('default');
+      expect(mockChannelUsersRepo.findByLeoUser).toHaveBeenCalledWith('default');
     });
   });
 });

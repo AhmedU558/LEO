@@ -7,8 +7,8 @@
 import * as fs from 'node:fs/promises';
 import * as os from 'node:os';
 import * as path from 'node:path';
-import { realpathNearestExistingAncestor } from '@ownpilot/core/tools';
-import { getOwnPilotRoot } from '@ownpilot/core/security';
+import { realpathNearestExistingAncestor } from '@leo/core/tools';
+import { getLeoRoot } from '@leo/core/security';
 import { settingsRepo } from '../../db/repositories/settings/index.js';
 import { getDataPaths } from '../../paths/index.js';
 
@@ -47,7 +47,7 @@ export function isSecretPath(target: string): boolean {
 async function protectedFolders(): Promise<string[]> {
   const env = process.env;
   const candidates = [
-    getOwnPilotRoot(),
+    getLeoRoot(),
     getDataPaths().root,
     ...(process.platform === 'win32'
       ? [

@@ -18,10 +18,10 @@
  * Pipeline position: post-processing → [request-preprocessor] → context-injection
  */
 
-import type { MessageMiddleware, IMcpClientService } from '@ownpilot/core/services';
-import { TOOL_SEARCH_TAGS } from '@ownpilot/core/tools';
-import type { IExtensionService } from '@ownpilot/core/services';
-import { getExtensionService, getMcpClientService } from '@ownpilot/core/services';
+import type { MessageMiddleware, IMcpClientService } from '@leo/core/services';
+import { TOOL_SEARCH_TAGS } from '@leo/core/tools';
+import type { IExtensionService } from '@leo/core/services';
+import { getExtensionService, getMcpClientService } from '@leo/core/services';
 import { getSharedToolRegistry } from '../tool/executor.js';
 import { CustomDataRepository } from '../../db/repositories/index.js';
 import { getLog } from '../log.js';

@@ -6,8 +6,8 @@
  * Complex scheduling/execution logic lives in TriggerEngine.
  */
 
-import { getEventSystem } from '@ownpilot/core/events';
-import type { ITriggerService } from '@ownpilot/core/services';
+import { getEventSystem } from '@leo/core/events';
+import type { ITriggerService } from '@leo/core/services';
 import type { TriggersRepository } from '../db/repositories/triggers.js';
 import {
   createTriggersRepository,

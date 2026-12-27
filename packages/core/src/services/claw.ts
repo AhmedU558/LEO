@@ -1,7 +1,7 @@
 /**
  * Claw service types — sub-barrel for narrow imports.
  *
- * Consumers can import from @ownpilot/core/services/claw instead of the
+ * Consumers can import from @leo/core/services/claw instead of the
  * full services barrel when they only need claw-related types.
  */
 

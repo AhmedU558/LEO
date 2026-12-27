@@ -1,7 +1,7 @@
 /**
  * Sub-path smoke test.
  *
- * Validates that every documented `@ownpilot/gateway/<sub>` sub-path resolves
+ * Validates that every documented `@leo/gateway/<sub>` sub-path resolves
  * through the package `exports` map (i.e. the built `dist/*-exports.js` files)
  * and re-exports the symbols the CLI depends on. This guards the
  * barrel→sub-path refactor: if a sub-path export file is dropped, its package.json
@@ -14,8 +14,8 @@
  */
 import { describe, it, expect } from 'vitest';
 
-import { createApp } from '@ownpilot/gateway/app';
-import type { GatewayConfig } from '@ownpilot/gateway/app';
+import { createApp } from '@leo/gateway/app';
+import type { GatewayConfig } from '@leo/gateway/app';
 
 import {
   getApiKey,
@@ -29,7 +29,7 @@ import {
   isDemoModeFromSettings,
   RATE_LIMIT_MAX_REQUESTS,
   RATE_LIMIT_WINDOW_MS,
-} from '@ownpilot/gateway/config';
+} from '@leo/gateway/config';
 
 import {
   initializeAdapter,
@@ -42,24 +42,24 @@ import {
   initializePluginsRepo,
   getDatabasePath,
   seedConfigServices,
-} from '@ownpilot/gateway/db';
+} from '@leo/gateway/db';
 
-import { initializeScheduler, getScheduler, stopScheduler } from '@ownpilot/gateway/scheduler';
-import { initializePlugins } from '@ownpilot/gateway/plugins';
-import { runAcpServer, AcpServerAgent } from '@ownpilot/gateway/acp';
+import { initializeScheduler, getScheduler, stopScheduler } from '@leo/gateway/scheduler';
+import { initializePlugins } from '@leo/gateway/plugins';
+import { runAcpServer, AcpServerAgent } from '@leo/gateway/acp';
 
 // Type-only imports: the gateway vitest config runs a typecheck pass, so simply
 // referencing each type in a type position verifies the sub-path exports it.
 const _typeCheckAppConfig = (_cfg: GatewayConfig | undefined): void => {};
 
-describe('@ownpilot/gateway/app sub-path', () => {
+describe('@leo/gateway/app sub-path', () => {
   it('exports createApp as a function', () => {
     _typeCheckAppConfig(undefined);
     expect(typeof createApp).toBe('function');
   });
 });
 
-describe('@ownpilot/gateway/config sub-path', () => {
+describe('@leo/gateway/config sub-path', () => {
   it('exports the settings helpers and rate-limit constants', () => {
     expect(typeof getApiKey).toBe('function');
     expect(typeof hasApiKey).toBe('function');
@@ -75,7 +75,7 @@ describe('@ownpilot/gateway/config sub-path', () => {
   });
 });
 
-describe('@ownpilot/gateway/db sub-path', () => {
+describe('@leo/gateway/db sub-path', () => {
   it('exports the DB bootstrap + repo init helpers', () => {
     expect(typeof initializeAdapter).toBe('function');
     expect(typeof closeAdapter).toBe('function');
@@ -90,7 +90,7 @@ describe('@ownpilot/gateway/db sub-path', () => {
   });
 });
 
-describe('@ownpilot/gateway/scheduler sub-path', () => {
+describe('@leo/gateway/scheduler sub-path', () => {
   it('exports the scheduler lifecycle functions', () => {
     expect(typeof initializeScheduler).toBe('function');
     expect(typeof getScheduler).toBe('function');
@@ -98,13 +98,13 @@ describe('@ownpilot/gateway/scheduler sub-path', () => {
   });
 });
 
-describe('@ownpilot/gateway/plugins sub-path', () => {
+describe('@leo/gateway/plugins sub-path', () => {
   it('exports initializePlugins', () => {
     expect(typeof initializePlugins).toBe('function');
   });
 });
 
-describe('@ownpilot/gateway/acp sub-path', () => {
+describe('@leo/gateway/acp sub-path', () => {
   it('exports runAcpServer and AcpServerAgent', () => {
     expect(typeof runAcpServer).toBe('function');
     // AcpServerAgent is a class (value export).

@@ -414,8 +414,8 @@ describe('tryImport — edge cases', () => {
     const resolver = vi.fn().mockResolvedValue({ scoped: true });
     setModuleResolver(resolver);
 
-    await tryImport('@ownpilot/some-internal');
-    expect(resolver).toHaveBeenCalledWith('@ownpilot/some-internal');
+    await tryImport('@leo/some-internal');
+    expect(resolver).toHaveBeenCalledWith('@leo/some-internal');
   });
 
   it('handles module names with subpaths', async () => {

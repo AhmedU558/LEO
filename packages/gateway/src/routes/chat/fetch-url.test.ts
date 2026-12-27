@@ -153,7 +153,7 @@ describe('chatFetchUrlRoutes', () => {
         expect.objectContaining({
           signal: expect.any(AbortSignal),
           headers: expect.objectContaining({
-            'User-Agent': 'OwnPilot/1.0 URL Fetcher',
+            'User-Agent': 'LEO/1.0 URL Fetcher',
           }),
         })
       );

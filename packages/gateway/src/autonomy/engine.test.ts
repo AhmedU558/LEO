@@ -74,8 +74,8 @@ vi.mock('../db/repositories/autonomy-log.js', () => ({
   createAutonomyLogRepo: vi.fn(() => mockAutonomyLogRepo),
 }));
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@ownpilot/core')>();
+vi.mock('@leo/core/services', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@leo/core')>();
   return {
     ...actual,
     generateId: (_prefix?: string) => 'test-id',

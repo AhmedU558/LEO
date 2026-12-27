@@ -6,7 +6,7 @@
  * event system may not be initialized during tests.
  */
 
-import { getEventSystem } from '@ownpilot/core/events';
+import { getEventSystem } from '@leo/core/events';
 import type { ManagedClaw } from '../manager-types.js';
 
 export function emitManagerEvent(type: string, data: Record<string, unknown>): void {

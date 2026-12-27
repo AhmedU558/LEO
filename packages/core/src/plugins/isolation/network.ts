@@ -104,7 +104,7 @@ export class PluginIsolatedNetwork implements IsolatedNetwork {
     this.rateLimiter.recordRequest();
 
     const headers: Record<string, string> = {
-      'User-Agent': `OwnPilot-Plugin/${this.pluginId}`,
+      'User-Agent': `LEO-Plugin/${this.pluginId}`,
       ...options.headers,
     };
 

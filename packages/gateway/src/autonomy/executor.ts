@@ -6,8 +6,8 @@
  * under the current AutonomyConfig.
  */
 
-import { getErrorMessage, getMemoryService, getGoalService } from '@ownpilot/core/services';
-import type { PulseActionResult } from '@ownpilot/core/services';
+import { getErrorMessage, getMemoryService, getGoalService } from '@leo/core/services';
+import type { PulseActionResult } from '@leo/core/services';
 import { assessRisk } from './risk.js';
 import { DEFAULT_AUTONOMY_CONFIG, type AutonomyConfig } from './types.js';
 import { PULSE_MAX_ACTIONS } from '../config/defaults.js';

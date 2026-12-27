@@ -27,8 +27,8 @@ const BOTTOM_MARGIN = 90; // above MiniChat bubble area
 const RIGHT_MARGIN = 24;
 const TOP_RESERVED = 60;
 
-const SIZE_KEY = 'ownpilot-mini-terminal-size';
-const OPEN_KEY = 'ownpilot-mini-terminal-open';
+const SIZE_KEY = 'leo-mini-terminal-size';
+const OPEN_KEY = 'leo-mini-terminal-open';
 
 interface TerminalSize {
   width: number;

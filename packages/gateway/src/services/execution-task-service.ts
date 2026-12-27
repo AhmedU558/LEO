@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { ComputerService } from './computer/service.js';
-import { PolicyEngine, RiskEngine, ActionLedger } from '@ownpilot/core/security';
-import { EXECUTION_TASK_TERMINAL, type ExecutionTask } from '@ownpilot/core/services';
+import { PolicyEngine, RiskEngine, ActionLedger } from '@leo/core/security';
+import { EXECUTION_TASK_TERMINAL, type ExecutionTask } from '@leo/core/services';
 import {
   ExecutionTasksRepository,
   ExecutionTaskRecoveryRepository,

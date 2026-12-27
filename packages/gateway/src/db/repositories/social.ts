@@ -5,7 +5,7 @@ import type {
   PublishRequest,
   PublishingCampaign,
   CampaignTarget,
-} from '@ownpilot/core/social';
+} from '@leo/core/social';
 
 /** social_campaigns as stored. */
 interface CampaignRow {

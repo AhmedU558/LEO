@@ -60,10 +60,10 @@ async function testWorkspace(): Promise<string> {
 
   // Verify .mcp.json is valid JSON with correct structure
   const mcpContent = JSON.parse(readFileSync(mcpConfigPath, 'utf-8'));
-  if (mcpContent.mcpServers?.ownpilot?.url) {
-    log(`  ${C.green}✓${C.reset} .mcp.json → ${mcpContent.mcpServers.ownpilot.url}`);
+  if (mcpContent.mcpServers?.leo?.url) {
+    log(`  ${C.green}✓${C.reset} .mcp.json → ${mcpContent.mcpServers.leo.url}`);
   } else {
-    throw new Error('.mcp.json missing mcpServers.ownpilot.url');
+    throw new Error('.mcp.json missing mcpServers.leo.url');
   }
 
   log(`  ${C.green}Workspace ready${C.reset}\n`);
@@ -143,7 +143,7 @@ async function testCliInWorkspace(binary: CliChatBinary, workspaceDir: string): 
       {
         role: 'user',
         content:
-          'Do you have access to an MCP server called "ownpilot"? Check your available MCP tools. Reply YES or NO, then list any ownpilot tools you see.',
+          'Do you have access to an MCP server called "leo"? Check your available MCP tools. Reply YES or NO, then list any leo tools you see.',
       },
     ],
     model: { model: '' },
@@ -161,7 +161,7 @@ async function testCliInWorkspace(binary: CliChatBinary, workspaceDir: string): 
     );
     if (!hasMcp) {
       log(
-        `  ${C.dim}  (MCP tools not found — is OwnPilot gateway running on localhost:8080?)${C.reset}`
+        `  ${C.dim}  (MCP tools not found — is LEO gateway running on localhost:8080?)${C.reset}`
       );
     }
   } else {
@@ -207,7 +207,7 @@ async function testCliInWorkspace(binary: CliChatBinary, workspaceDir: string): 
 async function main() {
   const cli = (process.argv[2] || 'gemini') as CliChatBinary;
 
-  log(`${C.bold}OwnPilot MCP + CLI E2E Test${C.reset}`);
+  log(`${C.bold}LEO MCP + CLI E2E Test${C.reset}`);
   log(`CLI: ${cli}\n`);
 
   try {
@@ -216,7 +216,7 @@ async function main() {
 
     log(`${C.bold}Summary${C.reset}`);
     if (success) {
-      log(`  ${C.green}✓ ${cli} works with OwnPilot workspace${C.reset}`);
+      log(`  ${C.green}✓ ${cli} works with LEO workspace${C.reset}`);
     } else {
       log(`  ${C.yellow}⚠ ${cli} could not be tested${C.reset}`);
     }

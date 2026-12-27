@@ -9,8 +9,8 @@ interface PackageStepProps {
 }
 
 export function PackageStep({ pkg, onFinish, onBack }: PackageStepProps) {
-  const fmt = ((pkg.manifest as Record<string, unknown>).format ?? 'ownpilot') as string;
-  const badgeColor = FORMAT_BADGE_COLORS[fmt] ?? FORMAT_BADGE_COLORS.ownpilot;
+  const fmt = ((pkg.manifest as Record<string, unknown>).format ?? 'leo') as string;
+  const badgeColor = FORMAT_BADGE_COLORS[fmt] ?? FORMAT_BADGE_COLORS.leo;
   const badgeLabel = FORMAT_LABELS[fmt] ?? fmt;
 
   const handleDownload = () => {

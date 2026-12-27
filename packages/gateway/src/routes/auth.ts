@@ -28,7 +28,7 @@ import {
   setProviderOAuthOverride,
   deleteProviderOAuthOverride,
 } from '../services/app-settings.js';
-import { getAvailableProviders } from '@ownpilot/core/agent';
+import { getAvailableProviders } from '@leo/core/agent';
 import {
   apiResponse,
   apiError,

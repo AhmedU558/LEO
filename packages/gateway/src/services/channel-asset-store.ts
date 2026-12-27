@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
-import type { ChannelAttachment } from '@ownpilot/core/channels';
+import type { ChannelAttachment } from '@leo/core/channels';
 import {
   channelAssetsRepo,
   type ChannelAssetsRepository,
@@ -10,6 +10,7 @@ import { getLog } from './log.js';
 
 const log = getLog('ChannelAssetStore');
 import { CHANNEL_ASSET_TTL_MS, CHANNEL_ASSET_MAX_FILENAME_LENGTH } from '../config/defaults.js';
+import { leoFolderIn } from '@leo/core/legacy-names';
 
 const DEFAULT_TTL_MS = CHANNEL_ASSET_TTL_MS;
 
@@ -43,7 +44,7 @@ export class ChannelAssetStore {
 
   constructor(
     private readonly repo: ChannelAssetsRepository = channelAssetsRepo,
-    private readonly baseDir = join(process.cwd(), '.ownpilot', 'tmp', 'channel-assets'),
+    private readonly baseDir = join(leoFolderIn(process.cwd()), 'tmp', 'channel-assets'),
     private readonly ttlMs = DEFAULT_TTL_MS
   ) {}
 

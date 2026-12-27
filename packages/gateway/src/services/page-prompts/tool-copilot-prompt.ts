@@ -10,7 +10,7 @@ export function buildToolCopilotSection(contextData?: Record<string, unknown>): 
 
   parts.push(`\n### Tool Development Assistant
 
-You are helping the user create or edit an OwnPilot custom tool (JavaScript/TypeScript extension).
+You are helping the user create or edit a LEO custom tool (JavaScript/TypeScript extension).
 
 **Tool Schema**
 Every tool must define:

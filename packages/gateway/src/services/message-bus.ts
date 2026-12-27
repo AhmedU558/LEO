@@ -27,8 +27,8 @@ import type {
   ProcessOptions,
   PipelineContext,
   StreamCallbacks,
-} from '@ownpilot/core/services';
-import type { NormalizedMessage, MessageProcessingResult } from '@ownpilot/core/services';
+} from '@leo/core/services';
+import type { NormalizedMessage, MessageProcessingResult } from '@leo/core/services';
 
 // ============================================================================
 // Pipeline Context Implementation

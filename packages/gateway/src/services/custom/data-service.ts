@@ -5,8 +5,8 @@
  * Handles protection enforcement and plugin ownership.
  */
 
-import { getEventSystem } from '@ownpilot/core/events';
-import type { IDatabaseService, DatabaseTableStats, TableSchema } from '@ownpilot/core/services';
+import { getEventSystem } from '@leo/core/events';
+import type { IDatabaseService, DatabaseTableStats, TableSchema } from '@leo/core/services';
 import type { CustomDataRepository } from '../../db/repositories/custom/data.js';
 import {
   createCustomDataRepository,

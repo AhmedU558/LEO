@@ -11,17 +11,17 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 // ---------------------------------------------------------------------------
-// @ownpilot/core mock -- shared by all four services
+// @leo/core mock -- shared by all four services
 // ---------------------------------------------------------------------------
 
 // mockEmit captures getEventSystem().emit(type, source, data) calls
 const mockEmit = vi.fn();
 
-vi.mock('@ownpilot/core/events', () => ({
+vi.mock('@leo/core/events', () => ({
   getEventSystem: () => ({ emit: mockEmit }),
 }));
 
-vi.mock('@ownpilot/core/services', () => ({
+vi.mock('@leo/core/services', () => ({
   getLog: vi.fn(() => ({
     info: vi.fn(),
     warn: vi.fn(),

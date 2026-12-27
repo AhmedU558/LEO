@@ -6,13 +6,13 @@ import { Hono } from 'hono';
 import { createMiddleware } from 'hono/factory';
 import { cpus, freemem, totalmem, uptime as osUptime } from 'node:os';
 import { statfs } from 'node:fs/promises';
-import { VERSION } from '@ownpilot/core/version';
+import { VERSION } from '@leo/core/version';
 import {
   getSandboxStatus,
   resetSandboxCache,
   ensureImage,
   getExecutionMode,
-} from '@ownpilot/core/sandbox';
+} from '@leo/core/sandbox';
 import type { HealthCheck } from '../types/index.js';
 import { getAdapter } from '../db/adapters/index.js';
 import { getDatabaseConfig } from '../db/adapters/types.js';

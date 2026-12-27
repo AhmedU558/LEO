@@ -4,8 +4,8 @@
  * AI agent tools for creating, managing, and firing triggers.
  */
 
-import type { ToolDefinition } from '@ownpilot/core/tools';
-import { getTriggerService, getErrorMessage } from '@ownpilot/core/services';
+import type { ToolDefinition } from '@leo/core/tools';
+import { getTriggerService, getErrorMessage } from '@leo/core/services';
 import { getTriggerEngine } from '../triggers/index.js';
 
 // =============================================================================
@@ -415,7 +415,7 @@ export async function executeTriggerTool(
       const { resolveDefaultProviderAndModel, getApiKey } = await import('../routes/settings.js');
       const { localProvidersRepo } = await import('../db/repositories/index.js');
       const { createProvider, getProviderConfig, validateCronExpression } =
-        await import('@ownpilot/core');
+        await import('@leo/core');
       type AIProvider = 'openai' | 'anthropic' | 'google' | 'openai-compatible';
       const { wsGateway } = await import('../ws/server.js');
 

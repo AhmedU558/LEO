@@ -48,7 +48,7 @@ Full monorepo analysis: 4 packages (`core`, `gateway`, `cli`, `ui`) + `website`,
 | 13  | `SoulHeartbeatService` dead class export + `templateToSoulPayload` dead fn    | 🔵       | Made class internal; removed 60-line dead converter function                                                                      | `0b988958`             |
 | 14  | Website `useInView` hook unused (replaced by CSS animations)                  | 🔵       | Deleted file (no callers remain after framer-motion prop removal)                                                                 | `03148680`             |
 
-PR: https://github.com/ownpilot/OwnPilot/pull/111 — merged into `main`.
+PR 111 — merged into `main`.
 
 ### Knip Progress
 
@@ -75,7 +75,7 @@ A second comprehensive scan was performed on 2026-07-10 covering: security (secu
 | 20  | `scripts/migrate-phase3-apply.mjs` unused destructured `subPaths`            | 🔵       | Removed from destructuring                                | `721d833b` |
 | 21  | `scripts/generate-provider-configs.ts` 2× `let` → `const`                    | 🔵       | Switched `baseUrl` and `apiKeyEnv` to `const`             | `721d833b` |
 
-PR: https://github.com/ownpilot/OwnPilot/pull/new/feat/audit-eslint-clawtypes-cleanup
+Branch: feat/audit-eslint-clawtypes-cleanup
 
 ### Security Scan Summary (2026-07-10)
 
@@ -134,10 +134,10 @@ The 86 unused types (down from 420) are primarily event-payload DTOs, API endpoi
 All changes verified against:
 
 ```bash
-pnpm --filter @ownpilot/core typecheck     # ✅
-pnpm --filter @ownpilot/gateway typecheck   # ✅
-pnpm --filter @ownpilot/ui typecheck        # ✅
-pnpm --filter @ownpilot/core test           # ✅ 9845 pass
+pnpm --filter @leo/core typecheck     # ✅
+pnpm --filter @leo/gateway typecheck   # ✅
+pnpm --filter @leo/ui typecheck        # ✅
+pnpm --filter @leo/core test           # ✅ 9845 pass
 pnpm run typecheck                          # ✅ turbo: 6/6 tasks
 pnpm run build (core, gateway, cli)         # ✅
 pnpm audit                                  # ✅ 0 vulnerabilities (1239 deps)

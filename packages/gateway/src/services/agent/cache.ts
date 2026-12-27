@@ -9,18 +9,18 @@ import {
   type Agent,
   type AgentConfig,
   getProviderConfig as coreGetProviderConfig,
-} from '@ownpilot/core/agent';
-import { TOOL_GROUPS } from '@ownpilot/core/tools';
-import { generateId } from '@ownpilot/core/services';
-import { getModelPricing } from '@ownpilot/core/costs';
-import type { AIProvider } from '@ownpilot/core/costs';
-import { generateId as _genId } from '@ownpilot/core/services';
+} from '@leo/core/agent';
+import { TOOL_GROUPS } from '@leo/core/tools';
+import { generateId } from '@leo/core/services';
+import { getModelPricing } from '@leo/core/costs';
+import type { AIProvider } from '@leo/core/costs';
+import { generateId as _genId } from '@leo/core/services';
 import { localProvidersRepo } from '../../db/repositories/index.js';
 import { getApiKey } from '../app-settings.js';
 import { toHostPath } from '../../utils/host-path.js';
 import { getApprovalManager, checkAutonomy, AutonomyLevel } from '../../autonomy/index.js';
 import type { ActionCategory } from '../../autonomy/index.js';
-import type { SoulAutonomy } from '@ownpilot/core/agent';
+import type { SoulAutonomy } from '@leo/core/agent';
 import {
   MAX_AGENT_CACHE_SIZE,
   MAX_CHAT_AGENT_CACHE_SIZE,

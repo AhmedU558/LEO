@@ -2,7 +2,7 @@
  * Tests for the client-side cron validator exported from TriggerModal.
  *
  * 'L' (last day of month) is accepted by the backend scheduler
- * (@ownpilot/core validateCronExpression, used by the gateway /triggers
+ * (@leo/core validateCronExpression, used by the gateway /triggers
  * routes) for the Day field only — the UI validator must accept exactly the
  * same, otherwise triggers the platform supports cannot be saved from the
  * web UI (TriggerModal + TriggerWizard both gate on this function).

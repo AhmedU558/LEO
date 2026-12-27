@@ -4,7 +4,7 @@ description: Systematic approach to debugging REST APIs, HTTP errors, authentica
 license: MIT
 compatibility: Works best with code execution enabled for running curl/fetch commands
 metadata:
-  author: ownpilot
+  author: leo
   version: "1.0.0"
 allowed-tools: Bash(curl:*) Bash(wget:*)
 ---

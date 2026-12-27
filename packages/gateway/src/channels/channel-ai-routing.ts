@@ -8,18 +8,18 @@
  */
 
 import { randomUUID } from 'node:crypto';
-import { pricingByExactKey } from '@ownpilot/core/costs';
-import type { ChannelIncomingMessage, ChannelPluginAPI } from '@ownpilot/core/channels';
-import type { IMessageBus, NormalizedMessage } from '@ownpilot/core/services';
-import type { ToolCall } from '@ownpilot/core/tools';
-import type { StreamCallbacks } from '@ownpilot/core/services';
+import { pricingByExactKey } from '@leo/core/costs';
+import type { ChannelIncomingMessage, ChannelPluginAPI } from '@leo/core/channels';
+import type { IMessageBus, NormalizedMessage } from '@leo/core/services';
+import type { ToolCall } from '@leo/core/tools';
+import type { StreamCallbacks } from '@leo/core/services';
 import type { ChannelSessionsRepository } from '../db/repositories/channels/sessions.js';
 import { truncate } from '../utils/common.js';
 import { stripInternalTags } from './normalizers/base.js';
 
 /** Generate the standard demo-mode reply. */
 function demoModeReply(text: string): string {
-  return `[Demo Mode] I received your message: "${truncate(text, 100)}"\n\nTo get real AI responses, configure an API key in OwnPilot settings.`;
+  return `[Demo Mode] I received your message: "${truncate(text, 100)}"\n\nTo get real AI responses, configure an API key in LEO settings.`;
 }
 
 interface ApprovalChannelApi extends ChannelPluginAPI {
@@ -47,7 +47,7 @@ export async function processViaBus(
     conversationId: string | null;
     context?: Record<string, unknown>;
   },
-  channelUser: { ownpilotUserId: string },
+  channelUser: { leoUserId: string },
   deps: {
     sessionsRepo: ChannelSessionsRepository;
     getChannel: (id: string) => ChannelPluginAPI | undefined;
@@ -173,7 +173,7 @@ export async function processViaBus(
       stream: streamCallbacks,
       context: {
         agent,
-        userId: channelUser.ownpilotUserId,
+        userId: channelUser.leoUserId,
         agentId: 'default',
         provider: effectiveProvider,
         model: effectiveModel,

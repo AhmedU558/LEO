@@ -62,7 +62,7 @@ vi.mock('hono/streaming', () => ({
   streamSSE: vi.fn(),
 }));
 
-vi.mock('@ownpilot/core/agent', async (importOriginal) => ({
+vi.mock('@leo/core/agent', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
 }));
 

@@ -12,7 +12,7 @@ import { checkToolPermission } from '../../services/tool/permission.js';
  *                            user custom tools.
  */
 
-import type { ToolRegistry } from '@ownpilot/core/tools';
+import type { ToolRegistry } from '@leo/core/tools';
 import {
   DYNAMIC_TOOL_DEFINITIONS,
   MEMORY_TOOLS,
@@ -22,7 +22,7 @@ import {
   qualifyToolName,
   type ToolDefinition,
   type ToolExecutionResult as CoreToolResult,
-} from '@ownpilot/core/tools';
+} from '@leo/core/tools';
 import { executeMemoryTool } from '../memory-tools.js';
 import { executeGoalTool } from '../goal-tools.js';
 import { executeCustomDataTool } from '../custom-data-tools.js';

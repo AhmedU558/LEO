@@ -223,11 +223,11 @@ describe('tunnel commands', () => {
 
       // The fingerprint preflight (/api/v1/health) is the first call and
       // throws, so registerWebhookUrl now emits the "did not respond as an
-      // OwnPilot gateway" warning instead of the legacy "Could not reach
+      // LEO gateway" warning instead of the legacy "Could not reach
       // gateway" message from the catch block at the end of the function.
       await vi.waitFor(() => {
         expect(consoleWarnSpy).toHaveBeenCalledWith(
-          expect.stringContaining('did not respond as an OwnPilot gateway')
+          expect.stringContaining('did not respond as a LEO gateway')
         );
       });
     });

@@ -4,7 +4,7 @@
  * Central control plane for real-time communication
  */
 
-import type { CanvasElement } from '@ownpilot/core/services';
+import type { CanvasElement } from '@leo/core/services';
 
 /**
  * Session representing a connected client
@@ -167,7 +167,7 @@ export interface ServerEvents {
     channelId: string;
     platform: string;
     platformUserId: string;
-    ownpilotUserId: string;
+    leoUserId: string;
     verificationMethod?: string;
   };
   'channel:user:first_seen': {

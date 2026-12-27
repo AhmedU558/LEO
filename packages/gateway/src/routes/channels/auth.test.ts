@@ -54,7 +54,7 @@ import { errorHandler } from '../../middleware/error-handler.js';
 function mockUser(overrides: Record<string, unknown> = {}) {
   return {
     id: 'user-1',
-    ownpilotUserId: 'default',
+    leoUserId: 'default',
     platform: 'telegram',
     platformUserId: 'tg-12345',
     platformUsername: 'testuser',
@@ -191,7 +191,7 @@ describe('Channel Auth Routes', () => {
 
     it('should 404 (no block) when the channel user belongs to another owner', async () => {
       mockChannelUsersRepo.findByPlatform.mockResolvedValue(
-        mockUser({ ownpilotUserId: 'someone-else' })
+        mockUser({ leoUserId: 'someone-else' })
       );
 
       const res = await app.request('/auth/block/telegram/tg-12345', {
@@ -222,7 +222,7 @@ describe('Channel Auth Routes', () => {
 
     it('should 404 (no unblock) when the channel user belongs to another owner', async () => {
       mockChannelUsersRepo.findByPlatform.mockResolvedValue(
-        mockUser({ ownpilotUserId: 'someone-else' })
+        mockUser({ leoUserId: 'someone-else' })
       );
 
       const res = await app.request('/auth/unblock/telegram/tg-12345', {
@@ -279,7 +279,7 @@ describe('Channel Auth Routes', () => {
       await app.request('/auth/users?platform=telegram&verified=true&limit=10&offset=5');
 
       expect(mockChannelUsersRepo.list).toHaveBeenCalledWith({
-        ownpilotUserId: 'default',
+        leoUserId: 'default',
         platform: 'telegram',
         isVerified: true,
         limit: 10,
@@ -293,7 +293,7 @@ describe('Channel Auth Routes', () => {
       await app.request('/auth/users');
 
       expect(mockChannelUsersRepo.list).toHaveBeenCalledWith(
-        expect.objectContaining({ ownpilotUserId: 'default' })
+        expect.objectContaining({ leoUserId: 'default' })
       );
     });
 
@@ -343,9 +343,9 @@ describe('Channel Auth Routes', () => {
       expect(res.status).toBe(404);
     });
 
-    it('should 404 (no approve) for a user owned by another OwnPilot user', async () => {
+    it('should 404 (no approve) for a user owned by another LEO user', async () => {
       mockChannelUsersRepo.getById.mockResolvedValue(
-        mockUser({ id: 'u-1', ownpilotUserId: 'someone-else' })
+        mockUser({ id: 'u-1', leoUserId: 'someone-else' })
       );
 
       const res = await app.request('/auth/users/u-1/approve', { method: 'POST' });
@@ -427,9 +427,9 @@ describe('Channel Auth Routes', () => {
       expect(res.status).toBe(404);
     });
 
-    it('should 404 (no unverify) for a user owned by another OwnPilot user', async () => {
+    it('should 404 (no unverify) for a user owned by another LEO user', async () => {
       mockChannelUsersRepo.getById.mockResolvedValue(
-        mockUser({ id: 'u-1', ownpilotUserId: 'someone-else' })
+        mockUser({ id: 'u-1', leoUserId: 'someone-else' })
       );
 
       const res = await app.request('/auth/users/u-1/unverify', { method: 'POST' });
@@ -466,9 +466,9 @@ describe('Channel Auth Routes', () => {
       expect(res.status).toBe(404);
     });
 
-    it('should 404 (no delete) for a user owned by another OwnPilot user', async () => {
+    it('should 404 (no delete) for a user owned by another LEO user', async () => {
       mockChannelUsersRepo.getById.mockResolvedValue(
-        mockUser({ id: 'u-1', ownpilotUserId: 'someone-else' })
+        mockUser({ id: 'u-1', leoUserId: 'someone-else' })
       );
 
       const res = await app.request('/auth/users/u-1', { method: 'DELETE' });

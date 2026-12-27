@@ -582,7 +582,7 @@ describe('createPdfExecutor', () => {
         info: expect.objectContaining({
           Title: 'T',
           Author: 'A',
-          Creator: 'OwnPilot',
+          Creator: 'LEO',
         }),
       })
     );

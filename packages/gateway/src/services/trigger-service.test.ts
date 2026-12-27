@@ -14,7 +14,7 @@ import type { Trigger, TriggerHistory } from '../db/repositories/triggers.js';
 // ---------------------------------------------------------------------------
 
 const mockEmit = vi.fn();
-vi.mock('@ownpilot/core/events', () => ({
+vi.mock('@leo/core/events', () => ({
   getEventSystem: () => ({ emit: mockEmit }),
 }));
 

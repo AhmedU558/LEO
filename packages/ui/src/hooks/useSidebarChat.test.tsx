@@ -237,8 +237,8 @@ describe('useSidebarChat', () => {
   });
 
   test('initial provider/model: reads from localStorage', () => {
-    localStorage.setItem('ownpilot-default-provider', 'openai');
-    localStorage.setItem('ownpilot-default-model', 'gpt-4o');
+    localStorage.setItem('leo-default-provider', 'openai');
+    localStorage.setItem('leo-default-model', 'gpt-4o');
 
     const { result, unmount } = renderHook(() => useSidebarChat(), { wrapper });
 
@@ -401,10 +401,7 @@ describe('useSidebarChat', () => {
   });
 
   test('sendMessage: adds X-Runtime header for bridge providers', async () => {
-    localStorage.setItem(
-      'ownpilot-provider-names',
-      JSON.stringify({ 'prov-1': 'bridge-opencode' })
-    );
+    localStorage.setItem('leo-provider-names', JSON.stringify({ 'prov-1': 'bridge-opencode' }));
     const { result, unmount } = renderHook(() => useSidebarChat(), { wrapper });
 
     act(() => {

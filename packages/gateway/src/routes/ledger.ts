@@ -1,5 +1,5 @@
 import { Hono } from 'hono';
-import { ActionLedger } from '@ownpilot/core/security';
+import { ActionLedger } from '@leo/core/security';
 import { apiResponse } from './helpers.js';
 
 export const ledgerRoutes = new Hono();

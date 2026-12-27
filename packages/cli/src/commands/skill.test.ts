@@ -76,7 +76,7 @@ describe('Skill CLI Commands', () => {
             {
               id: 'smart-search',
               name: 'Smart Search',
-              format: 'ownpilot',
+              format: 'leo',
               status: 'enabled',
               manifest: {},
               settings: {},
@@ -118,16 +118,14 @@ describe('Skill CLI Commands', () => {
     it('searches npm and shows results', async () => {
       mockFetch.mockResolvedValueOnce(
         apiOk({
-          packages: [
-            { name: 'ownpilot-skill-search', version: '1.0.0', description: 'Search skill' },
-          ],
+          packages: [{ name: 'leo-skill-search', version: '1.0.0', description: 'Search skill' }],
           total: 1,
         })
       );
 
       await skillSearch('search');
 
-      expect(logSpy).toHaveBeenCalledWith(expect.stringContaining('ownpilot-skill-search'));
+      expect(logSpy).toHaveBeenCalledWith(expect.stringContaining('leo-skill-search'));
       expect(logSpy).toHaveBeenCalledWith(expect.stringContaining('1 result'));
     });
 

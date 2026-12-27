@@ -12,7 +12,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import type { ResolvedAuth } from '@ownpilot/core/agent';
+import type { ResolvedAuth } from '@leo/core/agent';
 
 const mockGet = vi.fn();
 const mockSet = vi.fn();
@@ -227,19 +227,19 @@ describe('deleteProviderOAuthOverride', () => {
 
 describe('getEffectiveAllowedDirs (CODING-AGENT-CWD)', () => {
   const prevWorkspace = process.env.WORKSPACE_DIR;
-  const prevAnyDir = process.env.OWNPILOT_CODING_AGENT_ANY_DIR;
+  const prevAnyDir = process.env.LEO_CODING_AGENT_ANY_DIR;
 
   beforeEach(() => {
     mockGet.mockReset();
     delete process.env.WORKSPACE_DIR;
-    delete process.env.OWNPILOT_CODING_AGENT_ANY_DIR;
+    delete process.env.LEO_CODING_AGENT_ANY_DIR;
   });
 
   afterEach(() => {
     if (prevWorkspace === undefined) delete process.env.WORKSPACE_DIR;
     else process.env.WORKSPACE_DIR = prevWorkspace;
-    if (prevAnyDir === undefined) delete process.env.OWNPILOT_CODING_AGENT_ANY_DIR;
-    else process.env.OWNPILOT_CODING_AGENT_ANY_DIR = prevAnyDir;
+    if (prevAnyDir === undefined) delete process.env.LEO_CODING_AGENT_ANY_DIR;
+    else process.env.LEO_CODING_AGENT_ANY_DIR = prevAnyDir;
   });
 
   it('returns the configured directories when the operator has set them', async () => {
@@ -258,15 +258,15 @@ describe('getEffectiveAllowedDirs (CODING-AGENT-CWD)', () => {
     expect(await getEffectiveAllowedDirs()).toEqual([process.cwd()]);
   });
 
-  it('returns [] (unrestricted) only when OWNPILOT_CODING_AGENT_ANY_DIR=true', async () => {
+  it('returns [] (unrestricted) only when LEO_CODING_AGENT_ANY_DIR=true', async () => {
     mockGet.mockResolvedValue(undefined);
-    process.env.OWNPILOT_CODING_AGENT_ANY_DIR = 'true';
+    process.env.LEO_CODING_AGENT_ANY_DIR = 'true';
     expect(await getEffectiveAllowedDirs()).toEqual([]);
   });
 
   it('configured dirs take precedence over the any-dir opt-in', async () => {
     mockGet.mockResolvedValue(JSON.stringify(['/work']));
-    process.env.OWNPILOT_CODING_AGENT_ANY_DIR = 'true';
+    process.env.LEO_CODING_AGENT_ANY_DIR = 'true';
     expect(await getEffectiveAllowedDirs()).toEqual(['/work']);
   });
 });

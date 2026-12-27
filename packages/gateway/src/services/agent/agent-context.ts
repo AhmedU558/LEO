@@ -7,10 +7,10 @@
  * Depends on:
  * - session-info.ts (getSessionInfo — no circular dep)
  * - cache.ts (chatAgentCache, getProviderApiKey, loadProviderConfig, NATIVE_PROVIDERS)
- * - @ownpilot/core/agent (createProvider)
+ * - @leo/core/agent (createProvider)
  */
 
-import { createProvider, type ProviderConfig } from '@ownpilot/core/agent';
+import { createProvider, type ProviderConfig } from '@leo/core/agent';
 import { ChatRepository } from '../../db/repositories/chat/index.js';
 import { getErrorMessage } from '../../utils/common.js';
 import { getLog } from '../log.js';

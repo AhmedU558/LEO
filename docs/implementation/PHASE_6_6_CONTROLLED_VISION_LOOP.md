@@ -108,7 +108,7 @@ capture, action, model-request timeout, browser, and transport limits still appl
 
 ## Verification
 
-Commands: `pnpm --filter @ownpilot/{core,ui,gateway} test --maxWorkers=2`
+Commands: `pnpm --filter @leo/{core,ui,gateway} test --maxWorkers=2`
 (each package separately), and gateway `typecheck`, `lint`, and `build`.
 
 | Gate                     | Result                                                            |

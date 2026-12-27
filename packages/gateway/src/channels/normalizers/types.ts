@@ -5,8 +5,8 @@
  * between base.ts and index.ts.
  */
 
-import type { ChannelIncomingMessage } from '@ownpilot/core/channels';
-import type { NormalizedAttachment } from '@ownpilot/core/services';
+import type { ChannelIncomingMessage } from '@leo/core/channels';
+import type { NormalizedAttachment } from '@leo/core/services';
 
 export interface NormalizedIncoming {
   /** Cleaned text content */

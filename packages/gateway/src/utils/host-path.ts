@@ -5,16 +5,16 @@
  * Used for bridge CLI spawning — the bridge needs host paths, not container paths.
  *
  * Environment variables:
- * - OWNPILOT_HOST_FS: Container mount point (e.g., /host-home)
- * - OWNPILOT_HOST_FS_HOST_PREFIX: Corresponding host path (e.g., /home/user)
+ * - LEO_HOST_FS: Container mount point (e.g., /host-home)
+ * - LEO_HOST_FS_HOST_PREFIX: Corresponding host path (e.g., /home/user)
  */
 
 function getHostFs(): string | undefined {
-  return process.env.OWNPILOT_HOST_FS?.replace(/[\\/]+$/, '');
+  return process.env.LEO_HOST_FS?.replace(/[\\/]+$/, '');
 }
 
 function getHostPrefix(): string | undefined {
-  return process.env.OWNPILOT_HOST_FS_HOST_PREFIX?.replace(/[\\/]+$/, '');
+  return process.env.LEO_HOST_FS_HOST_PREFIX?.replace(/[\\/]+$/, '');
 }
 
 function trimTrailingSeparators(path: string): string {

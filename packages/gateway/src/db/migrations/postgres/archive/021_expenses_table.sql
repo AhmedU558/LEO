@@ -1,5 +1,5 @@
 -- Expenses table — migrated from file-based JSON to PostgreSQL
--- Previously stored in ~/.ownpilot/expenses.json
+-- Previously stored in ~/.leo/expenses.json
 
 CREATE TABLE IF NOT EXISTS expenses (
   id TEXT PRIMARY KEY,

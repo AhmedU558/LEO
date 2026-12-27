@@ -5,9 +5,9 @@
  * using the AgentMessagesRepository.
  */
 
-import { generateId, getErrorMessage } from '@ownpilot/core/services';
-import { SOUL_COMMUNICATION_TOOLS } from '@ownpilot/core/agent';
-import type { AgentMessage } from '@ownpilot/core/agent';
+import { generateId, getErrorMessage } from '@leo/core/services';
+import { SOUL_COMMUNICATION_TOOLS } from '@leo/core/agent';
+import type { AgentMessage } from '@leo/core/agent';
 import { getAgentMessagesRepository } from '../db/repositories/agents/messages.js';
 import { getHeartbeatContext } from '../services/heartbeat/context.js';
 import type { ToolExecutionResult } from '../services/tool/executor.js';

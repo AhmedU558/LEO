@@ -5,7 +5,7 @@
 import { apiClient } from '../client';
 
 // =============================================================================
-// Types — aligned with @ownpilot/core types.ts
+// Types — aligned with @leo/core types.ts
 // =============================================================================
 
 export interface AgentSoul {

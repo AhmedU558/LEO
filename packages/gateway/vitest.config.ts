@@ -1,10 +1,10 @@
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-  // Note: Previously, an alias collapsed @ownpilot/core/* sub-path imports
-  // onto the barrel so that vi.mock('@ownpilot/core') would intercept all
+  // Note: Previously, an alias collapsed @leo/core/* sub-path imports
+  // onto the barrel so that vi.mock('@leo/core') would intercept all
   // sub-path imports. This is no longer needed — all test files now use
-  // sub-path-specific vi.mock() calls (e.g. vi.mock('@ownpilot/core/services')).
+  // sub-path-specific vi.mock() calls (e.g. vi.mock('@leo/core/services')).
   // Keeping the alias would cause multiple sub-path mocks to collide on the
   // same resolved module. See docs/ADR/vi-mock-sub-path-alignment.md.
   test: {

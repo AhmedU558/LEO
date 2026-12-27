@@ -20,9 +20,9 @@ export const packagingRoutes = new Hono();
 const getExtService = getGatewayExtensionService;
 
 function getManifestFormat(manifest: unknown): string {
-  if (typeof manifest !== 'object' || manifest === null) return 'ownpilot';
+  if (typeof manifest !== 'object' || manifest === null) return 'leo';
   const format = (manifest as Record<string, unknown>).format;
-  return typeof format === 'string' ? format : 'ownpilot';
+  return typeof format === 'string' ? format : 'leo';
 }
 
 function getManifestRecord(manifest: unknown): Record<string, unknown> {
@@ -140,7 +140,7 @@ packagingRoutes.get('/:id/package', async (c) => {
       description: pkg.description ?? (manifest.description as string | undefined) ?? '',
       author: pkg.authorName ?? (manifest.author as string | undefined) ?? '',
       createdAt: pkg.installedAt,
-      ownpilot_version: '1.0',
+      leo_version: '1.0',
     };
     zip.addFile(`${zipFolder}skill.meta.json`, Buffer.from(JSON.stringify(meta, null, 2), 'utf-8'));
 

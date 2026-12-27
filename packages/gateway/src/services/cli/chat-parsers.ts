@@ -7,7 +7,7 @@
  */
 
 import { platform } from 'node:os';
-import type { Message } from '@ownpilot/core/agent';
+import type { Message } from '@leo/core/agent';
 
 export type CliChatBinary = 'claude' | 'codex' | 'gemini';
 
@@ -165,7 +165,7 @@ export function parseCodexOutput(stdout: string): string {
   for (const line of lines) {
     try {
       const parsed = JSON.parse(line) as Record<string, unknown>;
-      if (parsed.type === 'ownpilot_tool_intent' || parsed.type === 'ownpilot_final_response') {
+      if (parsed.type === 'leo_tool_intent' || parsed.type === 'leo_final_response') {
         result = line;
       } else if (parsed.type === 'message' && parsed.role === 'assistant') {
         result = String(parsed.content ?? '');
@@ -203,7 +203,7 @@ export function parseCodexOutput(stdout: string): string {
 export function parseGeminiOutput(stdout: string): string {
   try {
     const parsed = JSON.parse(stdout) as Record<string, unknown>;
-    if (parsed.type === 'ownpilot_tool_intent' || parsed.type === 'ownpilot_final_response') {
+    if (parsed.type === 'leo_tool_intent' || parsed.type === 'leo_final_response') {
       return stdout.trim();
     }
     return String(parsed.response ?? parsed.content ?? parsed.text ?? stdout);
@@ -230,10 +230,10 @@ function normalizeCliModel(model?: string): string {
 }
 
 const CLAUDE_MCP_ALLOWED_TOOLS = [
-  'mcp__ownpilot__search_tools',
-  'mcp__ownpilot__get_tool_help',
-  'mcp__ownpilot__use_tool',
-  'mcp__ownpilot__batch_use_tool',
+  'mcp__leo__search_tools',
+  'mcp__leo__get_tool_help',
+  'mcp__leo__use_tool',
+  'mcp__leo__batch_use_tool',
 ];
 
 export function buildClaudeArgs(
@@ -266,10 +266,10 @@ function injectWorkspaceGuidance(binary: CliChatBinary, prompt: string, cwd?: st
   if (!cwd) return prompt;
 
   const common = [
-    `You are running inside the shared OwnPilot workspace at: ${cwd}`,
+    `You are running inside the shared LEO workspace at: ${cwd}`,
     'Use only this workspace for chat tasks.',
     'Read and follow the local instruction files in this workspace: AGENTS.md and .mcp.json.',
-    'Never call OwnPilot HTTP endpoints directly; use the provided tool flow instead.',
+    'Never call LEO HTTP endpoints directly; use the provided tool flow instead.',
   ];
 
   if (binary === 'codex') {

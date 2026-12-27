@@ -5,7 +5,7 @@
  */
 
 import { BaseRepository, parseJsonField } from '../base.js';
-import { generateId } from '@ownpilot/core/services';
+import { generateId } from '@leo/core/services';
 import { executionTaskContext } from '../../../services/execution-task-context.js';
 import { ExecutionTasksRepository } from '../execution-tasks.js';
 

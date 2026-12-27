@@ -11,7 +11,7 @@ import { getUserId } from '../helpers.js';
 
 import { Hono } from 'hono';
 import { WorkspacesRepository } from '../../db/repositories/workspaces.js';
-import { getWorkspaceStorage, StorageSecurityError } from '@ownpilot/core/workspace';
+import { getWorkspaceStorage, StorageSecurityError } from '@leo/core/workspace';
 import {
   apiResponse,
   apiError,

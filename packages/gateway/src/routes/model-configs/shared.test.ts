@@ -54,7 +54,7 @@ vi.mock('../../db/repositories/index.js', () => ({
   },
 }));
 
-vi.mock('@ownpilot/core/agent', () => ({
+vi.mock('@leo/core/agent', () => ({
   getAllProviderConfigs: mockGetAllProviderConfigs,
   getProviderConfig: mockGetProviderConfig,
   getAllAggregatorProviders: mockGetAllAggregatorProviders,

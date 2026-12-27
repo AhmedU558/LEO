@@ -42,8 +42,8 @@ vi.mock('../db/repositories/agents/messages.js', () => ({
 }));
 
 // Mock core functions
-vi.mock('@ownpilot/core/services', async () => {
-  const actual = await vi.importActual<typeof import('@ownpilot/core')>('@ownpilot/core');
+vi.mock('@leo/core/services', async () => {
+  const actual = await vi.importActual<typeof import('@leo/core')>('@leo/core');
   return {
     ...actual,
     generateId: vi.fn().mockReturnValue('test-id-123'),

@@ -26,7 +26,7 @@ The main remaining issue is structural concentration. Gateway services and route
 
 - `tsconfig.base.json` enables strict mode, `noUncheckedIndexedAccess`, `noImplicitReturns`, `noImplicitOverride`, `isolatedModules`, and `verbatimModuleSyntax`.
 - Root `release:verify` chains release check, production audit, build, typecheck, lint, and tests.
-- ESLint already blocks key regressions, including bare `vi.mock('@ownpilot/core', ...)` in tests and some gateway imports that should use narrower core sub-paths.
+- ESLint already blocks key regressions, including bare `vi.mock('@leo/core', ...)` in tests and some gateway imports that should use narrower core sub-paths.
 - `apiError()` redacts 5xx details in production while preserving request metadata.
 - `HtmlWidget` uses DOMPurify via `sanitizeHtml()` before `dangerouslySetInnerHTML`.
 - The repo has a large test base: hundreds of colocated `*.test.*` files across core, gateway, UI, and CLI.
@@ -134,7 +134,7 @@ Minimum design requirements:
 
 ### P1 — Narrow core service/agent imports further
 
-The gateway still imports heavily from broad core sub-paths such as `@ownpilot/core/services` and `@ownpilot/core/agent`. Some imports are legitimate, but the wide barrels caused previous mock and alias issues.
+The gateway still imports heavily from broad core sub-paths such as `@leo/core/services` and `@leo/core/agent`. Some imports are legitimate, but the wide barrels caused previous mock and alias issues.
 
 Recommended path:
 
@@ -146,16 +146,16 @@ Recommended path:
 Candidate exports:
 
 ```text
-@ownpilot/core/services/registry
-@ownpilot/core/services/runtime
-@ownpilot/core/services/config
-@ownpilot/core/services/llm
-@ownpilot/core/services/memory
-@ownpilot/core/services/claw
-@ownpilot/core/services/coding-agent
-@ownpilot/core/agent/providers
-@ownpilot/core/agent/soul
-@ownpilot/core/agent/messages
+@leo/core/services/registry
+@leo/core/services/runtime
+@leo/core/services/config
+@leo/core/services/llm
+@leo/core/services/memory
+@leo/core/services/claw
+@leo/core/services/coding-agent
+@leo/core/agent/providers
+@leo/core/agent/soul
+@leo/core/agent/messages
 ```
 
 ### P2 — Standardize cursor pagination for hot endpoints

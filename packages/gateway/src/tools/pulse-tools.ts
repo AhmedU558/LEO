@@ -4,8 +4,8 @@
  * AI agent tools for managing the Autonomy Engine (Pulse System).
  */
 
-import type { ToolDefinition } from '@ownpilot/core/tools';
-import { getErrorMessage } from '@ownpilot/core/services';
+import type { ToolDefinition } from '@leo/core/tools';
+import { getErrorMessage } from '@leo/core/services';
 import { getAutonomyEngine } from '../autonomy/engine.js';
 
 // =============================================================================

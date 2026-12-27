@@ -17,8 +17,8 @@ vi.mock('../agentic/agentic-executor.js', () => ({
 }));
 
 // Mock the core agentic module — needs to be before imports since
-// agentic.ts imports from @ownpilot/core/agentic at the top level.
-vi.mock('@ownpilot/core/agentic', () => {
+// agentic.ts imports from @leo/core/agentic at the top level.
+vi.mock('@leo/core/agentic', () => {
   return {
     getCapabilityRegistry: vi.fn().mockReturnValue({
       getAll: vi.fn().mockReturnValue([
@@ -27,7 +27,7 @@ vi.mock('@ownpilot/core/agentic', () => {
           name: 'Single-Shot',
           description: 'Execute a single task',
           executorKind: 'claw',
-          providerId: 'ownpilot:claw',
+          providerId: 'leo:claw',
           tags: ['autonomous'],
           requiresApproval: false,
           costTier: 'moderate',
@@ -39,7 +39,7 @@ vi.mock('@ownpilot/core/agentic', () => {
           name: 'Direct LLM',
           description: 'Direct chat',
           executorKind: 'direct_llm',
-          providerId: 'ownpilot:llm',
+          providerId: 'leo:llm',
           tags: ['llm'],
           requiresApproval: false,
           costTier: 'cheap',
@@ -72,7 +72,7 @@ vi.mock('@ownpilot/core/agentic', () => {
               index: 1,
               executorKind: 'claw',
               capabilityId: 'claw:single-shot',
-              providerId: 'ownpilot:claw',
+              providerId: 'leo:claw',
               params: { task: 'Mock task' },
               dependsOn: [],
               timeoutMs: 60000,
@@ -429,18 +429,18 @@ describe('Agentic Routes', () => {
     });
 
     it('should filter by provider', async () => {
-      const res = await app.request('/agentic/capabilities?provider=ownpilot:claw');
+      const res = await app.request('/agentic/capabilities?provider=leo:claw');
 
       expect(res.status).toBe(200);
       const body = await res.json();
       for (const cap of body.data.capabilities) {
-        expect(cap.providerId).toBe('ownpilot:claw');
+        expect(cap.providerId).toBe('leo:claw');
       }
     });
 
     it('should handle combined filters', async () => {
       const res = await app.request(
-        '/agentic/capabilities?kind=trigger&search=schedule,cron&provider=ownpilot:trigger'
+        '/agentic/capabilities?kind=trigger&search=schedule,cron&provider=leo:trigger'
       );
 
       expect(res.status).toBe(200);

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { ExtensionSandboxManager, getExtensionSandbox, resetExtensionSandbox } from './sandbox.js';
 
-vi.mock('@ownpilot/core/sandbox', () => ({
+vi.mock('@leo/core/sandbox', () => ({
   executeIsolatedJavaScript: vi.fn(async (code: string, globals: any) => {
     // very basic mock
     if (code.includes('throw new Error')) throw new Error('simulated error');

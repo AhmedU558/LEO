@@ -4,7 +4,7 @@ import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const authFile = path.join(__dirname, '../playwright/.auth/user.json');
-const TEST_PASSWORD = 'OwnPilot2026!';
+const TEST_PASSWORD = 'LEO2026!';
 
 setup('authenticate', async ({ page }) => {
   // Navigate to login page

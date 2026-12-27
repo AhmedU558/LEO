@@ -183,7 +183,7 @@ export function ChatPage() {
       setProviderNames(namesMap);
       // Persist for useChatStore bridge detection (provider ID → name lookup)
       try {
-        localStorage.setItem('ownpilot-provider-names', JSON.stringify(namesMap));
+        localStorage.setItem('leo-provider-names', JSON.stringify(namesMap));
       } catch {
         /* ignore */
       }
@@ -213,7 +213,7 @@ export function ChatPage() {
       setProviderNames(namesMap);
       // Persist for useChatStore bridge detection (provider ID → name lookup)
       try {
-        localStorage.setItem('ownpilot-provider-names', JSON.stringify(namesMap));
+        localStorage.setItem('leo-provider-names', JSON.stringify(namesMap));
       } catch {
         /* ignore */
       }

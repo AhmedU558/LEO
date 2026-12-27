@@ -16,10 +16,10 @@ workflow-service.ts
   │    ├─ createWorkflowsRepository()
   │    ├─ WorkflowNode / WorkflowEdge / NodeResult / WorkflowLog types
   │    └─ log persistence: createLog, updateLog, getLog, markRun
-  ├─ @ownpilot/core/services
+  ├─ @leo/core/services
   │    ├─ getServiceRegistry()
   │    └─ IToolService
-  ├─ @ownpilot/core/types
+  ├─ @leo/core/types
   │    └─ sleep()
   ├─ utils/common.ts
   │    └─ getErrorMessage()
@@ -359,15 +359,15 @@ Current state after 3 phases:
 Run after each phase:
 
 ```bash
-pnpm --filter @ownpilot/gateway typecheck
-pnpm --filter @ownpilot/gateway test -- src/services/workflow/workflow-service.test.ts src/services/workflow/foreach-executor.test.ts src/services/workflow/node-executors.test.ts src/routes/workflow/index.test.ts
+pnpm --filter @leo/gateway typecheck
+pnpm --filter @leo/gateway test -- src/services/workflow/workflow-service.test.ts src/services/workflow/foreach-executor.test.ts src/services/workflow/node-executors.test.ts src/routes/workflow/index.test.ts
 ```
 
 Run before final commit:
 
 ```bash
-pnpm --filter @ownpilot/gateway test
-pnpm --filter @ownpilot/gateway lint
+pnpm --filter @leo/gateway test
+pnpm --filter @leo/gateway lint
 ```
 
 ## Exit criteria

@@ -2,7 +2,7 @@
  * WhatsApp Session Store (File-based)
  *
  * Wraps Baileys' useMultiFileAuthState() for persistent session storage.
- * Sessions are stored in the app data directory (e.g. %LOCALAPPDATA%\OwnPilot\whatsapp-sessions\).
+ * Sessions are stored in the app data directory (e.g. %LOCALAPPDATA%\LEO\whatsapp-sessions\).
  * Supports clearing a session for re-authentication (new QR scan).
  */
 

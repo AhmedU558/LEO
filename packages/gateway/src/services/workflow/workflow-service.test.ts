@@ -105,8 +105,8 @@ vi.mock('./execution-locks.js', () => ({
   },
 }));
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@ownpilot/core')>();
+vi.mock('@leo/core/services', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@leo/core')>();
   return {
     ...actual,
     getServiceRegistry: vi.fn(() => ({
@@ -116,7 +116,7 @@ vi.mock('@ownpilot/core/services', async (importOriginal) => {
   };
 });
 
-vi.mock('@ownpilot/core/types', async (importOriginal) => {
+vi.mock('@leo/core/types', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -968,7 +968,7 @@ describe('executeWithRetryAndTimeout', () => {
 
     expect(result.status).toBe('success');
     // withTimeout should not have been called since conditionNode is a vm node
-    const { withTimeout } = await import('@ownpilot/core');
+    const { withTimeout } = await import('@leo/core');
     expect(withTimeout).not.toHaveBeenCalled();
   });
 
@@ -979,7 +979,7 @@ describe('executeWithRetryAndTimeout', () => {
     const result = await callRetry(service, node, executeFn);
 
     expect(result.status).toBe('success');
-    const { withTimeout } = await import('@ownpilot/core');
+    const { withTimeout } = await import('@leo/core');
     expect(withTimeout).not.toHaveBeenCalled();
   });
 
@@ -989,7 +989,7 @@ describe('executeWithRetryAndTimeout', () => {
 
     await callRetry(service, node, executeFn);
 
-    const { withTimeout } = await import('@ownpilot/core');
+    const { withTimeout } = await import('@leo/core');
     expect(withTimeout).toHaveBeenCalled();
   });
 
@@ -999,7 +999,7 @@ describe('executeWithRetryAndTimeout', () => {
 
     await callRetry(service, node, executeFn);
 
-    const { withTimeout } = await import('@ownpilot/core');
+    const { withTimeout } = await import('@leo/core');
     expect(withTimeout).not.toHaveBeenCalled();
   });
 
@@ -1009,7 +1009,7 @@ describe('executeWithRetryAndTimeout', () => {
 
     await callRetry(service, node, executeFn);
 
-    const { withTimeout } = await import('@ownpilot/core');
+    const { withTimeout } = await import('@leo/core');
     expect(withTimeout).not.toHaveBeenCalled();
   });
 });

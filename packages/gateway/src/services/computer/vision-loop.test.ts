@@ -6,7 +6,7 @@ import type {
   ComputerActionProposer,
   ScreenshotRedactor,
   ComputerCompletionEvaluator,
-} from '@ownpilot/core/computer';
+} from '@leo/core/computer';
 
 const mocks = vi.hoisted(() => ({
   active: vi.fn(),

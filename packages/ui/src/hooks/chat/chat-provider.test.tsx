@@ -136,7 +136,7 @@ describe('ChatProvider', () => {
     });
 
     expect(result.current.provider).toBe('anthropic');
-    expect(localStorage.getItem('ownpilot-chat-provider')).toBe('anthropic');
+    expect(localStorage.getItem('leo-chat-provider')).toBe('anthropic');
 
     unmount();
   });
@@ -153,7 +153,7 @@ describe('ChatProvider', () => {
     });
 
     expect(result.current.provider).toBe('');
-    expect(localStorage.getItem('ownpilot-chat-provider')).toBeNull();
+    expect(localStorage.getItem('leo-chat-provider')).toBeNull();
 
     unmount();
   });
@@ -166,14 +166,14 @@ describe('ChatProvider', () => {
     });
 
     expect(result.current.model).toBe('claude-3-opus');
-    expect(localStorage.getItem('ownpilot-chat-model')).toBe('claude-3-opus');
+    expect(localStorage.getItem('leo-chat-model')).toBe('claude-3-opus');
 
     unmount();
   });
 
   it('reads initial provider and model from localStorage', () => {
-    localStorage.setItem('ownpilot-chat-provider', 'openai');
-    localStorage.setItem('ownpilot-chat-model', 'gpt-4');
+    localStorage.setItem('leo-chat-provider', 'openai');
+    localStorage.setItem('leo-chat-model', 'gpt-4');
 
     const { result, unmount } = renderHook(() => useChatStore(), { wrapper });
 

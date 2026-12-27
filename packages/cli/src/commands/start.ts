@@ -6,13 +6,13 @@
  */
 
 import { serve } from '@hono/node-server';
-import { createApp, type GatewayConfig } from '@ownpilot/gateway/app';
+import { createApp, type GatewayConfig } from '@leo/gateway/app';
 import {
   loadApiKeysToEnvironment,
   getDefaultProvider,
   isDemoModeFromSettings,
-} from '@ownpilot/gateway/config';
-import { closeAdapter, stopScheduler } from '@ownpilot/gateway';
+} from '@leo/gateway/config';
+import { closeAdapter, stopScheduler } from '@leo/gateway';
 import { replaceShutdownSignalHandlers } from './shutdown-signals.js';
 
 interface StartOptions {
@@ -21,7 +21,7 @@ interface StartOptions {
 }
 
 export async function startAll(options: StartOptions): Promise<void> {
-  console.log('\n🚀 Starting OwnPilot...\n');
+  console.log('\n🚀 Starting LEO...\n');
 
   // Load saved API keys from database into environment (for SDKs)
   await loadApiKeysToEnvironment();

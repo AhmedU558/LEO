@@ -12,8 +12,8 @@ const tabs = [
     steps: [
       {
         title: 'Clone repository',
-        code: `git clone https://github.com/ownpilot/ownpilot.git
-cd ownpilot`,
+        code: `git clone https://github.com/AhmedU558/LEO.git
+cd leo`,
         language: 'bash',
       },
       {
@@ -36,8 +36,8 @@ cd ownpilot`,
     steps: [
       {
         title: 'Clone and install',
-        code: `git clone https://github.com/ownpilot/ownpilot.git
-cd ownpilot
+        code: `git clone https://github.com/AhmedU558/LEO.git
+cd leo
 pnpm install`,
         language: 'bash',
       },
@@ -68,8 +68,8 @@ pnpm install`,
     steps: [
       {
         title: 'Clone and run setup wizard',
-        code: `git clone https://github.com/ownpilot/ownpilot.git
-cd ownpilot
+        code: `git clone https://github.com/AhmedU558/LEO.git
+cd leo
 
 # Linux/macOS
 ./setup.sh
@@ -101,9 +101,9 @@ NODE_ENV=development
 # Database (Docker Compose defaults)
 POSTGRES_HOST=localhost
 POSTGRES_PORT=25432
-POSTGRES_USER=ownpilot
-POSTGRES_PASSWORD=ownpilot_secret
-POSTGRES_DB=ownpilot
+POSTGRES_USER=leo
+POSTGRES_PASSWORD=leo_secret
+POSTGRES_DB=leo
 
 # Authentication
 AUTH_TYPE=none   # none | api-key | jwt
@@ -237,7 +237,7 @@ export function QuickStart() {
                 <div className="text-2xl mb-1">💻</div>
                 <div className="text-sm font-medium text-[var(--color-text)] mb-1">CLI Config</div>
                 <div className="text-xs text-[var(--color-text-muted)]">
-                  <code className="font-mono">ownpilot config set openai-api-key sk-...</code>
+                  <code className="font-mono">leo config set openai-api-key sk-...</code>
                 </div>
               </div>
             </div>

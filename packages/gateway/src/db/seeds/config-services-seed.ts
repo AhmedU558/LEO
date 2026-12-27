@@ -14,7 +14,7 @@
 
 import { configServicesRepo } from '../repositories/config-services.js';
 import type { CreateConfigServiceInput } from '../repositories/config-services.js';
-import type { ConfigFieldDefinition } from '@ownpilot/core/services';
+import type { ConfigFieldDefinition } from '@leo/core/services';
 import { getLog } from '../../services/log.js';
 
 const log = getLog('ConfigSeed');
@@ -341,7 +341,7 @@ export const KNOWN_CONFIG_SERVICES: CreateConfigServiceInput[] = [
     displayName: 'Cloudflare Tunnel',
     category: 'network',
     description:
-      'Expose your OwnPilot gateway to the internet without port forwarding using cloudflared. Supports password-protected tunnels via Basic Auth.',
+      'Expose your LEO gateway to the internet without port forwarding using cloudflared. Supports password-protected tunnels via Basic Auth.',
     docsUrl: 'https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/',
     multiEntry: false,
     configSchema: [
@@ -350,7 +350,7 @@ export const KNOWN_CONFIG_SERVICES: CreateConfigServiceInput[] = [
         label: 'Local Port',
         type: 'number',
         defaultValue: '8080',
-        description: 'The port your OwnPilot gateway is running on',
+        description: 'The port your LEO gateway is running on',
         required: false,
         order: 0,
       },

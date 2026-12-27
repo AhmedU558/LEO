@@ -34,7 +34,7 @@ vi.mock('node:child_process', async (importOriginal) => {
   };
 });
 
-vi.mock('@ownpilot/core/version', async (importOriginal) => {
+vi.mock('@leo/core/version', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return { ...actual, VERSION: '1.0.0-test' };
 });
@@ -48,11 +48,11 @@ vi.mock('@ownpilot/core/version', async (importOriginal) => {
 // mid-test. That single first request accounted for ~3.5s of a 5.7s file and
 // made this one of the two suites that timed out under full-suite load.
 //
-// health.ts imports exactly these four symbols from @ownpilot/core/sandbox and
+// health.ts imports exactly these four symbols from @leo/core/sandbox and
 // nothing else, so an explicit mock is complete. If health.ts ever imports a
 // fifth, this fails loudly with "No X export is defined on the mock" at this
 // exact file — a good trade for not loading the graph on every run.
-vi.mock('@ownpilot/core/sandbox', () => ({
+vi.mock('@leo/core/sandbox', () => ({
   getSandboxStatus: (...args: unknown[]) => mockGetSandboxStatus(...args),
   resetSandboxCache: (...args: unknown[]) => mockResetSandboxCache(...args),
   ensureImage: (...args: unknown[]) => mockEnsureImage(...args),

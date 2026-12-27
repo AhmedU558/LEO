@@ -61,21 +61,21 @@ Four failed files (two gateway, two CLI) contain zero collected tests; they rema
 
 ### Failed Files
 
-| File (relative to package)                              | Observed result                             | Interpretation                                                                             |
-| ------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| core/src/sandbox/local-executor.test.ts                 | 4/27 tests fail: Python spawn EPERM         | Environment blocked; host Python execution NOT VERIFIED                                    |
-| core/src/memory/conversation-store-ensure-init.test.ts  | 2/2 fail: mkdir denied under user .ownpilot | Environment blocked; no unrestricted home writes attempted                                 |
-| gateway/src/services/workflow/workflow-service.test.ts  | 10/86 fail                                  | Policy/dispatch changes and workflow expectations diverge; inspect each case before repair |
-| gateway/src/routes/autonomy.test.ts                     | 57/62 fail                                  | Existing endpoints removed; mostly 404                                                     |
-| gateway/src/routes/voice.test.ts                        | 22/22 fail                                  | Established transcription/synthesis/config route contract removed                          |
-| gateway/src/db/repositories/agents/index.test.ts        | 8/47 fail                                   | Fresh cache behavior breaks test assumptions; stale update independently reproduced        |
-| gateway/src/db/repositories/workflows/approvals.test.ts | 1/41 fails                                  | Approval SQL changed; source additionally lacks conditional pending/expiry transition      |
-| gateway/src/config/escape-hatches.test.ts               | 1/11 fails                                  | OWNPILOT_ALLOW_LOCAL_LLM_URL missing in .env.example                                       |
-| gateway/src/app.test.ts                                 | Suite load failure                          | App graph cannot be imported; mock wrapper error requires reading nested cause             |
-| gateway/src/subpath-smoke.test.ts                       | Suite load failure                          | Duplicate route/module declarations                                                        |
-| ui/src/pages/AnalyticsPage.test.tsx                     | 6/6 fail                                    | Missing ToastProvider under replaced page/test contract                                    |
-| cli/src/index.test.ts                                   | Suite load failure                          | Imported gateway parsing failure                                                           |
-| cli/src/commands/start.test.ts                          | Suite load failure                          | Imported gateway parsing failure                                                           |
+| File (relative to package)                              | Observed result                        | Interpretation                                                                             |
+| ------------------------------------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------ |
+| core/src/sandbox/local-executor.test.ts                 | 4/27 tests fail: Python spawn EPERM    | Environment blocked; host Python execution NOT VERIFIED                                    |
+| core/src/memory/conversation-store-ensure-init.test.ts  | 2/2 fail: mkdir denied under user .leo | Environment blocked; no unrestricted home writes attempted                                 |
+| gateway/src/services/workflow/workflow-service.test.ts  | 10/86 fail                             | Policy/dispatch changes and workflow expectations diverge; inspect each case before repair |
+| gateway/src/routes/autonomy.test.ts                     | 57/62 fail                             | Existing endpoints removed; mostly 404                                                     |
+| gateway/src/routes/voice.test.ts                        | 22/22 fail                             | Established transcription/synthesis/config route contract removed                          |
+| gateway/src/db/repositories/agents/index.test.ts        | 8/47 fail                              | Fresh cache behavior breaks test assumptions; stale update independently reproduced        |
+| gateway/src/db/repositories/workflows/approvals.test.ts | 1/41 fails                             | Approval SQL changed; source additionally lacks conditional pending/expiry transition      |
+| gateway/src/config/escape-hatches.test.ts               | 1/11 fails                             | LEO_ALLOW_LOCAL_LLM_URL missing in .env.example                                            |
+| gateway/src/app.test.ts                                 | Suite load failure                     | App graph cannot be imported; mock wrapper error requires reading nested cause             |
+| gateway/src/subpath-smoke.test.ts                       | Suite load failure                     | Duplicate route/module declarations                                                        |
+| ui/src/pages/AnalyticsPage.test.tsx                     | 6/6 fail                               | Missing ToastProvider under replaced page/test contract                                    |
+| cli/src/index.test.ts                                   | Suite load failure                     | Imported gateway parsing failure                                                           |
+| cli/src/commands/start.test.ts                          | Suite load failure                     | Imported gateway parsing failure                                                           |
 
 The gateway unhandled rejection references repo.rejectByWorkflow in workflow mocks. Production WorkflowApprovalsRepository defines that method; this is a missing mock implementation, not evidence that production lacks it.
 

@@ -13,7 +13,7 @@ import type {
   SoulRelationships,
   SoulEvolution,
   SoulBootSequence,
-} from '@ownpilot/core/agent';
+} from '@leo/core/agent';
 
 // ── DB Row Types ────────────────────────────────────
 

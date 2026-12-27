@@ -12,7 +12,7 @@ import type {
   VoiceSessionStatus,
   VoiceToolCallEvent,
   VoiceMessage,
-} from '@ownpilot/core/voice';
+} from '@leo/core/voice';
 
 export interface MockVoiceProviderBehavior {
   autoRespondText?: string;

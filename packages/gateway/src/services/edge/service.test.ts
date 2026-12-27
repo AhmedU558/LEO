@@ -84,14 +84,14 @@ const { mockMqttClient, mockGetEdgeMqttClient } = vi.hoisted(() => {
 vi.mock('./mqtt-client.js', () => ({
   getEdgeMqttClient: mockGetEdgeMqttClient,
   commandTopic: vi.fn(
-    (userId: string, deviceId: string) => `ownpilot/${userId}/devices/${deviceId}/commands`
+    (userId: string, deviceId: string) => `leo/${userId}/devices/${deviceId}/commands`
   ),
-  telemetryWildcard: vi.fn(() => 'ownpilot/+/devices/+/telemetry'),
-  statusWildcard: vi.fn(() => 'ownpilot/+/devices/+/status'),
+  telemetryWildcard: vi.fn(() => 'leo/+/devices/+/telemetry'),
+  statusWildcard: vi.fn(() => 'leo/+/devices/+/status'),
   parseTopicIds: vi.fn((topic: string) => {
     const parts = topic.split('/');
-    // Real format: ownpilot/{userId}/devices/{deviceId}/{suffix}
-    if (parts.length < 5 || parts[0] !== 'ownpilot' || parts[2] !== 'devices') return null;
+    // Real format: leo/{userId}/devices/{deviceId}/{suffix}
+    if (parts.length < 5 || parts[0] !== 'leo' || parts[2] !== 'devices') return null;
     const userId = parts[1];
     const deviceId = parts[3];
     if (!userId || !deviceId) return null;
@@ -116,7 +116,7 @@ vi.mock('../../ws/server.js', () => ({
 // Core mock (getLog)
 // -----------------------------------------------------------------------------
 
-vi.mock('@ownpilot/core/services', () => ({
+vi.mock('@leo/core/services', () => ({
   getLog: vi.fn(() => ({
     info: vi.fn(),
     warn: vi.fn(),
@@ -420,14 +420,11 @@ describe('EdgeService', () => {
       const result = await service.sendCommand('user-1', 'dev-1', commandInput);
 
       expect(mockCommandsRepo.create).toHaveBeenCalledWith('dev-1', commandInput);
-      expect(mockMqttClient.publish).toHaveBeenCalledWith(
-        'ownpilot/user-1/devices/dev-1/commands',
-        {
-          commandId: 'cmd-1',
-          type: 'reboot',
-          payload: { force: true },
-        }
-      );
+      expect(mockMqttClient.publish).toHaveBeenCalledWith('leo/user-1/devices/dev-1/commands', {
+        commandId: 'cmd-1',
+        type: 'reboot',
+        payload: { force: true },
+      });
       expect(mockCommandsRepo.updateStatus).toHaveBeenCalledWith('cmd-1', 'sent');
       expect(result).toEqual(sentCommand);
     });
@@ -634,7 +631,7 @@ describe('EdgeService MQTT callbacks', () => {
       mockTelemetryRepo.insert.mockResolvedValue(makeTelemetry());
       mockDevicesRepo.updateSensorValue.mockResolvedValue(undefined);
 
-      const topic = 'ownpilot/user-1/devices/dev-1/telemetry';
+      const topic = 'leo/user-1/devices/dev-1/telemetry';
       await telemetryCallback(topic, { sensorId: 'temp', value: 22.5 });
 
       expect(mockTelemetryRepo.insert).toHaveBeenCalledWith('dev-1', 'temp', 22.5);
@@ -645,7 +642,7 @@ describe('EdgeService MQTT callbacks', () => {
       mockTelemetryRepo.insert.mockResolvedValue(makeTelemetry());
       mockDevicesRepo.updateSensorValue.mockResolvedValue(undefined);
 
-      telemetryCallback('ownpilot/user-1/devices/dev-1/telemetry', {
+      telemetryCallback('leo/user-1/devices/dev-1/telemetry', {
         sensorId: 'humidity',
         value: 55,
       });
@@ -665,7 +662,7 @@ describe('EdgeService MQTT callbacks', () => {
       mockTelemetryRepo.insert.mockResolvedValue(makeTelemetry());
       mockDevicesRepo.updateSensorValue.mockResolvedValue(undefined);
 
-      await telemetryCallback('ownpilot/user-1/devices/dev-1/telemetry', {
+      await telemetryCallback('leo/user-1/devices/dev-1/telemetry', {
         sensor_id: 'pressure',
         value: 1013,
       });
@@ -674,13 +671,13 @@ describe('EdgeService MQTT callbacks', () => {
     });
 
     it('does NOT insert when sensorId is missing', async () => {
-      await telemetryCallback('ownpilot/user-1/devices/dev-1/telemetry', { value: 42 });
+      await telemetryCallback('leo/user-1/devices/dev-1/telemetry', { value: 42 });
 
       expect(mockTelemetryRepo.insert).not.toHaveBeenCalled();
     });
 
     it('does NOT insert when value is missing', async () => {
-      await telemetryCallback('ownpilot/user-1/devices/dev-1/telemetry', { sensorId: 'temp' });
+      await telemetryCallback('leo/user-1/devices/dev-1/telemetry', { sensorId: 'temp' });
 
       expect(mockTelemetryRepo.insert).not.toHaveBeenCalled();
     });
@@ -696,7 +693,7 @@ describe('EdgeService MQTT callbacks', () => {
       mockTelemetryRepo.insert.mockResolvedValue(makeTelemetry());
       mockDevicesRepo.updateSensorValue.mockResolvedValue(undefined);
 
-      await telemetryCallback('ownpilot/user-99/devices/dev-42/telemetry', {
+      await telemetryCallback('leo/user-99/devices/dev-42/telemetry', {
         sensorId: 'temp',
         value: 30,
       });
@@ -715,7 +712,7 @@ describe('EdgeService MQTT callbacks', () => {
     it('updates device status from the payload', async () => {
       mockDevicesRepo.updateStatus.mockResolvedValue(undefined);
 
-      const topic = 'ownpilot/user-1/devices/dev-1/status';
+      const topic = 'leo/user-1/devices/dev-1/status';
       await statusCallback(topic, { status: 'online' });
 
       expect(mockDevicesRepo.updateStatus).toHaveBeenCalledWith(
@@ -728,7 +725,7 @@ describe('EdgeService MQTT callbacks', () => {
     it('defaults to "offline" when status field is missing', async () => {
       mockDevicesRepo.updateStatus.mockResolvedValue(undefined);
 
-      await statusCallback('ownpilot/user-1/devices/dev-1/status', {});
+      await statusCallback('leo/user-1/devices/dev-1/status', {});
 
       expect(mockDevicesRepo.updateStatus).toHaveBeenCalledWith(
         'dev-1',
@@ -740,7 +737,7 @@ describe('EdgeService MQTT callbacks', () => {
     it('broadcasts "updated" after status change', async () => {
       mockDevicesRepo.updateStatus.mockResolvedValue(undefined);
 
-      await statusCallback('ownpilot/user-1/devices/dev-1/status', { status: 'offline' });
+      await statusCallback('leo/user-1/devices/dev-1/status', { status: 'offline' });
 
       expect(mockWsBroadcast).toHaveBeenCalledWith('data:changed', {
         entity: 'edge-device',
@@ -759,7 +756,7 @@ describe('EdgeService MQTT callbacks', () => {
     it('constructs repo with userId from the topic', async () => {
       mockDevicesRepo.updateStatus.mockResolvedValue(undefined);
 
-      await statusCallback('ownpilot/user-77/devices/dev-5/status', { status: 'online' });
+      await statusCallback('leo/user-77/devices/dev-5/status', { status: 'online' });
 
       expect(MockEdgeDevicesRepository).toHaveBeenCalledWith('user-77');
       expect(mockDevicesRepo.updateStatus).toHaveBeenCalledWith(
@@ -773,7 +770,7 @@ describe('EdgeService MQTT callbacks', () => {
       mockDevicesRepo.updateStatus.mockRejectedValue(new Error('DB down'));
 
       // Awaiting the subscribe callback resolves the .catch() at line 69
-      await statusCallback('ownpilot/user-1/devices/dev-1/status', { status: 'online' });
+      await statusCallback('leo/user-1/devices/dev-1/status', { status: 'online' });
       // If we reach here without throwing, the .catch() handled the error
     });
   });
@@ -783,7 +780,7 @@ describe('EdgeService MQTT callbacks', () => {
       mockTelemetryRepo.insert.mockRejectedValue(new Error('insert failed'));
 
       // Awaiting the subscribe callback resolves the .catch() at line 62
-      await telemetryCallback('ownpilot/user-1/devices/dev-1/telemetry', {
+      await telemetryCallback('leo/user-1/devices/dev-1/telemetry', {
         sensorId: 'temp',
         value: 22.5,
       });

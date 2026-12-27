@@ -13,6 +13,7 @@ import * as path from 'node:path';
 import type { ToolDefinition, ToolExecutor, ToolExecutionResult } from '../types.js';
 import { getErrorMessage } from '../../services/error-utils.js';
 import { generateId } from '../../services/id-utils.js';
+import { leoFolderIn } from '../../legacy-names.js';
 
 // =============================================================================
 // Types
@@ -81,9 +82,9 @@ export interface ExpenseDatabase {
 /**
  * Default expense database path
  */
-const DEFAULT_EXPENSE_DB_PATH =
+const defaultExpenseDbPath = () =>
   process.env.EXPENSE_DB_PATH ??
-  path.join(process.env.HOME ?? process.env.USERPROFILE ?? '.', '.ownpilot', 'expenses.json');
+  path.join(leoFolderIn(process.env.HOME ?? process.env.USERPROFILE ?? '.'), 'expenses.json');
 
 /**
  * Default categories with optional budgets
@@ -109,7 +110,7 @@ const DEFAULT_CATEGORIES: ExpenseDatabase['categories'] = {
 /**
  * Load expense database
  */
-async function loadExpenseDb(dbPath: string = DEFAULT_EXPENSE_DB_PATH): Promise<ExpenseDatabase> {
+async function loadExpenseDb(dbPath: string = defaultExpenseDbPath()): Promise<ExpenseDatabase> {
   try {
     const content = await fs.readFile(dbPath, 'utf-8');
     return JSON.parse(content) as ExpenseDatabase;
@@ -129,7 +130,7 @@ async function loadExpenseDb(dbPath: string = DEFAULT_EXPENSE_DB_PATH): Promise<
  */
 async function saveExpenseDb(
   db: ExpenseDatabase,
-  dbPath: string = DEFAULT_EXPENSE_DB_PATH
+  dbPath: string = defaultExpenseDbPath()
 ): Promise<void> {
   db.lastUpdated = new Date().toISOString();
 

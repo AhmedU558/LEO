@@ -1,7 +1,7 @@
 /**
  * AgentSkills.io SKILL.md Parser
  *
- * Parses the open-standard AgentSkills.io format (SKILL.md) into OwnPilot's
+ * Parses the open-standard AgentSkills.io format (SKILL.md) into LEO's
  * ExtensionManifest. The format uses YAML frontmatter for metadata and
  * Markdown body for agent instructions.
  *

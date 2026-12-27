@@ -2,7 +2,7 @@
  * Agentic Capability Layer — Barrel Export
  *
  * A unified orchestration layer that sits on top of claws, souls, crews,
- * coding agents, workflows, triggers, and channels — exposing all OwnPilot
+ * coding agents, workflows, triggers, and channels — exposing all LEO
  * agent capabilities through a single substrate for maximum autonomous agency.
  *
  * Architecture:
@@ -18,7 +18,7 @@
  *   AgenticReport ← full observability of execution
  *
  * Usage:
- *   import { getCapabilityRegistry, AgenticRouter, AgenticOrchestrator } from '@ownpilot/core/agentic';
+ *   import { getCapabilityRegistry, AgenticRouter, AgenticOrchestrator } from '@leo/core/agentic';
  *
  *   const registry = getCapabilityRegistry();
  *   const router = new AgenticRouter();

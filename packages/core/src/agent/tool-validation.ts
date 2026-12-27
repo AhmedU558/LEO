@@ -6,7 +6,7 @@
  * - JSON Schema parameter validation
  * - Help text generation for LLM error recovery
  *
- * Zero external dependencies. Covers the JSONSchemaProperty subset used by OwnPilot.
+ * Zero external dependencies. Covers the JSONSchemaProperty subset used by LEO.
  */
 
 import type { ToolRegistry } from './tools.js';
@@ -62,7 +62,7 @@ function toToolParameterSchema(parameters: ToolDefinition['parameters']): ToolPa
 
 /**
  * Validate a value against a JSON Schema property definition.
- * Covers the subset used by OwnPilot tools: type, required, enum, items,
+ * Covers the subset used by LEO tools: type, required, enum, items,
  * properties, default. Returns an array of validation errors (empty = valid).
  */
 export function validateAgainstSchema(

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { AutonomyService } from './service.js';
 
-vi.mock('@ownpilot/core/security', async (importOriginal) => {
+vi.mock('@leo/core/security', async (importOriginal) => {
   const actual = await importOriginal<any>();
   return {
     ...actual,

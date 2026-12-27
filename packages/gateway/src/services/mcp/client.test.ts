@@ -59,8 +59,8 @@ vi.mock('../tool/executor.js', () => ({
 }));
 
 const mockEventSystemEmit = vi.fn();
-vi.mock('@ownpilot/core/events', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@ownpilot/core')>();
+vi.mock('@leo/core/events', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@leo/core')>();
   return {
     ...actual,
     getEventSystem: () => ({ emit: mockEventSystemEmit }),

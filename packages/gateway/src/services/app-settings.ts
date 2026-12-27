@@ -17,10 +17,10 @@
 
 import { sanitizeProviderName } from '../utils/common.js';
 import { settingsRepo, localProvidersRepo } from '../db/repositories/index.js';
-import { getDefaultModelForProvider, type ResolvedAuth } from '@ownpilot/core/agent';
-import { DEFAULT_ENABLED_GROUPS } from '@ownpilot/core/tools';
-import { DEFAULT_SANDBOX_SETTINGS } from '@ownpilot/core/workspace';
-import type { SandboxSettings } from '@ownpilot/core/workspace';
+import { getDefaultModelForProvider, type ResolvedAuth } from '@leo/core/agent';
+import { DEFAULT_ENABLED_GROUPS } from '@leo/core/tools';
+import { DEFAULT_SANDBOX_SETTINGS } from '@leo/core/workspace';
+import type { SandboxSettings } from '@leo/core/workspace';
 import { getLog } from './log.js';
 
 const settingsLog = getLog('AppSettings');
@@ -152,7 +152,7 @@ export async function deleteResolvedAuth(provider: string): Promise<void> {
  *   2. static catalog entry (`ProviderConfig.auth.oauth`)
  *
  * The override stores the same shape as {@link ProviderOAuthConfig}
- * from `@ownpilot/core`.
+ * from `@leo/core`.
  */
 export const PROVIDER_OAUTH_CONFIG_PREFIX = 'provider_oauth_config:';
 
@@ -269,7 +269,7 @@ export async function setDefaultModel(model: string): Promise<void> {
  *
  * NOTE: Uses the global default provider, NOT the per-process model-routing
  * waterfall. For process-aware routing (chat, pulse, channel), use
- * `getLLMRouter().pick(...)` from `@ownpilot/core` instead.
+ * `getLLMRouter().pick(...)` from `@leo/core` instead.
  */
 export async function resolveDefaultProviderAndModel(
   provider: string,
@@ -323,15 +323,15 @@ export async function setAllowedDirs(dirs: string[]): Promise<void> {
  * configured a list, and {@link validateCwd} treats an empty list as "no
  * restriction" — so a task could run with cwd `/`, `/etc`, or `C:\Windows`,
  * handing an autonomous full-auto coding agent the entire host filesystem.
- * Default-deny instead: with no configured list, confine agents to the OwnPilot
+ * Default-deny instead: with no configured list, confine agents to the LEO
  * workspace root. Operators who genuinely need to point agents at arbitrary
  * project directories either add those directories in Settings → Coding Agents,
- * or set `OWNPILOT_CODING_AGENT_ANY_DIR=true` to opt back into unrestricted mode.
+ * or set `LEO_CODING_AGENT_ANY_DIR=true` to opt back into unrestricted mode.
  */
 export async function getEffectiveAllowedDirs(): Promise<string[]> {
   const configured = await getAllowedDirs();
   if (configured.length > 0) return configured;
-  if (process.env.OWNPILOT_CODING_AGENT_ANY_DIR === 'true') return [];
+  if (process.env.LEO_CODING_AGENT_ANY_DIR === 'true') return [];
   return [process.env.WORKSPACE_DIR ?? process.cwd()];
 }
 

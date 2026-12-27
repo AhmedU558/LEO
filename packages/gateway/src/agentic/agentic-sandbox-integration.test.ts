@@ -1,9 +1,9 @@
 /**
  * Integration test for AgenticGatewayExecutor sandbox_code dispatch using the
- * REAL @ownpilot/core/sandbox VM — NOT a mock.
+ * REAL @leo/core/sandbox VM — NOT a mock.
  *
  * Why a dedicated file: the main agentic-executor.test.ts mocks
- * `@ownpilot/core/sandbox` entirely, which is precisely how the inverted
+ * `@leo/core/sandbox` entirely, which is precisely how the inverted
  * `runInSandbox(code, opts)` argument bug stayed invisible (commit 1f5add49) —
  * the mock accepted any args and returned a canned value. This test exercises
  * the real VM so an argument-order or Result-unwrapping regression fails loudly:
@@ -16,7 +16,7 @@
  */
 
 import { describe, it, expect, vi } from 'vitest';
-import type { RuntimeContext } from '@ownpilot/core/services';
+import type { RuntimeContext } from '@leo/core/services';
 
 const { permsGet, noopBus } = vi.hoisted(() => {
   // A self-returning no-op event bus: any method is a no-op, and scoped()/child
@@ -36,14 +36,14 @@ vi.mock('../db/repositories/execution-permissions.js', () => ({
   executionPermissionsRepo: { get: permsGet },
 }));
 
-vi.mock('@ownpilot/core/events', () => ({
+vi.mock('@leo/core/events', () => ({
   getEventSystem: () => noopBus,
 }));
 
 // Cut the heavy transitive import chain (agent service / tool executor / trigger
 // engine pull in the WS gateway at module load). dispatchSandbox uses none of
 // these — only execution-permissions and the sandbox.
-vi.mock('@ownpilot/core/services', () => ({
+vi.mock('@leo/core/services', () => ({
   getWorkflowService: vi.fn(),
   getTriggerService: vi.fn(),
   hasProviderService: vi.fn(() => false),
@@ -51,13 +51,13 @@ vi.mock('@ownpilot/core/services', () => ({
   getRuntimeContext: vi.fn(),
   getLog: () => ({ info: vi.fn(), error: vi.fn(), warn: vi.fn(), debug: vi.fn() }),
 }));
-vi.mock('@ownpilot/core/services/claw', () => ({ getClawService: vi.fn() }));
-vi.mock('@ownpilot/core/services/coding-agent', () => ({ getCodingAgentService: vi.fn() }));
+vi.mock('@leo/core/services/claw', () => ({ getClawService: vi.fn() }));
+vi.mock('@leo/core/services/coding-agent', () => ({ getCodingAgentService: vi.fn() }));
 vi.mock('../triggers/engine.js', () => ({ getTriggerEngine: () => ({ emit: vi.fn() }) }));
 vi.mock('../services/tool/executor.js', () => ({ executeTool: vi.fn() }));
 vi.mock('../services/agent/service.js', () => ({ getOrCreateChatAgent: vi.fn() }));
 
-// IMPORTANT: @ownpilot/core/sandbox is deliberately NOT mocked — real VM.
+// IMPORTANT: @leo/core/sandbox is deliberately NOT mocked — real VM.
 
 import { AgenticGatewayExecutor } from './agentic-executor.js';
 

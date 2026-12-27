@@ -95,7 +95,7 @@ vi.mock('../db/repositories/index.js', () => ({
   settingsRepo: mockSettingsRepo,
 }));
 
-vi.mock('@ownpilot/core/agent', async (importOriginal) => {
+vi.mock('@leo/core/agent', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -108,7 +108,7 @@ vi.mock('@ownpilot/core/agent', async (importOriginal) => {
 
 import { crewRoutes } from './crews.js';
 import { errorHandler } from '../middleware/error-handler.js';
-import { listCrewTemplates, getCrewTemplate } from '@ownpilot/core/agent';
+import { listCrewTemplates, getCrewTemplate } from '@leo/core/agent';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 

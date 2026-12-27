@@ -6,8 +6,8 @@
  * communicate with Claw agents on behalf of the user.
  */
 
-import type { ToolDefinition } from '@ownpilot/core/tools';
-import { getErrorMessage } from '@ownpilot/core/services';
+import type { ToolDefinition } from '@leo/core/tools';
+import { getErrorMessage } from '@leo/core/services';
 import { getClawService } from '../../services/claw/service.js';
 
 // =============================================================================

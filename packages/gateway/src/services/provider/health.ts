@@ -5,7 +5,7 @@
  * providers early. Logs warnings but does NOT fail boot.
  */
 
-import { getLog } from '@ownpilot/core/services';
+import { getLog } from '@leo/core/services';
 
 const log = getLog('ProviderHealth');
 

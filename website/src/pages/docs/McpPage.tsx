@@ -6,7 +6,7 @@ import { Link } from 'react-router';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 const MCP_CLIENT_CONFIG = `# Configure MCP servers via Settings → MCP, or via the CLI:
-ownpilot config set mcp-servers '[
+leo config set mcp-servers '[
   {
     "name": "filesystem",
     "type": "stdio",
@@ -68,7 +68,7 @@ const MCP_TOOLS_USAGE = `# MCP tools are automatically available to the agent.
 const MCP_SERVER_CONFIG_CLAUDE = `// claude_desktop_config.json
 {
   "mcpServers": {
-    "ownpilot": {
+    "leo": {
       "type": "http",
       "url": "http://localhost:8080/mcp",
       "headers": {
@@ -297,7 +297,7 @@ export function McpPage() {
         code={`# Add to your .mcp.json or use --mcp-config flag:
 {
   "mcpServers": {
-    "ownpilot": {
+    "leo": {
       "type": "http",
       "url": "http://localhost:8080/mcp"
     }
@@ -307,7 +307,7 @@ export function McpPage() {
 # Run Claude Code with MCP config:
 claude -p "List my tasks for today" \\
   --mcp-config .mcp.json \\
-  --allowedTools "mcp__ownpilot__*"`}
+  --allowedTools "mcp__leo__*"`}
         language="bash"
         filename="claude-code-mcp.sh"
       />

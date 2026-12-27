@@ -1,14 +1,14 @@
 {
-  "name": "ownpilot-monorepo",
+  "name": "leo-monorepo",
   "version": "0.8.3",
   "private": true,
-  "description": "OwnPilot - Privacy-first personal AI assistant platform",
+  "description": "LEO - Privacy-first personal AI assistant platform",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ownpilot/ownpilot.git"
+    "url": "https://github.com/AhmedU558/LEO.git"
   },
-  "author": "OwnPilot",
+  "author": "LEO",
   "license": "MIT",
   "scripts": {
     "build": "turbo build",

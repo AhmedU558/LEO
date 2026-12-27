@@ -56,7 +56,7 @@ const { ChannelVerificationRepository, createChannelVerificationRepository } =
 function makeTokenRow(overrides: Record<string, unknown> = {}) {
   return {
     id: 'tok-1',
-    ownpilot_user_id: 'user-1',
+    leo_user_id: 'user-1',
     token: '123456',
     platform: null,
     expires_at: '2024-06-01T12:15:00Z',
@@ -292,7 +292,7 @@ describe('ChannelVerificationRepository', () => {
 
       expect(result).toHaveLength(2);
       const sql = mockAdapter.query.mock.calls[0][0] as string;
-      expect(sql).toContain('ownpilot_user_id = $1');
+      expect(sql).toContain('leo_user_id = $1');
       expect(sql).toContain('is_used = FALSE');
       expect(sql).toContain('expires_at > NOW()');
       expect(sql).toContain('ORDER BY created_at DESC');
@@ -321,7 +321,7 @@ describe('ChannelVerificationRepository', () => {
         ['user-1']
       );
       const sql = mockAdapter.execute.mock.calls[0][0] as string;
-      expect(sql).toContain('ownpilot_user_id = $1');
+      expect(sql).toContain('leo_user_id = $1');
       expect(sql).toContain('is_used = FALSE');
     });
 

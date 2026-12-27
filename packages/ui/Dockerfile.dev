@@ -7,7 +7,7 @@ RUN corepack enable && corepack prepare pnpm@10.29.3 --activate
 WORKDIR /app
 
 # SECURITY (DOCK-001): run as the image's built-in non-root `node` user instead
-# of root, matching the production Dockerfiles (which use a dedicated ownpilot
+# of root, matching the production Dockerfiles (which use a dedicated leo
 # user). Ownership is handed to `node` before dependency install so pnpm can
 # write node_modules without root.
 RUN chown -R node:node /app

@@ -91,7 +91,7 @@ const mockPlanService = {
   listPlans: vi.fn(async () => []),
 };
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const original = await importOriginal<Record<string, unknown>>();
   return {
     ...original,

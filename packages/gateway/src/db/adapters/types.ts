@@ -134,7 +134,7 @@ export interface DatabaseConfig {
  * Detecting this value in production indicates the operator copied the
  * sample env without changing the password — refuse to boot.
  */
-export const DEFAULT_POSTGRES_PASSWORD = 'ownpilot_secret';
+export const DEFAULT_POSTGRES_PASSWORD = 'leo_secret';
 
 export function getDatabaseConfig(): DatabaseConfig {
   const isProduction = process.env.NODE_ENV === 'production';
@@ -159,23 +159,23 @@ export function getDatabaseConfig(): DatabaseConfig {
   if (isProduction && effectivePassword === DEFAULT_POSTGRES_PASSWORD) {
     throw new Error(
       '[Database] Refusing to start: POSTGRES_PASSWORD is set to the documented ' +
-        'default value ("ownpilot_secret"). Change it before running with NODE_ENV=production.'
+        'default value ("leo_secret"). Change it before running with NODE_ENV=production.'
     );
   }
 
   // Build PostgreSQL URL if not provided directly
   const postgresUrl =
     process.env.DATABASE_URL ||
-    `postgresql://${process.env.POSTGRES_USER || 'ownpilot'}:${effectivePassword}@${process.env.POSTGRES_HOST || '127.0.0.1'}:${process.env.POSTGRES_PORT || '25432'}/${process.env.POSTGRES_DB || 'ownpilot'}`;
+    `postgresql://${process.env.POSTGRES_USER || 'leo'}:${effectivePassword}@${process.env.POSTGRES_HOST || '127.0.0.1'}:${process.env.POSTGRES_PORT || '25432'}/${process.env.POSTGRES_DB || 'leo'}`;
 
   return {
     type: 'postgres',
     postgresUrl,
     postgresHost: process.env.POSTGRES_HOST || '127.0.0.1',
     postgresPort: process.env.POSTGRES_PORT ? parseInt(process.env.POSTGRES_PORT, 10) : 25432,
-    postgresUser: process.env.POSTGRES_USER || 'ownpilot',
+    postgresUser: process.env.POSTGRES_USER || 'leo',
     postgresPassword: effectivePassword,
-    postgresDatabase: process.env.POSTGRES_DB || 'ownpilot',
+    postgresDatabase: process.env.POSTGRES_DB || 'leo',
     postgresPoolSize: process.env.POSTGRES_POOL_SIZE
       ? parseInt(process.env.POSTGRES_POOL_SIZE, 10)
       : 10,

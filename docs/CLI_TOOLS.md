@@ -657,7 +657,7 @@ Before spawning any child process, `createSanitizedEnv()` strips sensitive varia
 
 ```typescript
 const sensitivePatterns = [
-  /^OWNPILOT_/i, // All LEO internal vars
+  /^LEO_/i, // All LEO internal vars
   /^DATABASE_/i, // Database connection strings
   /^ADMIN_KEY$/i, // Admin authentication key
   /^JWT_SECRET$/i, // JWT signing secret

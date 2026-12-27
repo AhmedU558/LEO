@@ -9,14 +9,14 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import type { ExecutionStep } from '@ownpilot/core/agentic';
+import type { ExecutionStep } from '@leo/core/agentic';
 import type {
   ClawService,
   WorkflowService,
   CodingAgentService,
   TriggerService,
   RuntimeContext,
-} from '@ownpilot/core/services';
+} from '@leo/core/services';
 
 // =============================================================================
 // Mocks — vi.hoisted() ensures variables are evaluated in hoisting order
@@ -97,7 +97,7 @@ const {
   };
 });
 
-vi.mock('@ownpilot/core/services', () => ({
+vi.mock('@leo/core/services', () => ({
   getWorkflowService: () => mockWorkflowService,
   getTriggerService: () => mockTriggerService,
   hasProviderService: mockHasProviderService,
@@ -106,11 +106,11 @@ vi.mock('@ownpilot/core/services', () => ({
   getLog: () => ({ info: vi.fn(), error: vi.fn(), warn: vi.fn(), debug: vi.fn() }),
 }));
 
-vi.mock('@ownpilot/core/services/claw', () => ({
+vi.mock('@leo/core/services/claw', () => ({
   getClawService: () => mockClawService,
 }));
 
-vi.mock('@ownpilot/core/services/coding-agent', () => ({
+vi.mock('@leo/core/services/coding-agent', () => ({
   getCodingAgentService: () => mockCodingAgentService,
 }));
 
@@ -132,11 +132,11 @@ vi.mock('../services/agent/service.js', () => ({
   getOrCreateChatAgent: mockGetOrCreateChatAgent,
 }));
 
-vi.mock('@ownpilot/core/events', () => ({
+vi.mock('@leo/core/events', () => ({
   getEventSystem: mockGetEventSystem,
 }));
 
-vi.mock('@ownpilot/core/sandbox', () => ({
+vi.mock('@leo/core/sandbox', () => ({
   runInWorkerSandbox: mockRunInSandbox,
 }));
 
@@ -628,7 +628,7 @@ describe('AgenticGatewayExecutor', () => {
     it('calls runInWorkerSandbox with correct args and unwraps the Result', async () => {
       vi.resetModules();
       // Re-import to get fresh module with our dynamic mock
-      const { runInWorkerSandbox } = await import('@ownpilot/core/sandbox');
+      const { runInWorkerSandbox } = await import('@leo/core/sandbox');
       // runInWorkerSandbox returns Result<ExecutionResult> — ok wrapper around
       // the sandbox's own success/value envelope.
       (runInWorkerSandbox as ReturnType<typeof vi.fn>).mockResolvedValueOnce({

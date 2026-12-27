@@ -1,5 +1,5 @@
 import { resolveDefaultProviderAndModel, getApiKey } from '../app-settings.js';
-import { getAggregatorProvider } from '@ownpilot/core';
+import { getAggregatorProvider } from '@leo/core';
 
 export interface VoiceCommandIntent {
   intent: 'INITIATE_TASK' | 'CANCEL_TASK' | 'AMBIGUOUS';

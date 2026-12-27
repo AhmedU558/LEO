@@ -264,7 +264,7 @@ export function buildLlmAuditPrompt(
 - **ID**: ${manifest.id}
 - **Name**: ${manifest.name}
 - **Version**: ${manifest.version}
-- **Format**: ${manifest.format ?? 'ownpilot'}
+- **Format**: ${manifest.format ?? 'leo'}
 - **Category**: ${manifest.category ?? 'unknown'}
 - **Author**: ${manifest.author?.name ?? 'unknown'}
 - **Description**: ${manifest.description}`);
@@ -292,7 +292,7 @@ export function buildLlmAuditPrompt(
     sections.push(`## Instructions (injected as system prompt)\n\`\`\`\n${truncated}\n\`\`\``);
   }
 
-  // -- System prompt (OwnPilot format) --
+  // -- System prompt (LEO format) --
   if (manifest.system_prompt) {
     const truncated =
       manifest.system_prompt.length > 4000

@@ -2,7 +2,7 @@
  * Tests for AgenticRouter — plan-step executorKind/capabilityId consistency.
  *
  * Regression coverage for the branch-B defect where step 1 was labeled with
- * the hardcoded claw capability (`claw:single-shot` / `ownpilot:claw`) while
+ * the hardcoded claw capability (`claw:single-shot` / `leo:claw`) while
  * its executorKind reflected the real primary kind — dispatching e.g. a
  * direct-LLM step (30s / 0.02 USD constraints) to the full claw runtime.
  */
@@ -13,14 +13,14 @@ import type { ExecutorKind } from './types.js';
 // The router's own kind->capability mapping (branch A execution steps and the
 // single-step branch). Kinds without a dedicated capability fall back to claw.
 const EXPECTED: Record<ExecutorKind, { capabilityId: string; providerId: string }> = {
-  claw: { capabilityId: 'claw:single-shot', providerId: 'ownpilot:claw' },
-  direct_llm: { capabilityId: 'direct-llm:chat', providerId: 'ownpilot:llm' },
-  soul_heartbeat: { capabilityId: 'soul:heartbeat', providerId: 'ownpilot:claw' },
-  coding_agent: { capabilityId: 'coding-agent:claude-code', providerId: 'ownpilot:coding-agent' },
-  workflow: { capabilityId: 'workflow:dag', providerId: 'ownpilot:claw' },
-  crew: { capabilityId: 'claw:single-shot', providerId: 'ownpilot:claw' },
-  sandbox_code: { capabilityId: 'claw:single-shot', providerId: 'ownpilot:claw' },
-  tool_catalog: { capabilityId: 'claw:single-shot', providerId: 'ownpilot:claw' },
+  claw: { capabilityId: 'claw:single-shot', providerId: 'leo:claw' },
+  direct_llm: { capabilityId: 'direct-llm:chat', providerId: 'leo:llm' },
+  soul_heartbeat: { capabilityId: 'soul:heartbeat', providerId: 'leo:claw' },
+  coding_agent: { capabilityId: 'coding-agent:claude-code', providerId: 'leo:coding-agent' },
+  workflow: { capabilityId: 'workflow:dag', providerId: 'leo:claw' },
+  crew: { capabilityId: 'claw:single-shot', providerId: 'leo:claw' },
+  sandbox_code: { capabilityId: 'claw:single-shot', providerId: 'leo:claw' },
+  tool_catalog: { capabilityId: 'claw:single-shot', providerId: 'leo:claw' },
 };
 
 describe('AgenticRouter.plan step capability labeling', () => {
@@ -80,7 +80,7 @@ describe('AgenticRouter.plan step capability labeling', () => {
     // 'every day' => scheduled trigger (branch A); it also hits the
     // soul_heartbeat pattern (0.85) and the +0.3 hasTrigger boost => 1.15,
     // beating direct_llm (0.9). Regression: the execution step used to be
-    // labeled 'direct-llm:chat'/'ownpilot:llm' via the claw-vs-everything
+    // labeled 'direct-llm:chat'/'leo:llm' via the claw-vs-everything
     // ternary, contradicting its soul_heartbeat executorKind.
     const { plan } = await router.route({
       name: 'Daily translation',

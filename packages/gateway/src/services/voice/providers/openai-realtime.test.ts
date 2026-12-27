@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { OpenAIRealtimeVoiceProvider } from './openai-realtime.js';
-import type { VoiceAudioDeltaEvent, VoiceProviderEvents } from '@ownpilot/core/voice';
+import type { VoiceAudioDeltaEvent, VoiceProviderEvents } from '@leo/core/voice';
 
 const sockets = vi.hoisted(() => [] as any[]);
 vi.mock('ws', async () => {

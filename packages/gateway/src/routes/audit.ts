@@ -45,7 +45,7 @@ app.get('/', pagination({ defaultLimit: 100, maxLimit: 1000 }), async (c) => {
   const to = c.req.query('to');
 
   const result = await logger.query({
-    types: types as import('@ownpilot/core').AuditEventType[] | undefined,
+    types: types as import('@leo/core').AuditEventType[] | undefined,
     // Hard-pin actorId to the authenticated user. Accepting `?actorId=` from
     // the query was an IDOR — any user could read another user's audit log.
     actorId: userId,

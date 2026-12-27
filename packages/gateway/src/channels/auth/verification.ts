@@ -5,9 +5,9 @@
  * and user identity resolution for channel users.
  */
 
-import { type ChannelUserVerifiedData, type ChannelUserBlockedData } from '@ownpilot/core/channels';
-import { getEventBus, createEvent } from '@ownpilot/core/events';
-import { ChannelEvents } from '@ownpilot/core/channels';
+import { type ChannelUserVerifiedData, type ChannelUserBlockedData } from '@leo/core/channels';
+import { getEventBus, createEvent } from '@leo/core/events';
+import { ChannelEvents } from '@leo/core/channels';
 
 import type { ChannelVerificationRepository } from '../../db/repositories/channels/verification.js';
 import { channelVerificationRepo } from '../../db/repositories/channels/verification.js';
@@ -29,19 +29,19 @@ export class ChannelVerificationService {
    * The user sends this token via /connect on a channel platform.
    */
   async generateToken(
-    ownpilotUserId: string,
+    leoUserId: string,
     options?: {
       platform?: string;
       ttlMinutes?: number;
       type?: 'pin' | 'token';
     }
   ): Promise<{ token: string; expiresAt: Date }> {
-    return this.verificationRepo.generateToken(ownpilotUserId, options);
+    return this.verificationRepo.generateToken(leoUserId, options);
   }
 
   /**
    * Attempt to verify a token from a channel message (/connect TOKEN).
-   * On success, links the channel user to the OwnPilot user.
+   * On success, links the channel user to the LEO user.
    */
   async verifyToken(
     token: string,
@@ -51,10 +51,10 @@ export class ChannelVerificationService {
     platformUsername?: string
   ): Promise<{
     success: boolean;
-    ownpilotUserId?: string;
+    leoUserId?: string;
     error?: string;
   }> {
-    // Claim first so losing concurrent requests cannot create an OwnPilot-linked
+    // Claim first so losing concurrent requests cannot create a LEO-linked
     // channel user before discovering that the single-use token is gone.
     const tokenEntity = await this.verificationRepo.claimValidToken(token, platform);
     if (!tokenEntity) {
@@ -67,13 +67,13 @@ export class ChannelVerificationService {
       platformUserId,
       displayName,
       platformUsername,
-      ownpilotUserId: tokenEntity.ownpilotUserId,
+      leoUserId: tokenEntity.leoUserId,
     });
 
     await this.verificationRepo.assignClaimedTokenToUser(tokenEntity.id, channelUser.id);
 
     // Mark as verified (only the claim winner reaches here)
-    await this.usersRepo.markVerified(channelUser.id, tokenEntity.ownpilotUserId, 'pin');
+    await this.usersRepo.markVerified(channelUser.id, tokenEntity.leoUserId, 'pin');
 
     // Emit verification event
     try {
@@ -86,7 +86,7 @@ export class ChannelVerificationService {
           {
             platform,
             platformUserId,
-            ownpilotUserId: tokenEntity.ownpilotUserId,
+            leoUserId: tokenEntity.leoUserId,
             verificationMethod: 'pin',
           }
         )
@@ -97,7 +97,7 @@ export class ChannelVerificationService {
 
     return {
       success: true,
-      ownpilotUserId: tokenEntity.ownpilotUserId,
+      leoUserId: tokenEntity.leoUserId,
     };
   }
 
@@ -125,30 +125,30 @@ export class ChannelVerificationService {
     platform: string,
     platformUserId: string,
     displayName: string,
-    ownpilotUserId: string = 'default'
+    leoUserId: string = 'default'
   ): Promise<ChannelUserEntity> {
     const channelUser = await this.usersRepo.findOrCreate({
       platform,
       platformUserId,
       displayName,
-      ownpilotUserId,
+      leoUserId,
     });
 
     if (!channelUser.isVerified) {
-      await this.usersRepo.markVerified(channelUser.id, ownpilotUserId, 'whitelist');
+      await this.usersRepo.markVerified(channelUser.id, leoUserId, 'whitelist');
     }
 
     return { ...channelUser, isVerified: true };
   }
 
   /**
-   * Resolve a channel user to their OwnPilot user ID.
+   * Resolve a channel user to their LEO user ID.
    * Returns null if not verified.
    */
   async resolveUser(platform: string, platformUserId: string): Promise<string | null> {
     const user = await this.usersRepo.findByPlatform(platform, platformUserId);
     if (!user || !user.isVerified || user.isBlocked) return null;
-    return user.ownpilotUserId;
+    return user.leoUserId;
   }
 
   /**
@@ -207,7 +207,7 @@ export class ChannelVerificationService {
   async approveUser(userId: string): Promise<boolean> {
     const user = await this.usersRepo.getById(userId);
     if (!user) return false;
-    await this.usersRepo.markVerified(user.id, user.ownpilotUserId, 'admin');
+    await this.usersRepo.markVerified(user.id, user.leoUserId, 'admin');
 
     // Emit verification event so channel service can notify the user
     try {
@@ -220,7 +220,7 @@ export class ChannelVerificationService {
           {
             platform: user.platform,
             platformUserId: user.platformUserId,
-            ownpilotUserId: user.ownpilotUserId,
+            leoUserId: user.leoUserId,
             verificationMethod: 'admin',
           }
         )

@@ -408,12 +408,12 @@ function capabilityFor(kind: ExecutorKind): { capabilityId: string; providerId: 
               ? 'workflow:dag'
               : 'claw:single-shot';
   const providerId = capabilityId.startsWith('claw')
-    ? 'ownpilot:claw'
+    ? 'leo:claw'
     : capabilityId.startsWith('direct')
-      ? 'ownpilot:llm'
+      ? 'leo:llm'
       : capabilityId.startsWith('coding')
-        ? 'ownpilot:coding-agent'
-        : 'ownpilot:claw';
+        ? 'leo:coding-agent'
+        : 'leo:claw';
   return { capabilityId, providerId };
 }
 
@@ -583,7 +583,7 @@ export class AgenticRouter implements IAgenticRouter {
         index: 1,
         executorKind: 'trigger',
         capabilityId: `trigger:${trigger.type}`,
-        providerId: 'ownpilot:trigger',
+        providerId: 'leo:trigger',
         params: {
           trigger,
           taskName: task.name,
@@ -643,7 +643,7 @@ export class AgenticRouter implements IAgenticRouter {
           index: 2,
           executorKind: supportKind,
           capabilityId: 'coding-agent:claude-code',
-          providerId: 'ownpilot:coding-agent',
+          providerId: 'leo:coding-agent',
           params: {
             task: `Execute code/commands for: ${task.description}`,
             context: { parentTaskId: task.id },

@@ -6,9 +6,9 @@
  * send_user_notification tool that the pulse agent calls directly.
  */
 
-import { getEventSystem } from '@ownpilot/core/events';
+import { getEventSystem } from '@leo/core/events';
 import { getLog } from '../services/log.js';
-import type { PulseResult } from '@ownpilot/core/services';
+import type { PulseResult } from '@leo/core/services';
 
 const log = getLog('PulseReporter');
 

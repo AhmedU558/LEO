@@ -3,7 +3,7 @@
  */
 
 import { BaseRepository, parseJsonField } from '../base.js';
-import type { AgentMessage, AgentMessageType } from '@ownpilot/core/agent';
+import type { AgentMessage, AgentMessageType } from '@leo/core/agent';
 
 // ── DB Row Types ────────────────────────────────────
 

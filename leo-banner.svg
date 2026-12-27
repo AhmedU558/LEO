@@ -83,5 +83,5 @@
     <polyline points="1240,450 1260,462 1240,474"/>
   </g>
 
-  <text x="1520" y="570" font-size="18" text-anchor="end" fill-opacity="0.6">Built on OwnPilot (MIT)</text>
+  <text x="1520" y="570" font-size="18" text-anchor="end" fill-opacity="0.6">Built on LEO (MIT)</text>
 </svg>

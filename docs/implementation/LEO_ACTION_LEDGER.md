@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Extends the OwnPilot audit foundation into a tamper-evident LEO Action Ledger. Records all security-sensitive operations.
+Extends the base platform audit foundation into a tamper-evident LEO Action Ledger. Records all security-sensitive operations.
 
 ## Record Schema
 

@@ -5,8 +5,8 @@
  * Uses EmbeddingCacheRepository for LRU caching to avoid redundant API calls.
  */
 
-import type { IEmbeddingService } from '@ownpilot/core/services';
-import { getConfigCenter } from '@ownpilot/core/services';
+import type { IEmbeddingService } from '@leo/core/services';
+import { getConfigCenter } from '@leo/core/services';
 import { getLog } from '../log.js';
 import { safeFetch } from '../../utils/safe-fetch.js';
 import {
@@ -179,8 +179,8 @@ export class EmbeddingService implements IEmbeddingService {
     // through safeFetch (blocks private/internal IPs, cloud metadata, and revalidates
     // every redirect hop) so a repointed base_url cannot reach internal hosts or
     // exfiltrate the key. Self-hosted users running a LOCAL embedding model (Ollama
-    // at 127.0.0.1, etc.) opt back in with OWNPILOT_ALLOW_LOCAL_EMBEDDING_URL=true.
-    const allowLocal = process.env.OWNPILOT_ALLOW_LOCAL_EMBEDDING_URL === 'true';
+    // at 127.0.0.1, etc.) opt back in with LEO_ALLOW_LOCAL_EMBEDDING_URL=true.
+    const allowLocal = process.env.LEO_ALLOW_LOCAL_EMBEDDING_URL === 'true';
 
     // Cap each input so one oversized (attacker-influenceable) memory can't drive a
     // huge token-billed request.

@@ -6,8 +6,8 @@
  * eliminating duplicated validation and logic.
  */
 
-import { getEventSystem } from '@ownpilot/core/events';
-import type { IGoalService } from '@ownpilot/core/services';
+import { getEventSystem } from '@leo/core/events';
+import type { IGoalService } from '@leo/core/services';
 import type { GoalsRepository } from '../db/repositories/goals.js';
 import {
   createGoalsRepository,

@@ -11,7 +11,7 @@ export function buildAutonomousCopilotSection(_contextData?: Record<string, unkn
 
   parts.push(`\n### Autonomous Agent Hub Assistant
 
-You are helping the user manage the Autonomous Agent Hub — OwnPilot's command center for independent agents and crew collaboration.
+You are helping the user manage the Autonomous Agent Hub — LEO's command center for independent agents and crew collaboration.
 
 **Core Concepts**
 - **Souls**: Independent AI agents that run autonomously with their own goals and capabilities

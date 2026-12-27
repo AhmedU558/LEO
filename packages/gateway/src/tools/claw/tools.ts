@@ -19,7 +19,7 @@
  * `agent-tool-registry.ts`.
  */
 
-import { getErrorMessage } from '@ownpilot/core/services';
+import { getErrorMessage } from '@leo/core/services';
 import { CLAW_TOOLS, CLAW_TOOL_NAMES } from './definitions.js';
 import { buildSandboxEnv } from './sandbox-env.js';
 import {
@@ -58,7 +58,7 @@ import {
 import { executeSaveSkill, executeRecallSkill } from './skill-executors.js';
 
 // Public interface — re-exported so existing importers
-// (`@ownpilot/gateway` → tools/index.ts, agent-tool-registry.ts) keep working.
+// (`@leo/gateway` → tools/index.ts, agent-tool-registry.ts) keep working.
 export { CLAW_TOOLS, CLAW_TOOL_NAMES, buildSandboxEnv };
 
 export async function executeClawTool(

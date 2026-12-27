@@ -7,10 +7,10 @@
  * ChannelPluginAPI for unified channel management.
  */
 
-import { createChannelPlugin } from '@ownpilot/core/channels';
-import type { PluginCapability, PluginPermission } from '@ownpilot/core/plugins';
-import { getConfigCenter } from '@ownpilot/core/services';
-import { getChannelService } from '@ownpilot/core/channels';
+import { createChannelPlugin } from '@leo/core/channels';
+import type { PluginCapability, PluginPermission } from '@leo/core/plugins';
+import { getConfigCenter } from '@leo/core/services';
+import { getChannelService } from '@leo/core/channels';
 import { SlackChannelAPI } from './slack-api.js';
 
 export function buildSlackChannelPlugin() {
@@ -20,7 +20,7 @@ export function buildSlackChannelPlugin() {
       name: 'Slack',
       version: '1.0.0',
       description: 'Connect to Slack via Bot API for workspace messaging',
-      author: { name: 'OwnPilot' },
+      author: { name: 'LEO' },
       capabilities: ['tools', 'events'] as PluginCapability[],
       permissions: ['network'] as PluginPermission[],
       icon: '💼',

@@ -535,7 +535,7 @@ export class AgenticOrchestrator implements IAgenticOrchestrator {
     state: ExecutionState,
     signal?: AbortSignal
   ): Promise<{ output: unknown; costUsd?: number }> {
-    // Map legacy OwnPilot capability IDs to LEO formal capabilities
+    // Map legacy LEO capability IDs to LEO formal capabilities
     let capabilityId: Capability = 'agent.execute';
     if (step.capabilityId.startsWith('sandbox:')) capabilityId = 'shell.execute';
     else if (step.capabilityId.startsWith('tools:')) capabilityId = 'task.execute';

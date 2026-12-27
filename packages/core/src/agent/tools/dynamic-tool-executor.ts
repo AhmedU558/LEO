@@ -30,7 +30,7 @@ export async function executeDynamicTool(
   const toolPermissions = tool.permissions ?? [];
 
   // Opt-in Worker-isolated path
-  if (process.env.OWNPILOT_TOOL_SANDBOX === 'worker') {
+  if (process.env.LEO_TOOL_SANDBOX === 'worker') {
     return executeDynamicToolInWorker(
       tool,
       args,
@@ -42,7 +42,7 @@ export async function executeDynamicTool(
   }
 
   // Legacy VM path for tests that explicitly require host APIs (config, callTool)
-  if (process.env.OWNPILOT_TOOL_SANDBOX === 'vm') {
+  if (process.env.LEO_TOOL_SANDBOX === 'vm') {
     return executeDynamicToolInVm(tool, args, context, pluginId, toolPermissions, callableTools);
   }
 
@@ -299,7 +299,7 @@ async function executeDynamicToolInVm(
 }
 
 /**
- * Worker-isolated variant of executeDynamicTool (opt-in via OWNPILOT_TOOL_SANDBOX
+ * Worker-isolated variant of executeDynamicTool (opt-in via LEO_TOOL_SANDBOX
  * = 'worker'). Runs the tool in a Worker thread so `maxMemory` is enforced. The
  * native global shape (utils/crypto/fetch/fs/exec/__args__) is rebuilt inside
  * the worker via the `toolProfile`; host-state functions (config reads, callTool)

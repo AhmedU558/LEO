@@ -12,7 +12,7 @@ import {
   stripSavedTasks,
   PRIORITY_DELAY_MULTIPLIER,
 } from './manager-task-plan.js';
-import type { ClawTask, ClawPlanHistoryEntry } from '@ownpilot/core/services/claw';
+import type { ClawTask, ClawPlanHistoryEntry } from '@leo/core/services/claw';
 
 describe('manager-task-plan', () => {
   describe('PRIORITY_DELAY_MULTIPLIER', () => {

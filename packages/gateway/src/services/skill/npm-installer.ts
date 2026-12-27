@@ -1,7 +1,7 @@
 /**
  * npm Skill Installer
  *
- * Downloads OwnPilot skills from the npm registry, validates them,
+ * Downloads LEO skills from the npm registry, validates them,
  * runs security audit, and installs via the existing ExtensionService.
  */
 
@@ -13,14 +13,14 @@ import { createWriteStream } from 'node:fs';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { getLog } from '../log.js';
-import { getErrorMessage } from '@ownpilot/core/services';
+import { getErrorMessage } from '@leo/core/services';
 
 const execFileAsync = promisify(execFile);
 const log = getLog('NpmInstaller');
 
 const NPM_REGISTRY = 'https://registry.npmjs.org';
 const NPM_SEARCH = 'https://registry.npmjs.org/-/v1/search';
-const SKILL_KEYWORD = 'ownpilot-skill';
+const SKILL_KEYWORD = 'leo-skill';
 /** Max HTTP redirects to follow for registry/tarball requests (loop guard). */
 const MAX_DOWNLOAD_REDIRECTS = 5;
 
@@ -73,7 +73,7 @@ interface NpmInstallResult {
 
 export class NpmSkillInstaller {
   /**
-   * Search npm registry for OwnPilot skills.
+   * Search npm registry for LEO skills.
    */
   async search(query: string, limit = 20, offset = 0): Promise<NpmSearchResult> {
     const params = new URLSearchParams({
@@ -153,7 +153,7 @@ export class NpmSkillInstaller {
     userId: string,
     extensionService: { install: (path: string, userId: string) => Promise<{ id: string }> }
   ): Promise<NpmInstallResult> {
-    const tempDir = mkdtempSync(join(tmpdir(), 'ownpilot-skill-'));
+    const tempDir = mkdtempSync(join(tmpdir(), 'leo-skill-'));
 
     try {
       // 1. Get package info

@@ -10,7 +10,7 @@ import type {
   ProviderInfo,
   ModelInfo,
   ResolvedProvider,
-} from '@ownpilot/core/services';
+} from '@leo/core/services';
 import {
   resolveDefaultProviderAndModel,
   getDefaultProvider,
@@ -18,7 +18,7 @@ import {
   setDefaultProvider,
   setDefaultModel,
 } from '../app-settings.js';
-import { loadProviderConfig } from '@ownpilot/core/agent';
+import { loadProviderConfig } from '@leo/core/agent';
 
 // ============================================================================
 // Implementation

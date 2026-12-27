@@ -16,7 +16,7 @@ import type {
   ConfigServiceRequiredBy,
   ConfigServiceDefinition,
   ConfigEntry,
-} from '@ownpilot/core/services';
+} from '@leo/core/services';
 import {
   deserializeEncryptedJson,
   isDataEncryptionEnabled,

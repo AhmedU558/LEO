@@ -101,12 +101,12 @@
 └─────────────────────────────────────────────────────────────────────────┘
 ```
 
-| Package               | Path               | Responsibility                                                        | Dependencies       |
-| --------------------- | ------------------ | --------------------------------------------------------------------- | ------------------ |
-| **@ownpilot/core**    | `packages/core`    | Agent engine, tools, plugins, events, sandbox, crypto, channels, edge | Zero (base)        |
-| **@ownpilot/gateway** | `packages/gateway` | HTTP API, WebSocket, PostgreSQL, all business logic                   | core               |
-| **@ownpilot/ui**      | `packages/ui`      | React 19 SPA (69 pages)                                               | gateway (HTTP API) |
-| **@ownpilot/cli**     | `packages/cli`     | CLI commands                                                          | gateway, core      |
+| Package          | Path               | Responsibility                                                        | Dependencies       |
+| ---------------- | ------------------ | --------------------------------------------------------------------- | ------------------ |
+| **@leo/core**    | `packages/core`    | Agent engine, tools, plugins, events, sandbox, crypto, channels, edge | Zero (base)        |
+| **@leo/gateway** | `packages/gateway` | HTTP API, WebSocket, PostgreSQL, all business logic                   | core               |
+| **@leo/ui**      | `packages/ui`      | React 19 SPA (69 pages)                                               | gateway (HTTP API) |
+| **@leo/cli**     | `packages/cli`     | CLI commands                                                          | gateway, core      |
 
 ### Dependency Rules
 
@@ -389,7 +389,7 @@ memories (pgvector embeddings)
 
 ## 5. Core Package Architecture
 
-`@ownpilot/core` — Zero external dependencies, Node.js built-ins only.
+`@leo/core` — Zero external dependencies, Node.js built-ins only.
 
 ```
 packages/core/src/
@@ -498,7 +498,7 @@ packages/core/src/
 LEO uses a two-layer model to keep module boundaries clean. Every
 runtime (Chat, Claw, Soul Heartbeat, AgentRunner, Workflow…) consumes a
 fixed set of horizontal capabilities. Capability contracts live in
-`@ownpilot/core`; implementations live in `@ownpilot/gateway`; runtimes
+`@leo/core`; implementations live in `@leo/gateway`; runtimes
 import the contracts and never reach into implementations directly.
 
 ```
@@ -677,7 +677,7 @@ available) can still resolve through it.
 
 ## 6. Gateway Package Architecture
 
-`@ownpilot/gateway` — HTTP API server using Hono, all business logic, PostgreSQL integration.
+`@leo/gateway` — HTTP API server using Hono, all business logic, PostgreSQL integration.
 
 ```
 packages/gateway/src/
@@ -1000,7 +1000,7 @@ resolveProviderAndModel(settings)
 core.*           — Built-in core tools (file_system, code_execution, etc.)
 custom.*         — User/LLM-created custom tools
 plugin.{id}.*    — Plugin-provided tools
-ext.{id}.*       — Extension tools (ownpilot format)
+ext.{id}.*       — Extension tools (leo format)
 skill.{id}.*     — Extension tools (agentskills format)
 
 Meta tools (unprefixed):
@@ -1327,7 +1327,7 @@ grantedPermissions: SkillPermission[]
 ### Extension Formats
 
 ```
-'ownpilot'    → ext.{id}.{toolName} namespacing
+'leo'    → ext.{id}.{toolName} namespacing
 'agentskills' → skill.{id}.{toolName} namespacing
 ```
 
@@ -1369,7 +1369,7 @@ To facilitate debugging, each heartbeat execution records a detailed run log per
 
 #### Per-Soul Workspace Scoping
 
-Agent souls can be assigned a `workspaceId` which resolves to a dedicated folder under session workspace paths. Scoping is handled by `@ownpilot/core` using the `ExecContext` helper (built on `AsyncLocalStorage`):
+Agent souls can be assigned a `workspaceId` which resolves to a dedicated folder under session workspace paths. Scoping is handled by `@leo/core` using the `ExecContext` helper (built on `AsyncLocalStorage`):
 
 - Wraps concurrent `agent.chat()` invocations inside independent execution contexts.
 - Dynamically resolves workspace precedence in `ToolRegistry` (Explicit Call-Site ➔ Registry Default ➔ ExecContext ➔ process.cwd()).
@@ -2075,10 +2075,10 @@ Without tracing, performance problems are black boxes. The question "customers c
 
 ```
 /api/v1/metrics endpoint (Prometheus format):
-ownpilot_chat_requests_total{provider, model, status}
-ownpilot_tool_execution_duration_seconds{tool, source}
-ownpilot_claw_sessions_active
-ownpilot_provider_token_cost_usd_total
+leo_chat_requests_total{provider, model, status}
+leo_tool_execution_duration_seconds{tool, source}
+leo_claw_sessions_active
+leo_provider_token_cost_usd_total
 ```
 
 **Alerts (Grafana):**
@@ -2096,7 +2096,7 @@ ownpilot_provider_token_cost_usd_total
 **Problem 1 — No v2 Strategy:** `/api/v1/` prefix exists but no v2 evolution plan. When a breaking change is needed: extensions and channel adapters calling v1 endpoints will break. Strategy needed:
 
 - **Side-by-side (recommended):** v1 and v2 served in parallel. v1 has a documented deprecation period, then removed. Simple but route duplication.
-- **Header-based:** `Accept: application/vnd.ownpilot.v2+json` header switching. More complex but single codebase.
+- **Header-based:** `Accept: application/vnd.leo.v2+json` header switching. More complex but single codebase.
 
 **Problem 2 — Webhook Signature Validation Inconsistency:** Twilio uses timing-safe comparison (good). Other channels:
 
@@ -2130,7 +2130,7 @@ if (invalid) {
   console.error(`[FATAL] Configuration validation failed:
   - MEMORY_SALT: must not be the default value "change-this-in-production"
   - JWT_SECRET: required when AUTH_TYPE=jwt, must be at least 32 characters
-  Refer to https://ownpilot.dev/docs/configuration for guidance.`);
+  Refer to https://github.com/AhmedU558/LEO#readme for guidance.`);
   process.exit(1);
 }
 ```
@@ -2274,7 +2274,7 @@ Repository methods added:
 
 - `IProvider.healthCheck()` added to interface + `BaseProvider` as abstract method
 - Implementations: `OpenAICompatibleProvider`, `OpenAIProvider`, `AnthropicProvider`, `GoogleProvider`, `FallbackProvider`, `CliChatProvider`
-- `ProviderHealthResult` exported via `@ownpilot/core` agent barrel
+- `ProviderHealthResult` exported via `@leo/core` agent barrel
 - `ProviderHealthService.runProviderHealthChecks()` probes all configured providers via `/models` endpoint (5s timeout) at boot
 - Logged at WARN level for unavailable providers; does NOT fail boot
 - `ProviderStatusEvent` emitted via EventBus for UI "provider unavailable" indicators
@@ -2283,7 +2283,7 @@ Repository methods added:
 
 - `packages/gateway/src/services/metrics-service.ts` — in-process MetricsService with Prometheus text format
 - `GET /metrics` endpoint with counters, histograms, gauges (no external dependencies)
-- Metrics: `ownpilot_http_requests_total{method,path,status}`, `ownpilot_http_request_duration_ms` histogram (11 latency buckets), `ownpilot_active_agents{type}`, `ownpilot_provider_cost_usd_total{provider}`, `ownpilot_chat_requests_total{provider,model,status}`
+- Metrics: `leo_http_requests_total{method,path,status}`, `leo_http_request_duration_ms` histogram (11 latency buckets), `leo_active_agents{type}`, `leo_provider_cost_usd_total{provider}`, `leo_chat_requests_total{provider,model,status}`
 - `recordHttpRequest()` wired into auditMiddleware for every API request
 - `startMetricsService()` called at boot; agent metrics refresh every 30s via setInterval
 - For multi-node: aggregate via Prometheus Pushgateway (documented in comments)

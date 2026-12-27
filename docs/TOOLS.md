@@ -283,7 +283,7 @@ Application startup
 You can also register individual tool sets:
 
 ```typescript
-import { registerToolSet } from '@ownpilot/core/agent/tools';
+import { registerToolSet } from '@leo/core/agent/tools';
 
 registerToolSet(registry, 'fileSystem'); // Only file system tools
 registerToolSet(registry, 'git'); // Only git tools

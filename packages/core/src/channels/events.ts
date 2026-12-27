@@ -102,7 +102,7 @@ export interface ChannelUserFirstSeenData {
 export interface ChannelUserVerifiedData {
   platform: ChannelPlatform;
   platformUserId: string;
-  ownpilotUserId: string;
+  leoUserId: string;
   verificationMethod: 'pin' | 'oauth' | 'whitelist' | 'admin';
 }
 

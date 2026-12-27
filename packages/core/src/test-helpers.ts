@@ -1,5 +1,5 @@
 /**
- * Shared test helpers for @ownpilot/core
+ * Shared test helpers for @leo/core
  *
  * Reduces mock duplication across 100+ test files by providing
  * reusable factories for common mocks and test data.

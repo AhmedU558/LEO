@@ -6,13 +6,13 @@
 
 ## Context
 
-The `@ownpilot/core` package uses sub-path exports (`@ownpilot/core/services`,
-`@ownpilot/core/events`, `@ownpilot/core/agent`, etc.). Gateway and CLI source
+The `@leo/core` package uses sub-path exports (`@leo/core/services`,
+`@leo/core/events`, `@leo/core/agent`, etc.). Gateway and CLI source
 files import from these sub-paths. However, many test files still used
-`vi.mock('@ownpilot/core', ...)` to mock the main entry point.
+`vi.mock('@leo/core', ...)` to mock the main entry point.
 
 `vi.mock()` intercepts by **module specifier**. When source imports from
-`@ownpilot/core/services` but the test mocks `@ownpilot/core`, the mock factory
+`@leo/core/services` but the test mocks `@leo/core`, the mock factory
 is never applied — the real implementation runs instead. Tests pass but for the
 **wrong reason**: mock assertions are silently ignored, and real code (which may
 touch databases, networks, or ConfigCenter) executes unexpectedly.
@@ -38,23 +38,23 @@ config assertions).
 
 For each broken test file:
 
-1. **Read the source file** to find which `@ownpilot/core/*` sub-paths it imports from
-2. **Split** `vi.mock('@ownpilot/core', ...)` into separate `vi.mock()` calls — one per sub-path
+1. **Read the source file** to find which `@leo/core/*` sub-paths it imports from
+2. **Split** `vi.mock('@leo/core', ...)` into separate `vi.mock()` calls — one per sub-path
 3. **Preserve** the `importOriginal` pattern so unmocked exports keep working
 4. **Verify** with `npx vitest run <file>`
 
 ```typescript
 // BEFORE (broken — mock never applied)
-vi.mock('@ownpilot/core', () => ({
+vi.mock('@leo/core', () => ({
   getLog: mockGetLog,
   getEventSystem: mockGetEventSystem,
 }));
 
 // AFTER (correct — one mock per sub-path)
-vi.mock('@ownpilot/core/services', () => ({
+vi.mock('@leo/core/services', () => ({
   getLog: mockGetLog,
 }));
-vi.mock('@ownpilot/core/events', () => ({
+vi.mock('@leo/core/events', () => ({
   getEventSystem: mockGetEventSystem,
 }));
 ```
@@ -77,7 +77,7 @@ node scripts/detect-mock-mismatch.mjs
 #### `scripts/migrate-phase1.mjs`
 
 Automates Phase 1 migration: files where the source imports from exactly one
-`@ownpilot/core/*` sub-path. Changes the mock path and adds `importOriginal`
+`@leo/core/*` sub-path. Changes the mock path and adds `importOriginal`
 where needed.
 
 ```bash
@@ -89,7 +89,7 @@ node scripts/migrate-phase1.mjs --dry-run # preview
 
 Automates Phase 3: detects single-sub-path mocks hiding among multi-sub-path
 source imports, and auto-applies path changes using a symbol→sub-path map
-built from `@ownpilot/core`'s export files.
+built from `@leo/core`'s export files.
 
 ```bash
 node scripts/migrate-phase3-apply.mjs          # apply
@@ -98,17 +98,17 @@ node scripts/migrate-phase3-apply.mjs --dry-run # preview
 
 ### Key Lessons
 
-1. **`importOriginal` is essential** — without it, mocking `@ownpilot/core/agent`
+1. **`importOriginal` is essential** — without it, mocking `@leo/core/agent`
    with only `createSimpleAgent` breaks because `getDefaultModelForProvider` (also
    from agent) disappears. Always spread the original module.
 
 2. **Symbol→sub-path mapping matters** — `getEventSystem` is in
-   `@ownpilot/core/events`, not services. Putting it in the wrong mock block
+   `@leo/core/events`, not services. Putting it in the wrong mock block
    causes silent failures (mock applies but to the wrong module).
 
 3. **Transitive imports count** — `agent-tool-registry.ts` is a facade that
    re-exports from `registry/external-registration.ts`, which imports from
-   `@ownpilot/core/services`. The test must mock both `agent` and `services`.
+   `@leo/core/services`. The test must mock both `agent` and `services`.
 
 4. **Integration tests without 1:1 source files** — tests that import
    `./index.js` (a barrel) need their mock paths determined by what the barrel
@@ -117,16 +117,16 @@ node scripts/migrate-phase3-apply.mjs --dry-run # preview
 ### Prevention
 
 An ESLint rule in `eslint.config.js` prevents new occurrences by flagging
-`vi.mock('@ownpilot/core', ...)` without a sub-path in test files:
+`vi.mock('@leo/core', ...)` without a sub-path in test files:
 
 ```javascript
 'no-restricted-syntax': [
   'warn',
   {
     selector:
-      "CallExpression[callee.object.name='vi'][callee.property.name='mock'][arguments.0.value='@ownpilot/core']",
+      "CallExpression[callee.object.name='vi'][callee.property.name='mock'][arguments.0.value='@leo/core']",
     message:
-      "vi.mock('@ownpilot/core') doesn't intercept sub-path imports. Use vi.mock('@ownpilot/core/<sub-path>') instead.",
+      "vi.mock('@leo/core') doesn't intercept sub-path imports. Use vi.mock('@leo/core/<sub-path>') instead.",
   },
 ],
 ```

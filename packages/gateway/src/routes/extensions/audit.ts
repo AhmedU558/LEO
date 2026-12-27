@@ -10,8 +10,8 @@ import { getUserId } from '../helpers.js';
  */
 
 import { Hono } from 'hono';
-import { createProvider, getProviderConfig as coreGetProviderConfig } from '@ownpilot/core/agent';
-import type { AIProvider } from '@ownpilot/core/costs';
+import { createProvider, getProviderConfig as coreGetProviderConfig } from '@leo/core/agent';
+import type { AIProvider } from '@leo/core/costs';
 import { getGatewayExtensionService } from '../../services/extension/accessor.js';
 import type { ExtensionManifest } from '../../services/extension/types.js';
 import {
@@ -116,7 +116,7 @@ auditRoutes.post('/audit-manifest', async (c) => {
   return apiResponse(c, {
     extensionId: body.manifest.id,
     extensionName: body.manifest.name,
-    format: body.manifest.format ?? 'ownpilot',
+    format: body.manifest.format ?? 'leo',
     staticAnalysis,
     llmAnalysis: llmAnalysis.result,
     llmError: llmAnalysis.error,

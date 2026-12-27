@@ -60,7 +60,7 @@ export { createCustomToolsRepo } from './custom/tools.js';
 
 // Action Ledger
 export { actionLedgerRepo, ActionLedgerRepository } from './action-ledger.js';
-import { ActionLedger } from '@ownpilot/core/security';
+import { ActionLedger } from '@leo/core/security';
 import { actionLedgerRepo } from './action-ledger.js';
 ActionLedger.setProvider(actionLedgerRepo);
 

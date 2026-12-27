@@ -117,7 +117,7 @@ const DEFAULT_DURATION: Record<ToastType, number> = {
   info: 4000,
 };
 
-const HISTORY_KEY = 'ownpilot_notification_history';
+const HISTORY_KEY = 'leo_notification_history';
 const MAX_HISTORY_ITEMS = 50;
 
 // ============================================================================

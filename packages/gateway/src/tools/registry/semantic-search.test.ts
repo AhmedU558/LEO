@@ -1,10 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import type { ToolDefinition } from '@ownpilot/core/tools';
+import type { ToolDefinition } from '@leo/core/tools';
 
 const hasEmbeddingMock = vi.fn();
 const getEmbeddingMock = vi.fn();
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,

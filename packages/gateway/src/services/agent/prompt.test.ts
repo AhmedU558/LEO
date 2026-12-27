@@ -28,16 +28,16 @@ describe('agent-prompt', () => {
   // Identity section
   // ---------------------------------------------------------------------------
   describe('identity section', () => {
-    it('contains "OwnPilot" brand name', () => {
-      expect(BASE_SYSTEM_PROMPT).toContain('OwnPilot');
+    it('contains "LEO" brand name', () => {
+      expect(BASE_SYSTEM_PROMPT).toContain('LEO');
     });
 
     it('contains "privacy-first" value prop', () => {
       expect(BASE_SYSTEM_PROMPT).toContain('privacy-first');
     });
 
-    it('starts with "You are OwnPilot"', () => {
-      expect(BASE_SYSTEM_PROMPT.startsWith('You are OwnPilot')).toBe(true);
+    it('starts with "You are LEO"', () => {
+      expect(BASE_SYSTEM_PROMPT.startsWith('You are LEO')).toBe(true);
     });
 
     it('instructs not to claim to be Claude/ChatGPT/Gemini', () => {
@@ -239,8 +239,8 @@ describe('agent-prompt', () => {
   // CLI System Prompt
   // ---------------------------------------------------------------------------
   describe('CLI_SYSTEM_PROMPT', () => {
-    it('establishes OwnPilot identity', () => {
-      expect(CLI_SYSTEM_PROMPT).toContain('OwnPilot');
+    it('establishes LEO identity', () => {
+      expect(CLI_SYSTEM_PROMPT).toContain('LEO');
     });
 
     it('is different from BASE_SYSTEM_PROMPT', () => {

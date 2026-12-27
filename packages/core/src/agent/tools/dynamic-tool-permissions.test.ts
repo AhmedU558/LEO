@@ -174,7 +174,7 @@ describe('isToolCallAllowed', () => {
     });
   });
 
-  // --- Strict opt-in default-deny mode (OWNPILOT_STRICT_CALLTOOL) ---
+  // --- Strict opt-in default-deny mode (LEO_STRICT_CALLTOOL) ---
 
   describe('strict callTool mode (opts.strict)', () => {
     it('still allows read-only-safe tools in strict mode', () => {

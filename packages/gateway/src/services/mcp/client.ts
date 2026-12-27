@@ -11,9 +11,9 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { SSEClientTransport } from '@modelcontextprotocol/sdk/client/sse.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import type { Transport } from '@modelcontextprotocol/sdk/shared/transport.js';
-import { getEventSystem } from '@ownpilot/core/events';
-import type { ToolDefinition, ToolExecutionResult, ToolExecutor } from '@ownpilot/core/tools';
-import type { IMcpClientService } from '@ownpilot/core/services';
+import { getEventSystem } from '@leo/core/events';
+import type { ToolDefinition, ToolExecutionResult, ToolExecutor } from '@leo/core/tools';
+import type { IMcpClientService } from '@leo/core/services';
 import { getMcpServersRepo, type McpServerRecord } from '../../db/repositories/mcp-servers.js';
 import { getSharedToolRegistry } from '../tool/executor.js';
 import { getLog } from '../log.js';
@@ -66,7 +66,7 @@ export class McpClientService implements IMcpClientService {
       transport = this.createTransport(server);
 
       // Create MCP client
-      const client = new Client({ name: 'OwnPilot', version: '1.0.0' }, { capabilities: {} });
+      const client = new Client({ name: 'LEO', version: '1.0.0' }, { capabilities: {} });
 
       // Connect
       await client.connect(transport);
@@ -406,7 +406,7 @@ export class McpClientService implements IMcpClientService {
 
       const executor = async (
         args: Record<string, unknown>,
-        context?: import('@ownpilot/core/tools').ToolContext
+        context?: import('@leo/core/tools').ToolContext
       ): Promise<ToolExecutionResult> => {
         // QA-025/QA-026: Workspace/User Isolation
         const userId = context?.userId || (context as any)?.metadata?.userId;

@@ -80,22 +80,13 @@ export function AboutPage() {
             />
           </div>
 
-          {/* Built on OwnPilot */}
+          {/* Original author */}
           <div className="p-5 bg-bg-secondary dark:bg-dark-bg-secondary rounded-xl border border-border dark:border-dark-border">
             <h3 className="text-sm font-semibold text-text-primary dark:text-dark-text-primary mb-2">
-              Built on OwnPilot
+              Open-source credits
             </h3>
             <p className="text-sm text-text-secondary dark:text-dark-text-secondary leading-relaxed mb-4">
-              LEO is built on{' '}
-              <a
-                href="https://github.com/ownpilot/ownpilot"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary hover:underline"
-              >
-                OwnPilot
-              </a>
-              , the open-source project created by Ersin KO&Ccedil; and released under the MIT
+              LEO started from an open-source project by Ersin KO&Ccedil;, released under the MIT
               License.
             </p>
             <div className="flex items-center gap-4">
@@ -133,7 +124,7 @@ export function AboutPage() {
           {/* Upstream origin */}
           <div className="text-center pb-8">
             <div className="flex items-center justify-center gap-1.5 text-xs text-text-muted dark:text-dark-text-muted">
-              OwnPilot is made with
+              LEO is made with
               <Heart className="w-3.5 h-3.5 text-error inline-block" />
               in Estonia
               <span className="ml-1" role="img" aria-label="Estonia">

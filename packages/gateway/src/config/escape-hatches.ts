@@ -24,7 +24,7 @@ export interface EscapeHatch {
   env: string;
   /**
    * The exact value that activates it. Not uniform across the codebase:
-   * most flags test `=== 'true'`, but OWNPILOT_ALLOW_LOCAL_EXEC tests `=== '1'`.
+   * most flags test `=== 'true'`, but LEO_ALLOW_LOCAL_EXEC tests `=== '1'`.
    * Encoding the real value here keeps this registry honest rather than
    * assuming a convention that does not hold.
    */
@@ -35,17 +35,17 @@ export interface EscapeHatch {
 
 export const ESCAPE_HATCHES: readonly EscapeHatch[] = [
   {
-    env: 'OWNPILOT_ALLOW_LOCAL_LLM_URL',
+    env: 'LEO_ALLOW_LOCAL_LLM_URL',
     activeValue: 'true',
     disables: 'SSRF guard on LLM base URLs (private/loopback addresses allowed)',
   },
   {
-    env: 'OWNPILOT_ALLOW_LOCAL_EMBEDDING_URL',
+    env: 'LEO_ALLOW_LOCAL_EMBEDDING_URL',
     activeValue: 'true',
     disables: 'SSRF guard on the embedding service base URL',
   },
   {
-    env: 'OWNPILOT_ALLOW_LOCAL_EXEC',
+    env: 'LEO_ALLOW_LOCAL_EXEC',
     activeValue: '1',
     disables: 'Docker sandbox for agent code execution (code runs on the host)',
   },
@@ -60,17 +60,17 @@ export const ESCAPE_HATCHES: readonly EscapeHatch[] = [
     disables: 'home-directory block for agent file tools',
   },
   {
-    env: 'OWNPILOT_CODING_AGENT_ANY_DIR',
+    env: 'LEO_CODING_AGENT_ANY_DIR',
     activeValue: 'true',
     disables: 'directory allowlist for coding agents (any directory permitted)',
   },
   {
-    env: 'OWNPILOT_ENABLE_SKILL_SCRIPTS',
+    env: 'LEO_ENABLE_SKILL_SCRIPTS',
     activeValue: 'true',
     disables: 'block on skills executing shell scripts',
   },
   {
-    env: 'OWNPILOT_ENABLE_EXTENSION_HOST_ACCESS',
+    env: 'LEO_ENABLE_EXTENSION_HOST_ACCESS',
     activeValue: 'true',
     disables: 'sandbox boundary for extension tools reaching host resources',
   },

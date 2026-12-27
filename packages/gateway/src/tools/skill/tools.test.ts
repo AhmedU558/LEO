@@ -68,7 +68,7 @@ const mockExtension = {
     name: 'Test Extension',
     version: '1.0.0',
     description: 'Test',
-    format: 'ownpilot',
+    format: 'leo',
     tools: [{ name: 'tool1', description: 'Tool 1', parameters: {} }],
     triggers: [],
   },
@@ -584,13 +584,13 @@ const happyExtension = {
   },
 };
 
-const happyOwnpilotExtension = {
+const happyLeoExtension = {
   ...happyExtension,
   id: 'ext-456',
   name: 'File Manager',
   manifest: {
     ...happyExtension.manifest,
-    format: 'ownpilot' as const,
+    format: 'leo' as const,
     instructions: undefined,
   },
 };
@@ -779,7 +779,7 @@ describe('Happy Path Tests', () => {
 
   describe('skill_list_installed happy path', () => {
     it('lists all installed skills', async () => {
-      stableMocks.mockService.getAll.mockReturnValue([happyExtension, happyOwnpilotExtension]);
+      stableMocks.mockService.getAll.mockReturnValue([happyExtension, happyLeoExtension]);
 
       const result = await executeSkillTool('skill_list_installed', {}, 'user-1');
 
@@ -809,7 +809,7 @@ describe('Happy Path Tests', () => {
     });
 
     it('filters by agentskills format', async () => {
-      stableMocks.mockService.getAll.mockReturnValue([happyExtension, happyOwnpilotExtension]);
+      stableMocks.mockService.getAll.mockReturnValue([happyExtension, happyLeoExtension]);
 
       const result = await executeSkillTool(
         'skill_list_installed',
@@ -894,14 +894,14 @@ describe('Happy Path Tests', () => {
       expect(result.error).toContain('nonexistent');
     });
 
-    it('omits instructions for ownpilot format', async () => {
-      stableMocks.mockService.getById.mockReturnValue(happyOwnpilotExtension);
+    it('omits instructions for leo format', async () => {
+      stableMocks.mockService.getById.mockReturnValue(happyLeoExtension);
 
       const result = await executeSkillTool('skill_get_info', { skillId: 'ext-456' }, 'user-1');
 
       expect(result.success).toBe(true);
       const r = result.result as Record<string, unknown>;
-      expect(r.format).toBe('ownpilot');
+      expect(r.format).toBe('leo');
       expect(r.instructions).toBeUndefined();
     });
   });
@@ -1111,19 +1111,19 @@ describe('Happy Path Tests', () => {
       expect(result.error).toContain('Skill not found');
     });
 
-    it('falls back to disk when ownpilot format skill has no instructions', async () => {
-      // ownpilot format with no instructions → no manifest path → tries disk
+    it('falls back to disk when leo format skill has no instructions', async () => {
+      // leo format with no instructions → no manifest path → tries disk
       // sourcePath is undefined and settings has no npmPackage → resolveSkillDirectory returns null
-      const ownpilotNoInstructions = {
-        ...happyOwnpilotExtension,
+      const leoNoInstructions = {
+        ...happyLeoExtension,
         settings: {}, // no npmPackage
         manifest: {
-          ...happyOwnpilotExtension.manifest,
+          ...happyLeoExtension.manifest,
           system_prompt: undefined,
           instructions: undefined,
         },
       };
-      stableMocks.mockService.getById.mockReturnValue(ownpilotNoInstructions);
+      stableMocks.mockService.getById.mockReturnValue(leoNoInstructions);
 
       const result = await executeSkillTool(
         'skill_parse_content',

@@ -54,7 +54,7 @@ vi.mock('./skill/security-audit.js', () => ({
   auditSkillSecurity: vi.fn(),
 }));
 
-vi.mock('@ownpilot/core/sandbox', () => ({
+vi.mock('@leo/core/sandbox', () => ({
   analyzeToolCode: vi.fn(),
   calculateSecurityScore: vi.fn(),
 }));
@@ -65,7 +65,7 @@ vi.mock('./log.js', () => ({
 
 import { getExtensionService } from './extension/service.js';
 import { auditSkillSecurity } from './skill/security-audit.js';
-import { analyzeToolCode, calculateSecurityScore } from '@ownpilot/core/sandbox';
+import { analyzeToolCode, calculateSecurityScore } from '@leo/core/sandbox';
 import {
   createCustomToolsRepo,
   createTriggersRepository,
@@ -114,7 +114,7 @@ describe('scanExtensions', () => {
           id: 'ext-1',
           userId: 'user1',
           name: 'Safe Ext',
-          format: 'ownpilot',
+          format: 'leo',
           status: 'enabled',
           manifest: {},
         },
@@ -168,7 +168,7 @@ describe('scanExtensions', () => {
           id: 'ext-1',
           userId: 'user1',
           name: 'Mine',
-          format: 'ownpilot',
+          format: 'leo',
           status: 'enabled',
           manifest: {},
         },
@@ -176,7 +176,7 @@ describe('scanExtensions', () => {
           id: 'ext-2',
           userId: 'other',
           name: 'Theirs',
-          format: 'ownpilot',
+          format: 'leo',
           status: 'enabled',
           manifest: {},
         },
@@ -202,7 +202,7 @@ describe('scanExtensions', () => {
           id: 'ext-3',
           userId: 'u',
           name: 'Risky',
-          format: 'ownpilot',
+          format: 'leo',
           status: 'enabled',
           manifest: {},
         },
@@ -224,8 +224,8 @@ describe('scanExtensions', () => {
   it('computes average score across multiple extensions', () => {
     mockGetExtService.mockReturnValue({
       getAll: () => [
-        { id: 'e1', userId: 'u', name: 'A', format: 'ownpilot', status: 'enabled', manifest: {} },
-        { id: 'e2', userId: 'u', name: 'B', format: 'ownpilot', status: 'enabled', manifest: {} },
+        { id: 'e1', userId: 'u', name: 'A', format: 'leo', status: 'enabled', manifest: {} },
+        { id: 'e2', userId: 'u', name: 'B', format: 'leo', status: 'enabled', manifest: {} },
       ],
     });
     mockAudit
@@ -574,7 +574,7 @@ describe('scanPlatform', () => {
           id: 'e1',
           userId: 'user1',
           name: 'Bad',
-          format: 'ownpilot',
+          format: 'leo',
           status: 'enabled',
           manifest: {},
         },
@@ -637,7 +637,7 @@ describe('scanPlatform', () => {
           id: 'e1',
           userId: 'u',
           name: 'Risky',
-          format: 'ownpilot',
+          format: 'leo',
           status: 'enabled',
           manifest: {},
         },
@@ -667,7 +667,7 @@ describe('scanPlatform', () => {
     // Force a lower overall score with multiple bad sections
     mockGetExtService.mockReturnValue({
       getAll: () => [
-        { id: 'e1', userId: 'u', name: 'Bad', format: 'ownpilot', status: 'enabled', manifest: {} },
+        { id: 'e1', userId: 'u', name: 'Bad', format: 'leo', status: 'enabled', manifest: {} },
       ],
     });
     mockAudit.mockReturnValue({

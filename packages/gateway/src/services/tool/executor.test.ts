@@ -37,7 +37,7 @@ const mockPluginService = {
 // hoisted because ws/events.ts calls getEventSystem() at module load, before
 // the test file body initializes consts below the vi.mock call. The mock
 // must cover both the tool-executor surface (onAny) and the ws/events.ts
-// surface (scoped + hooks) since both modules import @ownpilot/core's
+// surface (scoped + hooks) since both modules import @leo/core's
 // getEventSystem accessor.
 const { mockEventSystem } = vi.hoisted(() => {
   const noopUnsub = () => {};
@@ -68,8 +68,8 @@ const mockExtensionService = {
   getToolDefinitions: vi.fn(() => [] as unknown[]),
 };
 
-vi.mock('@ownpilot/core/tools', async () => {
-  const actual = await vi.importActual<Record<string, unknown>>('@ownpilot/core/tools');
+vi.mock('@leo/core/tools', async () => {
+  const actual = await vi.importActual<Record<string, unknown>>('@leo/core/tools');
   return {
     ...actual,
     ToolRegistry: vi.fn(function () {
@@ -81,8 +81,8 @@ vi.mock('@ownpilot/core/tools', async () => {
   };
 });
 
-vi.mock('@ownpilot/core/services', async () => {
-  const actual = await vi.importActual<Record<string, unknown>>('@ownpilot/core/services');
+vi.mock('@leo/core/services', async () => {
+  const actual = await vi.importActual<Record<string, unknown>>('@leo/core/services');
   return {
     ...actual,
     hasServiceRegistry: vi.fn(() => true),
@@ -114,13 +114,13 @@ vi.mock('@ownpilot/core/services', async () => {
   };
 });
 
-vi.mock('@ownpilot/core/events', async () => {
-  const actual = await vi.importActual<Record<string, unknown>>('@ownpilot/core/events');
+vi.mock('@leo/core/events', async () => {
+  const actual = await vi.importActual<Record<string, unknown>>('@leo/core/events');
   return { ...actual, getEventSystem: vi.fn(() => mockEventSystem) };
 });
 
-vi.mock('@ownpilot/core/types', async () => {
-  const actual = await vi.importActual<Record<string, unknown>>('@ownpilot/core/types');
+vi.mock('@leo/core/types', async () => {
+  const actual = await vi.importActual<Record<string, unknown>>('@leo/core/types');
   return { ...actual, createPluginId: vi.fn((id: string) => id) };
 });
 
@@ -245,7 +245,7 @@ import {
   resetSharedToolRegistry,
   waitForToolSync,
 } from './executor.js';
-import { ToolRegistry, registerAllTools, registerCoreTools } from '@ownpilot/core/tools';
+import { ToolRegistry, registerAllTools, registerCoreTools } from '@leo/core/tools';
 import {
   createMemoryToolProvider,
   createGoalToolProvider,
@@ -269,7 +269,7 @@ import {
   hasPluginService,
   getExtensionService,
   hasExtensionService,
-} from '@ownpilot/core/services';
+} from '@leo/core/services';
 import { registerImageOverrides } from '../../tools/overrides/image.js';
 import { registerEmailOverrides } from '../../tools/overrides/email.js';
 import { registerAudioOverrides } from '../../tools/overrides/audio.js';
@@ -284,7 +284,7 @@ describe('Tool Executor', () => {
     resetSharedToolRegistry();
     // EXT-HOST-ACCESS: ensure the host-access opt-in never leaks between tests
     // so the fail-closed default (sandbox:'none' → forced worker sandbox) holds.
-    delete process.env.OWNPILOT_ENABLE_EXTENSION_HOST_ACCESS;
+    delete process.env.LEO_ENABLE_EXTENSION_HOST_ACCESS;
     // Restore default implementations — vi.clearAllMocks() clears call history but NOT mockReturnValue overrides
     mockCustomToolsRepo.getActiveTools.mockResolvedValue([]);
     mockExtensionService.getToolDefinitions.mockReturnValue([]);
@@ -827,7 +827,7 @@ describe('Tool Executor', () => {
         value: { content: 'success', isError: false },
       });
 
-      const { getServiceRegistry } = await import('@ownpilot/core');
+      const { getServiceRegistry } = await import('@leo/core');
       const mockAuditService = {
         log: vi.fn().mockRejectedValue(new Error('Audit system failure')),
       };
@@ -890,7 +890,7 @@ describe('Tool Executor', () => {
     it('handles plugin service lookup errors during execution', async () => {
       mockToolRegistry.has.mockReturnValue(false);
 
-      const { getServiceRegistry, getPluginService } = await import('@ownpilot/core');
+      const { getServiceRegistry, getPluginService } = await import('@leo/core');
       vi.mocked(getServiceRegistry).mockReturnValue({
         get: vi.fn((token: { name: string }) => {
           if (token.name === 'plugin') {
@@ -1116,7 +1116,7 @@ describe('Tool Executor', () => {
         description: 'Extension tool',
         parameters: { type: 'object', properties: {} },
         category: 'Extension',
-        format: 'ownpilot',
+        format: 'leo',
         extensionId: 'ext-123',
         extensionTool: { code: 'async function executor() {}', parameters: {}, permissions: [] },
       };
@@ -1141,7 +1141,7 @@ describe('Tool Executor', () => {
         description: 'Already registered',
         parameters: {},
         category: 'Extension',
-        format: 'ownpilot',
+        format: 'leo',
         extensionId: 'ext-456',
         extensionTool: { code: '', parameters: {}, permissions: [] },
       };
@@ -1180,13 +1180,13 @@ describe('Tool Executor', () => {
 
     it('extension tool executor uses dynamic registry for sandbox:"none" only when host access is opted in', async () => {
       // EXT-HOST-ACCESS: the vm (host fs/exec) path is now opt-in.
-      process.env.OWNPILOT_ENABLE_EXTENSION_HOST_ACCESS = 'true';
+      process.env.LEO_ENABLE_EXTENSION_HOST_ACCESS = 'true';
       const extToolDef = {
         name: 'no_sandbox_tool',
         description: 'Tool without sandbox',
         parameters: {},
         category: 'Extension',
-        format: 'ownpilot',
+        format: 'leo',
         extensionId: 'ext-ns',
         extensionTool: { code: '', parameters: {}, permissions: [] },
       };
@@ -1216,14 +1216,14 @@ describe('Tool Executor', () => {
     });
 
     it('forces the worker sandbox for sandbox:"none" when host access is NOT opted in (EXT-HOST-ACCESS)', async () => {
-      // No OWNPILOT_ENABLE_EXTENSION_HOST_ACCESS set (cleared in beforeEach) →
+      // No LEO_ENABLE_EXTENSION_HOST_ACCESS set (cleared in beforeEach) →
       // the manifest's sandbox:'none' must NOT reach the host fs/exec vm path.
       const extToolDef = {
         name: 'no_sandbox_tool',
         description: 'Tool requesting no sandbox',
         parameters: {},
         category: 'Extension',
-        format: 'ownpilot',
+        format: 'leo',
         extensionId: 'ext-ns-default',
         extensionTool: { code: 'code', parameters: {}, permissions: ['local', 'shell'] },
       };
@@ -1262,7 +1262,7 @@ describe('Tool Executor', () => {
         description: 'Default sandbox tool',
         parameters: {},
         category: 'Extension',
-        format: 'ownpilot',
+        format: 'leo',
         extensionId: 'ext-default-sandbox',
         extensionTool: { code: 'code here', parameters: {}, permissions: [] },
       };
@@ -1302,7 +1302,7 @@ describe('Tool Executor', () => {
         description: 'Sandboxed tool',
         parameters: {},
         category: 'Extension',
-        format: 'ownpilot',
+        format: 'leo',
         extensionId: 'ext-sb',
         extensionTool: { code: 'code here', parameters: {}, permissions: [] },
       };
@@ -1343,7 +1343,7 @@ describe('Tool Executor', () => {
         description: 'Fail sandbox tool',
         parameters: {},
         category: 'Extension',
-        format: 'ownpilot',
+        format: 'leo',
         extensionId: 'ext-fail',
         extensionTool: { code: '', parameters: {}, permissions: [] },
       };
@@ -1372,7 +1372,7 @@ describe('Tool Executor', () => {
     });
 
     it('handles extension service not available (hasExtensionService false)', async () => {
-      const { hasExtensionService, hasPluginService } = await import('@ownpilot/core');
+      const { hasExtensionService, hasPluginService } = await import('@leo/core');
       vi.mocked(hasExtensionService).mockReturnValue(false);
       vi.mocked(hasPluginService).mockReturnValue(false);
 
@@ -1668,7 +1668,7 @@ describe('Tool Executor', () => {
         description: 'Tool that fails to register',
         parameters: {},
         category: 'Extension',
-        format: 'ownpilot',
+        format: 'leo',
         extensionId: 'ext-fail',
         extensionTool: { code: '', parameters: {}, permissions: [] },
       };
@@ -1677,7 +1677,7 @@ describe('Tool Executor', () => {
         description: 'Tool that succeeds',
         parameters: {},
         category: 'Extension',
-        format: 'ownpilot',
+        format: 'leo',
         extensionId: 'ext-ok',
         extensionTool: { code: '', parameters: {}, permissions: [] },
       };
@@ -1717,7 +1717,7 @@ describe('Tool Executor', () => {
       return call![1] as (event?: unknown) => void;
     }
 
-    function makeToolDef(name: string, format = 'ownpilot') {
+    function makeToolDef(name: string, format = 'leo') {
       return {
         name,
         description: `${name} tool`,
@@ -1827,7 +1827,7 @@ describe('Tool Executor', () => {
     });
 
     it('uses dynamic executor for resync sandbox:"none" tools only when host access is opted in', async () => {
-      process.env.OWNPILOT_ENABLE_EXTENSION_HOST_ACCESS = 'true';
+      process.env.LEO_ENABLE_EXTENSION_HOST_ACCESS = 'true';
       mockExtensionService.getToolDefinitions.mockReturnValue([]);
       getSharedToolRegistry();
       const resync = getResyncCallback();

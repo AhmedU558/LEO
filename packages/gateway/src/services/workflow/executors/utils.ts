@@ -9,8 +9,8 @@
  * Also exports the constants shared between filter/map/aggregate/etc.
  */
 
-import { validateToolCode, executeIsolatedJavaScript } from '@ownpilot/core/sandbox';
-import type { IToolService, ToolServiceResult } from '@ownpilot/core/services';
+import { validateToolCode, executeIsolatedJavaScript } from '@leo/core/sandbox';
+import type { IToolService, ToolServiceResult } from '@leo/core/services';
 import { getLog } from '../../log.js';
 import type { ToolExecutionResult } from '../types.js';
 

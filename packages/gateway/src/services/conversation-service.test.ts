@@ -122,8 +122,8 @@ vi.mock('./log.js', () => ({
   getLog: () => mockLog,
 }));
 
-vi.mock('@ownpilot/core/agent', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@ownpilot/core')>();
+vi.mock('@leo/core/agent', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@leo/core')>();
   return {
     ...actual,
     debugLog: mockDebugLog,
@@ -962,7 +962,7 @@ describe('runPostChatProcessing', () => {
   it('passes toolCalls to updateGoalProgress when provided', async () => {
     const toolCalls = [
       { id: 'tc-1', name: 'search', arguments: '{}' },
-    ] as import('@ownpilot/core').ToolCall[];
+    ] as import('@leo/core').ToolCall[];
 
     runPostChatProcessing('user-1', 'Find stuff', 'Here is what I found', toolCalls);
     await waitForPendingProcessing();

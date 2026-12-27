@@ -54,15 +54,15 @@ Ranked by impact. Each was verified, not inferred.
 I executed the compiled module directly with four synthetic requests. The observed output:
 
 ```
-# HELP ownpilot_http_requests_total Total HTTP requests
-# TYPE ownpilot_http_requests_total counter
-ownpilot_http_requests_total{method="GET",path="/api/v1/agents/abc-123",status="200"} 1
+# HELP leo_http_requests_total Total HTTP requests
+# TYPE leo_http_requests_total counter
+leo_http_requests_total{method="GET",path="/api/v1/agents/abc-123",status="200"} 1
 
-# HELP ownpilot_http_requests_total Total HTTP requests      <-- duplicate family header
-# TYPE ownpilot_http_requests_total counter
-ownpilot_http_requests_total{method="GET",path="/api/v1/agents/def-456",status="200"} 1
+# HELP leo_http_requests_total Total HTTP requests      <-- duplicate family header
+# TYPE leo_http_requests_total counter
+leo_http_requests_total{method="GET",path="/api/v1/agents/def-456",status="200"} 1
 ...
-ownpilot_http_requests_total{method="GET",path="/api/v1/x"quote",status="200"} 1   <-- unescaped
+leo_http_requests_total{method="GET",path="/api/v1/x"quote",status="200"} 1   <-- unescaped
 ```
 
 **M-1a — Duplicate `# HELP`/`# TYPE` per series.** `formatCounter` (line 123) and `formatGauge` (line 135) emit the family header inside the per-series string, and `renderMetrics` calls them in a loop. With ≥ 2 distinct request paths the payload contains repeated HELP lines for one metric family, which the Prometheus text parser rejects (`second HELP line for metric name`). **In practice this endpoint is unscrapeable on any real deployment.**
@@ -208,9 +208,9 @@ At single-user desktop scale this is invisible — which is presumably why it re
 Code references **141** distinct `process.env.*` names. `.env.example` documents **38** (including commented entries). Filtering out provider API keys (deliberately UI-configured) and false positives (`HOME`, `LANG`, `LOCALAPPDATA`), the gap is real and includes the flags that **turn protections off**:
 
 ```
-OWNPILOT_ALLOW_LOCAL_LLM_URL          OWNPILOT_ENABLE_SKILL_SCRIPTS
-OWNPILOT_ALLOW_LOCAL_EMBEDDING_URL    OWNPILOT_ENABLE_EXTENSION_HOST_ACCESS
-OWNPILOT_ALLOW_LOCAL_EXEC             OWNPILOT_CODING_AGENT_ANY_DIR
+LEO_ALLOW_LOCAL_LLM_URL          LEO_ENABLE_SKILL_SCRIPTS
+LEO_ALLOW_LOCAL_EMBEDDING_URL    LEO_ENABLE_EXTENSION_HOST_ACCESS
+LEO_ALLOW_LOCAL_EXEC             LEO_CODING_AGENT_ANY_DIR
 EXPOSE_INTERNAL_ERRORS                DOCKER_SANDBOX_RELAXED_SECURITY
 HTTPS_ONLY / HTTPS_PORT               TRUSTED_PROXY
 LOCAL_EXEC_REQUIRE_APPROVAL           BOOTSTRAP_TOKEN

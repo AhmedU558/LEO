@@ -9,12 +9,12 @@
  *  - ToolExecutor / ToolGroup types
  */
 
-import type { ToolRegistry } from '@ownpilot/core/tools';
+import type { ToolRegistry } from '@leo/core/tools';
 import {
   findSimilarToolNames,
   type ToolExecutionResult as CoreToolResult,
   type ToolDefinition,
-} from '@ownpilot/core/tools';
+} from '@leo/core/tools';
 
 /** Safely extract a string[] from unknown config values (DB records, etc.) */
 export function safeStringArray(value: unknown): string[] | undefined {

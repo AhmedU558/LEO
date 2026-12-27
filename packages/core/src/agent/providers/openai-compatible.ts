@@ -163,14 +163,14 @@ export class OpenAICompatibleProvider implements IProvider {
    * so a baseUrl resolving to a private/internal address (e.g. via an injected
    * config change) could exfiltrate the key or reach internal services. Block
    * private/internal targets unless the operator explicitly runs a LOCAL model
-   * (Ollama / LM Studio / vLLM at 127.0.0.1) and sets OWNPILOT_ALLOW_LOCAL_LLM_URL=true.
+   * (Ollama / LM Studio / vLLM at 127.0.0.1) and sets LEO_ALLOW_LOCAL_LLM_URL=true.
    */
   private async assertBaseUrlSafe(): Promise<void> {
-    if (process.env.OWNPILOT_ALLOW_LOCAL_LLM_URL === 'true') return;
+    if (process.env.LEO_ALLOW_LOCAL_LLM_URL === 'true') return;
     if (await isPrivateUrlAsync(this.config.baseUrl)) {
       throw new ValidationError(
         `Provider base URL "${this.config.baseUrl}" resolves to a private/internal address. ` +
-          `Set OWNPILOT_ALLOW_LOCAL_LLM_URL=true to allow local LLM endpoints (Ollama, LM Studio, vLLM, …).`
+          `Set LEO_ALLOW_LOCAL_LLM_URL=true to allow local LLM endpoints (Ollama, LM Studio, vLLM, …).`
       );
     }
   }
@@ -334,7 +334,7 @@ export class OpenAICompatibleProvider implements IProvider {
       let reasoningDone = false;
 
       for await (const data of readSseData(response.body)) {
-        if (process.env.OWNPILOT_DEBUG_STREAM) {
+        if (process.env.LEO_DEBUG_STREAM) {
           log.debug(`[stream:${this.providerId}] ${data.slice(0, 500)}`);
         }
         if (data === '[DONE]') {

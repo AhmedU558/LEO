@@ -1,5 +1,5 @@
-import { PolicyEngine, RiskEngine, ActionLedger } from '@ownpilot/core/security';
-import type { IToolService } from '@ownpilot/core/services';
+import { PolicyEngine, RiskEngine, ActionLedger } from '@leo/core/security';
+import type { IToolService } from '@leo/core/services';
 import { createToolService } from '../tool/service.js';
 import { determineCapabilityForTool } from '../tool/permission.js';
 

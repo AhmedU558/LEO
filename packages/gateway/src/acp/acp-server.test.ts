@@ -314,7 +314,7 @@ describe('AcpServerAgent.cancel', () => {
 });
 
 describe('AcpServerAgent.authenticate / setSessionMode / loadSession', () => {
-  it('authenticate returns empty (OwnPilot owns its credentials)', async () => {
+  it('authenticate returns empty (LEO owns its credentials)', async () => {
     const { conn } = makeConnection();
     const agent = new AcpServerAgent(conn);
     await expect(agent.authenticate({ methodId: 'whatever' })).resolves.toEqual({});

@@ -7,8 +7,8 @@
  * read, and their titles are never shown to the model.
  */
 
-import type { ToolContext, ToolExecutionResult } from '@ownpilot/core/tools';
-import { getErrorMessage } from '@ownpilot/core/services';
+import type { ToolContext, ToolExecutionResult } from '@leo/core/tools';
+import { getErrorMessage } from '@leo/core/services';
 import {
   ask,
   failed,

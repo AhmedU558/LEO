@@ -323,17 +323,17 @@ export function SkillInstallWizard({ onComplete, onCancel }: Props) {
             type="text"
             value={manualName}
             onChange={(e) => setManualName(e.target.value)}
-            placeholder="@ownpilot/skill-example or example-skill"
+            placeholder="@leo/skill-example or example-skill"
             className="w-full px-3 py-2.5 rounded-lg border border-border dark:border-dark-border bg-bg-primary dark:bg-dark-bg-primary text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 font-mono"
             autoFocus
           />
           <a
-            href={`https://www.npmjs.com/search?q=keywords%3Aownpilot-skill`}
+            href={`https://www.npmjs.com/search?q=keywords%3Aleo-skill`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-xs text-primary hover:underline mt-3"
           >
-            Browse npm for ownpilot-skill keyword
+            Browse npm for leo-skill keyword
             <ExternalLink className="w-3 h-3" />
           </a>
         </div>

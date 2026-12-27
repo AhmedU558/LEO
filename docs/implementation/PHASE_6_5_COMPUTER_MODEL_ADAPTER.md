@@ -108,7 +108,7 @@ $env:pnpm_config_verify_deps_before_run='false'
 
 Required services: disposable PostgreSQL 16 (`pgvector/pgvector:pg16`, permission to create test
 databases), Docker Desktop with `node:20-slim`, and Chrome. Core must be built for gateway imports
-and compiled-worker tests. Test setup supplies a fixed `OWNPILOT_ENCRYPTION_KEY` when absent.
+and compiled-worker tests. Test setup supplies a fixed `LEO_ENCRYPTION_KEY` when absent.
 No real model credentials are required by verification. The pnpm variable prevents implicit installs
 by this machine's sandbox wrapper. No package/configuration changes are needed.
 
@@ -137,9 +137,9 @@ source-adjacent worker cases, one ChatInput imperative-handle case, one social-p
 date-range-template cases. The separate compiled-worker suite passes without converting skipped cases
 into passes. Live external model inference is separately unverified as detailed below.
 
-Commands: `pnpm --filter @ownpilot/{core,ui,gateway} test --maxWorkers=2` (each package separately),
-`pnpm --filter @ownpilot/gateway typecheck`, `pnpm --filter @ownpilot/gateway lint`,
-`pnpm --filter @ownpilot/gateway build`, `git diff --check`, and `git status --short`.
+Commands: `pnpm --filter @leo/{core,ui,gateway} test --maxWorkers=2` (each package separately),
+`pnpm --filter @leo/gateway typecheck`, `pnpm --filter @leo/gateway lint`,
+`pnpm --filter @leo/gateway build`, `git diff --check`, and `git status --short`.
 The existing OpenAI transport regression tests pass alongside the new model tests. No test or compiler
 setting was weakened. The pnpm 11 sandbox wrapper warns about existing package-level settings; no
 dependency/configuration changes were made. Normal commit hooks use installed pnpm 10.

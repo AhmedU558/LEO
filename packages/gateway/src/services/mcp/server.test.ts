@@ -56,7 +56,7 @@ vi.mock('@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js', () => (
   }),
 }));
 
-vi.mock('@ownpilot/core/agent', async (importOriginal) => {
+vi.mock('@leo/core/agent', async (importOriginal) => {
   const original = await importOriginal<Record<string, unknown>>();
   return {
     ...original,
@@ -395,7 +395,7 @@ describe('MCP server per session', () => {
   it('passes correct name and version to Server constructor', async () => {
     await handleMcpRequest(makeRequest('POST'));
     expect(Server).toHaveBeenCalledWith(
-      { name: 'OwnPilot', version: '1.0.0' },
+      { name: 'LEO', version: '1.0.0' },
       { capabilities: { tools: {} } }
     );
   });

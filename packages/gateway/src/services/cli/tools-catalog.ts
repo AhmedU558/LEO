@@ -8,7 +8,7 @@
  * custom providers (cli_providers table) can be executed.
  */
 
-import type { CliToolCatalogEntry } from '@ownpilot/core/services';
+import type { CliToolCatalogEntry } from '@leo/core/services';
 
 // =============================================================================
 // CATALOG

@@ -6,7 +6,7 @@ const mockCoreExtensionService = vi.hoisted(() => ({
 
 const mockGetExtensionService = vi.hoisted(() => vi.fn(() => mockCoreExtensionService));
 
-vi.mock('@ownpilot/core/services', () => ({
+vi.mock('@leo/core/services', () => ({
   getExtensionService: mockGetExtensionService,
 }));
 

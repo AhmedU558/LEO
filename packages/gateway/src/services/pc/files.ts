@@ -17,8 +17,8 @@ import {
   type ToolExecutionResult,
   type ToolExecutor,
   type ToolRegistry,
-} from '@ownpilot/core/tools';
-import { getErrorMessage } from '@ownpilot/core/services';
+} from '@leo/core/tools';
+import { getErrorMessage } from '@leo/core/services';
 import { ask, failed, inTurn, NOT_APPROVED, NOT_IN_CHAT, showHidden, userIsHere } from './ask.js';
 import {
   isSecretPath,

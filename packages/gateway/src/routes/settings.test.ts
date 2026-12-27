@@ -35,7 +35,7 @@ vi.mock('../db/repositories/index.js', () => ({
   localProvidersRepo: mockLocalProvidersRepo,
 }));
 
-vi.mock('@ownpilot/core/agent', async (importOriginal) => {
+vi.mock('@leo/core/agent', async (importOriginal) => {
   const original = await importOriginal<Record<string, unknown>>();
   return {
     ...original,
@@ -47,7 +47,7 @@ vi.mock('@ownpilot/core/agent', async (importOriginal) => {
   };
 });
 
-vi.mock('@ownpilot/core/sandbox', async (importOriginal) => {
+vi.mock('@leo/core/sandbox', async (importOriginal) => {
   const original = await importOriginal<Record<string, unknown>>();
   return {
     ...original,
@@ -55,10 +55,10 @@ vi.mock('@ownpilot/core/sandbox', async (importOriginal) => {
   };
 });
 
-// app-settings.ts imports DEFAULT_SANDBOX_SETTINGS from @ownpilot/core/workspace,
-// not from @ownpilot/core/sandbox. Mock it here so getSandboxSettings() sees
+// app-settings.ts imports DEFAULT_SANDBOX_SETTINGS from @leo/core/workspace,
+// not from @leo/core/sandbox. Mock it here so getSandboxSettings() sees
 // the test's empty allowedImages default.
-vi.mock('@ownpilot/core/workspace', async (importOriginal) => {
+vi.mock('@leo/core/workspace', async (importOriginal) => {
   const original = await importOriginal<Record<string, unknown>>();
   return {
     ...original,
@@ -382,7 +382,7 @@ describe('Settings Routes', () => {
     });
 
     it('returns 400 when Docker is unavailable', async () => {
-      const { isDockerAvailable } = await import('@ownpilot/core');
+      const { isDockerAvailable } = await import('@leo/core');
       vi.mocked(isDockerAvailable).mockResolvedValueOnce(false);
 
       const res = await app.request('/settings/sandbox/enable', { method: 'POST' });
@@ -1055,7 +1055,7 @@ describe('Settings Routes', () => {
     });
 
     it('shows docker unavailable message', async () => {
-      const { isDockerAvailable } = await import('@ownpilot/core');
+      const { isDockerAvailable } = await import('@leo/core');
       vi.mocked(isDockerAvailable).mockResolvedValueOnce(false);
       mockSettingsRepo.getByPrefix.mockResolvedValue([]);
 

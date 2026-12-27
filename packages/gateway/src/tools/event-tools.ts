@@ -6,10 +6,10 @@
  * wait for events, and list available event categories.
  */
 
-import type { ToolDefinition } from '@ownpilot/core/tools';
-import { getEventSystem } from '@ownpilot/core/events';
-import { getErrorMessage } from '@ownpilot/core/services';
-import type { EventCategory } from '@ownpilot/core/events';
+import type { ToolDefinition } from '@leo/core/tools';
+import { getEventSystem } from '@leo/core/events';
+import { getErrorMessage } from '@leo/core/services';
+import type { EventCategory } from '@leo/core/events';
 import { getLog } from '../services/log.js';
 
 const log = getLog('EventTools');

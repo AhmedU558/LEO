@@ -7,8 +7,8 @@
  * lives in PlanExecutor.
  */
 
-import { getEventSystem } from '@ownpilot/core/events';
-import type { IPlanService } from '@ownpilot/core/services';
+import { getEventSystem } from '@leo/core/events';
+import type { IPlanService } from '@leo/core/services';
 import type { PlansRepository } from '../db/repositories/plans.js';
 import {
   createPlansRepository,

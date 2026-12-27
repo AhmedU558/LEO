@@ -5,10 +5,10 @@
  * Used by the Pulse Engine (Autonomy) to reach out via Telegram and WebSocket.
  */
 
-import { type ToolDefinition } from '@ownpilot/core/tools';
-import { getEventSystem } from '@ownpilot/core/events';
-import { getErrorMessage } from '@ownpilot/core/services';
-import { getChannelService } from '@ownpilot/core/channels';
+import { type ToolDefinition } from '@leo/core/tools';
+import { getEventSystem } from '@leo/core/events';
+import { getErrorMessage } from '@leo/core/services';
+import { getChannelService } from '@leo/core/channels';
 import { getLog } from '../services/log.js';
 
 const log = getLog('NotificationTools');
@@ -58,7 +58,7 @@ export async function sendTelegramMessage(userId: string, text: string): Promise
 
     const { createChannelUsersRepository } = await import('../db/repositories/channels/users.js');
     const channelUsersRepo = createChannelUsersRepository();
-    const channelUsers = await channelUsersRepo.findByOwnpilotUser(userId);
+    const channelUsers = await channelUsersRepo.findByLeoUser(userId);
     const telegramUser = channelUsers.find((cu) => cu.platform === 'telegram');
 
     if (!telegramUser) {

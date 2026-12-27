@@ -37,13 +37,13 @@ import {
 } from '../agents/index.js';
 import { runInSessionLane } from '../../services/agent/session-lane.js';
 import { onMcpToolEvents } from '../../mcp/mcp-events.js';
-import { getLLMRouter } from '@ownpilot/core/services';
+import { getLLMRouter } from '@leo/core/services';
 import { getProcessRouting } from '../../services/llm/model-routing.js';
 import { ChatRepository } from '../../db/repositories/index.js';
 import { modelConfigsRepo } from '../../db/repositories/model-configs.js';
 import { validateBody, chatMessageSchema } from '../../middleware/validation.js';
-import type { NormalizedMessage, MessageProcessingResult } from '@ownpilot/core/services';
-import { DEFAULT_EXECUTION_PERMISSIONS, type ExecutionPermissions } from '@ownpilot/core/tools';
+import type { NormalizedMessage, MessageProcessingResult } from '@leo/core/services';
+import { DEFAULT_EXECUTION_PERMISSIONS, type ExecutionPermissions } from '@leo/core/tools';
 import { getOrCreateSessionWorkspacePath } from '../../workspace/file-workspace.js';
 import { executionPermissionsRepo } from '../../db/repositories/execution-permissions.js';
 import {
@@ -56,8 +56,8 @@ import { PUBLIC_BASE_URL, MS_PER_MINUTE } from '../../config/defaults.js';
 import { createLoginThrottle } from '../../utils/login-throttle.js';
 import { getClientIp } from '../../utils/client-ip.js';
 import { budgetManager } from '../../services/usage-tracking.js';
-import { estimateCost, formatCost } from '@ownpilot/core/costs';
-import type { AIProvider } from '@ownpilot/core/costs';
+import { estimateCost, formatCost } from '@leo/core/costs';
+import type { AIProvider } from '@leo/core/costs';
 
 // RATE-003: per-IP throttle for the chat endpoint. /chat is the single
 // most expensive endpoint — every request hits a paid LLM provider
@@ -420,7 +420,7 @@ chatRoutes.post('/', async (c) => {
   if (body.conversationId) {
     // Capture agent's initial systemPrompt BEFORE any loadConversation switching.
     // Without this, switching to a conversation without a stored systemPrompt causes
-    // identity drift — the rich OwnPilot prompt is replaced by a generic fallback.
+    // identity drift — the rich LEO prompt is replaced by a generic fallback.
     const agentInitialPrompt = agent.getConversation().systemPrompt;
 
     let loaded = agent.loadConversation(body.conversationId);
@@ -462,7 +462,7 @@ chatRoutes.post('/', async (c) => {
           ? 'sidebar-chat'
           : 'client-generated';
         // FIX: use agent's rich init prompt instead of undefined so the new
-        // conversation inherits the configured OwnPilot identity + tool docs.
+        // conversation inherits the configured LEO identity + tool docs.
         agent.getMemory().createWithId(body.conversationId, agentInitialPrompt, {
           source,
           createdAt: new Date().toISOString(),

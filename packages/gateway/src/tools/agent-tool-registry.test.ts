@@ -22,7 +22,7 @@ const mockGetServiceRegistry = vi.fn().mockReturnValue({
 const mockGetPluginService = vi.fn(() => mockGetServiceRegistry().get({ name: 'plugin' }));
 const mockGetExtensionService = vi.fn(() => mockGetServiceRegistry().get({ name: 'extension' }));
 
-vi.mock('@ownpilot/core/tools', () => ({
+vi.mock('@leo/core/tools', () => ({
   ToolRegistry: vi.fn(),
   registerAllTools: vi.fn(),
   getToolDefinitions: vi.fn().mockReturnValue([]),
@@ -95,7 +95,7 @@ vi.mock('@ownpilot/core/tools', () => ({
   getGroupForTool: vi.fn().mockReturnValue(undefined),
 }));
 
-vi.mock('@ownpilot/core/services', () => ({
+vi.mock('@leo/core/services', () => ({
   getServiceRegistry: mockGetServiceRegistry,
   getPluginService: mockGetPluginService,
   getExtensionService: mockGetExtensionService,
@@ -817,7 +817,7 @@ describe('agent-tools helpers', () => {
               description: 'Extension tool',
               parameters: { type: 'object' },
               category: 'utility',
-              format: 'ownpilot',
+              format: 'leo',
               extensionId: 'ext-1',
               extensionTool: { parameters: {}, code: 'return 42;', permissions: [] },
             },
@@ -868,7 +868,7 @@ describe('agent-tools helpers', () => {
               description: 'Bad tool',
               parameters: { type: 'object' },
               category: 'utility',
-              format: 'ownpilot',
+              format: 'leo',
               extensionId: 'ext-1',
               extensionTool: { parameters: {}, code: 'bad', permissions: [] },
             },
@@ -895,7 +895,7 @@ describe('agent-tools helpers', () => {
               description: 'Duplicate tool',
               parameters: { type: 'object' },
               category: 'utility',
-              format: 'ownpilot',
+              format: 'leo',
               extensionId: 'ext-1',
               extensionTool: { parameters: {}, code: 'ok', permissions: [] },
             },
@@ -1886,7 +1886,7 @@ describe('agent-tools helpers', () => {
               description: 'Ext tool',
               parameters: { type: 'object' },
               category: 'utility',
-              format: 'ownpilot',
+              format: 'leo',
               extensionId: 'ext-1',
               extensionTool: { parameters: {}, code: 'return 1;', permissions: [] },
             },

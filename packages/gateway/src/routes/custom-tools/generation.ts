@@ -13,12 +13,8 @@ import {
   type CustomToolRecord,
   type ToolPermission,
 } from '../../db/repositories/custom/tools.js';
-import {
-  createDynamicToolRegistry,
-  ALL_TOOLS,
-  type DynamicToolDefinition,
-} from '@ownpilot/core/tools';
-import { validateToolCode } from '@ownpilot/core/sandbox';
+import { createDynamicToolRegistry, ALL_TOOLS, type DynamicToolDefinition } from '@leo/core/tools';
+import { validateToolCode } from '@leo/core/sandbox';
 import {
   syncToolToRegistry,
   executeCustomToolUnified,

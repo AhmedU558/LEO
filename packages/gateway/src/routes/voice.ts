@@ -282,9 +282,9 @@ voiceRoutes.post('/synthesize', async (c) => {
 import { parseVoiceCommandIntent } from '../services/voice/voice-command-parser.js';
 import { getWorkflowService } from '../services/workflow/workflow-service.js';
 import { createWorkflowsRepository } from '../db/repositories/workflows/index.js';
-import { RiskEngine, PolicyEngine } from '@ownpilot/core/security';
-import { generateId } from '@ownpilot/core/services';
-import { ignoreError } from '@ownpilot/core/utils';
+import { RiskEngine, PolicyEngine } from '@leo/core/security';
+import { generateId } from '@leo/core/services';
+import { ignoreError } from '@leo/core/utils';
 
 const voiceCommandPolicyEngine = new PolicyEngine();
 const voiceCommandRiskEngine = new RiskEngine();

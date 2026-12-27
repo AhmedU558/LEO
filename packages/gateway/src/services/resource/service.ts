@@ -15,7 +15,7 @@ import type {
   ResourceCapabilities,
   ResourceTypeDefinition,
   ResourceSummaryEntry,
-} from '@ownpilot/core/services';
+} from '@leo/core/services';
 import { getResourceRegistry } from './registry.js';
 
 // ============================================================================

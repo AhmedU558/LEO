@@ -7,7 +7,7 @@
  *   - Read OAuth endpoints from the provider's static catalog config
  *     (`ProviderAuthSupport.oauth`).
  *   - Drive {@link startDeviceAuthorization} / {@link pollForToken} /
- *     {@link refreshAccessToken} from `@ownpilot/core`.
+ *     {@link refreshAccessToken} from `@leo/core`.
  *   - Persist the resulting {@link ResolvedAuth} via
  *     {@link setResolvedAuth} so the chat + autonomous runners can pick
  *     it up through the regular {@link getResolvedAuth} path.
@@ -32,7 +32,7 @@ import {
   type ResolvedAuth,
   type ProviderOAuthConfig,
   type TokenResponse,
-} from '@ownpilot/core/agent';
+} from '@leo/core/agent';
 import { getLog } from '../log.js';
 import {
   getResolvedAuth,

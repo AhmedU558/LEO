@@ -37,14 +37,14 @@ afterEach(() => {
 describe('isSecureRequest', () => {
   it('recognizes HTTPS from the request URL', async () => {
     const isSecureRequest = await loadIsSecureRequest();
-    expect(isSecureRequest(request('https://ownpilot.local/path'))).toBe(true);
+    expect(isSecureRequest(request('https://leo.local/path'))).toBe(true);
   });
 
   it('ignores forwarded scheme headers when proxy trust is disabled', async () => {
     const isSecureRequest = await loadIsSecureRequest();
     expect(
       isSecureRequest(
-        request('http://ownpilot.local/path', {
+        request('http://leo.local/path', {
           'x-forwarded-proto': 'https',
         })
       )
@@ -56,7 +56,7 @@ describe('isSecureRequest', () => {
     const isSecureRequest = await loadIsSecureRequest();
     expect(
       isSecureRequest(
-        request('http://ownpilot.local/path', {
+        request('http://leo.local/path', {
           'x-forwarded-proto': 'https',
         })
       )
@@ -69,7 +69,7 @@ describe('isSecureRequest', () => {
     const isSecureRequest = await loadIsSecureRequest();
     expect(
       isSecureRequest(
-        request('http://ownpilot.local/path', {
+        request('http://leo.local/path', {
           'x-forwarded-proto': 'HTTPS',
         })
       )
@@ -82,7 +82,7 @@ describe('isSecureRequest', () => {
     const isSecureRequest = await loadIsSecureRequest();
     expect(
       isSecureRequest(
-        request('http://ownpilot.local/path', {
+        request('http://leo.local/path', {
           'x-forwarded-scheme': 'https',
         })
       )

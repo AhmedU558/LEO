@@ -28,13 +28,13 @@ def on_message(client, userdata, msg):
     print(f"Command received: {cmd['commandType']}")
     # e.g. toggle a relay based on cmd['payload']
 
-topic_cmd = f"ownpilot/{USER_ID}/devices/{DEVICE_ID}/commands"
+topic_cmd = f"leo/{USER_ID}/devices/{DEVICE_ID}/commands"
 client.subscribe(topic_cmd)
 client.on_message = on_message
 client.loop_start()
 
 # Publish telemetry every 30 seconds
-topic_tel = f"ownpilot/{USER_ID}/devices/{DEVICE_ID}/telemetry"
+topic_tel = f"leo/{USER_ID}/devices/{DEVICE_ID}/telemetry"
 while True:
     payload = {
         "sensorId": "temp-1",
@@ -63,7 +63,7 @@ void setup() {
   // Subscribe to commands
   char cmdTopic[128];
   snprintf(cmdTopic, sizeof(cmdTopic),
-    "ownpilot/%s/devices/%s/commands", userId, deviceId);
+    "leo/%s/devices/%s/commands", userId, deviceId);
   client.subscribe(cmdTopic);
 }
 
@@ -73,7 +73,7 @@ void loop() {
   // Publish temperature every 10s
   char telTopic[128];
   snprintf(telTopic, sizeof(telTopic),
-    "ownpilot/%s/devices/%s/telemetry", userId, deviceId);
+    "leo/%s/devices/%s/telemetry", userId, deviceId);
 
   StaticJsonDocument<128> doc;
   doc["sensorId"] = "temp-1";
@@ -179,19 +179,19 @@ function FlowDiagram() {
           <div>
             <span className="text-text-muted">Telemetry topic:</span>
             <div className="mt-0.5 bg-bg-tertiary dark:bg-dark-bg-tertiary rounded px-2 py-1 text-green-600 dark:text-green-400">
-              ownpilot/&#123;userId&#125;/devices/&#123;deviceId&#125;/telemetry
+              leo/&#123;userId&#125;/devices/&#123;deviceId&#125;/telemetry
             </div>
           </div>
           <div>
             <span className="text-text-muted">Commands topic:</span>
             <div className="mt-0.5 bg-bg-tertiary dark:bg-dark-bg-tertiary rounded px-2 py-1 text-red-500 dark:text-red-400">
-              ownpilot/&#123;userId&#125;/devices/&#123;deviceId&#125;/commands
+              leo/&#123;userId&#125;/devices/&#123;deviceId&#125;/commands
             </div>
           </div>
           <div>
             <span className="text-text-muted">Status topic:</span>
             <div className="mt-0.5 bg-bg-tertiary dark:bg-dark-bg-tertiary rounded px-2 py-1 text-blue-500 dark:text-blue-400">
-              ownpilot/&#123;userId&#125;/devices/&#123;deviceId&#125;/status
+              leo/&#123;userId&#125;/devices/&#123;deviceId&#125;/status
             </div>
           </div>
         </div>
@@ -387,7 +387,7 @@ export function EdgeDevicesOnboarding({ onRegister }: Props) {
             <p className="text-xs font-medium text-text-muted dark:text-dark-text-muted mb-2 flex items-center gap-1.5">
               <span className="text-base">🍓</span> Raspberry Pi / Linux — Python (paho-mqtt)
             </p>
-            <CodeBlock code={PYTHON_SAMPLE} language="python" filename="ownpilot_device.py" />
+            <CodeBlock code={PYTHON_SAMPLE} language="python" filename="leo_device.py" />
           </div>
 
           <div>
@@ -395,7 +395,7 @@ export function EdgeDevicesOnboarding({ onRegister }: Props) {
               <span className="text-base">📡</span> ESP32 / Arduino — C++ (PubSubClient +
               ArduinoJson)
             </p>
-            <CodeBlock code={ARDUINO_SAMPLE} language="cpp" filename="ownpilot_device.ino" />
+            <CodeBlock code={ARDUINO_SAMPLE} language="cpp" filename="leo_device.ino" />
           </div>
         </div>
       </div>

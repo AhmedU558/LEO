@@ -14,8 +14,8 @@ import {
   type UpdateTriggerInput,
 } from '../db/repositories/triggers.js';
 import { getTriggerEngine } from '../triggers/index.js';
-import { validateCronExpression } from '@ownpilot/core/scheduler';
-import { getTriggerService } from '@ownpilot/core/services';
+import { validateCronExpression } from '@leo/core/scheduler';
+import { getTriggerService } from '@leo/core/services';
 import {
   apiResponse,
   apiError,
@@ -581,7 +581,7 @@ triggersRoutes.post('/from-natural-language', async (c) => {
 
   const { resolveDefaultProviderAndModel, getApiKey } = await import('../routes/settings.js');
   const { localProvidersRepo } = await import('../db/repositories/index.js');
-  const { createProvider, getProviderConfig } = await import('@ownpilot/core');
+  const { createProvider, getProviderConfig } = await import('@leo/core');
   type AIProvider = 'openai' | 'anthropic' | 'google' | 'openai-compatible';
 
   const NATIVE_PROVIDERS = new Set([

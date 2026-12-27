@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
- * OwnPilot CLI
+ * LEO CLI
  */
 
 import { Command } from 'commander';
-import { VERSION } from '@ownpilot/core/version';
+import { VERSION } from '@leo/core/version';
+import { adoptLegacyEnv } from '@leo/core/legacy-names';
 import { config as loadEnv } from 'dotenv';
 import { startServer } from './commands/server.js';
 import { startBot } from './commands/bot.js';
@@ -25,7 +26,7 @@ import {
   initializeLocalProvidersRepo,
   initializePluginsRepo,
   seedConfigServices,
-} from '@ownpilot/gateway/db';
+} from '@leo/gateway/db';
 
 /**
  * Initialize database adapter and all repository caches.
@@ -113,10 +114,11 @@ import {
 
 // Load environment variables from .env (fallback)
 loadEnv({ quiet: true });
+adoptLegacyEnv();
 
 const program = new Command();
 
-program.name('ownpilot').description('Privacy-first AI Gateway CLI').version(VERSION);
+program.name('leo').description('Privacy-first AI Gateway CLI').version(VERSION);
 
 // Setup command - first-time configuration.
 // `--password` used to live here; the encrypted-credential-store has been
@@ -165,12 +167,12 @@ program
     await startAll(options);
   });
 
-// ACP server — exposes OwnPilot as an Agent Client Protocol agent over
+// ACP server — exposes LEO as an Agent Client Protocol agent over
 // stdio. IDEs (Zed) and other ACP-compliant tools spawn this and talk
 // JSON-RPC on stdin/stdout. Diagnostics MUST go to stderr only.
 program
   .command('acp-serve')
-  .description('Run OwnPilot as an ACP agent over stdio (for IDE integrations)')
+  .description('Run LEO as an ACP agent over stdio (for IDE integrations)')
   .action(async () => {
     await startAcpServe(async () => {
       await initializeAll();
@@ -253,10 +255,7 @@ const skillCmd = program
 
 skillCmd.command('list').description('List installed skills').action(skillList);
 
-skillCmd
-  .command('search <query>')
-  .description('Search npm for OwnPilot skills')
-  .action(skillSearch);
+skillCmd.command('search <query>').description('Search npm for LEO skills').action(skillSearch);
 
 skillCmd
   .command('install <name>')
@@ -436,7 +435,7 @@ agenticCmd
   .description('Live-tail agentic execution events via WebSocket')
   .option('-v, --verbose', 'print full JSON payloads instead of summary lines')
   .option('-l, --limit <n>', 'exit after N events', (v: string) => Number(v))
-  .option('--token <token>', 'API token (overrides OWNPILOT_API_KEY env)')
+  .option('--token <token>', 'API token (overrides LEO_API_KEY env)')
   .action((opts) => agenticWatch(opts));
 
 // Default: no subcommand → show help
@@ -501,7 +500,7 @@ clawCmd
   .description('Live-tail WebSocket claw events (id or "all"; --verbose for full payloads)')
   .option('-v, --verbose', 'print full JSON payloads instead of summary lines')
   .option('-l, --limit <n>', 'exit after N events', (v) => Number(v))
-  .option('--token <token>', 'API token (overrides OWNPILOT_API_KEY env)')
+  .option('--token <token>', 'API token (overrides LEO_API_KEY env)')
   .action((id, opts) => clawWatch(id, opts));
 
 // Parse arguments

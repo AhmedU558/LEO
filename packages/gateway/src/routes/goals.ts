@@ -13,7 +13,7 @@ import { getUserId } from './helpers.js';
 import { Hono } from 'hono';
 import type { StepStatus, CreateStepInput } from '../db/repositories/goals.js';
 import { GoalServiceError } from '../services/goal-service.js';
-import { getGoalService, Services } from '@ownpilot/core/services';
+import { getGoalService, Services } from '@leo/core/services';
 import {
   apiResponse,
   apiError,

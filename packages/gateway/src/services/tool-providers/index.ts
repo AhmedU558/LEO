@@ -10,13 +10,8 @@ import type {
   ToolExecutionResult,
   ToolProvider,
   ToolContext,
-} from '@ownpilot/core/tools';
-import {
-  MEMORY_TOOLS,
-  GOAL_TOOLS,
-  CUSTOM_DATA_TOOLS,
-  PERSONAL_DATA_TOOLS,
-} from '@ownpilot/core/tools';
+} from '@leo/core/tools';
+import { MEMORY_TOOLS, GOAL_TOOLS, CUSTOM_DATA_TOOLS, PERSONAL_DATA_TOOLS } from '@leo/core/tools';
 // Route executor imports are lazy to break the circular dependency:
 // tool-providers/index.ts → routes/*.ts → tool-executor.ts → provider-manifest.ts → tool-providers/index.ts
 import {

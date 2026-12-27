@@ -11,7 +11,7 @@
 
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import type { ToolContext, ToolExecutionResult } from '@ownpilot/core/tools';
+import type { ToolContext, ToolExecutionResult } from '@leo/core/tools';
 import { isBlockedUrl } from '../../utils/ssrf.js';
 import { getErrorMessage } from '../../utils/common.js';
 

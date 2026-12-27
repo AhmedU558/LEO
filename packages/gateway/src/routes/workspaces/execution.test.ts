@@ -5,12 +5,12 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { Hono } from 'hono';
 
-vi.mock('@ownpilot/core/workspace', () => ({
+vi.mock('@leo/core/workspace', () => ({
   getOrchestrator: vi.fn(),
   getWorkspaceStorage: vi.fn(),
 }));
 
-vi.mock('@ownpilot/core/sandbox', () => ({
+vi.mock('@leo/core/sandbox', () => ({
   isDockerAvailable: vi.fn(),
 }));
 
@@ -18,8 +18,8 @@ vi.mock('../../db/repositories/workspaces.js', () => ({
   WorkspacesRepository: vi.fn(function () {}),
 }));
 
-import { getOrchestrator, getWorkspaceStorage } from '@ownpilot/core/workspace';
-import { isDockerAvailable } from '@ownpilot/core/sandbox';
+import { getOrchestrator, getWorkspaceStorage } from '@leo/core/workspace';
+import { isDockerAvailable } from '@leo/core/sandbox';
 import { WorkspacesRepository } from '../../db/repositories/workspaces.js';
 import { workspaceExecutionRoutes } from './execution.js';
 

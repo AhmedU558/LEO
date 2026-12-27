@@ -5,7 +5,7 @@ import {
   LEARNED_SKILL_TAG,
   MIN_TOOL_CALLS_FOR_SKILL,
 } from './skill-distiller.js';
-import type { ClawConfig } from '@ownpilot/core/services/claw';
+import type { ClawConfig } from '@leo/core/services/claw';
 import type { ExtensionService } from '../extension/service.js';
 
 function makeConfig(over: Partial<ClawConfig> = {}): ClawConfig {

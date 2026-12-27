@@ -7,7 +7,7 @@ import { getUserId } from './helpers.js';
  */
 
 import { Hono } from 'hono';
-import type { CodingAgentProvider } from '@ownpilot/core/services/coding-agent';
+import type { CodingAgentProvider } from '@leo/core/services/coding-agent';
 import { getCodingAgentService } from '../services/coding-agent/service.js';
 import {
   startOrchestration,
@@ -253,7 +253,7 @@ codingAgentsRoutes.post('/sessions', async (c) => {
               autonomy: (permissions as Record<string, unknown>).autonomy as string | undefined,
               maxFileChanges: (permissions as Record<string, unknown>).max_file_changes as
                 number | undefined,
-            } as import('@ownpilot/core').CodingAgentPermissions)
+            } as import('@leo/core').CodingAgentPermissions)
           : undefined,
       },
       userId

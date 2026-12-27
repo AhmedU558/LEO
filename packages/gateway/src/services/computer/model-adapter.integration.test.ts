@@ -1,6 +1,6 @@
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { OpenAIComputerActionProposer, COMPUTER_VIEWPORT } from '@ownpilot/core/computer';
-import { ActionLedger, PolicyEngine } from '@ownpilot/core/security';
+import { OpenAIComputerActionProposer, COMPUTER_VIEWPORT } from '@leo/core/computer';
+import { ActionLedger, PolicyEngine } from '@leo/core/security';
 import { ComputerService } from './service.js';
 import { PuppeteerComputerUseProvider } from './computer-use-provider.js';
 import { getBrowserService } from '../browser-service.js';

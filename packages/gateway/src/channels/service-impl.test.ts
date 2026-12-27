@@ -99,13 +99,13 @@ const mockResolveForProcess = vi.hoisted(() =>
 // vi.mock declarations
 // ============================================================================
 
-vi.mock('@ownpilot/core/events', async (importOriginal) => ({
+vi.mock('@leo/core/events', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   getEventBus: mockGetEventBus,
   createEvent: mockCreateEvent,
 }));
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -367,12 +367,12 @@ function createChannelUser(
     id: string;
     isBlocked: boolean;
     isVerified: boolean;
-    ownpilotUserId: string;
+    leoUserId: string;
   }>
 ) {
   return {
     id: 'cu-1',
-    ownpilotUserId: 'op-user-1',
+    leoUserId: 'op-user-1',
     platform: 'telegram',
     platformUserId: 'user-456',
     isVerified: true,

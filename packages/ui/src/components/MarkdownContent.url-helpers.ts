@@ -38,7 +38,7 @@ function hasBlockedImageUrlSyntax(url: string): boolean {
 
   if (url.startsWith('//')) {
     try {
-      const parsed = new URL(url, 'https://ownpilot.local');
+      const parsed = new URL(url, 'https://leo.local');
       return !SAFE_IMAGE_PROTOCOLS.has(parsed.protocol);
     } catch {
       return true;

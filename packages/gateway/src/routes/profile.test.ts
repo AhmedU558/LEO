@@ -28,7 +28,7 @@ const mockStore = {
 
 const mockInjector = { invalidateCache: vi.fn() };
 
-vi.mock('@ownpilot/core/memory', async (importOriginal) => {
+vi.mock('@leo/core/memory', async (importOriginal) => {
   const original = await importOriginal<Record<string, unknown>>();
   return {
     ...original,
@@ -36,7 +36,7 @@ vi.mock('@ownpilot/core/memory', async (importOriginal) => {
   };
 });
 
-vi.mock('@ownpilot/core/agent', async (importOriginal) => {
+vi.mock('@leo/core/agent', async (importOriginal) => {
   const original = await importOriginal<Record<string, unknown>>();
   return {
     ...original,

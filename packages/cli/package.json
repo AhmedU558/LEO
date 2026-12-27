@@ -1,10 +1,10 @@
 {
-  "name": "@ownpilot/cli",
+  "name": "@leo/cli",
   "version": "0.8.3",
-  "description": "CLI for OwnPilot",
+  "description": "CLI for LEO",
   "type": "module",
   "bin": {
-    "ownpilot": "./dist/index.js",
+    "leo": "./dist/index.js",
     "oag": "./dist/index.js"
   },
   "main": "dist/index.js",
@@ -26,8 +26,8 @@
     "@agentclientprotocol/sdk": "^1.4.0",
     "@hono/node-server": "^2.0.10",
     "@inquirer/prompts": "^8.3.2",
-    "@ownpilot/core": "workspace:*",
-    "@ownpilot/gateway": "workspace:*",
+    "@leo/core": "workspace:*",
+    "@leo/gateway": "workspace:*",
     "commander": "^14.0.3",
     "dotenv": "^17.3.1",
     "grammy": "^1.41.1"

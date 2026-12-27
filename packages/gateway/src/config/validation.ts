@@ -19,7 +19,7 @@ const log = getLog('ConfigValidation');
 const INSECURE_DEFAULTS = {
   MEMORY_SALT: 'change-this-in-production',
   // Default Postgres password shipped in docker-compose.yml — warn in production
-  POSTGRES_PASSWORD: 'ownpilot_secret',
+  POSTGRES_PASSWORD: 'leo_secret',
   // Legacy placeholder JWT secret used by older gateway env templates
   JWT_SECRET: 'your-super-secret-jwt-key-change-in-production',
 } as const;
@@ -112,7 +112,7 @@ function validateBootConfig(): ValidationResult {
       if (isProduction) {
         errors.push(
           `[FATAL] ${key}: ${envKey} must not be the default placeholder value "${value}" in production.\n` +
-            `         Refer to https://ownpilot.dev/docs/configuration for guidance.`
+            `         Refer to https://github.com/AhmedU558/LEO#readme for guidance.`
         );
       } else {
         warnings.push(
@@ -254,7 +254,7 @@ export function assertBootConfig(): void {
     }
     log.error('');
     log.error('Fix the errors above before starting the server.');
-    log.error('Refer to https://ownpilot.dev/docs/configuration for guidance.');
+    log.error('Refer to https://github.com/AhmedU558/LEO#readme for guidance.');
 
     if (process.env.NODE_ENV === 'production') {
       process.exit(1);

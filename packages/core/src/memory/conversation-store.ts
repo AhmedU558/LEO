@@ -22,6 +22,7 @@ import type {
   MemoryRetentionPolicy,
 } from './conversation-types.js';
 import { DEFAULT_RETENTION_POLICY, IMPORTANCE_WEIGHTS } from './conversation-types.js';
+import { leoFolderIn } from '../legacy-names.js';
 
 /**
  * Reject userId values that could escape the per-user partition via `path.join`.
@@ -66,7 +67,7 @@ export class ConversationMemoryStore {
     assertSafeUserId(userId);
     this.userId = userId;
     const homeDir = process.env.HOME ?? process.env.USERPROFILE ?? '.';
-    this.storageDir = options?.storageDir ?? path.join(homeDir, '.ownpilot', 'memory', userId);
+    this.storageDir = options?.storageDir ?? path.join(leoFolderIn(homeDir), 'memory', userId);
     this.retentionPolicy = { ...DEFAULT_RETENTION_POLICY, ...options?.retentionPolicy };
   }
 

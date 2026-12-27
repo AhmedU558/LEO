@@ -16,7 +16,7 @@ import { ConversationMemoryStore } from './conversation-store.js';
 const roots: string[] = [];
 
 async function makeStore(): Promise<{ store: ConversationMemoryStore; storageDir: string }> {
-  const storageDir = await mkdtemp(join(tmpdir(), 'ownpilot-mem-persist-'));
+  const storageDir = await mkdtemp(join(tmpdir(), 'leo-mem-persist-'));
   roots.push(storageDir);
   return {
     store: new ConversationMemoryStore('persist-user', { storageDir }),

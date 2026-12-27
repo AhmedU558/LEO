@@ -5,8 +5,8 @@ import { Badge } from '@/components/ui/Badge';
 import { CodeBlock } from '@/components/ui/CodeBlock';
 
 const DOCKER_QUICKSTART = `# Clone and start LEO
-git clone https://github.com/ownpilot/ownpilot.git
-cd ownpilot
+git clone https://github.com/AhmedU558/LEO.git
+cd leo
 
 # Start with Docker (PostgreSQL included)
 docker compose --profile postgres up -d
@@ -193,7 +193,7 @@ export function Hero() {
             <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
               <Button
                 size="lg"
-                onClick={() => window.open('https://github.com/ownpilot/ownpilot', '_blank')}
+                onClick={() => window.open('https://github.com/AhmedU558/LEO', '_blank')}
                 className="group"
               >
                 <Github className="w-4 h-4" />

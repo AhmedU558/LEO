@@ -77,7 +77,7 @@ vi.mock('./settings.js', () => ({
   hasApiKey: vi.fn(async (provider: string) => provider === 'openai'),
 }));
 
-vi.mock('@ownpilot/core/agent', async (importOriginal) => {
+vi.mock('@leo/core/agent', async (importOriginal) => {
   const original = await importOriginal<Record<string, unknown>>();
   return {
     ...original,
@@ -253,7 +253,7 @@ describe('Models Routes', () => {
     });
 
     it('returns 500 on fetch error', async () => {
-      const core = await import('@ownpilot/core');
+      const core = await import('@leo/core');
       (core.listModelsDevProviders as ReturnType<typeof vi.fn>).mockRejectedValueOnce(
         new Error('Network error')
       );
@@ -312,7 +312,7 @@ describe('Models Routes', () => {
     });
 
     it('returns 500 on sync error', async () => {
-      const core = await import('@ownpilot/core');
+      const core = await import('@leo/core');
       (core.syncAllProviders as ReturnType<typeof vi.fn>).mockRejectedValueOnce(
         new Error('Sync failed')
       );

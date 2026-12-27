@@ -80,12 +80,12 @@ vi.mock('./scanner.js', async (importOriginal) => ({
   resolveManagedSkillDir: mockResolveManagedSkillDir,
 }));
 
-vi.mock('@ownpilot/core/events', async (importOriginal) => {
+vi.mock('@leo/core/events', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return { ...actual, getEventSystem: () => ({ emit: mockESEmit }) };
 });
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -289,7 +289,7 @@ describe('ExtensionService', () => {
   // ==========================================================================
 
   describe('installFromManifest()', () => {
-    it('installs valid ownpilot extension and emits events', async () => {
+    it('installs valid leo extension and emits events', async () => {
       const manifest = makeManifest();
       const record = makeRecord();
       mockRepo.upsert.mockResolvedValue(record);
@@ -304,7 +304,7 @@ describe('ExtensionService', () => {
       );
     });
 
-    it('throws VALIDATION_ERROR when ownpilot manifest is invalid', async () => {
+    it('throws VALIDATION_ERROR when leo manifest is invalid', async () => {
       mockValidateManifest.mockReturnValue({ valid: false, errors: ['missing name'] });
 
       await expect(svc.installFromManifest(makeManifest())).rejects.toMatchObject({
@@ -771,15 +771,15 @@ describe('ExtensionService', () => {
   describe('getToolDefinitions()', () => {
     // H-S10: AgentSkills script bridges are now operator-opt-in. The existing
     // tests assume the bridge is active, so enable it for this describe block.
-    const originalSkillScripts = process.env.OWNPILOT_ENABLE_SKILL_SCRIPTS;
+    const originalSkillScripts = process.env.LEO_ENABLE_SKILL_SCRIPTS;
     beforeEach(() => {
-      process.env.OWNPILOT_ENABLE_SKILL_SCRIPTS = 'true';
+      process.env.LEO_ENABLE_SKILL_SCRIPTS = 'true';
     });
     afterEach(() => {
       if (originalSkillScripts === undefined) {
-        delete process.env.OWNPILOT_ENABLE_SKILL_SCRIPTS;
+        delete process.env.LEO_ENABLE_SKILL_SCRIPTS;
       } else {
-        process.env.OWNPILOT_ENABLE_SKILL_SCRIPTS = originalSkillScripts;
+        process.env.LEO_ENABLE_SKILL_SCRIPTS = originalSkillScripts;
       }
     });
 
@@ -788,8 +788,8 @@ describe('ExtensionService', () => {
       expect(svc.getToolDefinitions()).toEqual([]);
     });
 
-    it('does NOT auto-bridge script_paths when OWNPILOT_ENABLE_SKILL_SCRIPTS is unset (H-S10)', () => {
-      delete process.env.OWNPILOT_ENABLE_SKILL_SCRIPTS;
+    it('does NOT auto-bridge script_paths when LEO_ENABLE_SKILL_SCRIPTS is unset (H-S10)', () => {
+      delete process.env.LEO_ENABLE_SKILL_SCRIPTS;
       const manifest = makeManifest({
         format: 'agentskills',
         tools: [],
@@ -802,7 +802,7 @@ describe('ExtensionService', () => {
       expect(defs).toHaveLength(0);
     });
 
-    it('returns tool definitions for ownpilot extensions', () => {
+    it('returns tool definitions for leo extensions', () => {
       const manifest = makeManifest({
         tools: [
           {
@@ -819,7 +819,7 @@ describe('ExtensionService', () => {
       expect(defs).toHaveLength(1);
       expect(defs[0].name).toBe('search_web');
       expect(defs[0].extensionId).toBe('test-ext');
-      expect(defs[0].format).toBe('ownpilot');
+      expect(defs[0].format).toBe('leo');
     });
 
     it('creates script tools for agentskills extensions with script_paths', () => {
@@ -981,7 +981,7 @@ describe('ExtensionService', () => {
       expect(sections).toHaveLength(0);
     });
 
-    it('returns ownpilot system_prompt sections', () => {
+    it('returns leo system_prompt sections', () => {
       const manifest = makeManifest({ system_prompt: 'You are a coding assistant.' });
       mockRepo.getEnabled.mockReturnValue([makeRecord({ manifest })]);
 
@@ -991,7 +991,7 @@ describe('ExtensionService', () => {
       expect(sections[0]).toContain('You are a coding assistant.');
     });
 
-    it('skips ownpilot extension with empty system_prompt', () => {
+    it('skips leo extension with empty system_prompt', () => {
       const manifest = makeManifest({ system_prompt: '   ' });
       mockRepo.getEnabled.mockReturnValue([makeRecord({ manifest })]);
 
@@ -1006,7 +1006,7 @@ describe('ExtensionService', () => {
 
   describe('getAvailableSkillsMetadata()', () => {
     it('returns empty array when no agentskills extensions', () => {
-      const manifest = makeManifest(); // ownpilot format
+      const manifest = makeManifest(); // leo format
       mockRepo.getEnabled.mockReturnValue([makeRecord({ manifest })]);
 
       expect(svc.getAvailableSkillsMetadata()).toEqual([]);
@@ -1057,7 +1057,7 @@ describe('ExtensionService', () => {
       expect(sections[0]).toContain('Skill 1 instructions.');
     });
 
-    it('returns ownpilot system_prompt for matching ids', () => {
+    it('returns leo system_prompt for matching ids', () => {
       const manifest = makeManifest({ system_prompt: 'Code helper.' });
       mockRepo.getEnabled.mockReturnValue([{ ...makeRecord({ manifest }), id: 'test-ext' }]);
 

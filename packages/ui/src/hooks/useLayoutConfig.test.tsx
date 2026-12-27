@@ -317,7 +317,7 @@ describe('useLayoutConfig', () => {
     unmount();
   });
 
-  it('removes old ownpilot-sidebar-pinned localStorage key during v6 migration', () => {
+  it('removes old leo-sidebar-pinned localStorage key during v6 migration', () => {
     localStorage.setItem(
       STORAGE_KEYS.LAYOUT_CONFIG,
       JSON.stringify({
@@ -333,12 +333,12 @@ describe('useLayoutConfig', () => {
         },
       })
     );
-    localStorage.setItem('ownpilot-sidebar-pinned', JSON.stringify(['/old-pin']));
+    localStorage.setItem('leo-sidebar-pinned', JSON.stringify(['/old-pin']));
 
     const { result, unmount } = renderHook(() => useLayoutConfig(), { wrapper });
 
     expect(result.current.config.version).toBe(LAYOUT_CONFIG_VERSION);
-    expect(localStorage.getItem('ownpilot-sidebar-pinned')).toBeNull();
+    expect(localStorage.getItem('leo-sidebar-pinned')).toBeNull();
 
     const ids = result.current.config.sidebar.sections.map((s) => s.id);
     expect(ids[0]).toBe('/old-pin');

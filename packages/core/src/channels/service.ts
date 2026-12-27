@@ -6,7 +6,7 @@
  * Implemented by ChannelServiceImpl in packages/gateway.
  *
  * Usage:
- *   import { getChannelService } from '@ownpilot/core';
+ *   import { getChannelService } from '@leo/core';
  *   const service = getChannelService();
  *   await service.send('channel.telegram', { platformChatId: '123', text: 'Hello' });
  */
@@ -80,7 +80,7 @@ export interface IChannelService {
   logout(channelPluginId: string): Promise<void>;
 
   /**
-   * Resolve a channel user to an OwnPilot user ID (via verification mapping).
+   * Resolve a channel user to a LEO user ID (via verification mapping).
    * Returns null if the user is not verified.
    */
   resolveUser(platform: ChannelPlatform, platformUserId: string): Promise<string | null>;

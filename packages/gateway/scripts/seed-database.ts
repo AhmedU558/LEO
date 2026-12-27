@@ -116,7 +116,7 @@ const sampleTasks = [
 const sampleNotes = [
   {
     title: 'Getting Started',
-    content: `# Welcome to OwnPilot
+    content: `# Welcome to LEO
 
 This is your personal AI assistant platform. Here are some things you can do:
 
@@ -155,7 +155,7 @@ const sampleMemories = [
 
 const sampleGoals = [
   {
-    title: 'Learn the OwnPilot system',
+    title: 'Learn the LEO system',
     description: 'Understand all features and capabilities of the platform',
     status: 'active',
     priority: 5,
@@ -319,7 +319,7 @@ async function seedGoals() {
 
 async function main() {
   console.log('='.repeat(60));
-  console.log('OwnPilot Database Seed Script');
+  console.log('LEO Database Seed Script');
   console.log('='.repeat(60));
   console.log(`API Base: ${API_BASE}\n`);
 

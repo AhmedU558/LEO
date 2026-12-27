@@ -24,7 +24,7 @@ const whatsAppApi = {
   disconnect: vi.fn(),
   sendMessage: vi.fn(async () => 'msg-wa-001'),
   getQrCode: vi.fn(() => 'data:image/png;base64,FAKEQR'),
-  getBotInfo: vi.fn(() => ({ username: 'ownpilotbot', firstName: 'OwnPilot' })),
+  getBotInfo: vi.fn(() => ({ username: 'leobot', firstName: 'LEO' })),
   listGroups: vi.fn(async () => [{ id: '120363001@g.us', name: 'Test Group' }]),
   getGroup: vi.fn(async () => ({ id: '120363001@g.us', name: 'Test Group', participants: [] })),
   fetchGroupHistory: vi.fn(async () => 'session-abc'),
@@ -52,12 +52,12 @@ const mockService = {
   resolveUser: vi.fn(),
 };
 
-vi.mock('@ownpilot/core/channels', async (importOriginal) => {
+vi.mock('@leo/core/channels', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return { ...actual, getChannelService: () => mockService };
 });
 
-vi.mock('@ownpilot/core/plugins', async (importOriginal) => {
+vi.mock('@leo/core/plugins', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,

@@ -14,7 +14,7 @@ import type {
   Session,
   CreateSessionInput,
   SessionSource,
-} from '@ownpilot/core/services';
+} from '@leo/core/services';
 import { MS_PER_HOUR, MS_PER_MINUTE } from '../config/defaults.js';
 
 // ============================================================================

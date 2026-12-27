@@ -49,7 +49,7 @@ const mockCreateTelegramBot = vi.hoisted(() =>
 // Module mocks
 // ============================================================================
 
-vi.mock('@ownpilot/core/agent', async (importOriginal) => ({
+vi.mock('@leo/core/agent', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   createSimpleAgent: mockCreateSimpleAgent,
 }));
@@ -58,14 +58,14 @@ vi.mock('../telegram/index.js', () => ({
   createTelegramBot: mockCreateTelegramBot,
 }));
 
-vi.mock('@ownpilot/gateway/config', () => ({
+vi.mock('@leo/gateway/config', () => ({
   loadApiKeysToEnvironment: mockLoadApiKeysToEnvironment,
   getDefaultProvider: mockGetDefaultProvider,
   getApiKey: mockGetApiKey,
   getDefaultModel: mockGetDefaultModel,
 }));
 
-vi.mock('@ownpilot/gateway/db', () => ({
+vi.mock('@leo/gateway/db', () => ({
   settingsRepo: mockSettingsRepo,
 }));
 

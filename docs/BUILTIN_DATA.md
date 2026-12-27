@@ -681,7 +681,7 @@ Daily completion records for habits. Each log represents one or more completions
 
 ### 4.1 Expense Tracking
 
-Expenses are stored in a JSON file (`~/.ownpilot/expenses.json`), not in PostgreSQL. The system provides both AI tool access and a REST API.
+Expenses are stored in a JSON file (`~/.leo/expenses.json`), not in PostgreSQL. The system provides both AI tool access and a REST API.
 
 **Expense Entry structure:**
 

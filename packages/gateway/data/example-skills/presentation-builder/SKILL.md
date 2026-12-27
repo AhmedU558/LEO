@@ -1,8 +1,8 @@
 ---
 name: presentation-builder
-description: OwnPilot official general skill for creating slide outlines, executive narratives, speaker notes, and presentation critiques. Use when the user asks for slides, a deck, a pitch, or a narrative.
+description: LEO official general skill for creating slide outlines, executive narratives, speaker notes, and presentation critiques. Use when the user asks for slides, a deck, a pitch, or a narrative.
 metadata:
-  author: OwnPilot Official
+  author: LEO Official
   version: "1.0.0"
 license: MIT
 ---

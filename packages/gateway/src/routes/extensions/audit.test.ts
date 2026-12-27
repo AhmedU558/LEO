@@ -31,7 +31,7 @@ const mockProvider = {
 // Mocks — declared before dynamic import so vi.mock hoisting applies
 // ---------------------------------------------------------------------------
 
-vi.mock('@ownpilot/core/services', async (importOriginal) => {
+vi.mock('@leo/core/services', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -40,7 +40,7 @@ vi.mock('@ownpilot/core/services', async (importOriginal) => {
   };
 });
 
-vi.mock('@ownpilot/core/agent', async (importOriginal) => {
+vi.mock('@leo/core/agent', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
@@ -83,7 +83,7 @@ vi.mock('../../services/log.js', () => ({
 const { auditRoutes } = await import('./audit.js');
 
 // Grab the mocked modules so tests can override per-call
-const { getServiceRegistry, createProvider, getExtensionService } = await import('@ownpilot/core');
+const { getServiceRegistry, createProvider, getExtensionService } = await import('@leo/core');
 const { resolveDefaultProviderAndModel, getApiKey } = await import('../settings.js');
 const { localProvidersRepo } = await import('../../db/repositories/index.js');
 const { parseLlmAuditResponse } = await import('../../services/skill/security-audit.js');
@@ -117,13 +117,13 @@ function makeExtRecord(userId = 'default') {
     id: 'ext-1',
     userId,
     name: 'My Extension',
-    format: 'ownpilot' as const,
+    format: 'leo' as const,
     manifest: {
       id: 'ext-1',
       name: 'My Extension',
       version: '1.0.0',
       description: 'Test extension',
-      format: 'ownpilot' as const,
+      format: 'leo' as const,
     },
   };
 }
@@ -184,7 +184,7 @@ describe('Extension Audit Routes', () => {
       expect(json.success).toBe(true);
       expect(json.data.extensionId).toBe('ext-1');
       expect(json.data.extensionName).toBe('My Extension');
-      expect(json.data.format).toBe('ownpilot');
+      expect(json.data.format).toBe('leo');
       expect(json.data.staticAnalysis).toBeDefined();
       expect(json.data.llmAnalysis).toBeDefined();
       expect(json.data.llmAnalysis.verdict).toBe('safe');
@@ -333,7 +333,7 @@ describe('Extension Audit Routes', () => {
       expect(json.success).toBe(true);
       expect(json.data.extensionId).toBe('manifest-1');
       expect(json.data.extensionName).toBe('Test Manifest');
-      expect(json.data.format).toBe('ownpilot');
+      expect(json.data.format).toBe('leo');
       expect(json.data.staticAnalysis).toBeDefined();
       expect(json.data.llmAnalysis).toBeDefined();
       expect(json.data.llmAnalysis.verdict).toBe('safe');

@@ -97,10 +97,10 @@ importers:
       '@inquirer/prompts':
         specifier: ^8.3.2
         version: 8.3.2(@types/node@22.19.15)
-      '@ownpilot/core':
+      '@leo/core':
         specifier: workspace:*
         version: link:../core
-      '@ownpilot/gateway':
+      '@leo/gateway':
         specifier: workspace:*
         version: link:../gateway
       commander:
@@ -169,7 +169,7 @@ importers:
       '@modelcontextprotocol/sdk':
         specifier: ^1.32.0
         version: 1.32.2(zod@4.6.7)
-      '@ownpilot/core':
+      '@leo/core':
         specifier: workspace:*
         version: link:../core
       '@slack/socket-mode':

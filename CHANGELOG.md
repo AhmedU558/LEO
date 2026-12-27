@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- LEO now uses its own name everywhere: packages (`@leo/*`), settings (`LEO_*`), the `leo` command, data folders, containers and documentation.
+
+### Upgrading
+
+- Settings, browser preferences and data folders with the previous name are picked up by themselves. Folders are copied, and the old ones are left as they are.
+- The default database, user and container are now called `leo`. Copy your database to the new one, or keep the old one by setting `POSTGRES_USER`, `POSTGRES_PASSWORD` and `POSTGRES_DB`. Its tables are updated when LEO starts.
+- You need to sign in to the web page once more.
+- Edge devices need the new topic prefix, `leo/`.
+
 ## [0.8.1] - 2026-06-17
 
 ### Refactoring
@@ -17,8 +30,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Added sub-path exports to `core/package.json`: `@ownpilot/core/services/claw`, `@ownpilot/core/services/coding-agent`, `@ownpilot/core/services/registry`.
-- Added ESLint `no-restricted-imports` rule flagging claw/coding-agent symbol imports from bare `@ownpilot/core/services`.
+- Added sub-path exports to `core/package.json`: `@leo/core/services/claw`, `@leo/core/services/coding-agent`, `@leo/core/services/registry`.
+- Added ESLint `no-restricted-imports` rule flagging claw/coding-agent symbol imports from bare `@leo/core/services`.
 - Added 91 tests across 10 new test files for previously untested services.
 
 ### Fixed
@@ -29,16 +42,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
-- **Sandbox memory limits enforced** — dynamic tools and LLM-generated agentic/trigger code can run on a Worker-thread sandbox that enforces `maxMemory` (the in-process vm path could not). Opt in per-tool with `OWNPILOT_TOOL_SANDBOX=worker`.
+- **Sandbox memory limits enforced** — dynamic tools and LLM-generated agentic/trigger code can run on a Worker-thread sandbox that enforces `maxMemory` (the in-process vm path could not). Opt in per-tool with `LEO_TOOL_SANDBOX=worker`.
 - **WebSocket auth source fixed** — `/ws` now uses the same resolved API keys as the HTTP API; previously gateway keys configured via the UI/DB left the WebSocket open while HTTP was protected.
 - **No-password warning** — the gateway now warns loudly at startup when an API key / JWT is configured but no UI password is set (the web UI / WebSocket otherwise run as the implicitly-authenticated owner).
 - **Health endpoint gating** — `/health/sandbox*` and `/health/tool-dependencies` (host disclosure + state-mutating POSTs) now require authentication; liveness/readiness probes stay public.
-- **Extension host access gated** — an extension manifest can no longer opt out of the sandbox (`runtime.sandbox:'none'` → host fs/exec) without `OWNPILOT_ENABLE_EXTENSION_HOST_ACCESS=true`.
+- **Extension host access gated** — an extension manifest can no longer opt out of the sandbox (`runtime.sandbox:'none'` → host fs/exec) without `LEO_ENABLE_EXTENSION_HOST_ACCESS=true`.
 - **MCP serve gating** — tools called over the MCP serve surface now run as a non-interactive source (approval-required tools are blocked, not auto-passed), and `batch_use_tool` now enforces per-call permissions.
-- **Coding-agent cwd** — coding agents are confined to the workspace root by default (`OWNPILOT_CODING_AGENT_ANY_DIR=true` to allow any directory); the Windows `cmd.exe` launch path no longer lets prompt/arg metacharacters inject.
+- **Coding-agent cwd** — coding agents are confined to the workspace root by default (`LEO_CODING_AGENT_ANY_DIR=true` to allow any directory); the Windows `cmd.exe` launch path no longer lets prompt/arg metacharacters inject.
 - **Autonomous tool gates** — soul-heartbeat and Claw tool calls are now always gated; policy-less claws block destructive actions + self-modification by default, and soul `blockedActions`/`allowedActions` are enforced (were prompt-only).
-- **SSRF hardening** — the embedding and openai-compatible LLM-provider fetches are SSRF-guarded (private/internal hosts blocked; `OWNPILOT_ALLOW_LOCAL_EMBEDDING_URL` / `OWNPILOT_ALLOW_LOCAL_LLM_URL` to allow local models). The `config_set_entry` AI tool can no longer point a service URL field at a private address.
-- **Opt-in strict `callTool`** — `OWNPILOT_STRICT_CALLTOOL=true` makes custom/extension `utils.callTool` default-deny (read-only + permissioned tools only).
+- **SSRF hardening** — the embedding and openai-compatible LLM-provider fetches are SSRF-guarded (private/internal hosts blocked; `LEO_ALLOW_LOCAL_EMBEDDING_URL` / `LEO_ALLOW_LOCAL_LLM_URL` to allow local models). The `config_set_entry` AI tool can no longer point a service URL field at a private address.
+- **Opt-in strict `callTool`** — `LEO_STRICT_CALLTOOL=true` makes custom/extension `utils.callTool` default-deny (read-only + permissioned tools only).
 - **Workflow hardening** — the jobified node path rejects unknown node types instead of falling through to the tool executor; sub-workflow recursion depth is capped.
 - **CLI** — warns when an API key / JWT would be sent in cleartext to a non-loopback `http://` gateway; the tunnel wizard no longer echoes the Basic-Auth password to stdout.
 
@@ -129,14 +142,14 @@ Each split leaves a thin re-export so all call sites work unchanged.
 
 ### Phase 2B — Barrel export cleanup
 
-- [x] Added sub-path exports to `core/package.json`: `@ownpilot/core/services/claw`,
-      `@ownpilot/core/services/coding-agent`, `@ownpilot/core/services/registry`.
+- [x] Added sub-path exports to `core/package.json`: `@leo/core/services/claw`,
+      `@leo/core/services/coding-agent`, `@leo/core/services/registry`.
 - [x] Added ESLint `no-restricted-imports` rule flagging claw/coding-agent symbol imports
-      from bare `@ownpilot/core/services` (105 warnings → migration enforced per-file via
+      from bare `@leo/core/services` (105 warnings → migration enforced per-file via
       pre-commit hook).
 - [x] Migrated all flagged files to narrow sub-paths — gateway `no-restricted-imports`
       warnings 82 → 0 (claw + coding-agent symbols now import from
-      `@ownpilot/core/services/{claw,coding-agent}`); `detect-mock-mismatch` clean.
+      `@leo/core/services/{claw,coding-agent}`); `detect-mock-mismatch` clean.
 - [ ] Split `core/agent/tools/index.ts` (34 exports) into category sub-barrels.
 
 ### Type safety hardening
@@ -272,10 +285,10 @@ Substantial structural refactoring. All splits preserve barrel re-exports so no 
 
 ### Phase 2B — Sub-path exports
 
-- Added sub-path exports to `core/package.json`: `@ownpilot/core/services/claw` (24 exports),
-  `@ownpilot/core/services/coding-agent` (21 exports), `@ownpilot/core/services/registry` (7 exports).
+- Added sub-path exports to `core/package.json`: `@leo/core/services/claw` (24 exports),
+  `@leo/core/services/coding-agent` (21 exports), `@leo/core/services/registry` (7 exports).
 - Added ESLint `no-restricted-imports` rule flagging claw/coding-agent symbol imports from bare
-  `@ownpilot/core/services`. Migration enforced per-file via pre-commit hook.
+  `@leo/core/services`. Migration enforced per-file via pre-commit hook.
 - Migrated 6 files as pattern examples (`claw/manager.ts`, `claw/routes/claws.ts`, and 4 extracted modules).
 
 ### Type safety
@@ -380,7 +393,7 @@ Forensic audit pass on `packages/core`. 11 CRITICAL+HIGH findings; all closed.
 - **HIGH — Unbounded parallel tool execution.** `ToolRegistry.executeToolCalls` did `Promise.allSettled` with no concurrency cap; an LLM (possibly driven by prompt injection) could return 100+ tool calls in a turn and spawn sandboxes, hit paid APIs, and drain rate limits in parallel. Capped at 8 concurrent via an index-based worker pool.
 - **HIGH — HookBus has no per-handler timeout.** A handler that never resolves used to block the entire chain and every awaiting caller (e.g. `tool:before-execute` blocked every tool call). Each handler is now raced against a 5-second timeout; the chain continues with the offender skipped.
 - **HIGH — Memory store path traversal via userId.** `ConversationMemoryStore` and `PersonalMemoryStore` joined `userId` directly into the storage path; a caller passing `../../../etc/foo` escaped the per-user partition. Added `assertSafeUserId(/^[A-Za-z0-9_.-]{1,128}$/)` in both constructors.
-- **HIGH — `SecureMemoryStore` empty salt default.** `loadOrCreateSalt()` resolved the salt and used it to derive the encryption key, but never propagated it back to `config.installationSalt` — so `hashUserId()` and `hashContent()` silently used the empty-string default, making both hashes deterministic and identical across every OwnPilot install on earth. Defeats the per-installation isolation property. Now propagated.
+- **HIGH — `SecureMemoryStore` empty salt default.** `loadOrCreateSalt()` resolved the salt and used it to derive the encryption key, but never propagated it back to `config.installationSalt` — so `hashUserId()` and `hashContent()` silently used the empty-string default, making both hashes deterministic and identical across every LEO install on earth. Defeats the per-installation isolation property. Now propagated.
 - **HIGH — `CredentialContext` plaintext cache TTL.** Decrypted credential plaintext used to linger in the cache forever in long-lived services (background workers, soul heartbeat). Entries now expire after 5 minutes.
 - **HIGH — Silent random encryption key.** `createInMemoryCredentialStore` silently generated a random key when none was configured. If a persistent backend was swapped in, all credentials would be unreadable after restart. Now throws in `NODE_ENV=production`; emits a loud warning otherwise.
 - **HIGH — Worker exit cross-plugin pending-call leak.** When one plugin's worker exited, the runtime iterated the global `pendingCalls` map and rejected EVERY in-flight call, including those belonging to other plugins. Now tagged with `pluginId` and scoped to the exiting plugin only.
@@ -392,7 +405,7 @@ Forensic audit pass on `packages/core`. 11 CRITICAL+HIGH findings; all closed.
 
 ### Removed
 
-- `SecurePluginRuntime`, `createPluginRuntime`, `getDefaultRuntime`, `resetDefaultRuntime`, `type PluginState`, `type PluginInstance`, `type LoadOptions`, `type RuntimeConfig`, `type RuntimeEvents`, and class `PluginSecurityBarrier` from `@ownpilot/core/plugins`. Net diff: -2,489 lines. External consumers should migrate to `PluginRegistry` (already used internally).
+- `SecurePluginRuntime`, `createPluginRuntime`, `getDefaultRuntime`, `resetDefaultRuntime`, `type PluginState`, `type PluginInstance`, `type LoadOptions`, `type RuntimeConfig`, `type RuntimeEvents`, and class `PluginSecurityBarrier` from `@leo/core/plugins`. Net diff: -2,489 lines. External consumers should migrate to `PluginRegistry` (already used internally).
 
 ## [0.5.0] - 2026-05-22
 
@@ -410,7 +423,7 @@ Forensic audit pass on `packages/core`. 11 CRITICAL+HIGH findings; all closed.
 
 ### Changed
 
-- Bumped OwnPilot workspace packages from `0.4.0` to `0.5.0` for the next minor release.
+- Bumped LEO workspace packages from `0.4.0` to `0.5.0` for the next minor release.
 
 ### Fixed
 
@@ -432,7 +445,7 @@ Forensic audit pass on `packages/core`. 11 CRITICAL+HIGH findings; all closed.
 - **SSRF DNS-rebinding** — Shared `utils/ssrf.ts` (`isBlockedUrl` + `isPrivateUrlAsync` with 1-minute cache) covers `browser-service`, `/chat/fetch-url`, and `web-fetch` executors; `call_json_api` now in `PERMISSION_GATED_TOOLS` with the `network` permission.
 - **Sandbox / signing** — Sandbox constructor escape closed; webhook signing hardened (HMAC + timestamp freshness).
 - **Trusted-proxy gating** — `getRequestOrigin` / `getRequestUrl` / `isSecureRequest` honor `X-Forwarded-*` only when `TRUSTED_PROXY=true` and the connection IP is in `TRUSTED_PROXY_IPS`.
-- **Extension privilege boundaries** — Skill script bridges gated behind `OWNPILOT_ENABLE_SKILL_SCRIPTS`; `git_branch` added to `BLOCKED_CALLABLE_TOOLS`.
+- **Extension privilege boundaries** — Skill script bridges gated behind `LEO_ENABLE_SKILL_SCRIPTS`; `git_branch` added to `BLOCKED_CALLABLE_TOOLS`.
 - **Access control** — AUTH-001 through AUTH-003 closed.
 
 ### Performance
@@ -452,7 +465,7 @@ Forensic audit pass on `packages/core`. 11 CRITICAL+HIGH findings; all closed.
 
 ### CI
 
-- Added a `Build @ownpilot/core` step before the migration smoke test so the smoke test can resolve `@ownpilot/core/dist/index.js`.
+- Added a `Build @leo/core` step before the migration smoke test so the smoke test can resolve `@leo/core/dist/index.js`.
 
 ### Tests
 
@@ -468,7 +481,7 @@ Forensic audit pass on `packages/core`. 11 CRITICAL+HIGH findings; all closed.
 
 ### Changed
 
-- Bumped OwnPilot workspace packages from `0.3.2` to `0.4.0` for the next minor release.
+- Bumped LEO workspace packages from `0.3.2` to `0.4.0` for the next minor release.
 - Updated architecture metadata and release documentation to match the `0.4.0` release train.
 
 ### Fixed
@@ -834,7 +847,7 @@ Forensic audit pass on `packages/core`. 11 CRITICAL+HIGH findings; all closed.
 
 ## [0.1.0] - 2026-02-22
 
-Initial release of OwnPilot.
+Initial release of LEO.
 
 ### Added
 
@@ -877,22 +890,5 @@ Initial release of OwnPilot.
 - TypeScript 5.9 monorepo with Turborepo
 - 307 test files with 19,200+ tests (Vitest)
 - GitHub Actions CI/CD pipeline
-- Docker multi-arch image (amd64 + arm64) published to `ghcr.io/ownpilot/ownpilot`
+- Docker multi-arch image (amd64 + arm64) published to `ghcr.io/ahmedu558/leo`
 - PostgreSQL with pgvector for vector search
-
-[0.7.4]: https://github.com/ownpilot/ownpilot/releases/tag/v0.7.4
-[0.6.0]: https://github.com/ownpilot/ownpilot/releases/tag/v0.6.0
-[0.5.1]: https://github.com/ownpilot/ownpilot/releases/tag/v0.5.1
-[0.5.0]: https://github.com/ownpilot/ownpilot/releases/tag/v0.5.0
-[0.4.0]: https://github.com/ownpilot/ownpilot/releases/tag/v0.4.0
-[0.2.9]: https://github.com/ownpilot/ownpilot/releases/tag/v0.2.9
-[0.1.10]: https://github.com/ownpilot/ownpilot/releases/tag/v0.1.10
-[0.1.9]: https://github.com/ownpilot/ownpilot/releases/tag/v0.1.9
-[0.1.8]: https://github.com/ownpilot/ownpilot/releases/tag/v0.1.8
-[0.1.6]: https://github.com/ownpilot/ownpilot/releases/tag/v0.1.6
-[0.1.5]: https://github.com/ownpilot/ownpilot/releases/tag/v0.1.5
-[0.1.4]: https://github.com/ownpilot/ownpilot/releases/tag/v0.1.4
-[0.1.3]: https://github.com/ownpilot/ownpilot/releases/tag/v0.1.3
-[0.1.2]: https://github.com/ownpilot/ownpilot/releases/tag/v0.1.2
-[0.1.1]: https://github.com/ownpilot/ownpilot/releases/tag/v0.1.1
-[0.1.0]: https://github.com/ownpilot/ownpilot/releases/tag/v0.1.0

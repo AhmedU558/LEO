@@ -10,9 +10,9 @@
  *   const tool = plugins.getTool('my_tool');
  */
 
-import type { IPluginService, PluginInfo, PluginToolEntry } from '@ownpilot/core/services';
-import type { Plugin, PluginManifest, PluginRegistry } from '@ownpilot/core/plugins';
-import { getDefaultPluginRegistry } from '@ownpilot/core/plugins';
+import type { IPluginService, PluginInfo, PluginToolEntry } from '@leo/core/services';
+import type { Plugin, PluginManifest, PluginRegistry } from '@leo/core/plugins';
+import { getDefaultPluginRegistry } from '@leo/core/plugins';
 
 // ============================================================================
 // PluginServiceImpl Adapter

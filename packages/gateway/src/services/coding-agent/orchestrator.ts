@@ -3,21 +3,21 @@
  *
  * The brain that chains CLI tool sessions together. Takes a high-level goal,
  * spawns CLI sessions (Claude Code, Codex, Gemini), analyzes their output
- * via OwnPilot's configured AI model, and decides the next step.
+ * via LEO's configured AI model, and decides the next step.
  *
  * Flow: Goal → CLI session → wait → analyze output → next prompt or done
  */
 
 import { randomUUID } from 'node:crypto';
-import { createProvider } from '@ownpilot/core/agent';
-import type { AIProvider } from '@ownpilot/core/costs';
+import { createProvider } from '@leo/core/agent';
+import type { AIProvider } from '@leo/core/costs';
 import type {
   OrchestrationStep,
   OrchestrationAnalysis,
   OrchestrationRunStatus,
   StartOrchestrationInput,
   OrchestrationRun,
-} from '@ownpilot/core/services/coding-agent';
+} from '@leo/core/services/coding-agent';
 import { getCodingAgentService } from './service.js';
 import { orchestrationRunsRepo } from '../../db/repositories/orchestration-runs.js';
 import { codingAgentResultsRepo } from '../../db/repositories/coding-agent/results.js';
@@ -35,7 +35,7 @@ const STEP_TIMEOUT_MS = 10 * 60 * 1000; // 10 min per step
 const OUTPUT_CONTEXT_LIMIT = 12_000; // chars of output to send to analyzer
 
 // =============================================================================
-// ANALYZER — Uses OwnPilot's configured AI to analyze CLI output
+// ANALYZER — Uses LEO's configured AI to analyze CLI output
 // =============================================================================
 
 const ANALYZER_SYSTEM_PROMPT = `You analyze CLI coding tool output and decide the next action. Your goal: guide the tool to complete the user's request efficiently.
