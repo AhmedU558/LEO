@@ -79,7 +79,7 @@ export interface IExtensionService {
   /**
    * Get system prompt sections for specific extension IDs only (selective injection).
    */
-  getSystemPromptSectionsForIds(ids: string[]): string[];
+  getSystemPromptSectionsForIds(ids: string[], maxChars?: number): string[];
 
   /**
    * Get lightweight metadata for all enabled extensions (for keyword index building).

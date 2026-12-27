@@ -626,15 +626,39 @@ export class ExtensionService implements IExtensionService {
   /**
    * Get system prompt sections for specific extension IDs only.
    * Used by the request preprocessor for selective context injection.
+   *
+   * Sections come back in the order of `ids` (most relevant first). With
+   * `maxChars`, a skill that no longer fits is named instead of included, so
+   * the model can open it with skill_parse_content when it needs it.
    */
-  getSystemPromptSectionsForIds(ids: string[]): string[] {
+  getSystemPromptSectionsForIds(ids: string[], maxChars = Infinity): string[] {
     if (ids.length === 0) return [];
-    const idSet = new Set(ids);
-    const enabled = extensionsRepo.getEnabled();
-    return enabled
-      .filter((pkg) => idSet.has(pkg.id))
-      .map((pkg) => this.#buildPromptSection(pkg))
-      .filter(Boolean) as string[];
+    const enabled = new Map(extensionsRepo.getEnabled().map((pkg) => [pkg.id, pkg]));
+    const sections: string[] = [];
+    const more: string[] = [];
+    let used = 0;
+
+    for (const id of ids) {
+      const pkg = enabled.get(id);
+      const section = pkg && this.#buildPromptSection(pkg);
+      if (!section) continue;
+      if (pkg.manifest.format === 'agentskills' && used + section.length > maxChars) {
+        more.push(`- ${pkg.id}: ${pkg.manifest.description.slice(0, 200)}`);
+        continue;
+      }
+      used += section.length;
+      sections.push(section);
+    }
+
+    if (more.length > 0) {
+      sections.push(
+        '## More Skills\n' +
+          'If one of these fits the request, read it first with ' +
+          'use_tool("skill_parse_content", {"skillId": "<name>"}) and follow it:\n' +
+          more.join('\n')
+      );
+    }
+    return sections;
   }
 
   /**

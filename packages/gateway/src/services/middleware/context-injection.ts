@@ -319,6 +319,9 @@ export function createContextInjectionMiddleware(): MessageMiddleware {
   };
 }
 
+/** Room for full skill instructions per message (about 2,000 tokens). */
+const MAX_SKILL_CHARS = 8000;
+
 /**
  * Build extension sections based on routing decisions.
  * If routing is present, only inject selected extensions.
@@ -327,7 +330,7 @@ export function createContextInjectionMiddleware(): MessageMiddleware {
 function buildExtensionSections(ctx: { get<T>(key: string): T | undefined }): string {
   try {
     const extService = getExtensionService() as IExtensionService & {
-      getSystemPromptSectionsForIds?(ids: string[]): string[];
+      getSystemPromptSectionsForIds?(ids: string[], maxChars?: number): string[];
     };
     if (!extService) return '';
 
@@ -335,10 +338,16 @@ function buildExtensionSections(ctx: { get<T>(key: string): T | undefined }): st
     let sections: string[];
 
     if (routing?.relevantExtensionIds && extService.getSystemPromptSectionsForIds) {
-      sections = extService.getSystemPromptSectionsForIds(routing.relevantExtensionIds);
+      sections = extService.getSystemPromptSectionsForIds(
+        routing.relevantExtensionIds,
+        MAX_SKILL_CHARS
+      );
     } else {
-      // No routing or old service — inject all (backward compat)
-      sections = extService.getSystemPromptSections();
+      // No routing or old service — inject what fits (backward compat)
+      let used = 0;
+      sections = extService
+        .getSystemPromptSections()
+        .filter((s) => (used += s.length) <= MAX_SKILL_CHARS);
     }
 
     if (sections.length === 0) return '';

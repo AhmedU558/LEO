@@ -42,7 +42,7 @@ export function inTurn<T>(work: () => Promise<T>): Promise<T> {
 /** Show the exact action and wait. Stop answers the question with a no. */
 export async function ask(
   context: ToolContext,
-  actionType: 'pc_file' | 'pc_command' | 'pc_app' | 'pc_app_action',
+  actionType: 'pc_file' | 'pc_command' | 'pc_app' | 'pc_app_action' | 'pc_helper',
   question: string,
   details: string
 ): Promise<boolean> {

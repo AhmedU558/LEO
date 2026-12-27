@@ -377,6 +377,9 @@ async function main() {
     const { getExtensionService } = await import('./services/extension/service.js');
     const extService = getExtensionService();
     const scanResult = await extService.scanDirectory(undefined, 'default');
+    for (const { path, error } of scanResult.errors) {
+      log.warn(`Could not install ${path}: ${error}`);
+    }
     const totalExtensions = extService.getAll().length;
     if (scanResult.installed > 0) {
       log.info(`Extensions: ${totalExtensions} total, ${scanResult.installed} newly installed`);

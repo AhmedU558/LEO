@@ -189,6 +189,10 @@ CREATE TABLE IF NOT EXISTS user_extensions (
   updated_at TIMESTAMP NOT NULL DEFAULT NOW()
 );
 
+-- Databases set up from this schema never got the column that installing writes,
+-- so every install failed.
+ALTER TABLE user_extensions ADD COLUMN IF NOT EXISTS granted_permissions JSONB NOT NULL DEFAULT '[]';
+
 CREATE TABLE IF NOT EXISTS user_extension_removals (
   user_id TEXT NOT NULL,
   extension_id TEXT NOT NULL,

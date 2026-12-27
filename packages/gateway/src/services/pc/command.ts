@@ -30,7 +30,7 @@ const MAX_SECONDS = 600;
 const isWindows = process.platform === 'win32';
 
 /** LEO's own settings would change how the user's programs behave (a dev server on LEO's port). */
-const OWN_SETTINGS = ['PORT', 'HOST', 'NODE_ENV', 'NODE_OPTIONS', 'WORKSPACE_DIR'];
+export const OWN_SETTINGS = ['PORT', 'HOST', 'NODE_ENV', 'NODE_OPTIONS', 'WORKSPACE_DIR'];
 
 /** Windows commands that wipe disks or backups, or run code the user cannot see. */
 const NEVER = [
@@ -83,7 +83,7 @@ export function commandProblem(command: string): string | null {
   return null;
 }
 
-function endWithChildren(child: ChildProcess): void {
+export function endWithChildren(child: ChildProcess): void {
   if (child.pid === undefined) return;
   if (isWindows) {
     execFile('taskkill', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true }, () =>
