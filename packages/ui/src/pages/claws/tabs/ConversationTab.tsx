@@ -74,7 +74,7 @@ export function ConversationTab({
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <p className="text-xs text-text-muted dark:text-dark-text-muted">
-          Messages from claw_send_output and claw_complete_report. These are the claw's narrative
+          Messages from claw_send_output and claw_complete_report. These are the job's narrative
           log.
         </p>
         <div className="flex items-center gap-2 shrink-0">
@@ -106,12 +106,12 @@ export function ConversationTab({
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search messages..."
-          className="flex-1 px-2 py-1 text-xs rounded bg-[#1a1a1a] border border-gray-700 text-gray-300 font-mono placeholder:text-gray-600 focus:outline-none focus:border-gray-500"
+          className="flex-1 px-2 py-1 text-xs rounded bg-gray-800 border border-gray-700 text-gray-300 font-mono placeholder:text-gray-600 focus:outline-none focus:border-gray-500"
         />
         <select
           value={roleFilter}
           onChange={(e) => setRoleFilter(e.target.value)}
-          className="px-2 py-1 text-xs rounded bg-[#1a1a1a] border border-gray-700 text-gray-400 font-mono focus:outline-none focus:border-gray-500"
+          className="px-2 py-1 text-xs rounded bg-gray-800 border border-gray-700 text-gray-400 font-mono focus:outline-none focus:border-gray-500"
         >
           <option value="">All roles</option>
           {uniqueRoles.map((r) => (
@@ -158,7 +158,7 @@ export function ConversationTab({
       ) : filteredConversation.length === 0 ? (
         <p className="text-sm text-text-muted dark:text-dark-text-muted py-4 text-center">
           {conversation.length === 0
-            ? 'No messages yet. The claw writes here when using claw_send_output or claw_complete_report.'
+            ? 'No messages yet. The job writes here when using claw_send_output or claw_complete_report.'
             : 'No messages match the current filter.'}
         </p>
       ) : (
@@ -180,7 +180,7 @@ export function ConversationTab({
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <div className="flex items-center gap-2">
                     <span
-                      className={`text-xs font-bold uppercase ${
+                      className={`text-xs font-bold ${
                         msg.role === 'assistant'
                           ? 'text-primary'
                           : msg.role === 'system'

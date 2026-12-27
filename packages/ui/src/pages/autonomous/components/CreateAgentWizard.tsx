@@ -156,7 +156,7 @@ export function CreateAgentWizard({
         provider,
         model,
       });
-      toast.success(`Soul agent "${name}" created`);
+      toast.success(`Team member "${name}" created`);
       onCreated();
       onClose();
     } catch {
@@ -256,7 +256,7 @@ export function CreateAgentWizard({
                     <Bot className="w-6 h-6 text-primary" />
                     <div>
                       <h3 className="font-medium text-text-primary dark:text-dark-text-primary">
-                        Soul Agent
+                        Team member
                       </h3>
                       <p className="text-xs text-text-muted dark:text-dark-text-muted mt-0.5">
                         Rich personality with heartbeat cycles. Ideal for scheduled tasks like daily
@@ -462,7 +462,7 @@ export function CreateAgentWizard({
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
                   <span className="text-text-muted dark:text-dark-text-muted">Type</span>
-                  <span className="text-text-primary dark:text-dark-text-primary">Soul Agent</span>
+                  <span className="text-text-primary dark:text-dark-text-primary">Team member</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-text-muted dark:text-dark-text-muted">Name</span>

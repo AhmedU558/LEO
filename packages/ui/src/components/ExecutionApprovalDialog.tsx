@@ -143,7 +143,7 @@ export function ExecutionApprovalDialog({ approval, onResolve }: ExecutionApprov
         </div>
       )}
       {approval.code && !plainTitle && (
-        <div className="mx-5 mb-3 rounded-lg overflow-hidden border border-border dark:border-dark-border bg-[#1e1e1e]">
+        <div className="mx-5 mb-3 rounded-lg overflow-hidden border border-border dark:border-dark-border bg-gray-900">
           <pre className="p-3 text-xs font-mono text-gray-300 overflow-x-auto max-h-48 overflow-y-auto leading-relaxed">
             {approval.code}
           </pre>

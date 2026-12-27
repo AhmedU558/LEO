@@ -53,7 +53,7 @@ function MergeNodeComponent({ data, selected }: NodeProps<MergeNodeType>) {
         ${selected ? 'ring-2 ring-teal-500 ring-offset-1' : ''}
         ${status === 'running' ? 'animate-pulse' : ''}
         transition-all duration-200
-      `}
+`}
     >
       {/* Input Handle */}
       <Handle
@@ -106,7 +106,7 @@ function MergeNodeComponent({ data, selected }: NodeProps<MergeNodeType>) {
         {/* Mode badge */}
         <div className="flex items-center justify-center">
           <span
-            className={`inline-flex items-center px-2 py-0.5 text-[9px] font-bold rounded-full uppercase tracking-wider ${
+            className={`inline-flex items-center px-2 py-0.5 text-[9px] font-bold rounded-full ${
               mode === 'waitAll'
                 ? 'bg-teal-100 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300'
                 : 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300'

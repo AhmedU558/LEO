@@ -78,7 +78,7 @@ function SchemaValidatorNodeComponent({ data, selected }: NodeProps<SchemaValida
         ${selected ? 'ring-2 ring-orange-500 ring-offset-1' : ''}
         ${status === 'running' ? 'animate-pulse' : ''}
         transition-all duration-200
-      `}
+`}
     >
       {/* Input Handle */}
       <Handle
@@ -115,7 +115,7 @@ function SchemaValidatorNodeComponent({ data, selected }: NodeProps<SchemaValida
         {/* Badge row: strict + required */}
         <div className="flex items-center gap-1.5 flex-wrap">
           {isStrict && (
-            <span className="inline-flex items-center px-1.5 py-0.5 text-[9px] font-bold rounded bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300 uppercase tracking-wider">
+            <span className="inline-flex items-center px-1.5 py-0.5 text-[9px] font-bold rounded bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300">
               Strict
             </span>
           )}

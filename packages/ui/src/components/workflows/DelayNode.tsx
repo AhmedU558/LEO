@@ -73,7 +73,7 @@ function DelayNodeComponent({ data, selected }: NodeProps<DelayNodeType>) {
         ${selected ? 'ring-2 ring-rose-500 ring-offset-1' : ''}
         ${status === 'running' ? 'animate-pulse' : ''}
         transition-all duration-200
-      `}
+`}
     >
       {/* Input Handle */}
       <Handle
@@ -135,7 +135,7 @@ function DelayNodeComponent({ data, selected }: NodeProps<DelayNodeType>) {
 
         {/* Unit Badge */}
         <div className="flex items-center justify-center gap-1.5">
-          <span className="px-2 py-0.5 text-[9px] font-bold rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-300 uppercase tracking-wider">
+          <span className="px-2 py-0.5 text-[9px] font-bold rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-300">
             {unitLabel}
           </span>
           {isLargeDuration && (

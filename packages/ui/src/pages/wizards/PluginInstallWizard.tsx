@@ -188,13 +188,13 @@ export function PluginInstallWizard({ onComplete, onCancel }: Props) {
                       {p.name}
                     </span>
                     {p.hasUnconfiguredServices && (
-                      <span className="text-[9px] uppercase font-semibold text-warning bg-warning/10 px-1.5 py-0.5 rounded">
+                      <span className="text-[9px] font-semibold text-warning bg-warning/10 px-1.5 py-0.5 rounded">
                         Needs config
                       </span>
                     )}
                   </div>
                   <span
-                    className={`text-[10px] uppercase font-semibold flex-shrink-0 px-1.5 py-0.5 rounded ${
+                    className={`text-[10px] font-semibold flex-shrink-0 px-1.5 py-0.5 rounded ${
                       p.status === 'enabled'
                         ? 'bg-success/10 text-success'
                         : p.status === 'error'
@@ -262,11 +262,11 @@ export function PluginInstallWizard({ onComplete, onCancel }: Props) {
 
           <div className="grid grid-cols-2 gap-3 mb-4">
             <div className="p-3 rounded-lg border border-border dark:border-dark-border">
-              <p className="text-[10px] uppercase text-text-muted font-semibold">Tools</p>
+              <p className="text-[10px] text-text-muted font-semibold">Tools</p>
               <p className="text-lg font-semibold text-text-primary">{selected.toolCount ?? 0}</p>
             </div>
             <div className="p-3 rounded-lg border border-border dark:border-dark-border">
-              <p className="text-[10px] uppercase text-text-muted font-semibold">Handlers</p>
+              <p className="text-[10px] text-text-muted font-semibold">Handlers</p>
               <p className="text-lg font-semibold text-text-primary">{selected.handlers.length}</p>
             </div>
           </div>

@@ -53,6 +53,30 @@
   --color-border: #d8deef;
   --color-border-focus: #3a5bd9;
 
+  /* The framework's greys, tinted to the night so no page falls out of the look */
+  --color-gray-50: #f5f7fd;
+  --color-gray-100: #e9edf9;
+  --color-gray-200: #d8deef;
+  --color-gray-300: #bcc6e4;
+  --color-gray-400: #97a3cc;
+  --color-gray-500: #6c78a6;
+  --color-gray-600: #4f5a86;
+  --color-gray-700: #2c3766;
+  --color-gray-800: #1a2450;
+  --color-gray-900: #101840;
+  --color-gray-950: #070c28;
+  --color-zinc-50: var(--color-gray-50);
+  --color-zinc-100: var(--color-gray-100);
+  --color-zinc-200: var(--color-gray-200);
+  --color-zinc-300: var(--color-gray-300);
+  --color-zinc-400: var(--color-gray-400);
+  --color-zinc-500: var(--color-gray-500);
+  --color-zinc-600: var(--color-gray-600);
+  --color-zinc-700: var(--color-gray-700);
+  --color-zinc-800: var(--color-gray-800);
+  --color-zinc-900: var(--color-gray-900);
+  --color-zinc-950: var(--color-gray-950);
+
   --radius-md: 0.5rem;
   --radius-lg: 0.625rem;
   --radius-xl: 0.875rem;

@@ -1,3 +1,4 @@
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useSearchParams, useNavigate } from 'react-router';
 import { useDialog } from '../components/ConfirmDialog';
@@ -11,14 +12,11 @@ import {
   AlertCircle,
   Check,
   Link,
-  Home,
-  Globe,
   Shield,
   Lock,
 } from '../components/icons';
 import { composioApi } from '../api';
 import type { ComposioApp, ComposioConnection } from '../api/endpoints/composio';
-import { useSkipHome } from '../hooks/useSkipHome';
 import { safeExternalHref } from '../utils/safe-url';
 
 // =============================================================================
@@ -314,11 +312,6 @@ function AvailableAppCard({
 
 type TabId = 'home' | 'apps';
 
-const TAB_LABELS: Record<TabId, string> = {
-  home: 'Home',
-  apps: 'Apps',
-};
-
 // =============================================================================
 // Main Page
 // =============================================================================
@@ -329,12 +322,7 @@ export function ConnectedAppsPage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'connectedapps',
-    defaultTab: 'apps',
-  });
-
-  const activeTab = (searchParams.get('tab') as TabId) || 'home';
+  const activeTab = (searchParams.get('tab') as TabId) || 'apps';
 
   const setTab = (tab: TabId) => {
     const params = new URLSearchParams(searchParams);
@@ -401,7 +389,7 @@ export function ConnectedAppsPage() {
 
   const handleConnect = async (appSlug: string) => {
     if (!composioConfigured) {
-      toast.error('Configure your Composio API key in Config Center first.');
+      toast.error('Configure your Composio API key in Service settings first.');
       return;
     }
     setConnectingApp(appSlug);
@@ -495,15 +483,13 @@ export function ConnectedAppsPage() {
 
   return (
     <div className="flex flex-col h-full">
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            Connected Apps
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
-            Manage 500+ app integrations via Composio
-          </p>
-        </div>
+      <PageHeader
+        page="/settings/connected-apps"
+        guide={{
+          open: activeTab === 'home',
+          onToggle: () => setTab(activeTab === 'home' ? 'apps' : 'home'),
+        }}
+      >
         <button
           onClick={loadData}
           disabled={isLoading}
@@ -512,35 +498,12 @@ export function ConnectedAppsPage() {
         >
           <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
         </button>
-      </header>
-
-      {/* Tab Bar */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
-        {(['home', 'apps'] as TabId[]).map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setTab(tab)}
-            className={`flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors -mb-px ${
-              activeTab === tab
-                ? 'border-primary text-primary'
-                : 'border-transparent text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary hover:border-border dark:hover:border-dark-border'
-            }`}
-          >
-            {tab === 'home' && <Home className="w-3.5 h-3.5" />}
-            {TAB_LABELS[tab]}
-          </button>
-        ))}
-      </div>
+      </PageHeader>
 
       {/* Home Tab */}
       {activeTab === 'home' && (
         <div className="flex-1 overflow-y-auto">
           <PageHomeTab
-            heroIcons={[
-              { icon: Link, color: 'text-primary bg-primary/10' },
-              { icon: Globe, color: 'text-emerald-500 bg-emerald-500/10' },
-              { icon: Shield, color: 'text-violet-500 bg-violet-500/10' },
-            ]}
             title="Connect Your Favorite Apps"
             subtitle="Integrate third-party services with your AI — Google, GitHub, Slack, and more. OAuth-based secure connections."
             cta={{
@@ -548,34 +511,27 @@ export function ConnectedAppsPage() {
               icon: Link,
               onClick: () => setTab('apps'),
             }}
-            skipHomeChecked={skipHome}
-            onSkipHomeChange={onSkipHomeChange}
-            skipHomeLabel="Skip this screen and go directly to Apps"
             features={[
               {
                 icon: Lock,
-                color: 'text-blue-500 bg-blue-500/10',
                 title: 'OAuth Integration',
                 description:
                   'Securely connect apps using industry-standard OAuth flows. No passwords stored — just tokens.',
               },
               {
                 icon: Search,
-                color: 'text-emerald-500 bg-emerald-500/10',
                 title: 'Service Discovery',
                 description:
                   'Browse 500+ available apps and services. Search by name or category to find what you need.',
               },
               {
                 icon: Shield,
-                color: 'text-violet-500 bg-violet-500/10',
                 title: 'Secure Tokens',
                 description:
                   'Access tokens are encrypted and managed automatically. Revoke access at any time.',
               },
               {
                 icon: RefreshCw,
-                color: 'text-amber-500 bg-amber-500/10',
                 title: 'Auto-Refresh',
                 description:
                   'Expired tokens are automatically refreshed. Your integrations stay connected without manual intervention.',
@@ -638,7 +594,7 @@ export function ConnectedAppsPage() {
                     <p className="text-xs text-text-muted dark:text-dark-text-muted mt-1">
                       Set your Composio API key in{' '}
                       <a href="/settings/config-center" className="text-primary hover:underline">
-                        Config Center
+                        Service settings
                       </a>{' '}
                       to connect these apps. Get a free key at{' '}
                       <a

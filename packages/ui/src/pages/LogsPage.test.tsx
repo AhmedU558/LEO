@@ -41,36 +41,6 @@ vi.mock('../components/ToastProvider', () => ({
   useToast: () => mockToast,
 }));
 
-// The real hook navigates to `defaultTab` on mount when the skip preference is
-// set. LogsPage gates all fetching on `activeTab !== 'home'`, so a stub that
-// only returns `skipHome: true` leaves the page on the home tab and no data
-// call ever fires — the mock has to reproduce the navigation.
-vi.mock('../hooks/useSkipHome', async () => {
-  const { useEffect, useRef } = await import('react');
-  return {
-    useSkipHome: ({
-      defaultTab,
-      onNavigate,
-    }: {
-      defaultTab?: string;
-      onNavigate?: (tab: string) => void;
-    }) => {
-      // Navigate exactly once, guarded by a ref rather than by the dep array.
-      // LogsPage passes a fresh `onNavigate` closure on every render, so a
-      // dependency-based effect re-fires forever and drags the page back to
-      // the default tab — which silently defeated every test that clicks a
-      // different tab.
-      const done = useRef(false);
-      useEffect(() => {
-        if (done.current) return;
-        done.current = true;
-        if (defaultTab && onNavigate) onNavigate(defaultTab);
-      });
-      return { skipHome: true, onSkipHomeChange: () => {} };
-    },
-  };
-});
-
 vi.mock('../components/icons', async () => {
   const { createIconStubs } = await import('../test-harness');
   return createIconStubs();

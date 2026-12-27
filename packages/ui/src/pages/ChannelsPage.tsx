@@ -5,16 +5,16 @@
  * message stats, users, and provides connect/disconnect/reconnect actions.
  */
 
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useEffect, useCallback } from 'react';
 import { useSearchParams, useNavigate } from 'react-router';
 import { channelsApi } from '../api/endpoints/misc';
 import { useGateway } from '../hooks/useWebSocket';
-import { useSkipHome } from '../hooks/useSkipHome';
 import { useToast } from '../components/ToastProvider';
 import { useDialog } from '../components/ConfirmDialog';
 import { ChannelSetupModal } from '../components/ChannelSetupModal';
 import { PageHomeTab } from '../components/PageHomeTab';
-import { Plus, Activity, Send, Home, MessageSquare, Globe, Inbox, Bot } from '../components/icons';
+import { Plus, Activity, Send, MessageSquare, Globe, Inbox, Bot } from '../components/icons';
 import type { Channel, ChannelUser, ChannelStats } from '../api/types';
 import { ChannelDetail, PairingBanner } from './channels-detail';
 import { timeAgo, getStatusColor, getStatusBg, StatusIcon, PlatformIcon } from './channels-helpers';
@@ -28,11 +28,6 @@ export { timeAgo, getStatusColor, getStatusBg, StatusIcon, PlatformIcon };
 
 type TabId = 'home' | 'channels';
 
-const TAB_LABELS: Record<TabId, string> = {
-  home: 'Home',
-  channels: 'Channels',
-};
-
 // ============================================================================
 // Main Component
 // ============================================================================
@@ -44,13 +39,8 @@ export function ChannelsPage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'channels',
-    defaultTab: 'channels',
-  });
-
   const tabParam = searchParams.get('tab') as TabId;
-  const activeTab: TabId = tabParam || 'home';
+  const activeTab: TabId = tabParam || 'channels';
 
   const setTab = (tab: TabId) => {
     const params = new URLSearchParams(searchParams);
@@ -360,15 +350,13 @@ export function ChannelsPage() {
   return (
     <div className="h-full flex flex-col">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            Channels
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
-            Manage messaging channels and monitor their status
-          </p>
-        </div>
+      <PageHeader
+        page="/channels"
+        guide={{
+          open: activeTab === 'home',
+          onToggle: () => setTab(activeTab === 'home' ? 'channels' : 'home'),
+        }}
+      >
         <button
           onClick={() => setShowSetup(true)}
           className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-primary text-white rounded-md hover:bg-primary/90 transition-colors"
@@ -376,7 +364,7 @@ export function ChannelsPage() {
           <Plus className="w-3.5 h-3.5" />
           Add Channel
         </button>
-      </header>
+      </PageHeader>
 
       {/* Status summary bar */}
       <div className="flex items-center gap-4 px-6 py-2">
@@ -398,33 +386,10 @@ export function ChannelsPage() {
         </div>
       </div>
 
-      {/* Tab Bar */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
-        {(['home', 'channels'] as TabId[]).map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setTab(tab)}
-            className={`flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors -mb-px ${
-              activeTab === tab
-                ? 'border-primary text-primary'
-                : 'border-transparent text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary hover:border-border dark:hover:border-dark-border'
-            }`}
-          >
-            {tab === 'home' && <Home className="w-3.5 h-3.5" />}
-            {TAB_LABELS[tab]}
-          </button>
-        ))}
-      </div>
-
       {/* Home Tab */}
       {activeTab === 'home' && (
         <div className="flex-1 overflow-y-auto">
           <PageHomeTab
-            heroIcons={[
-              { icon: MessageSquare, color: 'text-primary bg-primary/10' },
-              { icon: Send, color: 'text-emerald-500 bg-emerald-500/10' },
-              { icon: Globe, color: 'text-violet-500 bg-violet-500/10' },
-            ]}
             title="Chat from Any Platform"
             subtitle="Connect messaging platforms to your AI — Telegram, WhatsApp, and more. Messages flow through the same intelligent pipeline."
             cta={{
@@ -435,28 +400,24 @@ export function ChannelsPage() {
             features={[
               {
                 icon: Globe,
-                color: 'text-blue-500 bg-blue-500/10',
                 title: 'Multi-Platform',
                 description:
                   'Connect Telegram, WhatsApp, and other messaging platforms from a single dashboard.',
               },
               {
                 icon: Inbox,
-                color: 'text-emerald-500 bg-emerald-500/10',
                 title: 'Unified Inbox',
                 description:
                   'All messages from every platform land in one inbox. Never miss a conversation.',
               },
               {
                 icon: Bot,
-                color: 'text-violet-500 bg-violet-500/10',
                 title: 'Bot Integration',
                 description:
                   'Your AI responds automatically through each platform using configured bot tokens.',
               },
               {
                 icon: Activity,
-                color: 'text-amber-500 bg-amber-500/10',
                 title: 'Message Pipeline',
                 description:
                   'Messages pass through middleware, context injection, and agent execution in a unified pipeline.',
@@ -489,9 +450,6 @@ export function ChannelsPage() {
                 onClick: () => setTab('channels'),
               },
             ]}
-            skipHomeChecked={skipHome}
-            onSkipHomeChange={onSkipHomeChange}
-            skipHomeLabel="Skip this screen and go directly to Channels"
           />
         </div>
       )}

@@ -6,6 +6,7 @@
  * - Soul / Crew / Claw: per-runner drill-down
  */
 
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useEffect, useCallback } from 'react';
 import {
   Activity,
@@ -87,10 +88,10 @@ interface ClawHealth extends RunnerHealth {
 type TabId = 'home' | 'soul' | 'crew' | 'claw';
 
 const TABS: { id: TabId; label: string; icon: React.ElementType }[] = [
-  { id: 'home', label: 'Home', icon: Home },
-  { id: 'soul', label: 'Soul', icon: Heart },
-  { id: 'crew', label: 'Crew', icon: Users },
-  { id: 'claw', label: 'Claw', icon: Zap },
+  { id: 'home', label: 'Overview', icon: Home },
+  { id: 'soul', label: 'Team', icon: Heart },
+  { id: 'crew', label: 'Crews', icon: Users },
+  { id: 'claw', label: 'Background jobs', icon: Zap },
 ];
 
 // ── Stat row component ─────────────────────────────────────────────────────────
@@ -215,7 +216,7 @@ function StatsCard({
   color: string;
 }) {
   return (
-    <div className="bg-card border border-border dark:border-dark-border rounded-lg p-4">
+    <div className="bg-bg-secondary border border-border dark:border-dark-border rounded-lg p-4">
       <div className="flex items-center gap-2 mb-2">
         <Icon className={`w-4 h-4 ${color}`} />
         <span className="text-xs text-muted">{label}</span>
@@ -313,7 +314,7 @@ function HomeTab({
           <div className="flex items-center gap-1.5">
             <Zap className="w-3.5 h-3.5 text-orange-500" />
             <span className="text-text-secondary font-medium">{claw.stats.total}</span>
-            <span className="text-text-muted">claws</span>
+            <span className="text-text-muted">jobs</span>
           </div>
         )}
         {totalCost > 0 && (
@@ -327,7 +328,7 @@ function HomeTab({
       {/* Runner cards grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         <RunnerCard
-          title="Soul Agents"
+          title="Team members"
           icon={Heart}
           iconColor="text-rose-500"
           stats={soul.stats ?? { totalCycles: 0, totalCost: 0, avgDurationMs: 0, failureRate: 0 }}
@@ -343,7 +344,7 @@ function HomeTab({
           onClick={() => onSelectTab('crew')}
         />
         <RunnerCard
-          title="Claw Runtime"
+          title="Background jobs"
           icon={Zap}
           iconColor="text-orange-500"
           stats={claw.stats ?? { total: 0, running: 0, totalCost: 0, totalCycles: 0 }}
@@ -359,7 +360,7 @@ function HomeTab({
             <div className="flex items-center gap-2 mb-3">
               <Heart className="w-4 h-4 text-rose-500" />
               <h3 className="text-sm font-semibold text-text-primary dark:text-dark-text-primary">
-                Soul Agents
+                Team members
               </h3>
             </div>
             <div className="space-y-1">
@@ -419,12 +420,12 @@ function HomeTab({
             <div className="flex items-center gap-2 mb-3">
               <Zap className="w-4 h-4 text-orange-500" />
               <h3 className="text-sm font-semibold text-text-primary dark:text-dark-text-primary">
-                Claw
+                Job
               </h3>
             </div>
             <div className="space-y-1">
               <StatRow
-                label="Total Claws"
+                label="Total jobs"
                 value={claw.stats.total.toString()}
                 icon={Zap}
                 color="text-orange-500"
@@ -543,7 +544,7 @@ function SoulTab({ stats, health }: { stats: SoulStats | null; health: SoulHealt
             {heartbeats.map((hb) => (
               <div
                 key={hb.id}
-                className="bg-card border border-border dark:border-dark-border rounded-lg p-4"
+                className="bg-bg-secondary border border-border dark:border-dark-border rounded-lg p-4"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
@@ -626,7 +627,7 @@ function CrewTab({ stats, health }: { stats: CrewStats | null; health: CrewHealt
             {Object.entries(stats.byStatus).map(([status, count]) => (
               <div
                 key={status}
-                className="bg-card border border-border dark:border-dark-border rounded-lg px-4 py-2"
+                className="bg-bg-secondary border border-border dark:border-dark-border rounded-lg px-4 py-2"
               >
                 <div className="text-xl font-semibold">{count}</div>
                 <div className="text-xs text-muted capitalize">{status}</div>
@@ -711,7 +712,7 @@ function ClawTab({ stats, health }: { stats: ClawStats | null; health: ClawHealt
       {stats && (
         <div className="grid grid-cols-4 gap-4">
           <StatsCard
-            label="Total Claws"
+            label="Total jobs"
             value={stats.total.toString()}
             icon={Zap}
             color="text-orange-500"
@@ -763,7 +764,7 @@ function ClawTab({ stats, health }: { stats: ClawStats | null; health: ClawHealt
             {Object.entries(stats.byMode).map(([mode, count]) => (
               <div
                 key={mode}
-                className="bg-card border border-border dark:border-dark-border rounded-lg px-4 py-2"
+                className="bg-bg-secondary border border-border dark:border-dark-border rounded-lg px-4 py-2"
               >
                 <div className="text-xl font-semibold">{count}</div>
                 <div className="text-xs text-muted capitalize">{mode}</div>
@@ -788,19 +789,19 @@ function ClawTab({ stats, health }: { stats: ClawStats | null; health: ClawHealt
 
       {/* Claw list */}
       <div>
-        <h3 className="text-sm font-medium mb-3">Claw Configurations</h3>
+        <h3 className="text-sm font-medium mb-3">Job settings</h3>
         {loading ? (
           <div className="flex items-center justify-center py-8">
             <div className="w-5 h-5 border-2 border-primary border-t-transparent rounded-full animate-spin" />
           </div>
         ) : claws.length === 0 ? (
-          <div className="text-center py-8 text-muted text-sm">No claws configured</div>
+          <div className="text-center py-8 text-muted text-sm">No jobs configured</div>
         ) : (
           <div className="space-y-2">
             {claws.map((claw) => (
               <div
                 key={claw.id}
-                className="bg-card border border-border dark:border-dark-border rounded-lg p-4"
+                className="bg-bg-secondary border border-border dark:border-dark-border rounded-lg p-4"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
@@ -911,15 +912,7 @@ export function AgentsObservabilityPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            Agent Observability
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
-            Soul · Crew · Claw — real-time monitoring
-          </p>
-        </div>
+      <PageHeader page="/agent-observability">
         <button
           onClick={loadAll}
           className="flex items-center gap-1.5 text-sm text-text-muted hover:text-primary transition-colors"
@@ -927,7 +920,7 @@ export function AgentsObservabilityPage() {
           <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
           Refresh
         </button>
-      </header>
+      </PageHeader>
 
       {/* Tab bar */}
       <div className="flex border-b border-border dark:border-dark-border px-6 overflow-x-auto">

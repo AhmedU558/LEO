@@ -154,7 +154,7 @@ export function RetryTimeoutFields({
 
   return (
     <div className="space-y-2 pt-3 border-t border-border dark:border-dark-border">
-      <div className="text-[10px] font-medium text-text-muted dark:text-dark-text-muted uppercase tracking-wider">
+      <div className="text-[10px] font-medium text-text-muted dark:text-dark-text-muted">
         Error Handling
       </div>
       <div className="flex items-center justify-between">

@@ -176,7 +176,7 @@ const NODE_ITEMS: SearchableItem[] = [
   {
     type: 'node',
     nodeType: 'clawNode',
-    label: 'Claw Agent',
+    label: 'Background job',
     icon: Bot,
     color: 'text-orange-500',
   },
@@ -351,9 +351,7 @@ export function NodeSearchPalette({
                       </span>
                     )}
                   </div>
-                  <span className="text-[10px] text-text-muted shrink-0 uppercase">
-                    {item.type}
-                  </span>
+                  <span className="text-[10px] text-text-muted shrink-0">{item.type}</span>
                 </button>
               );
             })

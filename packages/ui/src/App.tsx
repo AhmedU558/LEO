@@ -8,6 +8,9 @@ import { useAuth } from './hooks/useAuth';
 // Lazy-load ChatPage like all other pages — keeps main bundle under 500 KB
 const ChatPage = lazy(() => import('./pages/ChatPage').then((m) => ({ default: m.ChatPage })));
 
+const AutonomySettingsPage = lazy(() =>
+  import('./pages/autonomy/AutonomyPage').then((m) => ({ default: m.AutonomyPage }))
+);
 const TodayPage = lazy(() => import('./pages/TodayPage').then((m) => ({ default: m.TodayPage })));
 const PlacePage = lazy(() => import('./pages/PlacePage').then((m) => ({ default: m.PlacePage })));
 
@@ -224,13 +227,17 @@ function PageLoader() {
   );
 }
 
-/** Wraps a lazy page with Suspense + PageErrorBoundary */
-function page(children: ReactNode) {
+/** Shows the loader while a page arrives, and keeps its crash to itself */
+function PageFrame({ children }: { children: ReactNode }) {
   return (
-    <PageErrorBoundary>
+    <PageErrorBoundary address={useLocation().pathname}>
       <Suspense fallback={<PageLoader />}>{children}</Suspense>
     </PageErrorBoundary>
   );
+}
+
+function page(children: ReactNode) {
+  return <PageFrame>{children}</PageFrame>;
 }
 
 /** Redirects to /login if password is configured but user is not authenticated */
@@ -352,6 +359,7 @@ export function App() {
         <Route path="settings/tool-groups" element={page(<ToolGroupsPage />)} />
         <Route path="settings/workflow-tools" element={page(<WorkflowToolSettingsPage />)} />
         <Route path="settings/security" element={page(<SecurityPage />)} />
+        <Route path="settings/autonomy" element={page(<AutonomySettingsPage />)} />
         <Route path="settings/security-scanner" element={page(<SecurityDashboardPage />)} />
         <Route path="settings/action-ledger" element={page(<ActionLedgerPage />)} />
         <Route path="settings/system" element={page(<SystemPage />)} />

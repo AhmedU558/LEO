@@ -1,7 +1,7 @@
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router';
 import { useGateway } from '../hooks/useWebSocket';
-import { useSkipHome } from '../hooks/useSkipHome';
 import { workflowsApi } from '../api';
 import type { Workflow, WorkflowLog } from '../api';
 import {
@@ -16,7 +16,6 @@ import {
   AlertCircle,
   Copy,
   Upload,
-  Home,
   Layers,
   Shuffle,
   BarChart,
@@ -62,13 +61,7 @@ export function WorkflowsPage() {
   const toast = useToast();
   const { subscribe } = useGateway();
 
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'workflows',
-    defaultTab: 'workflows',
-    onNavigate: (tab) => setActiveTab(tab as TabId),
-  });
-
-  const [activeTab, setActiveTab] = useState<TabId>('home');
+  const [activeTab, setActiveTab] = useState<TabId>('workflows');
   const [workflows, setWorkflows] = useState<Workflow[]>([]);
   const [recentLogs, setRecentLogs] = useState<WorkflowLog[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -213,15 +206,18 @@ export function WorkflowsPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            Workflows
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
+      <PageHeader
+        page="/workflows"
+        note={
+          <>
             {workflows.length} workflow{workflows.length !== 1 ? 's' : ''}, {activeCount} active
-          </p>
-        </div>
+          </>
+        }
+        guide={{
+          open: activeTab === 'home',
+          onToggle: () => setActiveTab(activeTab === 'home' ? 'workflows' : 'home'),
+        }}
+      >
         <div className="flex items-center gap-2">
           <button
             onClick={handleImportFile}
@@ -238,11 +234,11 @@ export function WorkflowsPage() {
             New Workflow
           </button>
         </div>
-      </header>
+      </PageHeader>
 
       {/* Tab bar */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
-        {(['home', 'workflows', 'logs'] as TabId[]).map((tab) => (
+      <div className="flex flex-wrap border-b border-border dark:border-dark-border px-6">
+        {(['workflows', 'logs'] as TabId[]).map((tab) => (
           <button
             key={tab}
             onClick={() => {
@@ -255,7 +251,6 @@ export function WorkflowsPage() {
                 : 'border-transparent text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary hover:border-border dark:hover:border-dark-border'
             }`}
           >
-            {tab === 'home' && <Home className="w-3.5 h-3.5" />}
             {tab === 'logs' && <Activity className="w-3.5 h-3.5" />}
             {TAB_LABELS[tab]}
           </button>
@@ -266,42 +261,30 @@ export function WorkflowsPage() {
       {activeTab === 'home' && (
         <div className="flex-1 overflow-y-auto">
           <PageHomeTab
-            heroIcons={[
-              { icon: GitBranch, color: 'text-primary bg-primary/10' },
-              { icon: Play, color: 'text-emerald-500 bg-emerald-500/10' },
-              { icon: Layers, color: 'text-violet-500 bg-violet-500/10' },
-            ]}
             title="Build Multi-Step Workflows"
             subtitle="Workflows chain multiple actions into automated pipelines — from simple sequences to complex branching logic."
             cta={{ label: 'Create Workflow', icon: Plus, onClick: handleCreate }}
-            skipHomeChecked={skipHome}
-            onSkipHomeChange={onSkipHomeChange}
-            skipHomeLabel="Skip this screen and go directly to Workflows"
             features={[
               {
                 icon: GitBranch,
-                color: 'text-primary bg-primary/10',
                 title: 'Visual Editor',
                 description:
                   'Drag-and-drop workflow builder with a canvas to wire tools and actions together visually.',
               },
               {
                 icon: Layers,
-                color: 'text-violet-500 bg-violet-500/10',
                 title: 'Step Types',
                 description:
                   'Use chat, tool, condition, and transformation nodes to build any automation pipeline.',
               },
               {
                 icon: Shuffle,
-                color: 'text-emerald-500 bg-emerald-500/10',
                 title: 'Branching Logic',
                 description:
                   'Add conditional branches and parallel paths for complex decision-making workflows.',
               },
               {
                 icon: BarChart,
-                color: 'text-orange-500 bg-orange-500/10',
                 title: 'Execution Logs',
                 description:
                   'Track every workflow run with detailed step-by-step logs, timing, and error reporting.',

@@ -66,7 +66,7 @@ function ClawNodeComponent({ data, selected }: NodeProps<ClawNodeType>) {
         ${selected ? 'ring-2 ring-orange-500 ring-offset-1' : ''}
         ${status === 'running' ? 'animate-pulse' : ''}
         transition-all duration-200
-      `}
+`}
     >
       <Handle
         type="target"
@@ -85,10 +85,10 @@ function ClawNodeComponent({ data, selected }: NodeProps<ClawNodeType>) {
               {(data.label as string) || (data.name as string) || 'Claw Agent'}
             </span>
             <div className="flex items-center gap-1 mt-0.5">
-              <span className="inline-block px-1.5 py-0.5 text-[9px] font-bold rounded uppercase tracking-wide bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300">
+              <span className="inline-block px-1.5 py-0.5 text-[9px] font-bold rounded bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300">
                 {mode}
               </span>
-              <span className="inline-block px-1.5 py-0.5 text-[9px] font-bold rounded uppercase tracking-wide bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">
+              <span className="inline-block px-1.5 py-0.5 text-[9px] font-bold rounded bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">
                 {sandbox}
               </span>
             </div>

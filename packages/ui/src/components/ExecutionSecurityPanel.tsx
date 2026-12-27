@@ -197,7 +197,7 @@ export function ExecutionSecurityPanel() {
         >
           {/* Mode selector */}
           <div className="flex items-center gap-2">
-            <span className="text-[10px] text-text-muted dark:text-dark-text-muted uppercase tracking-wider font-medium w-[52px]">
+            <span className="text-[10px] text-text-muted dark:text-dark-text-muted font-medium w-[52px]">
               Mode
             </span>
             <div className="flex rounded-md overflow-hidden border border-border dark:border-dark-border">

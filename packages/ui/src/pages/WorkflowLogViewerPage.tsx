@@ -408,9 +408,7 @@ function NodeResultCard({
           {/* Error */}
           {result.error && (
             <div className="mt-2">
-              <div className="text-[10px] font-medium uppercase tracking-wider opacity-70 mb-1">
-                Error
-              </div>
+              <div className="text-[10px] font-medium opacity-70 mb-1">Error</div>
               <pre className="text-xs p-2 bg-black/5 dark:bg-white/5 rounded overflow-x-auto whitespace-pre-wrap">
                 {result.error}
               </pre>
@@ -420,9 +418,7 @@ function NodeResultCard({
           {/* Resolved Args */}
           {result.resolvedArgs && Object.keys(result.resolvedArgs).length > 0 && (
             <div>
-              <div className="text-[10px] font-medium uppercase tracking-wider opacity-70 mb-1">
-                Resolved Arguments
-              </div>
+              <div className="text-[10px] font-medium opacity-70 mb-1">Resolved Arguments</div>
               <div className="text-xs p-2 bg-black/5 dark:bg-white/5 rounded overflow-x-auto">
                 <JsonTreeView data={result.resolvedArgs} maxDepth={3} />
               </div>
@@ -432,9 +428,7 @@ function NodeResultCard({
           {/* Output */}
           {result.output !== undefined && (
             <div>
-              <div className="text-[10px] font-medium uppercase tracking-wider opacity-70 mb-1">
-                Output
-              </div>
+              <div className="text-[10px] font-medium opacity-70 mb-1">Output</div>
               <div className="text-xs p-2 bg-black/5 dark:bg-white/5 rounded overflow-x-auto max-h-64 overflow-y-auto">
                 {typeof result.output === 'string' ? (
                   <pre className="whitespace-pre-wrap">{result.output}</pre>

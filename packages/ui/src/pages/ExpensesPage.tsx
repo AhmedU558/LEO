@@ -1,3 +1,4 @@
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useEffect, useCallback } from 'react';
 import { useSearchParams, useNavigate } from 'react-router';
 import { useGateway } from '../hooks/useWebSocket';
@@ -17,7 +18,6 @@ import {
   BarChart,
   Sparkles,
   Layers,
-  Home,
   AlertTriangle,
 } from '../components/icons';
 import { useDialog } from '../components/ConfirmDialog';
@@ -29,7 +29,6 @@ import type {
   ExpenseSummaryResponse as SummaryResponse,
 } from '../api';
 import { useToast } from '../components/ToastProvider';
-import { useSkipHome } from '../hooks/useSkipHome';
 import { PageHomeTab } from '../components/PageHomeTab';
 import { EmptyState } from '../components/EmptyState';
 import { SkeletonCard } from '../components/Skeleton';
@@ -79,21 +78,15 @@ export function ExpensesPage() {
   const [editingExpense, setEditingExpense] = useState<ExpenseEntry | null>(null);
 
   type TabId = 'home' | 'expenses';
-  const TAB_LABELS: Record<TabId, string> = { home: 'Home', expenses: 'Expenses' };
 
   const tabParam = searchParams.get('tab') as TabId | null;
   const activeTab: TabId =
-    tabParam && (['home', 'expenses'] as string[]).includes(tabParam) ? tabParam : 'home';
+    tabParam && (['home', 'expenses'] as string[]).includes(tabParam) ? tabParam : 'expenses';
   const setTab = (tab: TabId) => {
     const params = new URLSearchParams(searchParams);
     params.set('tab', tab);
     navigate({ search: params.toString() }, { replace: true });
   };
-
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'expenses',
-    defaultTab: 'expenses',
-  });
 
   const fetchData = useCallback(async () => {
     setIsLoading(true);
@@ -176,15 +169,13 @@ export function ExpensesPage() {
     <div className="flex-1 overflow-auto">
       {/* Header */}
       <div className="sticky top-0 z-10 bg-bg-primary dark:bg-dark-bg-primary border-b border-border dark:border-dark-border">
-        <header className="flex items-center justify-between px-6 py-4">
-          <div>
-            <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-              Expenses
-            </h2>
-            <p className="text-sm text-text-muted dark:text-dark-text-muted">
-              Monthly expense tracking and analysis
-            </p>
-          </div>
+        <PageHeader
+          page="/expenses"
+          guide={{
+            open: activeTab === 'home',
+            onToggle: () => setTab(activeTab === 'home' ? 'expenses' : 'home'),
+          }}
+        >
           <div className="flex items-center gap-3">
             <button
               onClick={() => setShowAddForm(true)}
@@ -202,34 +193,11 @@ export function ExpensesPage() {
               <RefreshCw className={`w-5 h-5 ${isLoading ? 'animate-spin' : ''}`} />
             </button>
           </div>
-        </header>
-      </div>
-
-      {/* Tab Bar */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
-        {(['home', 'expenses'] as TabId[]).map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setTab(tab)}
-            className={`flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors -mb-px ${
-              activeTab === tab
-                ? 'border-primary text-primary'
-                : 'border-transparent text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary hover:border-border dark:hover:border-dark-border'
-            }`}
-          >
-            {tab === 'home' && <Home className="w-3.5 h-3.5" />}
-            {TAB_LABELS[tab]}
-          </button>
-        ))}
+        </PageHeader>
       </div>
 
       {activeTab === 'home' && (
         <PageHomeTab
-          heroIcons={[
-            { icon: Receipt, color: 'text-primary bg-primary/10' },
-            { icon: DollarSign, color: 'text-emerald-500 bg-emerald-500/10' },
-            { icon: BarChart, color: 'text-violet-500 bg-violet-500/10' },
-          ]}
           title="Track Your Expenses"
           subtitle="Log expenses, categorize spending, and get AI-powered insights on your financial habits."
           cta={{
@@ -240,31 +208,24 @@ export function ExpensesPage() {
               setShowAddForm(true);
             },
           }}
-          skipHomeChecked={skipHome}
-          onSkipHomeChange={onSkipHomeChange}
-          skipHomeLabel="Skip this screen and go directly to Expenses"
           features={[
             {
               icon: Plus,
-              color: 'text-primary bg-primary/10',
               title: 'Quick Entry',
               description: 'Log expenses in seconds with amount, category, and description.',
             },
             {
               icon: Layers,
-              color: 'text-emerald-500 bg-emerald-500/10',
               title: 'Categories',
               description: 'Organize spending by food, transport, utilities, and more.',
             },
             {
               icon: BarChart,
-              color: 'text-violet-500 bg-violet-500/10',
               title: 'Charts & Trends',
               description: 'Visualize monthly spending with interactive bar charts.',
             },
             {
               icon: Sparkles,
-              color: 'text-amber-500 bg-amber-500/10',
               title: 'AI Insights',
               description: 'Ask your AI for spending summaries and saving tips.',
             },

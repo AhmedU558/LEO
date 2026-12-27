@@ -6,6 +6,7 @@
  * plus error and stopped states.
  */
 
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useEffect, useCallback } from 'react';
 import { Copy, RefreshCw, ExternalLink, Shield, Wifi, WifiOff } from 'lucide-react';
 import { tunnelApi } from '../api';
@@ -424,21 +425,15 @@ export function TunnelPage() {
   // ---- Main render ----
 
   return (
-    <div className="p-4 md:p-6 max-w-2xl mx-auto">
-      <div className="mb-6">
-        <h1 className="text-xl font-bold text-text-primary dark:text-dark-text-primary">
-          Cloudflare Tunnel
-        </h1>
-        <p className="text-sm text-text-muted dark:text-dark-text-muted mt-0.5">
-          Expose your LEO gateway to the internet
-        </p>
+    <div>
+      <PageHeader page="/tunnel" />
+      <div className="max-w-2xl px-6 pb-6">
+        {wizardState === 'configure' && <ConfigureStep />}
+        {wizardState === 'starting' && <StartingStep />}
+        {wizardState === 'active' && <ActiveStep />}
+        {wizardState === 'stopped' && <StoppedStep />}
+        {wizardState === 'error' && <ErrorStep />}
       </div>
-
-      {wizardState === 'configure' && <ConfigureStep />}
-      {wizardState === 'starting' && <StartingStep />}
-      {wizardState === 'active' && <ActiveStep />}
-      {wizardState === 'stopped' && <StoppedStep />}
-      {wizardState === 'error' && <ErrorStep />}
     </div>
   );
 }

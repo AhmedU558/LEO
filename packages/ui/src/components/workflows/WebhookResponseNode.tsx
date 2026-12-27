@@ -98,7 +98,7 @@ function WebhookResponseNodeComponent({ data, selected }: NodeProps<WebhookRespo
         ${selected ? 'ring-2 ring-rose-500 ring-offset-1' : ''}
         ${status === 'running' ? 'animate-pulse' : ''}
         transition-all duration-200
-      `}
+`}
     >
       {/* Input Handle */}
       <Handle

@@ -5,9 +5,9 @@
  * and publish custom events via the WebSocket EventBusBridge.
  */
 
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useCallback, useMemo, useRef, useEffect } from 'react';
 import { useGateway } from '../hooks/useWebSocket';
-import { useSkipHome } from '../hooks/useSkipHome';
 import { useToast } from '../components/ToastProvider';
 import {
   MonitorCheck,
@@ -23,9 +23,6 @@ import {
   Zap,
   ChevronDown,
   ChevronRight,
-  Home,
-  Bell,
-  Eye,
   Wrench,
   AlertTriangle,
 } from '../components/icons';
@@ -74,24 +71,12 @@ const CATEGORY_COLORS: Record<string, string> = {
 
 type TabId = 'home' | 'monitor';
 
-const TAB_LABELS: Record<TabId, string> = {
-  home: 'Home',
-  monitor: 'Monitor',
-};
-
 // ============================================================================
 // Component
 // ============================================================================
 
 export function EventMonitorPage() {
-  const [activeTab, setActiveTab] = useState<TabId>('home');
-
-  // Skip home screen preference
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'eventmonitor',
-    defaultTab: 'monitor',
-    onNavigate: (tab) => setActiveTab(tab as TabId),
-  });
+  const [activeTab, setActiveTab] = useState<TabId>('monitor');
 
   const { send, subscribe, status } = useGateway();
   const toast = useToast();
@@ -272,16 +257,19 @@ export function EventMonitorPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            Event Monitor
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
+      <PageHeader
+        page="/event-monitor"
+        note={
+          <>
             Real-time EventBus bridge — {subscriptions.length} subscription
             {subscriptions.length !== 1 ? 's' : ''}, {events.length} events
-          </p>
-        </div>
+          </>
+        }
+        guide={{
+          open: activeTab === 'home',
+          onToggle: () => setActiveTab(activeTab === 'home' ? 'monitor' : 'home'),
+        }}
+      >
         <div className="flex items-center gap-2">
           <button
             onClick={() => setShowPublish(!showPublish)}
@@ -309,36 +297,14 @@ export function EventMonitorPage() {
             Clear
           </button>
         </div>
-      </header>
+      </PageHeader>
 
       {/* Tabs */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
-        {(['home', 'monitor'] as TabId[]).map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setActiveTab(tab)}
-            className={`flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors -mb-px ${
-              activeTab === tab
-                ? 'border-primary text-primary'
-                : 'border-transparent text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary hover:border-border dark:hover:border-dark-border'
-            }`}
-          >
-            {tab === 'home' && <Home className="w-3.5 h-3.5" />}
-            {tab === 'monitor' && <Activity className="w-3.5 h-3.5" />}
-            {TAB_LABELS[tab]}
-          </button>
-        ))}
-      </div>
 
       {/* Home Tab */}
       {activeTab === 'home' && (
         <div className="flex-1 overflow-y-auto p-6">
           <PageHomeTab
-            heroIcons={[
-              { icon: Activity, color: 'text-primary bg-primary/10' },
-              { icon: Bell, color: 'text-orange-500 bg-orange-500/10' },
-              { icon: Eye, color: 'text-violet-500 bg-violet-500/10' },
-            ]}
             title="Real-Time Event Monitor"
             subtitle="Watch system events as they happen — tool calls, agent actions, trigger executions, and errors in real time."
             cta={{
@@ -346,31 +312,24 @@ export function EventMonitorPage() {
               icon: Activity,
               onClick: () => setActiveTab('monitor'),
             }}
-            skipHomeChecked={skipHome}
-            onSkipHomeChange={onSkipHomeChange}
-            skipHomeLabel="Skip this screen and go directly to Monitor"
             features={[
               {
                 icon: Activity,
-                color: 'text-primary bg-primary/10',
                 title: 'Live Stream',
                 description: 'Watch events flow through the system in real time.',
               },
               {
                 icon: Filter,
-                color: 'text-orange-500 bg-orange-500/10',
                 title: 'Event Filtering',
                 description: 'Filter events by type, source, or pattern.',
               },
               {
                 icon: Wrench,
-                color: 'text-emerald-500 bg-emerald-500/10',
                 title: 'Tool Tracking',
                 description: 'Monitor tool calls and their results.',
               },
               {
                 icon: AlertTriangle,
-                color: 'text-violet-500 bg-violet-500/10',
                 title: 'Error Detection',
                 description: 'Spot errors and issues as they occur.',
               },
@@ -467,7 +426,7 @@ export function EventMonitorPage() {
             {/* Sidebar: Subscriptions */}
             <div className="w-64 border-r border-border dark:border-dark-border flex flex-col shrink-0">
               <div className="px-4 py-3 border-b border-border dark:border-dark-border">
-                <span className="text-xs font-semibold uppercase text-text-muted dark:text-dark-text-muted tracking-wider">
+                <span className="text-xs font-semibold text-text-muted dark:text-dark-text-muted">
                   Subscriptions
                 </span>
               </div>
@@ -520,7 +479,7 @@ export function EventMonitorPage() {
 
               {/* Quick patterns */}
               <div className="px-3 py-2 border-t border-border dark:border-dark-border">
-                <span className="text-[10px] font-semibold uppercase text-text-muted dark:text-dark-text-muted tracking-wider mb-1 block">
+                <span className="text-[10px] font-semibold text-text-muted dark:text-dark-text-muted mb-1 block">
                   Quick Add
                 </span>
                 <div className="flex flex-wrap gap-1">
@@ -590,7 +549,7 @@ export function EventMonitorPage() {
             {selectedEvent && (
               <div className="w-80 border-l border-border dark:border-dark-border flex flex-col shrink-0">
                 <div className="flex items-center justify-between px-4 py-3 border-b border-border dark:border-dark-border">
-                  <span className="text-xs font-semibold uppercase text-text-muted dark:text-dark-text-muted tracking-wider">
+                  <span className="text-xs font-semibold text-text-muted dark:text-dark-text-muted">
                     Event Detail
                   </span>
                   <button
@@ -608,7 +567,7 @@ export function EventMonitorPage() {
                     value={new Date(selectedEvent.timestamp).toLocaleString()}
                   />
                   <div>
-                    <span className="text-[10px] font-semibold uppercase text-text-muted dark:text-dark-text-muted tracking-wider block mb-1">
+                    <span className="text-[10px] font-semibold text-text-muted dark:text-dark-text-muted block mb-1">
                       Data
                     </span>
                     <pre className="p-2 bg-bg-primary dark:bg-dark-bg-primary rounded text-[11px] text-text-primary dark:text-dark-text-primary overflow-x-auto whitespace-pre-wrap break-words max-h-96">
@@ -679,7 +638,7 @@ function EventRow({
 function DetailField({ label, value, mono }: { label: string; value: string; mono?: boolean }) {
   return (
     <div>
-      <span className="text-[10px] font-semibold uppercase text-text-muted dark:text-dark-text-muted tracking-wider block mb-0.5">
+      <span className="text-[10px] font-semibold text-text-muted dark:text-dark-text-muted block mb-0.5">
         {label}
       </span>
       <span

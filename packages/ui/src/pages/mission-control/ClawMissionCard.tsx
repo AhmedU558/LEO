@@ -195,7 +195,7 @@ export function ClawMissionCard({
             <ActionBtn label="Stop" Icon={Square} tone="red" onClick={onStop} disabled={busy} />
           </>
         )}
-        {(reflectionPending || claw.session?.recentFailures?.length) && (
+        {(reflectionPending || (claw.session?.recentFailures?.length ?? 0) > 0) && (
           <ActionBtn
             label="Reset"
             Icon={RefreshCw}
@@ -243,7 +243,7 @@ export function ClawMissionCard({
           interrupt); message posts to /message (lands in inbox). */}
       {intervene !== 'closed' && (
         <div className="mt-2 p-2 rounded border border-purple-500/30 bg-purple-500/5">
-          <p className="text-[11px] uppercase tracking-wider font-semibold text-purple-500 mb-1.5">
+          <p className="text-[11px] font-semibold text-purple-500 mb-1.5">
             {intervene === 'intent' ? '↳ Queue next-cycle directive' : '✉ Send inbox message'}
           </p>
           <textarea

@@ -76,7 +76,10 @@ export function GlobalStatusBar({ agents, isRefreshing, isConnected }: Props) {
           {isConnected ? 'Live' : 'Offline'}
         </span>
       )}
-      <Link to="/autonomy" className="text-primary hover:text-primary-dark transition-colors">
+      <Link
+        to="/settings/autonomy"
+        className="text-primary hover:text-primary-dark transition-colors"
+      >
         Autonomy Settings →
       </Link>
     </div>

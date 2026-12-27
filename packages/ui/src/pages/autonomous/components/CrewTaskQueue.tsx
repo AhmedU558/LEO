@@ -205,7 +205,7 @@ export function CrewTaskQueue({ crewId }: Props) {
                         {task.taskName}
                       </span>
                       <span
-                        className={`text-[10px] px-1.5 py-0.5 rounded-full font-medium uppercase tracking-wide ${PRIORITY_BADGE_COLORS[task.priority]}`}
+                        className={`text-[10px] px-1.5 py-0.5 rounded-full font-medium ${PRIORITY_BADGE_COLORS[task.priority]}`}
                       >
                         {task.priority}
                       </span>

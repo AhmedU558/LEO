@@ -55,9 +55,9 @@ export function EmptyHint() {
   return (
     <div className="p-6 text-center rounded-lg border border-dashed border-border dark:border-dark-border">
       <Zap className="w-10 h-10 text-text-muted mx-auto mb-2 opacity-40" />
-      <p className="text-sm text-text-muted">No claws configured yet.</p>
+      <p className="text-sm text-text-muted">No jobs configured yet.</p>
       <Link to="/claws" className="text-xs text-primary hover:underline mt-2 inline-block">
-        Create your first claw →
+        Create your first job →
       </Link>
     </div>
   );
@@ -91,9 +91,7 @@ export function EscalationCard({
       <div className="flex items-start justify-between gap-2">
         <div className="flex-1 min-w-0">
           <p className="text-xs font-medium text-text-primary truncate">{claw.name}</p>
-          <p className="text-[11px] text-purple-500 uppercase tracking-wider font-semibold">
-            {esc.type}
-          </p>
+          <p className="text-[11px] text-purple-500 font-semibold">{esc.type}</p>
           <p className="text-xs text-text-secondary mt-1">{esc.reason}</p>
         </div>
         <AlertCircle className="w-4 h-4 text-purple-500 shrink-0" />

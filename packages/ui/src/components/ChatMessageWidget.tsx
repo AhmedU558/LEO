@@ -242,7 +242,7 @@ function MetricGrid({ data }: { data: unknown }) {
               className="rounded-md border border-border bg-bg-secondary/70 p-3 dark:border-dark-border dark:bg-dark-bg-secondary/70"
             >
               <div className="flex items-center justify-between gap-2">
-                <div className="text-xs font-medium uppercase tracking-wide text-text-muted dark:text-dark-text-muted">
+                <div className="text-xs font-medium text-text-muted dark:text-dark-text-muted">
                   {asText(item.label)}
                 </div>
                 <span className={`h-2 w-2 rounded-full ${classes.marker}`} />
@@ -414,7 +414,7 @@ function KeyValueWidget({ data }: { data: unknown }) {
               className="rounded-md border border-border bg-bg-secondary/70 px-3 py-2 dark:border-dark-border dark:bg-dark-bg-secondary/70"
             >
               {label && (
-                <dt className="text-xs font-medium uppercase tracking-wide text-text-muted dark:text-dark-text-muted">
+                <dt className="text-xs font-medium text-text-muted dark:text-dark-text-muted">
                   {label}
                 </dt>
               )}

@@ -16,9 +16,10 @@
  * without context-switching.
  */
 
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { Link } from 'react-router';
-import { Activity, RefreshCw, Zap } from '../components/icons';
+import { RefreshCw, Zap } from '../components/icons';
 import { clawsApi, type ClawConfig } from '../api';
 import { codingAgentsApi, type CodingAgentSession } from '../api/endpoints/coding-agents';
 import { useGateway } from '../hooks/useWebSocket';
@@ -70,7 +71,7 @@ export function MissionControlPage() {
       setClaws(clawRes.claws);
       setCodingSessions(sessionRes);
     } catch {
-      toast.error('Failed to load claws');
+      toast.error('Failed to load jobs');
     } finally {
       setIsLoading(false);
     }
@@ -190,66 +191,54 @@ export function MissionControlPage() {
   return (
     <div className="flex flex-col h-full overflow-hidden">
       {/* Page Header */}
-      <header className="px-6 py-4 border-b border-border dark:border-dark-border bg-bg-secondary dark:bg-dark-bg-secondary shrink-0">
-        <div className="flex items-center justify-between gap-4 flex-wrap">
-          <div>
-            <h1 className="text-xl font-semibold text-text-primary dark:text-dark-text-primary flex items-center gap-2">
-              <Activity className="w-5 h-5 text-primary" />
-              Mission Control
-            </h1>
-            <p className="text-sm text-text-muted dark:text-dark-text-muted">
-              Live operator view of every autonomous Claw — state, plans, escalations.
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setShowCreate(true)}
-              className="px-3 py-1.5 text-xs rounded-md bg-primary text-white hover:bg-primary/90 inline-flex items-center gap-1"
-            >
-              <Zap className="w-3.5 h-3.5" />+ New Claw
-            </button>
-            <button
-              type="button"
-              onClick={refresh}
-              className="px-3 py-1.5 text-xs rounded-md border border-border dark:border-dark-border hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary"
-            >
-              <RefreshCw className="w-3.5 h-3.5 inline mr-1" />
-              Refresh
-            </button>
-            <Link
-              to="/claws"
-              className="px-3 py-1.5 text-xs rounded-md border border-border dark:border-dark-border hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary"
-            >
-              Manage all
-            </Link>
-          </div>
+      <PageHeader page="/mission-control">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setShowCreate(true)}
+            className="px-3 py-1.5 text-xs rounded-md bg-primary text-white hover:bg-primary/90 inline-flex items-center gap-1"
+          >
+            <Zap className="w-3.5 h-3.5" />+ New job
+          </button>
+          <button
+            type="button"
+            onClick={refresh}
+            className="px-3 py-1.5 text-xs rounded-md border border-border dark:border-dark-border hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary"
+          >
+            <RefreshCw className="w-3.5 h-3.5 inline mr-1" />
+            Refresh
+          </button>
+          <Link
+            to="/claws"
+            className="px-3 py-1.5 text-xs rounded-md border border-border dark:border-dark-border hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary"
+          >
+            Manage all
+          </Link>
         </div>
-
-        {/* Fleet attention summary strip */}
-        <div className="mt-3 flex items-center gap-2 flex-wrap text-xs">
-          <span className="text-text-muted dark:text-dark-text-muted">
-            {claws.length} claw{claws.length === 1 ? '' : 's'}
+      </PageHeader>
+      {/* Fleet attention summary strip */}
+      <div className="flex px-6 pb-3 border-b border-border items-center gap-2 flex-wrap text-xs">
+        <span className="text-text-muted dark:text-dark-text-muted">
+          {claws.length} job{claws.length === 1 ? '' : 's'}
+        </span>
+        <FleetChip label="escalation" count={breakdown.escalation} tone="purple" />
+        <FleetChip label="reflecting" count={breakdown.reflection} tone="purple" />
+        <FleetChip label="stalled" count={breakdown.stalled} tone="red" />
+        <FleetChip label="failed" count={breakdown.failed} tone="amber" />
+        {breakdown.total === 0 && claws.length > 0 && (
+          <span className="px-2 py-0.5 rounded-full bg-green-500/15 text-green-500 font-semibold">
+            ✓ Fleet healthy
           </span>
-          <FleetChip label="escalation" count={breakdown.escalation} tone="purple" />
-          <FleetChip label="reflecting" count={breakdown.reflection} tone="purple" />
-          <FleetChip label="stalled" count={breakdown.stalled} tone="red" />
-          <FleetChip label="failed" count={breakdown.failed} tone="amber" />
-          {breakdown.total === 0 && claws.length > 0 && (
-            <span className="px-2 py-0.5 rounded-full bg-green-500/15 text-green-500 font-semibold">
-              ✓ Fleet healthy
-            </span>
-          )}
-        </div>
-      </header>
+        )}
+      </div>
 
       {/* 3-section body */}
       <div className="flex-1 overflow-y-auto p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* === Live Fleet (spans 2 cols on lg) === */}
         <section className="lg:col-span-2 space-y-3">
           <div className="flex items-center justify-between gap-3 flex-wrap">
-            <h2 className="text-sm font-semibold text-text-secondary dark:text-dark-text-secondary uppercase tracking-wider">
-              Live Fleet ({sorted.length}
+            <h2 className="text-sm font-semibold text-text-secondary dark:text-dark-text-secondary">
+              All jobs ({sorted.length}
               {claws.length !== sorted.length ? ` / ${claws.length}` : ''})
             </h2>
             <button
@@ -309,7 +298,7 @@ export function MissionControlPage() {
               <EmptyHint />
             ) : (
               <p className="text-xs text-text-muted p-3 rounded border border-dashed border-border dark:border-dark-border">
-                No claws match the current filter.
+                No jobs match the current filter.
               </p>
             )
           ) : (
@@ -404,7 +393,7 @@ export function MissionControlPage() {
         {/* === Right rail: escalations + activity === */}
         <aside className="space-y-6">
           <section>
-            <h2 className="text-sm font-semibold text-text-secondary dark:text-dark-text-secondary uppercase tracking-wider mb-3">
+            <h2 className="text-sm font-semibold text-text-secondary dark:text-dark-text-secondary mb-3">
               Escalations ({escalations.length})
             </h2>
             {escalations.length === 0 ? (
@@ -433,7 +422,7 @@ export function MissionControlPage() {
           </section>
 
           <section>
-            <h2 className="text-sm font-semibold text-text-secondary dark:text-dark-text-secondary uppercase tracking-wider mb-3">
+            <h2 className="text-sm font-semibold text-text-secondary dark:text-dark-text-secondary mb-3">
               Needs attention ({attentionEntries.length})
             </h2>
             {attentionEntries.length === 0 ? (
@@ -449,7 +438,7 @@ export function MissionControlPage() {
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-medium truncate">{entry.claw.name}</span>
                       <span
-                        className={`text-[10px] uppercase tracking-wider font-semibold shrink-0 ${
+                        className={`text-[10px] font-semibold shrink-0 ${
                           entry.reason === 'failed' ? 'text-amber-500' : 'text-red-500'
                         }`}
                       >
@@ -465,7 +454,7 @@ export function MissionControlPage() {
 
           <section>
             <div className="flex items-center justify-between mb-3">
-              <h2 className="text-sm font-semibold text-text-secondary dark:text-dark-text-secondary uppercase tracking-wider">
+              <h2 className="text-sm font-semibold text-text-secondary dark:text-dark-text-secondary">
                 Coding agents ({codingSessions.length})
               </h2>
               <Link to="/coding-agents" className="text-[11px] text-primary hover:underline">
@@ -498,7 +487,7 @@ export function MissionControlPage() {
           </section>
 
           <section>
-            <h2 className="text-sm font-semibold text-text-secondary dark:text-dark-text-secondary uppercase tracking-wider mb-3">
+            <h2 className="text-sm font-semibold text-text-secondary dark:text-dark-text-secondary mb-3">
               Recent plan activity
             </h2>
             {activity.length === 0 ? (

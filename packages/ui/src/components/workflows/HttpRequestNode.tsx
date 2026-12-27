@@ -94,7 +94,7 @@ function HttpRequestNodeComponent({ data, selected }: NodeProps<HttpRequestNodeT
         ${selected ? 'ring-2 ring-orange-500 ring-offset-1' : ''}
         ${status === 'running' ? 'animate-pulse' : ''}
         transition-all duration-200
-      `}
+`}
     >
       {/* Input Handle */}
       <Handle
@@ -108,7 +108,7 @@ function HttpRequestNodeComponent({ data, selected }: NodeProps<HttpRequestNodeT
         <div className="flex items-center gap-2">
           {/* Large method badge */}
           <span
-            className={`px-2 py-0.5 text-[10px] font-extrabold rounded ${mStyle.bg} ${mStyle.text} tracking-wider`}
+            className={`px-2 py-0.5 text-[10px] font-extrabold rounded ${mStyle.bg} ${mStyle.text}`}
           >
             {method}
           </span>

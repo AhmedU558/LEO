@@ -272,7 +272,7 @@ export function ProviderAuthPanel() {
           <p className="text-xs text-text-muted dark:text-dark-text-muted">
             Enter this code on the verification page:
           </p>
-          <p className="font-mono text-2xl tracking-widest text-text-primary dark:text-dark-text-primary">
+          <p className="font-mono text-2xl text-text-primary dark:text-dark-text-primary">
             {flow.start.userCode}
           </p>
           <div className="flex items-center gap-2 text-xs">

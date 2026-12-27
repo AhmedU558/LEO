@@ -200,7 +200,7 @@ export function ClawsWidget({ limit = 6 }: ClawsWidgetProps) {
         <div className="flex items-center gap-2 mb-4">
           <Zap className="w-4 h-4 text-primary" />
           <h3 className="text-sm font-medium text-text-primary dark:text-dark-text-primary">
-            Claws
+            Jobs
           </h3>
         </div>
         <div className="space-y-3">
@@ -218,7 +218,7 @@ export function ClawsWidget({ limit = 6 }: ClawsWidgetProps) {
         <div className="flex items-center gap-2 mb-4">
           <Zap className="w-4 h-4 text-primary" />
           <h3 className="text-sm font-medium text-text-primary dark:text-dark-text-primary">
-            Claws
+            Jobs
           </h3>
         </div>
         <div className="flex items-center gap-2 text-error text-sm">
@@ -236,13 +236,13 @@ export function ClawsWidget({ limit = 6 }: ClawsWidgetProps) {
           <div className="flex items-center gap-2">
             <Zap className="w-4 h-4 text-primary" />
             <h3 className="text-sm font-medium text-text-primary dark:text-dark-text-primary">
-              Claws
+              Jobs
             </h3>
           </div>
         </div>
         <div className="text-center py-6">
           <Zap className="w-8 h-8 text-text-muted dark:text-dark-text-muted mx-auto mb-2" />
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">No claws</p>
+          <p className="text-sm text-text-muted dark:text-dark-text-muted">No jobs</p>
           <Link to="/claws" className="text-xs text-primary hover:underline mt-2 inline-block">
             Create one
           </Link>
@@ -257,7 +257,7 @@ export function ClawsWidget({ limit = 6 }: ClawsWidgetProps) {
         <div className="flex items-center gap-2">
           <Zap className="w-4 h-4 text-primary" />
           <h3 className="text-sm font-medium text-text-primary dark:text-dark-text-primary">
-            Claws
+            Jobs
           </h3>
           <span className="text-xs text-text-muted dark:text-dark-text-muted">
             ({claws.length})
@@ -277,7 +277,7 @@ export function ClawsWidget({ limit = 6 }: ClawsWidgetProps) {
           {reflectionCount > 0 && (
             <span
               className="flex items-center gap-1 text-purple-500"
-              title="Claws with consecutive errors past the reflection threshold"
+              title="Jobs with consecutive errors past the reflection threshold"
             >
               <Brain className="w-3 h-3" />
               {reflectionCount} reflect

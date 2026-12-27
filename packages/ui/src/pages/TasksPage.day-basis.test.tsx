@@ -41,10 +41,6 @@ vi.mock('../components/ConfirmDialog', () => ({ useDialog: () => ({ confirm: vi.
 vi.mock('../components/ToastProvider', () => ({
   useToast: () => ({ success: vi.fn(), error: vi.fn() }),
 }));
-vi.mock('../hooks/useSkipHome', () => ({
-  useSkipHome: () => ({ skipHome: false, onSkipHomeChange: vi.fn() }),
-}));
-
 // Icons become <span data-icon="Name"> so the overdue glyph is queryable.
 vi.mock('../components/icons', async (importOriginal) => {
   const actual = (await importOriginal()) as Record<string, unknown>;

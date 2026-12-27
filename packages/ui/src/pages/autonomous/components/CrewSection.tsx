@@ -132,7 +132,7 @@ export function CrewSection({ crews, templates, onRefresh }: Props) {
     <div className="space-y-4">
       {/* Deploy button */}
       <div className="flex items-center justify-between">
-        <h2 className="text-sm font-medium text-text-muted dark:text-dark-text-muted uppercase tracking-wider">
+        <h2 className="text-sm font-medium text-text-muted dark:text-dark-text-muted">
           {crews.length} Crew{crews.length !== 1 ? 's' : ''}
         </h2>
         <button

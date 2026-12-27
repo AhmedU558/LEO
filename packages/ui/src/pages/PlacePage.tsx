@@ -1,14 +1,36 @@
-import { Link } from 'react-router';
+import { Link, useOutletContext } from 'react-router';
+import { CanUse, DoingNow, NeedsYou, useLeoStatus } from '../components/frame/LeoStatus';
 import { LogOut } from '../components/icons';
 import { NAV_DESCRIPTIONS } from '../constants/nav-descriptions';
 import { PLACES, type Place } from '../constants/nav-items';
 import { useAuth } from '../hooks/useAuth';
+import type { NeedItem } from '../hooks/useNeedsYou';
 
 const INTRO: Partial<Record<Place['id'], string>> = {
   work: 'Helpers, automations and everything LEO makes for you.',
   connect: 'What LEO can use: models, this PC, Chrome, apps and messages.',
   settings: 'You, safety, and how LEO runs.',
 };
+
+/** What is happening in this place right now. */
+function PlaceStatus({ id }: { id: 'work' | 'connect' }) {
+  const data = useLeoStatus();
+  const needs = useOutletContext<NeedItem[] | null>() ?? [];
+  return (
+    <div
+      className={`grid gap-x-10 gap-y-6 rounded-2xl bg-bg-secondary p-5 ${id === 'work' ? 'sm:grid-cols-2' : ''}`}
+    >
+      {id === 'work' ? (
+        <>
+          <DoingNow data={data} />
+          <NeedsYou needs={needs} />
+        </>
+      ) : (
+        <CanUse data={data} wide />
+      )}
+    </div>
+  );
+}
 
 /** The front page of a place: every page in it, with what each is for. */
 export function PlacePage({ id }: { id: Place['id'] }) {
@@ -21,6 +43,8 @@ export function PlacePage({ id }: { id: Place['id'] }) {
         <h1 className="text-3xl font-bold">{place.label}</h1>
         <p className="mt-1 text-text-secondary">{INTRO[id]}</p>
       </header>
+
+      {(id === 'work' || id === 'connect') && <PlaceStatus id={id} />}
 
       {place.groups.map((group) => (
         <section key={group.label} aria-label={group.label}>

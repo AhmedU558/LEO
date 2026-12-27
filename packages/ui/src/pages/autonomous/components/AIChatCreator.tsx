@@ -561,7 +561,7 @@ export function AIChatCreator({ onCreated, onClose }: Props) {
           provider,
           model,
         });
-        toast.success(`Soul agent "${config.name}" created!`);
+        toast.success(`Team member "${config.name}" created!`);
         onCreated();
       } catch (err) {
         const msg = err instanceof Error ? err.message : 'Failed to create agent';

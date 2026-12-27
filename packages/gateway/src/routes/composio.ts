@@ -47,7 +47,7 @@ composioRoutes.get('/status', (c) => {
     configured: composioService.isConfigured(),
     message: composioService.isConfigured()
       ? 'Composio is configured and ready'
-      : 'Composio API key not configured. Set it in Config Center → Composio.',
+      : 'Composio API key not configured. Set it in Settings → Service settings → Composio.',
   });
 });
 

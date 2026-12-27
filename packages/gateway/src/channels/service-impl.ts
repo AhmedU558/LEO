@@ -1044,7 +1044,7 @@ export class ChannelServiceImpl implements IChannelService {
         errMsg
       );
       const userMessage = isProviderError
-        ? 'No AI provider configured. Please set up an API key (e.g. OpenAI, Anthropic) in LEO Settings or Config Center.'
+        ? 'No AI provider configured. Please set up an API key (e.g. OpenAI, Anthropic) under Connect → API keys.'
         : 'Sorry, I encountered an internal error. Please try again.';
 
       // Surface the error to the user. If a progress ("Thinking...") placeholder

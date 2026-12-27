@@ -129,7 +129,7 @@ export function SubWorkflowConfigPanel({
       <div className="p-3 space-y-3">
         {/* Label */}
         <div className="space-y-1">
-          <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary uppercase tracking-wide">
+          <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary">
             Label
           </label>
           <input
@@ -144,7 +144,7 @@ export function SubWorkflowConfigPanel({
 
         {/* Description */}
         <div className="space-y-1">
-          <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary uppercase tracking-wide">
+          <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary">
             Description
           </label>
           <input
@@ -160,7 +160,7 @@ export function SubWorkflowConfigPanel({
 
         {/* Target Workflow */}
         <div className="space-y-1">
-          <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary uppercase tracking-wide">
+          <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary">
             Target Workflow
           </label>
           <select
@@ -179,7 +179,7 @@ export function SubWorkflowConfigPanel({
 
         {/* Max Depth */}
         <div className="space-y-1">
-          <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary uppercase tracking-wide">
+          <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary">
             Max Recursion Depth
           </label>
           <input
@@ -202,7 +202,7 @@ export function SubWorkflowConfigPanel({
         {/* Input Mapping */}
         <div className="space-y-1">
           <div className="flex items-center justify-between">
-            <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary uppercase tracking-wide">
+            <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary">
               Input Mapping
             </label>
             <button

@@ -152,7 +152,7 @@ export async function executeLlmNode(
       return {
         nodeId: node.id,
         status: 'error',
-        error: `No API key configured for provider "${effectiveProvider}". Set it in Settings → API Keys.`,
+        error: `No API key configured for provider "${effectiveProvider}". Set it in Connect → API keys.`,
         durationMs: Date.now() - startTime,
         startedAt: new Date(startTime).toISOString(),
         completedAt: new Date().toISOString(),

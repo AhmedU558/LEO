@@ -1,5 +1,6 @@
+import { PageHeader } from '../components/frame/PageHeader';
 import { useEffect, useState } from 'react';
-import { Bot, Play, Pause, Square, Activity, AlertCircle } from 'lucide-react';
+import { Play, Pause, Square, Activity, AlertCircle } from 'lucide-react';
 import { useToast } from '../components/ToastProvider';
 import type { AutonomousTask } from '../types/leo';
 
@@ -64,19 +65,7 @@ export function AutonomyPage() {
 
   return (
     <div className="flex flex-col h-full bg-bg-primary dark:bg-dark-bg-primary text-text-primary dark:text-dark-text-primary">
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border bg-bg-secondary dark:bg-dark-bg-secondary">
-        <div className="flex items-center gap-3">
-          <Bot className="w-5 h-5 text-accent" />
-          <div>
-            <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-              Advanced Autonomy
-            </h2>
-            <p className="text-sm text-text-muted dark:text-dark-text-muted">
-              Goal-driven autonomous agents with bounded budgets and strict security limits.
-            </p>
-          </div>
-        </div>
-      </header>
+      <PageHeader page="/autonomy" />
 
       <div className="flex-1 overflow-auto p-6">
         <div className="bg-bg-secondary border border-border rounded-lg p-4 mb-6">

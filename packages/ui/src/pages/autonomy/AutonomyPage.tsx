@@ -1,3 +1,4 @@
+import { PageHeader } from '../../components/frame/PageHeader';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useGateway } from '../../hooks/useWebSocket';
 import {
@@ -379,7 +380,25 @@ export function AutonomyPage() {
   );
 
   if (isLoading || !config) {
-    return <LoadingSpinner message="Loading autonomy settings..." />;
+    return (
+      <>
+        <PageHeader page="/settings/autonomy" />
+        {isLoading ? (
+          <LoadingSpinner message="Loading..." />
+        ) : (
+          <div role="alert" className="px-6 text-sm text-text-secondary">
+            <p>These settings could not be loaded. Nothing was changed.</p>
+            <button
+              type="button"
+              onClick={() => void fetchConfig()}
+              className="mt-3 rounded-lg border border-border px-4 py-2 font-medium text-text-primary hover:border-primary"
+            >
+              Try again
+            </button>
+          </div>
+        )}
+      </>
+    );
   }
 
   const currentLevel = levels.find((l) => l.level === config.level);
@@ -389,15 +408,7 @@ export function AutonomyPage() {
   return (
     <div className="flex flex-col h-full overflow-y-auto">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            Autonomy Settings
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
-            Control how autonomous the AI can be
-          </p>
-        </div>
+      <PageHeader page="/settings/autonomy">
         <button
           onClick={handleResetConfig}
           className="flex items-center gap-2 px-4 py-2 text-text-secondary dark:text-dark-text-secondary hover:bg-bg-tertiary dark:hover:bg-dark-bg-tertiary rounded-lg transition-colors"
@@ -405,7 +416,7 @@ export function AutonomyPage() {
           <RefreshCw className="w-4 h-4" />
           Reset to Defaults
         </button>
-      </header>
+      </PageHeader>
 
       <div className="flex-1 p-6 space-y-6">
         {/* Pulse Engine */}

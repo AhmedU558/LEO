@@ -2,6 +2,7 @@
  * PC Folders Page — choose which folders on this PC LEO may work in.
  */
 
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, type FormEvent } from 'react';
 import { pcFoldersApi } from '../api';
 import { FolderOpen, Trash2 } from '../components/icons';
@@ -37,14 +38,7 @@ export function PcFoldersPage() {
 
   return (
     <div className="flex flex-col h-full overflow-y-auto">
-      <header className="px-6 py-4 border-b border-border dark:border-dark-border">
-        <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-          PC Folders
-        </h2>
-        <p className="text-sm text-text-muted dark:text-dark-text-muted">
-          LEO can only use the folders you add here.
-        </p>
-      </header>
+      <PageHeader page="/settings/pc-folders" />
 
       <div className="p-6 max-w-2xl w-full space-y-6">
         <form onSubmit={add} className="space-y-2">

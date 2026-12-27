@@ -124,7 +124,7 @@ function StepTimeline({ steps }: { steps: OrchestrationStep[] }) {
           {expanded === step.index && (
             <div className="px-3 pb-3 space-y-2 border-t border-border dark:border-dark-border pt-2">
               <div>
-                <div className="text-[10px] font-semibold text-text-muted dark:text-dark-text-muted uppercase mb-0.5">
+                <div className="text-[10px] font-semibold text-text-muted dark:text-dark-text-muted mb-0.5">
                   Prompt
                 </div>
                 <p className="text-xs text-text-primary dark:text-dark-text-primary bg-bg-tertiary dark:bg-dark-bg-tertiary rounded p-2 whitespace-pre-wrap">
@@ -133,7 +133,7 @@ function StepTimeline({ steps }: { steps: OrchestrationStep[] }) {
               </div>
               {step.analysis && (
                 <div>
-                  <div className="text-[10px] font-semibold text-text-muted dark:text-dark-text-muted uppercase mb-0.5">
+                  <div className="text-[10px] font-semibold text-text-muted dark:text-dark-text-muted mb-0.5">
                     Analysis
                   </div>
                   <div className="text-xs space-y-1">

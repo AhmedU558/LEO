@@ -1,5 +1,5 @@
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useEffect, useCallback } from 'react';
-import { useSkipHome } from '../hooks/useSkipHome';
 import {
   Puzzle,
   Power,
@@ -13,8 +13,6 @@ import {
   Globe,
   AlertTriangle,
   Database,
-  Home,
-  Zap,
   Layers,
   Code,
 } from '../components/icons';
@@ -107,13 +105,7 @@ export function PluginsPage() {
   const [error, setError] = useState<string | null>(null);
   const [selectedPlugin, setSelectedPlugin] = useState<PluginInfo | null>(null);
   const [filter, setFilter] = useState<'all' | 'enabled' | 'disabled'>('all');
-  const [activeTab, setActiveTab] = useState<TabId>('home');
-
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'plugins',
-    defaultTab: 'installed',
-    onNavigate: (tab) => setActiveTab(tab as TabId),
-  });
+  const [activeTab, setActiveTab] = useState<TabId>('installed');
 
   useEffect(() => {
     fetchPlugins();
@@ -163,15 +155,13 @@ export function PluginsPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            Plugins
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
-            Extend your AI assistant with plugins
-          </p>
-        </div>
+      <PageHeader
+        page="/plugins"
+        guide={{
+          open: activeTab === 'home',
+          onToggle: () => setActiveTab(activeTab === 'home' ? 'installed' : 'home'),
+        }}
+      >
         <button
           onClick={() => {
             setIsLoading(true);
@@ -182,11 +172,11 @@ export function PluginsPage() {
         >
           <RefreshCw className="w-5 h-5" />
         </button>
-      </header>
+      </PageHeader>
 
       {/* Tab Bar */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
-        {(['home', 'installed', 'system'] as TabId[]).map((tab) => (
+      <div className="flex flex-wrap border-b border-border dark:border-dark-border px-6">
+        {(['installed', 'system'] as TabId[]).map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
@@ -196,7 +186,6 @@ export function PluginsPage() {
                 : 'border-transparent text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary hover:border-border dark:hover:border-dark-border'
             }`}
           >
-            {tab === 'home' && <Home className="w-3.5 h-3.5" />}
             {TAB_LABELS[tab]}
           </button>
         ))}
@@ -206,11 +195,6 @@ export function PluginsPage() {
       {activeTab === 'home' && (
         <div className="flex-1 overflow-y-auto">
           <PageHomeTab
-            heroIcons={[
-              { icon: Puzzle, color: 'text-violet-500 bg-violet-500/10' },
-              { icon: Settings, color: 'text-orange-500 bg-orange-500/10' },
-              { icon: Zap, color: 'text-emerald-500 bg-emerald-500/10' },
-            ]}
             title="Extend Your AI with Plugins"
             subtitle="Plugins add new capabilities — tools, routes, event handlers. Install system plugins or build your own."
             cta={{
@@ -218,34 +202,27 @@ export function PluginsPage() {
               icon: Puzzle,
               onClick: () => setActiveTab('installed'),
             }}
-            skipHomeChecked={skipHome}
-            onSkipHomeChange={onSkipHomeChange}
-            skipHomeLabel="Skip this screen and go directly to Plugins"
             features={[
               {
                 icon: Layers,
-                color: 'text-violet-500 bg-violet-500/10',
                 title: 'Modular Architecture',
                 description:
                   'Each plugin is self-contained with its own tools, handlers, and configuration. Enable or disable without affecting other plugins.',
               },
               {
                 icon: Shield,
-                color: 'text-blue-500 bg-blue-500/10',
                 title: 'System Plugins',
                 description:
                   'Pre-built plugins for common tasks — productivity, integrations, data management, and more.',
               },
               {
                 icon: Code,
-                color: 'text-emerald-500 bg-emerald-500/10',
                 title: 'Event Hooks',
                 description:
                   'Plugins can listen and react to system events, enabling powerful automation and cross-plugin communication.',
               },
               {
                 icon: RefreshCw,
-                color: 'text-orange-500 bg-orange-500/10',
                 title: 'Hot Reload',
                 description:
                   'Enable, disable, or reconfigure plugins on the fly without restarting the system.',
@@ -932,7 +909,7 @@ function PluginDetailModal({ plugin, onClose, onToggle, onPluginUpdated }: Plugi
                   )}
                   {plugin.requiredServices.some((s) => !s.isConfigured) && (
                     <p className="text-sm text-warning mt-2">
-                      Some services need configuration in Config Center.
+                      Some services need configuration in Service settings.
                     </p>
                   )}
                 </>

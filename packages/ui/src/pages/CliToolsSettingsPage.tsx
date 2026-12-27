@@ -5,11 +5,11 @@
  * Accessible at /settings/cli-tools.
  */
 
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
-import { Link, useSearchParams } from 'react-router';
+import { useSearchParams } from 'react-router';
 import { useToast } from '../components/ToastProvider';
-import { useSkipHome } from '../hooks/useSkipHome';
 import {
   RefreshCw,
   CheckCircle2,
@@ -23,11 +23,9 @@ import {
   Trash2,
   X,
   Terminal,
-  Wrench,
   Settings,
   Lock,
   Code,
-  Home,
 } from '../components/icons';
 import { cliToolsApi } from '../api';
 import { PageHomeTab } from '../components/PageHomeTab';
@@ -100,7 +98,6 @@ const POLICY_INDICATOR: Record<CliToolPolicy, { icon: string; color: string; lab
 // =============================================================================
 
 type TabId = 'home' | 'settings';
-const TAB_LABELS: Record<TabId, string> = { home: 'Home', settings: 'Settings' };
 
 // =============================================================================
 // Component
@@ -108,13 +105,8 @@ const TAB_LABELS: Record<TabId, string> = { home: 'Home', settings: 'Settings' }
 
 export function CliToolsSettingsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const activeTab = (searchParams.get('tab') as TabId) || 'home';
-  const setActiveTab = (t: TabId) => setSearchParams(t === 'home' ? {} : { tab: t });
-
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'clitools',
-    defaultTab: 'settings',
-  });
+  const activeTab = (searchParams.get('tab') as TabId) || 'settings';
+  const setActiveTab = (t: TabId) => setSearchParams(t === 'settings' ? {} : { tab: t });
 
   const toast = useToast();
   const [tools, setTools] = useState<CliToolStatus[]>([]);
@@ -228,28 +220,25 @@ export function CliToolsSettingsPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-12">
-        <div className="h-6 w-6 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-      </div>
+      <>
+        <PageHeader page="/settings/cli-tools" />
+        <div className="flex items-center justify-center py-12">
+          <div className="h-6 w-6 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+        </div>
+      </>
     );
   }
 
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            CLI Tools
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
-            Manage CLI tools the AI can discover, execute, and install.{' '}
-            <Link to="/autonomy" className="text-primary hover:underline">
-              Autonomy settings
-            </Link>{' '}
-            control the global approval level.
-          </p>
-        </div>
+      <PageHeader
+        page="/settings/cli-tools"
+        guide={{
+          open: activeTab === 'home',
+          onToggle: () => setActiveTab(activeTab === 'home' ? 'settings' : 'home'),
+        }}
+      >
         <div className="flex items-center gap-2">
           <button
             onClick={() => setShowAddModal(true)}
@@ -261,74 +250,46 @@ export function CliToolsSettingsPage() {
           <button
             onClick={handleRefresh}
             disabled={refreshing}
-            className="flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm hover:bg-accent"
+            className="flex items-center gap-2 rounded-lg border border-border bg-bg-secondary px-3 py-2 text-sm hover:bg-accent"
           >
             <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
             Refresh
           </button>
         </div>
-      </header>
+      </PageHeader>
 
       {/* URL-based tabs */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
-        {(['home', 'settings'] as TabId[]).map((t) => (
-          <button
-            key={t}
-            onClick={() => setActiveTab(t)}
-            className={`flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors -mb-px ${
-              activeTab === t
-                ? 'border-primary text-primary'
-                : 'border-transparent text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary hover:border-border dark:hover:border-dark-border'
-            }`}
-          >
-            {t === 'home' && <Home className="w-3.5 h-3.5" />}
-            {TAB_LABELS[t]}
-          </button>
-        ))}
-      </div>
 
       {/* Tab content */}
       <div className="flex-1 min-h-0 overflow-y-auto">
         {/* Home Tab */}
         {activeTab === 'home' && (
           <PageHomeTab
-            heroIcons={[
-              { icon: Terminal, color: 'text-primary bg-primary/10' },
-              { icon: Wrench, color: 'text-orange-500 bg-orange-500/10' },
-              { icon: Settings, color: 'text-violet-500 bg-violet-500/10' },
-            ]}
-            title="Configure CLI Tools"
+            title="Programs LEO may run"
             subtitle="Manage which command-line tools your AI can access — shells, package managers, system utilities, and custom scripts."
             cta={{
               label: 'View Settings',
               icon: Settings,
               onClick: () => setActiveTab('settings'),
             }}
-            skipHomeChecked={skipHome}
-            onSkipHomeChange={onSkipHomeChange}
-            skipHomeLabel="Skip this screen and go directly to Settings"
             features={[
               {
                 icon: Terminal,
-                color: 'text-blue-500 bg-blue-500/10',
                 title: 'Tool Registry',
                 description: 'Browse and manage all discovered CLI tools in one place.',
               },
               {
                 icon: Lock,
-                color: 'text-violet-500 bg-violet-500/10',
                 title: 'Permission Control',
                 description: 'Set per-tool policies: allowed, prompt, or blocked.',
               },
               {
                 icon: Code,
-                color: 'text-green-500 bg-green-500/10',
                 title: 'Custom Scripts',
                 description: 'Register your own CLI tools and custom scripts.',
               },
               {
                 icon: Shield,
-                color: 'text-amber-500 bg-amber-500/10',
                 title: 'Sandboxing',
                 description: 'Risk-level classification ensures safe tool execution.',
               },
@@ -357,26 +318,26 @@ export function CliToolsSettingsPage() {
         {/* Settings Tab */}
         {activeTab === 'settings' && (
           <>
-            <div className="p-6 max-w-5xl mx-auto space-y-6">
+            <div className="p-6 max-w-5xl space-y-6">
               {/* Stats */}
               <div className="grid grid-cols-3 gap-4">
-                <div className="rounded-lg border border-border bg-card p-4">
+                <div className="rounded-lg border border-border bg-bg-secondary p-4">
                   <div className="text-2xl font-bold">{tools.length}</div>
-                  <div className="text-sm text-muted-foreground">Total Tools</div>
+                  <div className="text-sm text-text-muted">Total Tools</div>
                 </div>
-                <div className="rounded-lg border border-border bg-card p-4">
+                <div className="rounded-lg border border-border bg-bg-secondary p-4">
                   <div className="text-2xl font-bold text-green-400">{installed}</div>
-                  <div className="text-sm text-muted-foreground">Installed</div>
+                  <div className="text-sm text-text-muted">Installed</div>
                 </div>
-                <div className="rounded-lg border border-border bg-card p-4">
+                <div className="rounded-lg border border-border bg-bg-secondary p-4">
                   <div className="text-2xl font-bold text-blue-400">{npxOnly}</div>
-                  <div className="text-sm text-muted-foreground">npx Available</div>
+                  <div className="text-sm text-text-muted">npx Available</div>
                 </div>
               </div>
 
               {/* Quick Actions */}
-              <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-card/50 p-3">
-                <span className="text-xs font-medium text-muted-foreground">Quick actions:</span>
+              <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-bg-secondary/50 p-3">
+                <span className="text-xs font-medium text-text-muted">Quick actions:</span>
                 <button
                   onClick={() => handleBatchPolicy('low', 'allowed')}
                   className="rounded border border-green-500/30 px-2 py-1 text-xs text-green-400 hover:bg-green-500/10"
@@ -398,7 +359,7 @@ export function CliToolsSettingsPage() {
               </div>
 
               {/* Policy legend */}
-              <div className="flex items-center gap-4 text-xs text-muted-foreground">
+              <div className="flex items-center gap-4 text-xs text-text-muted">
                 {POLICY_OPTIONS.map((opt) => (
                   <span key={opt.value} className="flex items-center gap-1">
                     <span className={POLICY_INDICATOR[opt.value].color}>
@@ -413,21 +374,21 @@ export function CliToolsSettingsPage() {
               {/* Filters */}
               <div className="flex flex-wrap items-center gap-3">
                 <div className="relative flex-1">
-                  <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                  <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" />
                   <input
                     type="text"
                     placeholder="Search tools..."
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    className="w-full rounded-lg border border-border bg-card py-2 pl-10 pr-3 text-sm"
+                    className="w-full rounded-lg border border-border bg-bg-secondary py-2 pl-10 pr-3 text-sm"
                   />
                 </div>
-                <div className="flex items-center gap-1">
-                  <Filter className="h-4 w-4 text-muted-foreground" />
+                <div className="flex flex-wrap items-center gap-1">
+                  <Filter className="h-4 w-4 text-text-muted" />
                   <select
                     value={categoryFilter}
                     onChange={(e) => setCategoryFilter(e.target.value as CliToolCategory | 'all')}
-                    className="rounded-lg border border-border bg-card px-3 py-2 text-sm"
+                    className="rounded-lg border border-border bg-bg-secondary px-3 py-2 text-sm"
                   >
                     <option value="all">All Categories</option>
                     {Object.entries(CATEGORY_LABELS).map(([key, label]) => (
@@ -446,7 +407,7 @@ export function CliToolsSettingsPage() {
                   <div className="overflow-hidden rounded-lg border border-border">
                     <table className="w-full text-sm">
                       <thead>
-                        <tr className="border-b border-border bg-card/50">
+                        <tr className="border-b border-border bg-bg-secondary/50">
                           <th className="px-4 py-2 text-left font-medium">Tool</th>
                           <th className="px-4 py-2 text-left font-medium">Status</th>
                           <th className="px-4 py-2 text-left font-medium">Version</th>
@@ -465,7 +426,7 @@ export function CliToolsSettingsPage() {
                               <tr key={tool.name} className="border-b border-border last:border-0">
                                 <td className="px-4 py-3">
                                   <div className="font-medium">{tool.displayName}</div>
-                                  <div className="text-xs text-muted-foreground">
+                                  <div className="text-xs text-text-muted">
                                     {tool.name}
                                     {tool.source === 'custom' && (
                                       <span className="ml-1 rounded bg-blue-500/20 px-1 text-blue-400">
@@ -486,15 +447,13 @@ export function CliToolsSettingsPage() {
                                       npx
                                     </span>
                                   ) : (
-                                    <span className="inline-flex items-center gap-1 text-muted-foreground">
+                                    <span className="inline-flex items-center gap-1 text-text-muted">
                                       <XCircle className="h-4 w-4" />
                                       Missing
                                     </span>
                                   )}
                                 </td>
-                                <td className="px-4 py-3 text-muted-foreground">
-                                  {tool.version || '-'}
-                                </td>
+                                <td className="px-4 py-3 text-text-muted">{tool.version || '-'}</td>
                                 <td className="px-4 py-3">
                                   <span
                                     className={`inline-block rounded px-2 py-0.5 text-xs font-medium ${RISK_COLORS[tool.riskLevel]}`}
@@ -508,7 +467,7 @@ export function CliToolsSettingsPage() {
                                     onChange={(e) =>
                                       handlePolicyChange(tool.name, e.target.value as CliToolPolicy)
                                     }
-                                    className="rounded border border-border bg-card px-2 py-1 text-xs"
+                                    className="rounded border border-border bg-bg-secondary px-2 py-1 text-xs"
                                   >
                                     {POLICY_OPTIONS.map((opt) => (
                                       <option key={opt.value} value={opt.value}>
@@ -558,7 +517,7 @@ export function CliToolsSettingsPage() {
               ))}
 
               {filteredTools.length === 0 && (
-                <div className="flex flex-col items-center py-12 text-muted-foreground">
+                <div className="flex flex-col items-center py-12 text-text-muted">
                   <Shield className="mb-2 h-8 w-8" />
                   <p>No tools match your filters</p>
                 </div>
@@ -638,7 +597,7 @@ function AddCustomToolModal({ onClose, onAdded }: { onClose: () => void; onAdded
         <form onSubmit={handleSubmit} className="space-y-4 p-4">
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="mb-1 block text-xs font-medium text-muted-foreground">
+              <label className="mb-1 block text-xs font-medium text-text-muted">
                 Tool ID (slug)
               </label>
               <input
@@ -648,27 +607,25 @@ function AddCustomToolModal({ onClose, onAdded }: { onClose: () => void; onAdded
                   updateField('name', e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, ''))
                 }
                 placeholder="my-tool"
-                className="w-full rounded border border-border bg-background px-3 py-2 text-sm"
+                className="w-full rounded border border-border bg-bg-primary px-3 py-2 text-sm"
                 required
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-muted-foreground">
-                Display Name
-              </label>
+              <label className="mb-1 block text-xs font-medium text-text-muted">Display Name</label>
               <input
                 type="text"
                 value={form.displayName}
                 onChange={(e) => updateField('displayName', e.target.value)}
                 placeholder="My Tool"
-                className="w-full rounded border border-border bg-background px-3 py-2 text-sm"
+                className="w-full rounded border border-border bg-bg-primary px-3 py-2 text-sm"
                 required
               />
             </div>
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-muted-foreground">
+            <label className="mb-1 block text-xs font-medium text-text-muted">
               Binary Name (must be in PATH)
             </label>
             <input
@@ -676,33 +633,29 @@ function AddCustomToolModal({ onClose, onAdded }: { onClose: () => void; onAdded
               value={form.binaryName}
               onChange={(e) => updateField('binaryName', e.target.value)}
               placeholder="my-tool"
-              className="w-full rounded border border-border bg-background px-3 py-2 text-sm"
+              className="w-full rounded border border-border bg-bg-primary px-3 py-2 text-sm"
               required
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-muted-foreground">
-              Description
-            </label>
+            <label className="mb-1 block text-xs font-medium text-text-muted">Description</label>
             <input
               type="text"
               value={form.description}
               onChange={(e) => updateField('description', e.target.value)}
               placeholder="What does this tool do?"
-              className="w-full rounded border border-border bg-background px-3 py-2 text-sm"
+              className="w-full rounded border border-border bg-bg-primary px-3 py-2 text-sm"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="mb-1 block text-xs font-medium text-muted-foreground">
-                Category
-              </label>
+              <label className="mb-1 block text-xs font-medium text-text-muted">Category</label>
               <select
                 value={form.category}
                 onChange={(e) => updateField('category', e.target.value)}
-                className="w-full rounded border border-border bg-background px-3 py-2 text-sm"
+                className="w-full rounded border border-border bg-bg-primary px-3 py-2 text-sm"
               >
                 {Object.entries(CATEGORY_LABELS).map(([key, label]) => (
                   <option key={key} value={key}>
@@ -712,13 +665,11 @@ function AddCustomToolModal({ onClose, onAdded }: { onClose: () => void; onAdded
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-muted-foreground">
-                Risk Level
-              </label>
+              <label className="mb-1 block text-xs font-medium text-text-muted">Risk Level</label>
               <select
                 value={form.riskLevel}
                 onChange={(e) => updateField('riskLevel', e.target.value)}
-                className="w-full rounded border border-border bg-background px-3 py-2 text-sm"
+                className="w-full rounded border border-border bg-bg-primary px-3 py-2 text-sm"
               >
                 <option value="low">Low</option>
                 <option value="medium">Medium</option>

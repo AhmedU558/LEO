@@ -413,7 +413,7 @@ export function McpServerWizard({ onComplete, onCancel }: Props) {
               onClick={() => navigate('/settings/mcp-servers')}
               className="px-4 py-2 text-sm rounded-lg bg-primary text-white hover:bg-primary/90 transition-colors"
             >
-              View MCP Servers
+              View add-ons
             </button>
             <button
               onClick={() => navigate(CHAT_PATH)}

@@ -1,3 +1,4 @@
+import { PageHeader } from '../components/frame/PageHeader';
 import { useEffect, useState } from 'react';
 import { Monitor, Play, Square, Globe, Keyboard, MousePointer2 } from 'lucide-react';
 import { useToast } from '../components/ToastProvider';
@@ -75,19 +76,7 @@ export function ComputerControlPage() {
 
   return (
     <div className="flex flex-col h-full bg-bg-primary dark:bg-dark-bg-primary text-text-primary dark:text-dark-text-primary">
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border bg-bg-secondary dark:bg-dark-bg-secondary">
-        <div className="flex items-center gap-3">
-          <Monitor className="w-5 h-5 text-accent" />
-          <div>
-            <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-              Computer Control
-            </h2>
-            <p className="text-sm text-text-muted dark:text-dark-text-muted">
-              Browser and local computer task execution sessions.
-            </p>
-          </div>
-        </div>
-      </header>
+      <PageHeader page="/computer" />
 
       <div className="flex-1 overflow-auto p-6">
         <div className="bg-bg-secondary border border-border rounded-lg p-4 mb-6">

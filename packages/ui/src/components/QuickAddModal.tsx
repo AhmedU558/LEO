@@ -365,9 +365,7 @@ export function QuickAddGrid({ onCreated }: QuickAddGridProps) {
   return (
     <>
       <div className="space-y-2">
-        <h4 className="text-xs font-medium text-text-muted dark:text-dark-text-muted uppercase tracking-wider">
-          Quick Add
-        </h4>
+        <h4 className="text-xs font-medium text-text-muted dark:text-dark-text-muted">Quick Add</h4>
         <div className="grid grid-cols-3 gap-1.5">
           {QUICK_ADD_ITEMS.map(({ type, icon: Icon, label, color }) => (
             <button

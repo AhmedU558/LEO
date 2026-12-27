@@ -4,6 +4,7 @@
  * Follows the app's page convention: header -> tab bar -> PageHomeTab / content.
  */
 
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useSearchParams } from 'react-router';
 import { useGateway } from '../hooks/useWebSocket';
@@ -111,7 +112,7 @@ export function ClawsPage() {
       setNeedsAttentionCount(stats.needsAttention ?? 0);
       if (stats.llmConcurrency) setLlmConcurrency(stats.llmConcurrency);
     } catch {
-      toast.error('Failed to load claws');
+      toast.error('Failed to load jobs');
     } finally {
       setIsLoading(false);
     }
@@ -292,18 +293,16 @@ export function ClawsPage() {
         openClawDetail={openClawDetail}
       />
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary flex items-center gap-2">
-            <Zap className="w-5 h-5 text-primary" />
-            Claws
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
-            {claws.length} claw{claws.length !== 1 ? 's' : ''}
-            {runningCount > 0 && ` \u00B7 ${runningCount} running`}
-            {needsAttentionCount > 0 && ` \u00B7 ${needsAttentionCount} needs attention`}
-          </p>
-        </div>
+      <PageHeader
+        page="/claws"
+        note={
+          <>
+            {claws.length} job{claws.length !== 1 ? 's' : ''}
+            {runningCount > 0 && `, ${runningCount} running`}
+            {needsAttentionCount > 0 && `, ${needsAttentionCount} waiting for you`}
+          </>
+        }
+      >
         <div className="flex items-center gap-2">
           {/* View mode toggle — persists per-user in localStorage. */}
           <div
@@ -353,10 +352,10 @@ export function ClawsPage() {
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary text-white text-sm font-medium hover:bg-primary/90 transition-colors"
           >
             <Plus className="w-4 h-4" />
-            New Claw
+            New job
           </button>
         </div>
-      </header>
+      </PageHeader>
 
       {/* LLM Concurrency Slots Bar — always visible, skeleton while loading */}
       <ConcurrencyBar
@@ -378,12 +377,10 @@ export function ClawsPage() {
 
       {/* Live Output Feed — collapsed strip showing real-time claw output */}
       {outputFeed.length > 0 && (
-        <div className="border-b border-border dark:border-dark-border bg-[#0d0d0d] max-h-40 overflow-y-auto">
-          <div className="flex items-center gap-2 px-6 py-1.5 border-b border-[#1a1a1a]">
+        <div className="border-b border-border dark:border-dark-border bg-gray-950 max-h-40 overflow-y-auto">
+          <div className="flex items-center gap-2 px-6 py-1.5 border-b border-gray-800">
             <Terminal className="w-3 h-3 text-gray-500 shrink-0" />
-            <span className="text-[10px] font-mono text-gray-500 uppercase tracking-wider shrink-0">
-              Live Output
-            </span>
+            <span className="text-[10px] font-mono text-gray-500 shrink-0">Live Output</span>
             <span className="text-[10px] font-mono text-gray-600 shrink-0">
               {outputFeed.length} event{outputFeed.length !== 1 ? 's' : ''}
             </span>
@@ -426,7 +423,7 @@ export function ClawsPage() {
       )}
 
       {/* Tab Bar */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
+      <div className="flex flex-wrap border-b border-border dark:border-dark-border px-6">
         {(['home', 'claws'] as PageTab[]).map((tab) => (
           <button
             key={tab}
@@ -439,7 +436,7 @@ export function ClawsPage() {
           >
             {tab === 'home' && <Home className="w-3.5 h-3.5" />}
             {tab === 'claws' && <Activity className="w-3.5 h-3.5" />}
-            {tab === 'home' ? 'Home' : 'Claws'}
+            {tab === 'home' ? 'Overview' : 'Jobs'}
           </button>
         ))}
       </div>
@@ -461,9 +458,9 @@ export function ClawsPage() {
           ) : claws.length === 0 ? (
             <EmptyState
               icon={Zap}
-              title="No claws yet"
-              description="Create your first Claw agent to start autonomous task execution."
-              action={{ label: 'Create Claw', onClick: () => setShowCreate(true) }}
+              title="No jobs yet"
+              description="Give LEO something long to work on by itself."
+              action={{ label: 'Create job', onClick: () => setShowCreate(true) }}
             />
           ) : (
             <div className="space-y-4">
@@ -595,7 +592,7 @@ export function ClawsPage() {
                         Needs attention
                       </p>
                       <p className="text-xs text-amber-700/70 dark:text-amber-300/70">
-                        {recommendations.length} claw{recommendations.length === 1 ? '' : 's'} have
+                        {recommendations.length} job{recommendations.length === 1 ? '' : 's'} have
                         diagnostics or contract suggestions.
                       </p>
                     </div>

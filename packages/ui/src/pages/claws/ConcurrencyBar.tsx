@@ -28,7 +28,7 @@ const SlotBox = memo(function SlotBox({ slot }: { slot: Slot }) {
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
           </span>
           <span
-            className="text-xs font-semibold text-green-300 truncate drop-shadow-sm"
+            className="text-xs font-semibold text-text-primary truncate drop-shadow-sm"
             title={slot.label}
           >
             {slot.label.length > 17 ? slot.label.slice(0, 16) + '…' : slot.label}
@@ -43,7 +43,7 @@ const SlotBox = memo(function SlotBox({ slot }: { slot: Slot }) {
       <div className="animate-slot-queued">
         <div className="w-24 h-8 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center px-2.5 gap-1.5 shadow-[0_0_8px_rgba(245,158,11,0.1)]">
           <Clock className="w-3 h-3 text-amber-400 shrink-0" />
-          <span className="text-xs font-medium text-amber-300 truncate" title={slot.label}>
+          <span className="text-xs font-medium text-text-secondary truncate" title={slot.label}>
             {slot.label.length > 15 ? slot.label.slice(0, 14) + '…' : slot.label}
           </span>
         </div>
@@ -53,10 +53,10 @@ const SlotBox = memo(function SlotBox({ slot }: { slot: Slot }) {
 
   return (
     <div
-      title={`Slot ${slot.slotIdx + 1} — idle`}
-      className="w-16 h-8 rounded-lg border border-dashed border-gray-700/60 flex items-center justify-center bg-gray-800/20"
+      title={`Place ${slot.slotIdx + 1} is free`}
+      className="w-16 h-8 rounded-lg border border-dashed border-border flex items-center justify-center"
     >
-      <span className="text-[11px] text-gray-600 font-mono">{slot.slotIdx + 1}</span>
+      <span className="text-[11px] text-text-muted tabular-nums">{slot.slotIdx + 1}</span>
     </div>
   );
 });
@@ -77,18 +77,18 @@ export const ConcurrencyBar = memo(function ConcurrencyBar({
   onDecrease?: () => void;
 }) {
   return (
-    <div className="flex items-center gap-4 px-6 py-2.5 bg-[#0c0c18] dark:bg-[#080810] border-b border-[#1c1c30]">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-6 py-2.5 border-b border-border">
       {/* Left: LLM Slots label */}
       <div className="flex items-center gap-2 shrink-0">
         <Zap className="w-4 h-4 text-primary" />
-        <span className="text-xs font-semibold text-gray-400 uppercase tracking-widest">LLM</span>
+        <span className="text-xs font-medium text-text-secondary">Working at once</span>
       </div>
 
       {/* Divider */}
-      <div className="h-4 w-px bg-gray-700/50 shrink-0" />
+      <div className="h-4 w-px bg-border shrink-0" />
 
       {/* Slot boxes */}
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         {slots.map((slot) => (
           <SlotBox key={slot.slotIdx} slot={slot} />
         ))}
@@ -97,7 +97,7 @@ export const ConcurrencyBar = memo(function ConcurrencyBar({
       {/* Utilization bar + count */}
       <div className="flex items-center gap-2 shrink-0">
         {/* Mini utilization bar */}
-        <div className="w-16 h-1.5 bg-gray-800 rounded-full overflow-hidden">
+        <div className="w-16 h-1.5 bg-bg-tertiary rounded-full overflow-hidden">
           <div
             className="h-full rounded-full transition-all duration-300"
             style={{
@@ -107,15 +107,15 @@ export const ConcurrencyBar = memo(function ConcurrencyBar({
                   ? 'linear-gradient(90deg, #f59e0b, #ef4444)'
                   : active > 0
                     ? 'linear-gradient(90deg, #22c55e, #34d399)'
-                    : '#374151',
+                    : 'transparent',
             }}
           />
         </div>
 
         <span className="text-xs tabular-nums">
-          <span className="text-green-400 font-bold">{active}</span>
-          <span className="text-gray-500 mx-px">/</span>
-          <span className="text-gray-500">{maxSlots}</span>
+          <span className="text-success font-bold">{active}</span>
+          <span className="text-text-muted mx-px">/</span>
+          <span className="text-text-muted">{maxSlots}</span>
         </span>
 
         {queued > 0 && (
@@ -132,16 +132,18 @@ export const ConcurrencyBar = memo(function ConcurrencyBar({
           <button
             onClick={onDecrease}
             disabled={maxSlots <= 1}
-            className="w-6 h-6 rounded text-sm font-bold text-gray-500 hover:text-gray-300 hover:bg-gray-800 disabled:opacity-20 disabled:cursor-not-allowed border border-gray-700/50 transition-all"
-            title="Decrease max slots"
+            className="w-6 h-6 rounded text-sm font-bold text-text-secondary hover:bg-bg-tertiary disabled:opacity-30 disabled:cursor-not-allowed border border-border transition-all"
+            title="Fewer jobs at once"
+            aria-label="Fewer jobs at once"
           >
             −
           </button>
           <button
             onClick={onIncrease}
             disabled={maxSlots >= 10}
-            className="w-6 h-6 rounded text-sm font-bold text-gray-500 hover:text-gray-300 hover:bg-gray-800 disabled:opacity-20 disabled:cursor-not-allowed border border-gray-700/50 transition-all"
-            title="Increase max slots"
+            className="w-6 h-6 rounded text-sm font-bold text-text-secondary hover:bg-bg-tertiary disabled:opacity-30 disabled:cursor-not-allowed border border-border transition-all"
+            title="More jobs at once"
+            aria-label="More jobs at once"
           >
             +
           </button>

@@ -4,10 +4,10 @@
  * Set, change, or remove UI password protection.
  */
 
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useEffect, useCallback, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router';
-import { useSkipHome } from '../hooks/useSkipHome';
-import { AlertCircle, Shield, Lock, Key, Users, FileText, Home } from '../components/icons';
+import { AlertCircle, Shield, Lock, Key, Users, FileText } from '../components/icons';
 import { PageHomeTab } from '../components/PageHomeTab';
 import { useToast } from '../components/ToastProvider';
 import { useDialog } from '../components/ConfirmDialog';
@@ -18,30 +18,20 @@ import { dispatchSessionChanged } from '../utils/session-events';
 
 type TabId = 'home' | 'security';
 
-const TAB_LABELS: Record<TabId, string> = {
-  home: 'Home',
-  security: 'Security',
-};
-
 export function SecurityPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const tabParam = searchParams.get('tab') as TabId | null;
-  const [activeTab, setActiveTab] = useState<TabId>(tabParam || 'home');
-
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'security',
-    defaultTab: 'security',
-  });
+  const [activeTab, setActiveTab] = useState<TabId>(tabParam || 'security');
 
   useEffect(() => {
-    const urlTab = (searchParams.get('tab') as TabId | null) || 'home';
+    const urlTab = (searchParams.get('tab') as TabId | null) || 'security';
     setActiveTab(urlTab);
   }, [searchParams]);
 
   const setTab = useCallback(
     (tab: TabId) => {
       setActiveTab(tab);
-      setSearchParams(tab === 'home' ? {} : { tab });
+      setSearchParams(tab === 'security' ? {} : { tab });
     },
     [setSearchParams]
   );
@@ -152,42 +142,16 @@ export function SecurityPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            Security
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
-            Manage dashboard password protection
-          </p>
-        </div>
-      </header>
-
-      {/* Tab Bar */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
-        {(['home', 'security'] as TabId[]).map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setTab(tab)}
-            className={`flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors -mb-px ${
-              activeTab === tab
-                ? 'border-primary text-primary'
-                : 'border-transparent text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary hover:border-border dark:hover:border-dark-border'
-            }`}
-          >
-            {tab === 'home' && <Home className="w-3.5 h-3.5" />}
-            {TAB_LABELS[tab]}
-          </button>
-        ))}
-      </div>
+      <PageHeader
+        page="/settings/security"
+        guide={{
+          open: activeTab === 'home',
+          onToggle: () => setTab(activeTab === 'home' ? 'security' : 'home'),
+        }}
+      />
 
       {activeTab === 'home' && (
         <PageHomeTab
-          heroIcons={[
-            { icon: Shield, color: 'text-primary bg-primary/10' },
-            { icon: Lock, color: 'text-violet-500 bg-violet-500/10' },
-            { icon: Key, color: 'text-emerald-500 bg-emerald-500/10' },
-          ]}
           title="Security Settings"
           subtitle="Configure authentication, encryption, and access control to keep your AI assistant and data secure."
           cta={{
@@ -195,31 +159,24 @@ export function SecurityPage() {
             icon: Shield,
             onClick: () => setTab('security'),
           }}
-          skipHomeChecked={skipHome}
-          onSkipHomeChange={onSkipHomeChange}
-          skipHomeLabel="Skip this screen and go directly to Security"
           features={[
             {
               icon: Key,
-              color: 'text-primary bg-primary/10',
               title: 'Authentication',
               description: 'Set up password protection for your dashboard.',
             },
             {
               icon: Lock,
-              color: 'text-emerald-500 bg-emerald-500/10',
               title: 'Encryption',
               description: 'Protect your data with encryption at rest.',
             },
             {
               icon: Users,
-              color: 'text-violet-500 bg-violet-500/10',
               title: 'Access Control',
               description: 'Manage who can access your AI assistant.',
             },
             {
               icon: FileText,
-              color: 'text-amber-500 bg-amber-500/10',
               title: 'Audit Logs',
               description: 'Monitor security events and access history.',
             },

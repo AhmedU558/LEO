@@ -1,7 +1,9 @@
+import { useDebouncedValue, useModalClose } from '../hooks';
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useEffect, useCallback } from 'react';
 import { useSearchParams } from 'react-router';
+import type { Database } from '../components/icons';
 import {
-  Database,
   CheckCircle2,
   Bookmark,
   FileText,
@@ -17,23 +19,16 @@ import {
   Layers,
   Folder,
   Eye,
-  Home,
 } from '../components/icons';
 import { PageHomeTab } from '../components/PageHomeTab';
 import { useDialog } from '../components/ConfirmDialog';
 import { LoadingSpinner } from '../components/LoadingSpinner';
 import { EmptyState } from '../components/EmptyState';
 import { useToast } from '../components/ToastProvider';
-import { useDebouncedValue, useModalClose, useSkipHome } from '../hooks';
 import { apiClient } from '../api/client';
 import { safeHref } from '../utils/safe-url';
 
 type TabId = 'home' | 'browser';
-
-const TAB_LABELS: Record<TabId, string> = {
-  home: 'Home',
-  browser: 'Browser',
-};
 
 // Data types
 type DataType = 'tasks' | 'bookmarks' | 'notes' | 'calendar' | 'contacts' | 'expenses';
@@ -150,26 +145,20 @@ function formatCellValue(value: unknown, type: string): string {
 export function DataBrowserPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const tabParam = searchParams.get('tab') as TabId | null;
-  const [activeTab, setActiveTab] = useState<TabId>(tabParam || 'home');
+  const [activeTab, setActiveTab] = useState<TabId>(tabParam || 'browser');
 
   useEffect(() => {
-    const urlTab = (searchParams.get('tab') as TabId | null) || 'home';
+    const urlTab = (searchParams.get('tab') as TabId | null) || 'browser';
     setActiveTab(urlTab);
   }, [searchParams]);
 
   const setTab = useCallback(
     (tab: TabId) => {
       setActiveTab(tab);
-      setSearchParams(tab === 'home' ? {} : { tab });
+      setSearchParams(tab === 'browser' ? {} : { tab });
     },
     [setSearchParams]
   );
-
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'databrowser',
-    defaultTab: 'browser',
-    onNavigate: (tab) => setTab(tab as TabId),
-  });
 
   const { confirm } = useDialog();
   const toast = useToast();
@@ -244,54 +233,57 @@ export function DataBrowserPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div className="flex items-center gap-4">
-          {/* Data Type Selector */}
-          <div className="relative">
-            <button
-              onClick={() => setShowTypeSelector(!showTypeSelector)}
-              className="flex items-center gap-2 px-4 py-2 bg-bg-secondary dark:bg-dark-bg-secondary border border-border dark:border-dark-border rounded-lg hover:border-primary transition-colors"
-            >
-              <TypeIcon className="w-5 h-5 text-primary" />
-              <span className="font-medium text-text-primary dark:text-dark-text-primary">
-                {config.name}
-              </span>
-              <ChevronDown className="w-4 h-4 text-text-muted dark:text-dark-text-muted" />
-            </button>
+      <PageHeader
+        page="/data-browser"
+        note={
+          <>
+            {records.length} record{records.length !== 1 ? 's' : ''}
+          </>
+        }
+        guide={{
+          open: activeTab === 'home',
+          onToggle: () => setTab(activeTab === 'home' ? 'browser' : 'home'),
+        }}
+      >
+        {/* Data Type Selector */}
+        <div className="relative">
+          <button
+            onClick={() => setShowTypeSelector(!showTypeSelector)}
+            className="flex items-center gap-2 px-4 py-2 bg-bg-secondary dark:bg-dark-bg-secondary border border-border dark:border-dark-border rounded-lg hover:border-primary transition-colors"
+          >
+            <TypeIcon className="w-5 h-5 text-primary" />
+            <span className="font-medium text-text-primary dark:text-dark-text-primary">
+              {config.name}
+            </span>
+            <ChevronDown className="w-4 h-4 text-text-muted dark:text-dark-text-muted" />
+          </button>
 
-            {showTypeSelector && (
-              <div className="absolute top-full left-0 mt-1 w-56 bg-bg-primary dark:bg-dark-bg-primary border border-border dark:border-dark-border rounded-lg shadow-lg z-50 overflow-hidden">
-                {(Object.entries(DATA_TYPES) as [DataType, DataTypeConfig][]).map(
-                  ([type, typeConfig]) => {
-                    const Icon = typeConfig.icon;
-                    return (
-                      <button
-                        key={type}
-                        onClick={() => {
-                          setSelectedType(type);
-                          setShowTypeSelector(false);
-                        }}
-                        className={`w-full flex items-center gap-3 px-4 py-3 text-left transition-colors ${
-                          selectedType === type
-                            ? 'bg-primary/10 text-primary'
-                            : 'text-text-primary dark:text-dark-text-primary hover:bg-bg-secondary dark:hover:bg-dark-bg-secondary'
-                        }`}
-                      >
-                        <Icon className="w-5 h-5" />
-                        <span>{typeConfig.name}</span>
-                      </button>
-                    );
-                  }
-                )}
-              </div>
-            )}
-          </div>
-
-          <div>
-            <p className="text-sm text-text-muted dark:text-dark-text-muted">
-              {records.length} record{records.length !== 1 ? 's' : ''}
-            </p>
-          </div>
+          {showTypeSelector && (
+            <div className="absolute top-full left-0 mt-1 w-56 bg-bg-primary dark:bg-dark-bg-primary border border-border dark:border-dark-border rounded-lg shadow-lg z-50 overflow-hidden">
+              {(Object.entries(DATA_TYPES) as [DataType, DataTypeConfig][]).map(
+                ([type, typeConfig]) => {
+                  const Icon = typeConfig.icon;
+                  return (
+                    <button
+                      key={type}
+                      onClick={() => {
+                        setSelectedType(type);
+                        setShowTypeSelector(false);
+                      }}
+                      className={`w-full flex items-center gap-3 px-4 py-3 text-left transition-colors ${
+                        selectedType === type
+                          ? 'bg-primary/10 text-primary'
+                          : 'text-text-primary dark:text-dark-text-primary hover:bg-bg-secondary dark:hover:bg-dark-bg-secondary'
+                      }`}
+                    >
+                      <Icon className="w-5 h-5" />
+                      <span>{typeConfig.name}</span>
+                    </button>
+                  );
+                }
+              )}
+            </div>
+          )}
         </div>
 
         <div className="flex items-center gap-3">
@@ -315,33 +307,10 @@ export function DataBrowserPage() {
             Add {config.name.replace(/s$/, '')}
           </button>
         </div>
-      </header>
-
-      {/* Tab Bar */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
-        {(['home', 'browser'] as TabId[]).map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setTab(tab)}
-            className={`flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors -mb-px ${
-              activeTab === tab
-                ? 'border-primary text-primary'
-                : 'border-transparent text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary hover:border-border dark:hover:border-dark-border'
-            }`}
-          >
-            {tab === 'home' && <Home className="w-3.5 h-3.5" />}
-            {TAB_LABELS[tab]}
-          </button>
-        ))}
-      </div>
+      </PageHeader>
 
       {activeTab === 'home' && (
         <PageHomeTab
-          heroIcons={[
-            { icon: Table, color: 'text-primary bg-primary/10' },
-            { icon: Search, color: 'text-emerald-500 bg-emerald-500/10' },
-            { icon: Database, color: 'text-violet-500 bg-violet-500/10' },
-          ]}
           title="Browse All Your Data"
           subtitle="Explore all stored data across categories — personal, work, and memories — with powerful search and filtering."
           cta={{
@@ -349,31 +318,24 @@ export function DataBrowserPage() {
             icon: Table,
             onClick: () => setTab('browser'),
           }}
-          skipHomeChecked={skipHome}
-          onSkipHomeChange={onSkipHomeChange}
-          skipHomeLabel="Skip this screen and go directly to Browser"
           features={[
             {
               icon: Layers,
-              color: 'text-primary bg-primary/10',
               title: 'Unified View',
               description: 'See all your data types in a single interface.',
             },
             {
               icon: Search,
-              color: 'text-emerald-500 bg-emerald-500/10',
               title: 'Advanced Search',
               description: 'Search across all data with powerful filtering.',
             },
             {
               icon: Folder,
-              color: 'text-violet-500 bg-violet-500/10',
               title: 'Category Browser',
               description: 'Navigate data organized by category and type.',
             },
             {
               icon: Eye,
-              color: 'text-amber-500 bg-amber-500/10',
               title: 'Data Inspector',
               description: 'View full details of any data entry.',
             },

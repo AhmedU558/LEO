@@ -243,7 +243,7 @@ export function RegisterDeviceModal({ onClose, onCreated }: Props) {
           {/* Sensors */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-medium text-text-secondary dark:text-dark-text-secondary uppercase tracking-wide">
+              <span className="text-xs font-medium text-text-secondary dark:text-dark-text-secondary">
                 Sensors
               </span>
               <button
@@ -310,7 +310,7 @@ export function RegisterDeviceModal({ onClose, onCreated }: Props) {
           {/* Actuators */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-medium text-text-secondary dark:text-dark-text-secondary uppercase tracking-wide">
+              <span className="text-xs font-medium text-text-secondary dark:text-dark-text-secondary">
                 Actuators
               </span>
               <button

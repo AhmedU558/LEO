@@ -132,7 +132,7 @@ export function ToolCallLimitPanel({ onChange }: ToolCallLimitPanelProps) {
 
           {/* Custom input */}
           <div className="flex items-center gap-2">
-            <span className="text-[10px] text-text-muted dark:text-dark-text-muted uppercase w-12 shrink-0">
+            <span className="text-[10px] text-text-muted dark:text-dark-text-muted w-12 shrink-0">
               Custom
             </span>
             <input

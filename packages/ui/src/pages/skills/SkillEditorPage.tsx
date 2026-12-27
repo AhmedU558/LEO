@@ -334,7 +334,7 @@ export function SkillEditorPage() {
         {/* Sidebar — file tree */}
         <div className="w-56 shrink-0 border-r border-border dark:border-dark-border bg-bg-secondary dark:bg-dark-bg-secondary flex flex-col">
           <div className="flex items-center justify-between px-3 py-2 border-b border-border dark:border-dark-border">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-dark-text-muted">
+            <span className="text-[11px] font-semibold text-text-muted dark:text-dark-text-muted">
               Files
             </span>
             <div className="flex items-center gap-1">

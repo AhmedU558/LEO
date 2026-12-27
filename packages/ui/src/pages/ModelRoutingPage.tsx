@@ -5,22 +5,12 @@
  * Processes: chat, channels, channel media, and pulse.
  */
 
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useCallback, useMemo, useEffect } from 'react';
-import {
-  AlertCircle,
-  Check,
-  X,
-  Home,
-  Shuffle,
-  Brain,
-  Gauge,
-  DollarSign,
-  Shield,
-} from '../components/icons';
+import { AlertCircle, Check, X, Shuffle, Gauge, DollarSign, Shield } from '../components/icons';
 import { PageHomeTab } from '../components/PageHomeTab';
 import { useToast } from '../components/ToastProvider';
 import { LoadingSpinner } from '../components/LoadingSpinner';
-import { useSkipHome } from '../hooks/useSkipHome';
 import {
   modelRoutingApi,
   modelsApi,
@@ -33,11 +23,6 @@ import {
 import type { ModelInfo } from '../types';
 
 type TabId = 'home' | 'routing';
-
-const TAB_LABELS: Record<TabId, string> = {
-  home: 'Home',
-  routing: 'Routing',
-};
 
 const PROCESSES: Array<{
   id: RoutingProcess;
@@ -94,13 +79,7 @@ const emptyResolved: ResolvedRouting = {
 
 export function ModelRoutingPage() {
   const toast = useToast();
-  const [activeTab, setActiveTab] = useState<TabId>('home');
-
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'modelrouting',
-    defaultTab: 'routing',
-    onNavigate: (tab) => setActiveTab(tab as TabId),
-  });
+  const [activeTab, setActiveTab] = useState<TabId>('routing');
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [models, setModels] = useState<ModelInfo[]>([]);
@@ -390,77 +369,42 @@ export function ModelRoutingPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            Model Routing
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
-            Configure which AI provider and model each process uses. Processes without specific
-            configuration use the global default. Optionally set a fallback model for automatic
-            failover.
-          </p>
-        </div>
-      </header>
-
-      {/* Tab bar */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
-        {(['home', 'routing'] as TabId[]).map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setActiveTab(tab)}
-            className={`flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors -mb-px ${
-              activeTab === tab
-                ? 'border-primary text-primary'
-                : 'border-transparent text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary hover:border-border dark:hover:border-dark-border'
-            }`}
-          >
-            {tab === 'home' && <Home className="w-3.5 h-3.5" />}
-            {TAB_LABELS[tab]}
-          </button>
-        ))}
-      </div>
+      <PageHeader
+        page="/settings/model-routing"
+        guide={{
+          open: activeTab === 'home',
+          onToggle: () => setActiveTab(activeTab === 'home' ? 'routing' : 'home'),
+        }}
+      />
 
       {/* Home tab */}
       {activeTab === 'home' && (
         <div className="flex-1 overflow-y-auto">
           <PageHomeTab
-            heroIcons={[
-              { icon: Shuffle, color: 'text-primary bg-primary/10' },
-              { icon: Brain, color: 'text-violet-500 bg-violet-500/10' },
-              { icon: Gauge, color: 'text-emerald-500 bg-emerald-500/10' },
-            ]}
             title="Smart Model Routing"
             subtitle="Route AI requests to the right model based on task complexity, cost limits, or custom rules. Optimize for speed, quality, or budget."
             cta={{ label: 'View Routes', icon: Shuffle, onClick: () => setActiveTab('routing') }}
-            skipHomeChecked={skipHome}
-            onSkipHomeChange={onSkipHomeChange}
-            skipHomeLabel="Skip this screen and go directly to Routing"
             features={[
               {
                 icon: Shuffle,
-                color: 'text-blue-500 bg-blue-500/10',
                 title: 'Rule-Based Routing',
                 description:
                   'Route each process to a specific provider and model, or let it fall back to the global default.',
               },
               {
                 icon: DollarSign,
-                color: 'text-purple-500 bg-purple-500/10',
                 title: 'Cost Optimization',
                 description:
                   'Assign cheaper models to simple tasks and reserve powerful models for complex reasoning.',
               },
               {
                 icon: Shield,
-                color: 'text-emerald-500 bg-emerald-500/10',
                 title: 'Fallback Chains',
                 description:
                   'Set a fallback provider and model for automatic failover when the primary is unavailable.',
               },
               {
                 icon: Gauge,
-                color: 'text-orange-500 bg-orange-500/10',
                 title: 'Performance Metrics',
                 description:
                   'See which provider and model each process resolves to — process-level or global default.',
@@ -514,7 +458,7 @@ export function ModelRoutingPage() {
 
       {activeTab === 'routing' && !isLoading && !error && (
         <div className="flex-1 overflow-y-auto">
-          <div className="mx-auto max-w-4xl space-y-6 p-6">
+          <div className="max-w-4xl space-y-6 p-6">
             {/* Process Cards */}
             {PROCESSES.map((proc) => {
               const state = states[proc.id];

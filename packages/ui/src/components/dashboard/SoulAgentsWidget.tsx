@@ -89,7 +89,7 @@ export function SoulAgentsWidget({ limit = 6 }: SoulAgentsWidgetProps) {
         <div className="flex items-center gap-2 mb-4">
           <Brain className="w-4 h-4 text-primary" />
           <h3 className="text-sm font-medium text-text-primary dark:text-dark-text-primary">
-            Soul Agents
+            Team members
           </h3>
         </div>
         <div className="space-y-3">
@@ -107,7 +107,7 @@ export function SoulAgentsWidget({ limit = 6 }: SoulAgentsWidgetProps) {
         <div className="flex items-center gap-2 mb-4">
           <Brain className="w-4 h-4 text-primary" />
           <h3 className="text-sm font-medium text-text-primary dark:text-dark-text-primary">
-            Soul Agents
+            Team members
           </h3>
         </div>
         <div className="flex items-center gap-2 text-error text-sm">
@@ -124,7 +124,7 @@ export function SoulAgentsWidget({ limit = 6 }: SoulAgentsWidgetProps) {
         <div className="flex items-center gap-2 mb-4">
           <Brain className="w-4 h-4 text-primary" />
           <h3 className="text-sm font-medium text-text-primary dark:text-dark-text-primary">
-            Soul Agents
+            Team members
           </h3>
         </div>
         <div className="text-center py-6">
@@ -144,7 +144,7 @@ export function SoulAgentsWidget({ limit = 6 }: SoulAgentsWidgetProps) {
         <div className="flex items-center gap-2">
           <Brain className="w-4 h-4 text-primary" />
           <h3 className="text-sm font-medium text-text-primary dark:text-dark-text-primary">
-            Soul Agents
+            Team members
           </h3>
           <span className="text-xs text-text-muted dark:text-dark-text-muted">
             ({souls.length})
@@ -177,7 +177,7 @@ export function SoulAgentsWidget({ limit = 6 }: SoulAgentsWidgetProps) {
                   {soul.autonomy.level === 5 && soul.autonomy.clawMode?.enabled && (
                     <span
                       className="text-xs px-2 py-0.5 rounded-full bg-orange-500/10 text-orange-500 font-medium"
-                      title="Claw Mode: Unrestricted tool access and elevated autonomy"
+                      title="Full access: unrestricted tool access and elevated autonomy"
                     >
                       CLAW
                     </span>

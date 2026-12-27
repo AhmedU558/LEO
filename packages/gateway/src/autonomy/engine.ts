@@ -484,7 +484,7 @@ export class AutonomyEngine implements IPulseService {
       const resolved = await getLLMRouter().pick({ process: 'pulse' });
       if (!resolved.provider || !resolved.model) {
         throw new Error(
-          'No AI provider configured for autonomous pulse. Set a default provider in Settings → AI Models.'
+          'No AI provider configured for autonomous pulse. Set a default provider in Connect → Models.'
         );
       }
       const provider = resolved.provider;

@@ -110,7 +110,7 @@ async function analyzeOutput(
     const apiKey = await getProviderApiKey(provider);
     if (!apiKey) {
       throw new Error(
-        `No API key configured for provider "${provider}". Set it in Settings → API Keys.`
+        `No API key configured for provider "${provider}". Set it in Connect → API keys.`
       );
     }
 

@@ -39,39 +39,9 @@ vi.mock('../hooks/useWebSocket', () => ({
   useGateway: () => ({ subscribe: () => () => {} }),
 }));
 
-// Mock icons (they're SVG components — just return null to keep tests fast)
-vi.mock('../components/icons', () => {
-  function makeIcon(name: string) {
-    return function Icon({ className }: { className?: string }) {
-      return <svg data-testid={`icon-${name}`} className={className} />;
-    };
-  }
-  const icons = [
-    'Play',
-    'Square',
-    'AlertCircle',
-    'Clock',
-    'DollarSign',
-    'RefreshCw',
-    'Brain',
-    'ListChecks',
-    'Target',
-    'Zap',
-    'X',
-    'ChevronDown',
-    'ChevronRight',
-    'Terminal',
-    'Send',
-    'Code',
-    'Wrench',
-    'Cpu',
-    'Loader2',
-    'CheckCircle2',
-    'HelpCircle',
-  ];
-  const result: Record<string, ReturnType<typeof makeIcon>> = {};
-  for (const name of icons) result[name] = makeIcon(name);
-  return result;
+vi.mock('../components/icons', async () => {
+  const { createIconStubs } = await import('../test-harness');
+  return createIconStubs();
 });
 
 // ─── Helpers ───────────────────────────────────────────────────────────────
@@ -206,7 +176,7 @@ describe('AgenticPage', () => {
   it('renders without crashing', async () => {
     const container = render(<AgenticPage />);
     expect(container).toBeDefined();
-    expect(findByText(container, 'Agentic Command Center')).toBeTruthy();
+    expect(findByText(container, 'New job')).toBeTruthy();
     await flushAsyncUpdates();
   });
 
@@ -259,14 +229,14 @@ describe('AgenticPage', () => {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 50));
     });
-    expect(findByText(container, 'No executions yet')).toBeTruthy();
+    expect(findByText(container, 'No jobs yet')).toBeTruthy();
   });
 
   // ── Command Bar ──
 
   it('shows collapsed command bar by default', async () => {
     const container = render(<AgenticPage />);
-    expect(findByText(container, 'Execute Agentic Task')).toBeTruthy();
+    expect(findByText(container, 'Describe a job')).toBeTruthy();
     // Form should be hidden
     expect(container.querySelector('form')).toBeNull();
     await flushAsyncUpdates();
@@ -274,7 +244,7 @@ describe('AgenticPage', () => {
 
   it('expands command bar on click', async () => {
     const container = render(<AgenticPage />);
-    const header = findByText(container, 'Execute Agentic Task');
+    const header = findByText(container, 'Describe a job');
     expect(header).toBeTruthy();
 
     await act(async () => {
@@ -297,7 +267,7 @@ describe('AgenticPage', () => {
     });
 
     const container = render(<AgenticPage />);
-    const header = findByText(container, 'Execute Agentic Task');
+    const header = findByText(container, 'Describe a job');
     await act(async () => {
       header!.click();
     });
@@ -317,7 +287,7 @@ describe('AgenticPage', () => {
 
   it('disables execute button when description is empty', async () => {
     const container = render(<AgenticPage />);
-    const header = findByText(container, 'Execute Agentic Task');
+    const header = findByText(container, 'Describe a job');
     await act(async () => {
       header!.click();
     });
@@ -335,7 +305,7 @@ describe('AgenticPage', () => {
     });
 
     // Find and click Capabilities tab
-    const capsTab = findByText(container, 'Capabilities');
+    const capsTab = findByText(container, 'What helpers can do');
     expect(capsTab).toBeTruthy();
     await act(async () => {
       capsTab!.click();
@@ -370,7 +340,7 @@ describe('AgenticPage', () => {
       await new Promise((r) => setTimeout(r, 50));
     });
     // Should still show the page without crashing
-    expect(findByText(container, 'Agentic Command Center')).toBeTruthy();
+    expect(findByText(container, 'New job')).toBeTruthy();
   });
 
   // ── Capabilities edge-cases ──
@@ -382,7 +352,7 @@ describe('AgenticPage', () => {
       await new Promise((r) => setTimeout(r, 50));
     });
 
-    const capsTab = findByText(container, 'Capabilities');
+    const capsTab = findByText(container, 'What helpers can do');
     expect(capsTab).toBeTruthy();
     await act(async () => {
       capsTab!.click();
@@ -413,7 +383,7 @@ describe('AgenticPage', () => {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 50));
     });
-    const capsTab = findByText(container, 'Capabilities');
+    const capsTab = findByText(container, 'What helpers can do');
     await act(async () => {
       capsTab!.click();
     });
@@ -434,7 +404,7 @@ describe('AgenticPage', () => {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 50));
     });
-    const capsTab = findByText(container, 'Capabilities');
+    const capsTab = findByText(container, 'What helpers can do');
     await act(async () => {
       capsTab!.click();
     });
@@ -486,7 +456,7 @@ describe('AgenticPage', () => {
       steps: [],
     });
     const container = render(<AgenticPage />);
-    const header = findByText(container, 'Execute Agentic Task');
+    const header = findByText(container, 'Describe a job');
     await act(async () => {
       header!.click();
     });
@@ -550,7 +520,7 @@ describe('AgenticPage', () => {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 50));
     });
-    const capsTab = findByText(container, 'Capabilities');
+    const capsTab = findByText(container, 'What helpers can do');
     await act(async () => {
       capsTab!.click();
     });
@@ -686,7 +656,7 @@ describe('AgenticPage', () => {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 50));
     });
-    const capsTab = findByText(container, 'Capabilities');
+    const capsTab = findByText(container, 'What helpers can do');
     await act(async () => {
       capsTab!.click();
     });
@@ -716,7 +686,7 @@ describe('AgenticPage', () => {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 50));
     });
-    const capsTab = findByText(container, 'Capabilities');
+    const capsTab = findByText(container, 'What helpers can do');
     await act(async () => {
       capsTab!.click();
     });
@@ -761,7 +731,7 @@ describe('AgenticPage', () => {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 50));
     });
-    const capsTab = findByText(container, 'Capabilities');
+    const capsTab = findByText(container, 'What helpers can do');
     await act(async () => {
       capsTab!.click();
     });

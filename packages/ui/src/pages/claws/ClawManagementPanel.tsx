@@ -310,7 +310,7 @@ export function ClawManagementPanel({
   const denyEscalation = async (id: string) => {
     try {
       await clawsApi.denyEscalation(id);
-      toast.success('Escalation denied — claw resumed without the request');
+      toast.success('Escalation denied — job resumed without the request');
       onUpdate();
     } catch {
       toast.error('Failed to deny escalation');

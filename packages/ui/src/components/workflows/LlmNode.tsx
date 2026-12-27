@@ -88,7 +88,7 @@ function LlmNodeComponent({ data, selected }: NodeProps<LlmNodeType>) {
         ${selected ? 'ring-2 ring-indigo-500 ring-offset-1' : ''}
         ${status === 'running' ? 'animate-pulse' : ''}
         transition-all duration-200
-      `}
+`}
     >
       {/* Input Handle */}
       <Handle
@@ -162,7 +162,7 @@ function LlmNodeComponent({ data, selected }: NodeProps<LlmNodeType>) {
 
         {/* JSON badge */}
         {data.responseFormat === 'json' && (
-          <span className="inline-block px-1.5 py-0.5 text-[9px] font-bold rounded bg-indigo-500 text-white uppercase tracking-wider">
+          <span className="inline-block px-1.5 py-0.5 text-[9px] font-bold rounded bg-indigo-500 text-white">
             JSON
           </span>
         )}

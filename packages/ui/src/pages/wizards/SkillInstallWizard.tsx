@@ -464,14 +464,10 @@ export function SkillInstallWizard({ onComplete, onCancel }: Props) {
                           {n}
                         </span>
                         {required && (
-                          <span className="text-[10px] uppercase font-semibold text-primary">
-                            required
-                          </span>
+                          <span className="text-[10px] font-semibold text-primary">required</span>
                         )}
                         {info?.sensitivity === 'high' && (
-                          <span className="text-[10px] uppercase font-semibold text-error">
-                            high risk
-                          </span>
+                          <span className="text-[10px] font-semibold text-error">high risk</span>
                         )}
                       </div>
                       {info?.description && (

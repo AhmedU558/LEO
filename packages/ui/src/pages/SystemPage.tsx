@@ -1,8 +1,8 @@
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useEffect } from 'react';
 import { useSearchParams, useNavigate } from 'react-router';
-import { Database, Server, Activity, HardDrive, Home } from '../components/icons';
+import { Database, Server, Activity, HardDrive } from '../components/icons';
 import { useToast } from '../components/ToastProvider';
-import { useSkipHome } from '../hooks/useSkipHome';
 import { systemApi } from '../api';
 import type { SandboxStatus, DatabaseStatus, BackupInfo, DatabaseStats } from '../api';
 import type { ToolDependenciesResponse } from '../api/endpoints/misc';
@@ -24,18 +24,14 @@ export function SystemPage() {
 
   const tabParam = searchParams.get('tab') as TabId | null;
   const activeTab: TabId =
-    tabParam && (['home', 'system', 'database'] as string[]).includes(tabParam) ? tabParam : 'home';
+    tabParam && (['home', 'system', 'database'] as string[]).includes(tabParam)
+      ? tabParam
+      : 'system';
   const setTab = (tab: TabId) => {
     const params = new URLSearchParams(searchParams);
     params.set('tab', tab);
     navigate({ search: params.toString() }, { replace: true });
   };
-
-  // Skip home preference
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'system',
-    defaultTab: 'system',
-  });
 
   // System status
   const [sandboxStatus, setSandboxStatus] = useState<SandboxStatus | null>(null);
@@ -200,20 +196,17 @@ export function SystemPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            System
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
-            Appearance, tool dependencies, Docker sandbox, database management, and system info
-          </p>
-        </div>
-      </header>
+      <PageHeader
+        page="/settings/system"
+        guide={{
+          open: activeTab === 'home',
+          onToggle: () => setTab(activeTab === 'home' ? 'system' : 'home'),
+        }}
+      />
 
       {/* Tab Bar */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
-        {(['home', 'system', 'database'] as TabId[]).map((tab) => (
+      <div className="flex flex-wrap border-b border-border dark:border-dark-border px-6">
+        {(['system', 'database'] as TabId[]).map((tab) => (
           <button
             key={tab}
             onClick={() => setTab(tab)}
@@ -223,7 +216,6 @@ export function SystemPage() {
                 : 'border-transparent text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary hover:border-border dark:hover:border-dark-border'
             }`}
           >
-            {tab === 'home' && <Home className="w-3.5 h-3.5" />}
             {tab === 'database' && <Database className="w-3.5 h-3.5" />}
             {TAB_LABELS[tab]}
           </button>
@@ -232,11 +224,6 @@ export function SystemPage() {
 
       {activeTab === 'home' && (
         <PageHomeTab
-          heroIcons={[
-            { icon: Server, color: 'text-primary bg-primary/10' },
-            { icon: Activity, color: 'text-emerald-500 bg-emerald-500/10' },
-            { icon: HardDrive, color: 'text-violet-500 bg-violet-500/10' },
-          ]}
           title="System Health & Monitoring"
           subtitle="Monitor server health, database connections, memory usage, and service status — your system dashboard at a glance."
           cta={{
@@ -244,31 +231,24 @@ export function SystemPage() {
             icon: Server,
             onClick: () => setTab('system'),
           }}
-          skipHomeChecked={skipHome}
-          onSkipHomeChange={onSkipHomeChange}
-          skipHomeLabel="Skip this screen and go directly to System"
           features={[
             {
               icon: Activity,
-              color: 'text-primary bg-primary/10',
               title: 'Health Checks',
               description: 'Real-time health monitoring for all system components.',
             },
             {
               icon: Database,
-              color: 'text-emerald-500 bg-emerald-500/10',
               title: 'Database Status',
               description: 'Monitor database connections, backups, and maintenance.',
             },
             {
               icon: HardDrive,
-              color: 'text-violet-500 bg-violet-500/10',
               title: 'Memory Usage',
               description: 'Track memory consumption and resource utilization.',
             },
             {
               icon: Server,
-              color: 'text-amber-500 bg-amber-500/10',
               title: 'Service Monitor',
               description: 'Check sandbox status, tool dependencies, and uptime.',
             },

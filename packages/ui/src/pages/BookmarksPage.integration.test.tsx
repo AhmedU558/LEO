@@ -2,7 +2,7 @@
 
 /**
  * Integration tests for BookmarksPage. The page composes many hooks
- * (useDialog, useToast, useGateway, useSkipHome, useSearchParams, react-router)
+ * (useDialog, useToast, useGateway, useSearchParams, react-router)
  * so we mock the top-level boundaries (api client, dialog/toast/gateway providers)
  * and exercise the page's data-driven render path: tab routing, search input,
  * filter buttons, error/empty/skeleton states, and the bookmark card grid.
@@ -70,13 +70,6 @@ vi.mock('../components/ToastProvider', () => ({
   }),
 }));
 
-vi.mock('../hooks/useSkipHome', () => ({
-  useSkipHome: () => ({
-    skipHome: false,
-    onSkipHomeChange: vi.fn(),
-  }),
-}));
-
 // Replace every icon export with a small data-icon stub while keeping the
 // real module shape so React can still destructure any name.
 vi.mock('../components/icons', async (importOriginal) => {
@@ -120,15 +113,6 @@ describe('BookmarksPage integration', () => {
     expect(container.querySelectorAll('.animate-pulse').length).toBeGreaterThanOrEqual(1);
     await act(async () => {
       await Promise.resolve();
-      await new Promise((r) => setTimeout(r, 0));
-    });
-  });
-
-  it('switches to home tab by default and renders the home hero content', async () => {
-    mockList.mockResolvedValue([]);
-    const container = renderPage(['/bookmarks']);
-    expect(container.textContent).toContain('Save & Organize Links');
-    await act(async () => {
       await new Promise((r) => setTimeout(r, 0));
     });
   });
@@ -335,12 +319,19 @@ describe('BookmarksPage integration', () => {
     expect(container.textContent).toContain('No bookmarks found');
   });
 
-  it('renders the home tab by default with the PageHomeTab CTA', async () => {
-    mockList.mockResolvedValue([]);
+  it('opens on the bookmarks, with the guide one click away', async () => {
+    mockList.mockResolvedValue([sampleBookmark]);
     const container = renderPage(['/bookmarks']);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 0));
     });
+    expect(container.textContent).toContain('Example');
+    expect(container.textContent).not.toContain('Save & Organize Links');
+
+    const guide = Array.from(container.querySelectorAll('button')).find(
+      (b) => b.textContent === 'How it works'
+    )!;
+    act(() => guide.click());
     expect(container.textContent).toContain('Save & Organize Links');
   });
 
@@ -746,7 +737,7 @@ describe('BookmarksPage integration', () => {
     expect(container.textContent).toContain('Unsafe');
   });
 
-  // ── BookmarkModal fallback branches + useSkipHome ──
+  // ── BookmarkModal fallback branches ──
 
   it('omits description in the create body when the field is empty', async () => {
     mockList.mockResolvedValue([]);
@@ -947,37 +938,6 @@ describe('BookmarksPage integration', () => {
     });
 
     expect(mockCreate.mock.calls[0]?.[0]?.isFavorite).toBe(true);
-  });
-
-  it('renders the home tab with a skip-home checkbox and calls onSkipHomeChange when toggled', async () => {
-    mockList.mockResolvedValue([]);
-    const container = renderPage(['/bookmarks']);
-    await act(async () => {
-      await new Promise((r) => setTimeout(r, 0));
-    });
-
-    // The skip-home checkbox label is "Skip this screen and go directly to Bookmarks"
-    const skipHomeLabel = Array.from(container.querySelectorAll('label')).find((l) =>
-      l.textContent?.includes('Skip this screen')
-    );
-    expect(skipHomeLabel).toBeDefined();
-    // The associated checkbox is the input next to the label
-    const skipHomeCheckbox = container.querySelector(
-      'input[type="checkbox"]'
-    ) as HTMLInputElement | null;
-    expect(skipHomeCheckbox).toBeTruthy();
-    // The default is false (mock returns skipHome: false)
-    expect(skipHomeCheckbox?.checked).toBe(false);
-
-    act(() => {
-      skipHomeCheckbox?.click();
-    });
-    await act(async () => {
-      await new Promise((r) => setTimeout(r, 0));
-    });
-
-    // The onSkipHomeChange mock was called once with the new value
-    // (The mock returns skipHome=false; click toggles to true and onChange fires.)
   });
 
   it('parses tags with only empty entries and creates the bookmark with empty tags', async () => {

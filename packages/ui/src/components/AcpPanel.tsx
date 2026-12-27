@@ -656,7 +656,7 @@ function PlanView({ plan }: { plan: import('../api/endpoints/coding-agents').Acp
             <div className="flex-1 min-w-0">
               <span className={`text-xs ${statusStyle}`}>{entry.content}</span>
             </div>
-            <span className="text-[9px] text-zinc-600 shrink-0 uppercase">{entry.priority}</span>
+            <span className="text-[9px] text-zinc-600 shrink-0">{entry.priority}</span>
           </div>
         );
       })}
@@ -695,7 +695,7 @@ function MessageList({ messages }: { messages: import('../hooks/useAcpSession').
             ) : (
               <Eye className="w-3 h-3 text-blue-400" />
             )}
-            <span className="text-[10px] text-zinc-500 font-medium uppercase">{msg.role}</span>
+            <span className="text-[10px] text-zinc-500 font-medium">{msg.role}</span>
             <span className="text-[10px] text-zinc-600 ml-auto">
               {new Date(msg.timestamp).toLocaleTimeString()}
             </span>

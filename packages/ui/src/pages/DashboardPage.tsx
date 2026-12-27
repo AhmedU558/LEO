@@ -1,3 +1,4 @@
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useEffect } from 'react';
 import { useGateway } from '../hooks/useWebSocket';
 import { useDebouncedCallback } from '../hooks';
@@ -122,27 +123,33 @@ export function DashboardPage() {
 
   if (isLoading) {
     return (
-      <div className="p-6 space-y-6">
-        <SkeletonStats count={4} />
-        <SkeletonCard count={3} />
-      </div>
+      <>
+        <PageHeader page="/dashboard" />
+        <div className="px-6 pb-6 space-y-6">
+          <SkeletonStats count={4} />
+          <SkeletonCard count={3} />
+        </div>
+      </>
     );
   }
 
   if (error && !summary) {
     return (
-      <div className="p-6">
-        <div className="p-4 bg-red-500/5 border border-red-500/20 rounded-lg text-center">
-          <AlertTriangle className="w-6 h-6 text-red-500 mx-auto mb-2" />
-          <p className="text-sm text-red-500">{error}</p>
-          <button
-            onClick={fetchSummary}
-            className="mt-3 px-4 py-1.5 text-sm bg-primary/10 text-primary rounded-lg hover:bg-primary/20 transition-colors"
-          >
-            Retry
-          </button>
+      <>
+        <PageHeader page="/dashboard" />
+        <div className="px-6 pb-6">
+          <div className="p-4 bg-red-500/5 border border-red-500/20 rounded-lg text-center">
+            <AlertTriangle className="w-6 h-6 text-red-500 mx-auto mb-2" />
+            <p className="text-sm text-red-500">{error}</p>
+            <button
+              onClick={fetchSummary}
+              className="mt-3 px-4 py-1.5 text-sm bg-primary/10 text-primary rounded-lg hover:bg-primary/20 transition-colors"
+            >
+              Retry
+            </button>
+          </div>
         </div>
-      </div>
+      </>
     );
   }
 
@@ -271,14 +278,14 @@ export function DashboardPage() {
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-sm font-semibold text-text-primary dark:text-dark-text-primary">
-              Mission Control{' '}
-              <span className="ml-1 text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-primary/20 text-primary font-bold">
+              Job monitor{' '}
+              <span className="ml-1 text-[10px] px-1.5 py-0.5 rounded-full bg-primary/20 text-primary font-bold">
                 NEW
               </span>
             </p>
             <p className="text-xs text-text-muted dark:text-dark-text-muted">
-              Single-pane operator view of every autonomous Claw — live state, escalation queue,
-              plan activity feed, inline controls.
+              Every background job in one view — live state, escalation queue, plan activity feed,
+              inline controls.
             </p>
           </div>
           <span className="text-primary text-sm group-hover:translate-x-0.5 transition-transform shrink-0">
@@ -523,15 +530,7 @@ export function DashboardPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            LEO Dashboard
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
-            LEO Autonomous AI Operating System
-          </p>
-        </div>
+      <PageHeader page="/dashboard">
         {lastUpdated && (
           <div className="flex items-center gap-3">
             <button
@@ -549,11 +548,11 @@ export function DashboardPage() {
             </span>
           </div>
         )}
-      </header>
+      </PageHeader>
 
       {/* Tabs */}
       <div className="px-6 pt-4 border-b border-border dark:border-dark-border">
-        <div className="flex gap-1">
+        <div className="flex flex-wrap gap-1">
           {TABS.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;

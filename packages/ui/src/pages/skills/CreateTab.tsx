@@ -187,7 +187,7 @@ export function CreateTab() {
       </div>
 
       {/* Step content */}
-      <div className="flex-1 overflow-y-auto p-6 max-w-3xl mx-auto w-full">
+      <div className="flex-1 overflow-y-auto p-6 max-w-3xl w-full">
         {step === 'format' && (
           <FormatStep
             selected={format}

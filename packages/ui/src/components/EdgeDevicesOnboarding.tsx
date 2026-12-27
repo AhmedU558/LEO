@@ -298,9 +298,9 @@ export function EdgeDevicesOnboarding({ onRegister }: Props) {
             <Brain className="w-6 h-6 text-violet-500" />
           </span>
         </div>
-        <h1 className="text-2xl font-bold text-text-primary dark:text-dark-text-primary">
+        <h2 className="text-2xl font-bold text-text-primary dark:text-dark-text-primary">
           Connect Physical Devices to Your AI
-        </h1>
+        </h2>
         <p className="text-text-secondary dark:text-dark-text-secondary max-w-xl mx-auto leading-relaxed">
           Edge Devices lets you stream sensor data from IoT hardware into LEO over MQTT, then query,
           analyze, and control those devices using natural language — or automated triggers.
@@ -316,7 +316,7 @@ export function EdgeDevicesOnboarding({ onRegister }: Props) {
 
       {/* Flow diagram */}
       <div className="space-y-3">
-        <h2 className="text-sm font-semibold text-text-primary dark:text-dark-text-primary uppercase tracking-wide flex items-center gap-2">
+        <h2 className="text-sm font-semibold text-text-primary dark:text-dark-text-primary flex items-center gap-2">
           <Activity className="w-4 h-4 text-primary" />
           How It Works
         </h2>
@@ -325,7 +325,7 @@ export function EdgeDevicesOnboarding({ onRegister }: Props) {
 
       {/* Use cases */}
       <div className="space-y-3">
-        <h2 className="text-sm font-semibold text-text-primary dark:text-dark-text-primary uppercase tracking-wide flex items-center gap-2">
+        <h2 className="text-sm font-semibold text-text-primary dark:text-dark-text-primary flex items-center gap-2">
           <Zap className="w-4 h-4 text-primary" />
           What You Can Do
         </h2>
@@ -352,7 +352,7 @@ export function EdgeDevicesOnboarding({ onRegister }: Props) {
 
       {/* Getting started steps */}
       <div className="space-y-3">
-        <h2 className="text-sm font-semibold text-text-primary dark:text-dark-text-primary uppercase tracking-wide flex items-center gap-2">
+        <h2 className="text-sm font-semibold text-text-primary dark:text-dark-text-primary flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 text-primary" />
           Getting Started
         </h2>
@@ -377,7 +377,7 @@ export function EdgeDevicesOnboarding({ onRegister }: Props) {
 
       {/* Code samples */}
       <div className="space-y-3">
-        <h2 className="text-sm font-semibold text-text-primary dark:text-dark-text-primary uppercase tracking-wide flex items-center gap-2">
+        <h2 className="text-sm font-semibold text-text-primary dark:text-dark-text-primary flex items-center gap-2">
           <Cpu className="w-4 h-4 text-primary" />
           Quick-Start Code
         </h2>

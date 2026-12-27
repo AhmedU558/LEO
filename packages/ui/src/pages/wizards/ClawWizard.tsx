@@ -191,7 +191,7 @@ export function ClawWizard({ onComplete, onCancel }: Props) {
 
   return (
     <WizardShell
-      title="Create a Claw"
+      title="Create a job"
       description="Configure an autonomous agent that runs on its own"
       steps={STEPS}
       currentStep={step}
@@ -227,7 +227,7 @@ export function ClawWizard({ onComplete, onCancel }: Props) {
               }`}
             >
               <span className="text-sm font-medium text-text-primary dark:text-dark-text-primary">
-                ✨ Custom Claw
+                ✨ Custom job
               </span>
               <p className="text-xs text-text-muted mt-1">Build from scratch.</p>
             </button>
@@ -270,7 +270,7 @@ export function ClawWizard({ onComplete, onCancel }: Props) {
             Name & Mission
           </h2>
           <p className="text-sm text-text-muted dark:text-dark-text-muted mb-6">
-            What should this Claw do? Be specific — it works autonomously.
+            What should this job do? Be specific — it works autonomously.
           </p>
 
           <div className="space-y-4">
@@ -312,7 +312,7 @@ export function ClawWizard({ onComplete, onCancel }: Props) {
                 className="w-full px-3 py-2.5 rounded-lg border border-border dark:border-dark-border bg-bg-primary dark:bg-dark-bg-primary text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-y"
               />
               <p className="text-[11px] text-text-muted mt-1">
-                {mission.length} / 10,000 chars · Detail matters — the Claw uses this as its
+                {mission.length} / 10,000 chars · Detail matters — the job uses this as its
                 directive.
               </p>
             </div>
@@ -327,7 +327,7 @@ export function ClawWizard({ onComplete, onCancel }: Props) {
             Execution Mode
           </h2>
           <p className="text-sm text-text-muted dark:text-dark-text-muted mb-4">
-            How often should this Claw run?
+            How often should this job run?
           </p>
 
           <div className="grid grid-cols-2 gap-3 mb-4">
@@ -432,7 +432,7 @@ export function ClawWizard({ onComplete, onCancel }: Props) {
             Stop Conditions
           </h2>
           <p className="text-sm text-text-muted dark:text-dark-text-muted mb-4">
-            When should this Claw stop on its own?
+            When should this job stop on its own?
           </p>
 
           <div className="space-y-2 mb-4">
@@ -489,7 +489,7 @@ export function ClawWizard({ onComplete, onCancel }: Props) {
                 Start immediately after creation
               </span>
               <p className="text-xs text-text-muted mt-0.5">
-                If off, you must start it manually from the Claws page.
+                If off, you must start it manually from the Background jobs page.
               </p>
             </div>
           </label>
@@ -503,7 +503,7 @@ export function ClawWizard({ onComplete, onCancel }: Props) {
             Review
           </h2>
           <p className="text-sm text-text-muted dark:text-dark-text-muted mb-4">
-            Confirm the Claw configuration before creating.
+            Confirm the job configuration before creating.
           </p>
 
           <div className="space-y-3 text-sm">
@@ -534,13 +534,13 @@ export function ClawWizard({ onComplete, onCancel }: Props) {
           {result?.ok && (
             <WizardCompleteView
               icon={Sparkles}
-              title="Claw Created!"
+              title="Job created"
               subtitle={
                 <>
                   <strong>{name}</strong>{' '}
                   {autoStart
                     ? 'is configured and starting now.'
-                    : 'is configured — start it from the Claws page when you are ready.'}
+                    : 'is configured — start it from the Background jobs page when you are ready.'}
                 </>
               }
               facts={[
@@ -550,9 +550,9 @@ export function ClawWizard({ onComplete, onCancel }: Props) {
                 { label: 'Auto-start', value: autoStart ? 'on' : 'off' },
               ]}
               actions={[
-                { label: 'Open Claws', onClick: () => navigate('/claws') },
+                { label: 'Open background jobs', onClick: () => navigate('/claws') },
                 ...(result.id
-                  ? [{ label: 'View this Claw', onClick: () => navigate(`/claws?id=${result.id}`) }]
+                  ? [{ label: 'View this job', onClick: () => navigate(`/claws?id=${result.id}`) }]
                   : []),
               ]}
             />

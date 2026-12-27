@@ -58,7 +58,7 @@ export function GlobalSearchOverlay({ onClose }: Props) {
       // Pages: filter by label + description
       const pages = ALL_NAV_ITEMS.filter((item) => {
         const desc = NAV_DESCRIPTIONS[item.to] ?? '';
-        return item.label.toLowerCase().includes(lower) || desc.toLowerCase().includes(lower);
+        return `${item.label} ${item.aka ?? ''} ${desc}`.toLowerCase().includes(lower);
       }).slice(0, 8);
 
       // Workflows: filter cached

@@ -9,6 +9,7 @@
  * - Visual Progress Tracking
  */
 
+import { PageHeader } from '../components/frame/PageHeader';
 import { useState, useEffect, useMemo } from 'react';
 import {
   UserCircle,
@@ -18,7 +19,6 @@ import {
   Plus,
   Download,
   Upload,
-  Home,
   FileText,
   Settings2,
   User,
@@ -41,7 +41,6 @@ import {
 import { PageHomeTab } from '../components/PageHomeTab';
 import { LoadingSpinner } from '../components/LoadingSpinner';
 import { useToast } from '../components/ToastProvider';
-import { useSkipHome } from '../hooks/useSkipHome';
 import { profileApi } from '../api';
 import { memoriesApi } from '../api/endpoints/personal-data';
 import { InferredFactsPanel } from './profile/InferredFactsPanel';
@@ -70,14 +69,7 @@ export function ProfilePage() {
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<TabId>('home');
-
-  // Skip home preference (via useSkipHome hook)
-  const { skipHome, onSkipHomeChange } = useSkipHome({
-    pageName: 'profile',
-    defaultTab: 'overview',
-    onNavigate: (tab) => setActiveTab(tab as TabId),
-  });
+  const [activeTab, setActiveTab] = useState<TabId>('overview');
 
   // Form states
   const [quickSetup, setQuickSetup] = useState<QuickSetupData>(DEFAULT_QUICK_SETUP);
@@ -265,30 +257,29 @@ export function ProfilePage() {
 
   if (isLoading) {
     return (
-      <div className="flex flex-col h-full items-center justify-center">
+      <>
+        <PageHeader page="/profile" />
         <LoadingSpinner message="Loading your profile..." />
-      </div>
+      </>
     );
   }
 
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border bg-bg-primary dark:bg-dark-bg-primary">
-        <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-            <UserCircle className="w-6 h-6 text-primary" />
-          </div>
-          <div>
-            <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-              {profile?.identity?.name || 'Your Profile'}
-            </h2>
-            <p className="text-sm text-text-muted dark:text-dark-text-muted">
-              {completeness}% complete · {memories.length} memories
-            </p>
-          </div>
-        </div>
-
+      <PageHeader
+        page="/profile"
+        note={
+          <>
+            {profile?.identity?.name && `${profile.identity.name}, `}
+            {completeness}% complete
+          </>
+        }
+        guide={{
+          open: activeTab === 'home',
+          onToggle: () => setActiveTab(activeTab === 'home' ? 'overview' : 'home'),
+        }}
+      >
         <div className="flex items-center gap-2">
           <button
             onClick={exportProfile}
@@ -303,7 +294,7 @@ export function ProfilePage() {
             <input type="file" accept=".json" onChange={importProfile} className="hidden" />
           </label>
         </div>
-      </header>
+      </PageHeader>
 
       {/* Error display */}
       {error && (
@@ -317,9 +308,8 @@ export function ProfilePage() {
       )}
 
       {/* Tabs */}
-      <div className="flex border-b border-border dark:border-dark-border px-6 bg-bg-primary dark:bg-dark-bg-primary">
+      <div className="flex flex-wrap border-b border-border dark:border-dark-border px-6 bg-bg-primary dark:bg-dark-bg-primary">
         {[
-          { id: 'home' as TabId, label: 'Home', icon: Home },
           { id: 'overview' as TabId, label: 'Overview', icon: UserCircle },
           { id: 'identity' as TabId, label: 'Identity', icon: User },
           { id: 'behavior' as TabId, label: 'AI Behavior', icon: Brain },
@@ -346,11 +336,6 @@ export function ProfilePage() {
         {/* ==================== HOME TAB ==================== */}
         {activeTab === 'home' && (
           <PageHomeTab
-            heroIcons={[
-              { icon: UserCircle, color: 'text-primary bg-primary/10' },
-              { icon: Sparkles, color: 'text-violet-500 bg-violet-500/10' },
-              { icon: Brain, color: 'text-emerald-500 bg-emerald-500/10' },
-            ]}
             title="Personalize Your AI Experience"
             subtitle="Configure your profile to help your AI understand you better. Set your preferences, manage memories, and customize AI behavior."
             cta={{
@@ -358,31 +343,24 @@ export function ProfilePage() {
               icon: UserCircle,
               onClick: () => setActiveTab('overview'),
             }}
-            skipHomeChecked={skipHome}
-            onSkipHomeChange={onSkipHomeChange}
-            skipHomeLabel="Skip this screen and go directly to Overview"
             features={[
               {
                 icon: User,
-                color: 'text-primary bg-primary/10',
                 title: 'Identity & Profile',
                 description: 'Set your name, location, occupation, and personal details.',
               },
               {
                 icon: Brain,
-                color: 'text-violet-500 bg-violet-500/10',
                 title: 'AI Behavior',
                 description: 'Configure how the AI communicates and makes decisions.',
               },
               {
                 icon: History,
-                color: 'text-emerald-500 bg-emerald-500/10',
                 title: 'Memory Management',
                 description: 'Create and manage memories for your AI to remember.',
               },
               {
                 icon: Target,
-                color: 'text-amber-500 bg-amber-500/10',
                 title: 'Goals & Skills',
                 description: 'Track your goals and skills for personalized assistance.',
               },
@@ -427,7 +405,7 @@ export function ProfilePage() {
 
         {/* ==================== OVERVIEW TAB ==================== */}
         {activeTab === 'overview' && profile && (
-          <div className="space-y-6 max-w-4xl mx-auto">
+          <div className="space-y-6 max-w-4xl">
             {/* Profile Hero Card */}
             <div className="p-6 bg-gradient-to-br from-primary/5 to-violet-500/5 dark:from-primary/10 dark:to-violet-500/10 rounded-2xl border border-primary/20">
               <div className="flex items-center gap-6">
@@ -520,21 +498,19 @@ export function ProfilePage() {
                 <div
                   className={`p-3 rounded-lg border ${AUTONOMY_COLORS[profile.aiPreferences?.autonomyLevel || 'medium']}`}
                 >
-                  <span className="text-xs opacity-70 uppercase tracking-wider">Autonomy</span>
+                  <span className="text-xs opacity-70">Autonomy</span>
                   <p className="font-medium capitalize">
                     {profile.aiPreferences?.autonomyLevel || 'medium'}
                   </p>
                 </div>
                 <div className="p-3 rounded-lg border bg-bg-tertiary dark:bg-dark-bg-tertiary border-border dark:border-dark-border">
-                  <span className="text-xs text-text-muted uppercase tracking-wider">Style</span>
+                  <span className="text-xs text-text-muted">Style</span>
                   <p className="font-medium capitalize">
                     {profile.communication?.preferredStyle || 'casual'}
                   </p>
                 </div>
                 <div className="p-3 rounded-lg border bg-bg-tertiary dark:bg-dark-bg-tertiary border-border dark:border-dark-border">
-                  <span className="text-xs text-text-muted uppercase tracking-wider">
-                    Verbosity
-                  </span>
+                  <span className="text-xs text-text-muted">Verbosity</span>
                   <p className="font-medium capitalize">
                     {profile.communication?.verbosity || 'detailed'}
                   </p>
@@ -573,7 +549,7 @@ export function ProfilePage() {
 
         {/* ==================== IDENTITY TAB ==================== */}
         {activeTab === 'identity' && (
-          <div className="space-y-6 max-w-2xl mx-auto">
+          <div className="space-y-6 max-w-2xl">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
                 Personal Information
@@ -728,7 +704,7 @@ export function ProfilePage() {
 
         {/* ==================== BEHAVIOR TAB ==================== */}
         {activeTab === 'behavior' && profile && (
-          <div className="space-y-6 max-w-2xl mx-auto">
+          <div className="space-y-6 max-w-2xl">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
                 AI Behavior Settings
@@ -933,7 +909,7 @@ export function ProfilePage() {
 
         {/* ==================== ADVANCED TAB ==================== */}
         {activeTab === 'advanced' && profile && (
-          <div className="space-y-6 max-w-2xl mx-auto">
+          <div className="space-y-6 max-w-2xl">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
                 Advanced Settings

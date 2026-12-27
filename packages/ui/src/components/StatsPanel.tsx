@@ -213,7 +213,7 @@ function CompactProviderSelector() {
         <div className="bg-bg-primary dark:bg-dark-bg-primary border border-border dark:border-dark-border rounded-lg shadow-lg dark:shadow-black/50 max-h-72 overflow-y-auto z-50">
           {/* API Section — always visible, TOP position */}
           <div className="border-b border-border dark:border-dark-border">
-            <div className="px-3 py-1.5 text-[10px] font-semibold text-text-muted dark:text-dark-text-muted uppercase tracking-wider bg-bg-secondary/50 dark:bg-dark-bg-secondary/50">
+            <div className="px-3 py-1.5 text-[10px] font-semibold text-text-muted dark:text-dark-text-muted bg-bg-secondary/50 dark:bg-dark-bg-secondary/50">
               API — Context Inject
             </div>
             {apiProviders.length > 0 ? (
@@ -296,7 +296,7 @@ function CompactProviderSelector() {
           {/* Bridge Section */}
           {bridgeProviders.length > 0 && (
             <div>
-              <div className="px-3 py-1.5 text-[10px] font-semibold text-text-muted dark:text-dark-text-muted uppercase tracking-wider bg-bg-secondary/50 dark:bg-dark-bg-secondary/50">
+              <div className="px-3 py-1.5 text-[10px] font-semibold text-text-muted dark:text-dark-text-muted bg-bg-secondary/50 dark:bg-dark-bg-secondary/50">
                 Bridge — CLI Spawn
               </div>
               {bridgeProviders.map((p) => {
@@ -725,7 +725,7 @@ export function StatsPanel({ isCollapsed, onToggle }: StatsPanelProps) {
                 {/* Personal Data */}
                 {summary && (
                   <div className="space-y-2">
-                    <h4 className="text-xs font-medium text-text-muted dark:text-dark-text-muted uppercase tracking-wider">
+                    <h4 className="text-xs font-medium text-text-muted dark:text-dark-text-muted">
                       Personal Data
                     </h4>
                     <StatCard
@@ -819,7 +819,7 @@ export function StatsPanel({ isCollapsed, onToggle }: StatsPanelProps) {
                 {/* Usage Stats */}
                 {costs && (
                   <div className="space-y-2">
-                    <h4 className="text-xs font-medium text-text-muted dark:text-dark-text-muted uppercase tracking-wider">
+                    <h4 className="text-xs font-medium text-text-muted dark:text-dark-text-muted">
                       API Usage
                     </h4>
                     <StatCard
@@ -846,7 +846,7 @@ export function StatsPanel({ isCollapsed, onToggle }: StatsPanelProps) {
 
                 {/* System Info */}
                 <div className="space-y-2">
-                  <h4 className="text-xs font-medium text-text-muted dark:text-dark-text-muted uppercase tracking-wider">
+                  <h4 className="text-xs font-medium text-text-muted dark:text-dark-text-muted">
                     System
                   </h4>
                   <StatCard

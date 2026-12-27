@@ -1,6 +1,6 @@
+import { PageHeader } from '../../components/frame/PageHeader';
 import { lazy, Suspense, useState } from 'react';
 import { useSearchParams, useNavigate } from 'react-router';
-import { Home } from '../../components/icons';
 import { HomeTab } from './HomeTab';
 
 const InstalledTab = lazy(() =>
@@ -10,13 +10,6 @@ const DiscoverTab = lazy(() => import('./DiscoverTab').then((m) => ({ default: m
 const CreateTab = lazy(() => import('./CreateTab').then((m) => ({ default: m.CreateTab })));
 
 type TabId = 'home' | 'installed' | 'discover' | 'create';
-
-const TAB_DESCRIPTIONS: Record<TabId, string> = {
-  home: 'Welcome to the Skills Hub',
-  installed: 'Manage your installed skills and extensions',
-  discover: 'Browse the npm registry for AgentSkills.io packages',
-  create: 'Build a new skill with the guided wizard',
-};
 
 const TAB_LABELS: Record<TabId, string> = {
   home: 'Home',
@@ -40,7 +33,9 @@ export function SkillsHubPage() {
 
   const tabParam = searchParams.get('tab') as TabId | null;
   const activeTab: TabId =
-    tabParam && ['home', 'installed', 'discover', 'create'].includes(tabParam) ? tabParam : 'home';
+    tabParam && ['home', 'installed', 'discover', 'create'].includes(tabParam)
+      ? tabParam
+      : 'installed';
 
   const setTab = (tab: TabId) => {
     const params = new URLSearchParams(searchParams);
@@ -55,20 +50,17 @@ export function SkillsHubPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-dark-border">
-        <div>
-          <h2 className="text-lg font-semibold text-text-primary dark:text-dark-text-primary">
-            Skills Hub
-          </h2>
-          <p className="text-sm text-text-muted dark:text-dark-text-muted">
-            {TAB_DESCRIPTIONS[activeTab]}
-          </p>
-        </div>
-      </header>
+      <PageHeader
+        page="/skills"
+        guide={{
+          open: activeTab === 'home',
+          onToggle: () => setTab(activeTab === 'home' ? 'installed' : 'home'),
+        }}
+      />
 
       {/* Tab bar */}
-      <div className="flex border-b border-border dark:border-dark-border px-6">
-        {(['home', 'installed', 'discover', 'create'] as TabId[]).map((tab) => (
+      <div className="flex flex-wrap border-b border-border dark:border-dark-border px-6">
+        {(['installed', 'discover', 'create'] as TabId[]).map((tab) => (
           <button
             key={tab}
             onClick={() => setTab(tab)}
@@ -78,7 +70,6 @@ export function SkillsHubPage() {
                 : 'border-transparent text-text-muted dark:text-dark-text-muted hover:text-text-secondary dark:hover:text-dark-text-secondary hover:border-border dark:hover:border-dark-border'
             }`}
           >
-            {tab === 'home' && <Home className="w-3.5 h-3.5" />}
             {TAB_LABELS[tab]}
             {tab === 'installed' && installedCount !== null && installedCount > 0 && (
               <span

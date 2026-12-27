@@ -258,7 +258,7 @@ export class AgenticGatewayExecutor {
       return {
         success: false,
         output: null,
-        error: 'No AI provider configured. Go to Settings → API Keys to add a provider.',
+        error: 'No AI provider configured. Go to Connect → API keys to add a provider.',
         durationMs: Date.now() - startTime,
       };
     }

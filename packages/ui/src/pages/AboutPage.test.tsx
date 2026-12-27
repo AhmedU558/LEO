@@ -23,7 +23,7 @@ describe('AboutPage', () => {
 
   it('presents LEO with its name, expansion and logo', () => {
     const page = render(<AboutPage />);
-    expect(page.querySelector('h1')?.textContent).toBe('LEO');
+    expect(page.querySelector('h2')?.textContent).toBe('LEO');
     expect(hasText(page, 'Logical Execution & Orchestration')).toBe(true);
     expect(hasText(page, 'understands, plans, authorizes, executes')).toBe(true);
     const logo = page.querySelector('img');

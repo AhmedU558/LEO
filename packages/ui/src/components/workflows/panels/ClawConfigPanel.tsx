@@ -68,7 +68,7 @@ export function ClawConfigPanel({
       <div className="flex items-center gap-2 px-3 py-2 border-b border-border dark:border-dark-border">
         <Bot className="w-4 h-4 text-orange-500" />
         <h3 className="text-xs font-semibold text-text-primary dark:text-dark-text-primary flex-1 truncate">
-          Claw Agent
+          Background job
         </h3>
         <button
           onClick={onClose}
@@ -81,7 +81,7 @@ export function ClawConfigPanel({
       <div className="p-3 space-y-3">
         {/* Label */}
         <div className="space-y-1">
-          <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary uppercase tracking-wide">
+          <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary">
             Label
           </label>
           <input
@@ -96,7 +96,7 @@ export function ClawConfigPanel({
 
         {/* Description */}
         <div className="space-y-1">
-          <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary uppercase tracking-wide">
+          <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary">
             Description
           </label>
           <input
@@ -112,7 +112,7 @@ export function ClawConfigPanel({
 
         {/* Agent Name */}
         <div className="space-y-1">
-          <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary uppercase tracking-wide">
+          <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary">
             Agent Name <span className="text-error">*</span>
           </label>
           <input
@@ -129,7 +129,7 @@ export function ClawConfigPanel({
 
         {/* Mission */}
         <div className="space-y-1">
-          <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary uppercase tracking-wide">
+          <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary">
             Mission <span className="text-error">*</span>
           </label>
           <textarea
@@ -150,7 +150,7 @@ export function ClawConfigPanel({
 
         {/* Mode */}
         <div className="space-y-1">
-          <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary uppercase tracking-wide">
+          <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary">
             Mode
           </label>
           <select
@@ -168,7 +168,7 @@ export function ClawConfigPanel({
 
         {/* Sandbox */}
         <div className="space-y-1">
-          <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary uppercase tracking-wide">
+          <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary">
             Sandbox
           </label>
           <select
@@ -199,7 +199,7 @@ export function ClawConfigPanel({
 
         {/* Timeout */}
         <div className="space-y-1">
-          <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary uppercase tracking-wide">
+          <label className="text-[10px] font-medium text-text-secondary dark:text-dark-text-secondary">
             Timeout (ms)
           </label>
           <input

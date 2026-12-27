@@ -55,7 +55,7 @@ function FilterNodeComponent({ data, selected }: NodeProps<FilterNodeType>) {
         ${selected ? 'ring-2 ring-emerald-500 ring-offset-1' : ''}
         ${status === 'running' ? 'animate-pulse' : ''}
         transition-all duration-200
-      `}
+`}
     >
       <Handle
         type="target"
