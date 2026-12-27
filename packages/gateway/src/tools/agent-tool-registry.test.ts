@@ -221,6 +221,8 @@ vi.mock('./index.js', () => ({
   executeSocialTool: vi.fn(),
   PC_TOOLS: [],
   executePcTool: vi.fn(),
+  DESKTOP_TOOLS: [],
+  executeDesktopTool: vi.fn(),
   CANVAS_TOOLS: [],
   executeCanvasTool: vi.fn(),
   BROWSER_TOOLS: [],

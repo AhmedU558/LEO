@@ -142,6 +142,8 @@ export interface ToolResult {
   readonly content: string;
   /** Whether the tool execution failed */
   readonly isError?: boolean;
+  /** Picture that goes with the result, such as a screenshot */
+  readonly picture?: ImageContent;
 }
 
 /**

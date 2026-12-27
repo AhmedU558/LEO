@@ -36,9 +36,11 @@ export interface RetryConfig {
   retryableErrors?: (error: unknown) => boolean;
   /** Callback for each retry attempt */
   onRetry?: (attempt: number, error: unknown, delayMs: number) => void;
+  /** Ends a wait early when the user stops the request */
+  signal?: AbortSignal;
 }
 
-const DEFAULT_CONFIG: Required<RetryConfig> = {
+const DEFAULT_CONFIG: Required<Omit<RetryConfig, 'signal'>> = {
   maxRetries: 3,
   initialDelayMs: 1000,
   maxDelayMs: 10000,
@@ -138,11 +140,35 @@ function calculateDelay(
   return Math.round(delay);
 }
 
+/** Longest wait a provider may ask for. A used-up daily limit asks for far more. */
+const MAX_ASKED_WAIT_MS = 60_000;
+
+/** The wait a rate limit error asks for, such as "try again in 1m2.5s" or "retry in 23s". */
+function askedWait(error: unknown): number | null {
+  const match = /\b(?:try again|retry) in (?:(\d+)h)?(?:(\d+)m(?!s))?(?:([\d.]+)(ms|s))?/i.exec(
+    getErrorMessage(error)
+  );
+  const [, h, m, amount, unit] = match ?? [];
+  if (!h && !m && !amount) return null;
+  const rest = Number(amount ?? 0) * (unit === 'ms' ? 1 : 1000);
+  // A little extra, because the limit counts to the exact moment.
+  return Math.ceil(Number(h ?? 0) * 3_600_000 + Number(m ?? 0) * 60_000 + rest) + 500;
+}
+
 /**
- * Sleep for specified milliseconds
+ * Sleep for specified milliseconds, or until the signal aborts
  */
-function sleep(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+function sleep(ms: number, signal?: AbortSignal): Promise<void> {
+  return new Promise((resolve) => {
+    if (signal?.aborted) return resolve();
+    const done = () => {
+      clearTimeout(timer);
+      signal?.removeEventListener('abort', done);
+      resolve();
+    };
+    const timer = setTimeout(done, ms);
+    signal?.addEventListener('abort', done, { once: true });
+  });
 }
 
 /**
@@ -160,7 +186,8 @@ export async function withRetry<T>(
     addJitter,
     retryableErrors,
     onRetry,
-  } = { ...DEFAULT_CONFIG, ...config };
+    signal,
+  }: typeof DEFAULT_CONFIG & RetryConfig = { ...DEFAULT_CONFIG, ...config };
 
   let lastError: unknown;
 
@@ -171,19 +198,22 @@ export async function withRetry<T>(
       // Check if result is an error that should be retried
       if (!result.ok && attempt < maxRetries && retryableErrors(result.error)) {
         lastError = result.error;
-        const delayMs = calculateDelay(
+        const asked = askedWait(result.error);
+        if (asked !== null && asked > MAX_ASKED_WAIT_MS) return result;
+        const backoff = calculateDelay(
           attempt,
           initialDelayMs,
           maxDelayMs,
           backoffMultiplier,
           addJitter
         );
+        const delayMs = Math.max(asked ?? 0, backoff);
 
         onRetry(attempt + 1, result.error, delayMs);
         log.info(`Attempt ${attempt + 1}/${maxRetries} failed, retrying in ${delayMs}ms...`);
         log.info(`Error: ${getErrorMessage(result.error)}`);
 
-        await sleep(delayMs);
+        await sleep(delayMs, signal);
         continue;
       }
 
@@ -208,7 +238,7 @@ export async function withRetry<T>(
         );
         log.info(`Error: ${getErrorMessage(error)}`);
 
-        await sleep(delayMs);
+        await sleep(delayMs, signal);
         continue;
       }
 

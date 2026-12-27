@@ -79,11 +79,13 @@ export function toToolResult(result: {
   success: boolean;
   result?: unknown;
   error?: string;
+  metadata?: Record<string, unknown>;
 }): CoreToolResult {
   if (result.success) {
     return {
       content:
         typeof result.result === 'string' ? result.result : JSON.stringify(result.result, null, 2),
+      ...(result.metadata && { metadata: result.metadata }),
     };
   }
   return { content: result.error ?? 'Unknown error', isError: true };
