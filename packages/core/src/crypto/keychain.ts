@@ -10,7 +10,7 @@ import { platform } from 'node:os';
 import { type Result, ok, err } from '../types/result.js';
 import { CryptoError, InternalError } from '../types/errors.js';
 import { toBase64, fromBase64 } from './derive.js';
-import { LEGACY_NAME, leoAppFolderIn } from '../legacy-names.js';
+import { LEGACY_NAME, adoptLegacyDir } from '../legacy-names.js';
 
 const execAsync = promisify(exec);
 const execFileAsync = promisify(execFile);
@@ -101,6 +101,12 @@ export async function isKeychainAvailable(): Promise<boolean> {
   }
 }
 
+/** LEO's data folder on Windows. */
+function windowsFolder(): string {
+  const base = process.env.LOCALAPPDATA || '';
+  return adoptLegacyDir(`${base}\\LEO`, `${base}\\OwnPilot`);
+}
+
 /**
  * Store a secret in the OS keychain
  *
@@ -156,7 +162,7 @@ export async function storeSecret(
       case 'win32': {
         // Windows: Write to DPAPI-protected file (cmdkey cannot retrieve passwords)
         const { writeFileSync, mkdirSync } = await import('node:fs');
-        const credDir = leoAppFolderIn(process.env.LOCALAPPDATA || '');
+        const credDir = windowsFolder();
         mkdirSync(credDir, { recursive: true });
         const credPath = `${credDir}\\cred.dat`;
         // Use PowerShell DPAPI to encrypt before writing — pass value via stdin to avoid shell injection
@@ -254,7 +260,7 @@ async function lookUpSecret(
 
       case 'win32': {
         // Windows: Read from DPAPI-protected file
-        const credPath = `${leoAppFolderIn(process.env.LOCALAPPDATA || '')}\\cred.dat`;
+        const credPath = `${windowsFolder()}\\cred.dat`;
         try {
           const { readFileSync } = await import('node:fs');
           const content = readFileSync(credPath, 'utf-8').trim();
@@ -336,7 +342,7 @@ export async function deleteSecret(
         // passwords), so deletion must remove that FILE. `cmdkey /delete:`
         // only clears a Credential Manager entry this module never creates,
         // which left the master key on disk after a successful "delete".
-        const credPath = `${leoAppFolderIn(process.env.LOCALAPPDATA || '')}\\cred.dat`;
+        const credPath = `${windowsFolder()}\\cred.dat`;
         try {
           const { unlinkSync } = await import('node:fs');
           unlinkSync(credPath);
