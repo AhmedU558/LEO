@@ -11,6 +11,9 @@
 #   POSTGRES_PASSWORD=leo_secret
 #   POSTGRES_DB=leo
 
+# Its own project name, so starting it never replaces a database container from before the rename.
+name: leo-db
+
 services:
   postgres:
     image: pgvector/pgvector:pg16
