@@ -37,6 +37,7 @@ const DEFAULT_CONFIG: Partial<AgentConfig> = {
  * Agent class - the main AI interaction orchestrator
  */
 export class Agent {
+  private requestUserId: string | undefined;
   readonly name: string;
   private readonly config: AgentConfig;
   private readonly provider: IProvider;
@@ -440,7 +441,7 @@ export class Agent {
             const result = await this.tools.executeToolCall(
               toolCall,
               this.state.conversation.id,
-              undefined,
+              this.requestUserId,
               {
                 requestApproval: this.config.requestApproval,
                 executionPermissions: this.config.executionPermissions,
@@ -704,10 +705,16 @@ export class Agent {
   /**
    * Set per-category execution permissions (persistent from DB).
    * undefined = backward compat (non-chat contexts use default behavior).
+   *
+   * `userId` is whoever these permissions belong to; tools that check ownership
+   * (add-ons) refuse without it. Clearing the permissions clears it too, so a
+   * reused agent never acts as the previous user.
    */
   setExecutionPermissions(
-    permissions: import('./types.js').ExecutionPermissions | undefined
+    permissions: import('./types.js').ExecutionPermissions | undefined,
+    userId?: string
   ): void {
+    this.requestUserId = userId;
     (
       this.config as { executionPermissions?: import('./types.js').ExecutionPermissions }
     ).executionPermissions = permissions;

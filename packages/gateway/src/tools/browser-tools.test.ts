@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { BROWSER_TOOLS, BROWSER_TOOL_NAMES, executeBrowserTool } from './browser-tools.js';
 import { getBrowserService } from '../services/browser-service.js';
 import { ComputerService } from '../services/computer/service.js';
+import { executionTaskContext } from '../services/execution-task-context.js';
 
 vi.mock('../services/browser-service.js', () => ({
   getBrowserService: vi.fn(),
@@ -46,6 +47,12 @@ describe('browser-tools', () => {
         type: 'navigate',
         params: { url: 'https://example.com' },
       });
+    });
+
+    it("points a refused chat request at the user's own Chrome", async () => {
+      mockComputerService.executeAction.mockResolvedValue({ success: false, error: 'No context' });
+      const result = await executeBrowserTool('browse_web', { url: 'https://example.com' });
+      expect(result.error).toContain('search_tools with the query "chrome"');
     });
 
     it('maps browser_click', async () => {
@@ -188,7 +195,9 @@ describe('browser-tools', () => {
 
     it('returns error if ComputerService fails', async () => {
       mockComputerService.executeAction.mockResolvedValue({ success: false, error: 'fail' });
-      const result = await executeBrowserTool('browse_web', { url: 'https://example.com' });
+      const result = await executionTaskContext.run({} as any, () =>
+        executeBrowserTool('browse_web', { url: 'https://example.com' })
+      );
       expect(result).toEqual({ success: false, error: 'fail' });
     });
 

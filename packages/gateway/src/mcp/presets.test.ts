@@ -26,6 +26,10 @@ describe('MCP_SERVER_PRESETS catalog', () => {
     }
   });
 
+  it("never lets the user's Chrome pages be saved to disk", () => {
+    expect(getMcpPreset('my-chrome')!.args.join(' ')).toContain('--snapshot-mode none');
+  });
+
   it('getMcpPreset returns the matching entry or undefined', () => {
     expect(getMcpPreset('browser-use')).toBeDefined();
     expect(getMcpPreset('does-not-exist')).toBeUndefined();

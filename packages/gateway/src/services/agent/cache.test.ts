@@ -248,6 +248,15 @@ describe('generateAgentId', () => {
 // createApprovalCallback
 // ---------------------------------------------------------------------------
 describe('createApprovalCallback', () => {
+  it('never answers for the user about their own Chrome', async () => {
+    const requestApproval = vi.fn().mockResolvedValue(null);
+    mockGetApprovalManager.mockReturnValue({ requestApproval });
+    expect(await mod.createApprovalCallback()!('chrome', 'chrome_action', 'Click?', {})).toBe(
+      false
+    );
+    expect(requestApproval).not.toHaveBeenCalled();
+  });
+
   it('returns true when approvalManager.requestApproval returns null (pre-approved)', async () => {
     const mockApprovalMgr = {
       requestApproval: vi.fn().mockResolvedValue(null),

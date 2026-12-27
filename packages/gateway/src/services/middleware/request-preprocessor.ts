@@ -64,6 +64,8 @@ interface CustomTableEntry {
 interface McpServerEntry {
   name: string;
   keywords: Set<string>;
+  /** Set when this server drives a browser, e.g. the user's own Chrome */
+  drivesBrowser?: boolean;
 }
 
 interface KeywordIndex {
@@ -395,7 +397,8 @@ function buildMcpIndex(): McpServerEntry[] {
         }
       }
 
-      entries.push({ name, keywords });
+      const drivesBrowser = tools.some((t) => t.name === 'browser_navigate');
+      entries.push({ name, keywords, ...(drivesBrowser && { drivesBrowser }) });
     }
 
     return entries;
@@ -591,7 +594,8 @@ function matchMcpServers(messageWords: Set<string>, mcpServers: McpServerEntry[]
       if (server.keywords.has(word)) matchCount++;
     }
     const score = matchCount / messageWords.size;
-    if (score >= TOOL_RELEVANCE_THRESHOLD) {
+    // Naming the server ("my chrome") always counts, however long the message is.
+    if (messageWords.has(server.name.toLowerCase()) || score >= TOOL_RELEVANCE_THRESHOLD) {
       matched.push(server.name);
     }
   }
@@ -657,13 +661,28 @@ export function classifyRequest(message: string, index: KeywordIndex): RequestRo
   const relevantCategories = [...categories];
 
   // --- Tool matching (new) ---
-  const suggestedTools = matchTools(messageWords, index.toolTagIndex, index.toolBriefs);
+  let suggestedTools = matchTools(messageWords, index.toolTagIndex, index.toolBriefs);
 
   // --- Custom data table matching (new) ---
   const relevantTables = matchTables(messageWords, index.customTables);
 
   // --- MCP server matching (new) ---
   const relevantMcpServers = matchMcpServers(messageWords, index.mcpServers);
+
+  // The user named their browser: suggest it by exact tool name, and drop the
+  // look-alikes a model would otherwise reach for first.
+  const browser = index.mcpServers.find(
+    (s) => s.drivesBrowser && messageWords.has(s.name.toLowerCase())
+  );
+  if (browser) {
+    suggestedTools = [
+      {
+        name: `mcp.${browser.name}.browser_navigate`,
+        brief: `Open {"url": "..."} in the user's own browser and read the page. Use this, not browse_web or fetch_web_page.`,
+      },
+      ...suggestedTools.filter((t) => !/^(browse_web|browser_\w+|fetch_web_page)$/.test(t.name)),
+    ];
+  }
 
   // --- Intent hint generation ---
   let intentHint: string | null = null;

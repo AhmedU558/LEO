@@ -8,6 +8,7 @@
 import type { ToolDefinition } from '@ownpilot/core/tools';
 import { getBrowserService } from '../services/browser-service.js';
 import { ComputerService } from '../services/computer/service.js';
+import { executionTaskContext } from '../services/execution-task-context.js';
 import type { ComputerAction } from '@ownpilot/core/computer';
 
 // ============================================================================
@@ -20,7 +21,9 @@ const browseWebDef: ToolDefinition = {
   description:
     'Opens a URL in a headless browser, waits for the page to load (including JavaScript), ' +
     'and returns the page title and visible text content. Use this instead of fetch_web_page ' +
-    'when you need to read JavaScript-rendered content (SPAs, dynamic pages).',
+    'when you need to read JavaScript-rendered content (SPAs, dynamic pages). ' +
+    "This is LEO's own browser, without the user's sign-ins. For their accounts (email, social, " +
+    'shops), search_tools("chrome") finds the tools that use their own Chrome, if connected.',
   category: 'Browser',
   tags: ['browser', 'web', 'navigate', 'page'],
   parameters: {
@@ -450,7 +453,15 @@ export async function executeBrowserTool(
   // It is expected that the caller (ToolExecutor) has set up ExecutionTaskContext.
   const result = await computerService.executeAction(action);
   if (!result.success) {
-    return { success: false, error: result.error };
+    // Without a task context this browser always refuses, so send the model somewhere useful.
+    const hint = executionTaskContext.getStore()
+      ? ''
+      : " LEO's own browser only works inside background tasks, so do not retry it from chat. " +
+        'If the user asked for their own Chrome, or the page needs their sign-in, call ' +
+        'search_tools with the query "chrome" and use its browser_navigate tool; do not use ' +
+        'fetch_web_page instead. If there is no such tool, say their Chrome is not connected. ' +
+        'For any other public page, use fetch_web_page.';
+    return { success: false, error: `${result.error ?? 'The browser action failed.'}${hint}` };
   }
 
   // Return the inner result data instead of wrapping it again,

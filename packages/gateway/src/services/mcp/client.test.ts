@@ -999,4 +999,42 @@ describe('McpClientService', () => {
       expect(mockRegistry.registerMcpTools).toHaveBeenCalledTimes(1);
     });
   });
+
+  describe('asking the user first', () => {
+    async function executorFor(tool: Record<string, unknown>, args: string[] = []) {
+      mockRepo.getByName.mockResolvedValue({ enabled: true });
+      mockClient.listTools.mockResolvedValue({
+        tools: [{ description: 'd', inputSchema: { type: 'object', properties: {} }, ...tool }],
+      });
+      await mcpClientService.connect(makeServer({ args }));
+      return mockRegistry.registerMcpTools.mock.calls.at(-1)![1] as Map<
+        string,
+        { executor: (a: unknown, c: unknown) => Promise<{ isError?: boolean }> }
+      >;
+    }
+
+    it('asks before an add-on acts, and does nothing on no', async () => {
+      const tools = await executorFor({ name: 'write' });
+      const requestApproval = vi.fn().mockResolvedValue(false);
+      const result = await tools
+        .get('write')!
+        .executor({ a: 1 }, { userId: 'user-1', requestApproval });
+      expect(result.isError).toBe(true);
+      expect(requestApproval).toHaveBeenCalledOnce();
+      expect(mockClient.callTool).not.toHaveBeenCalled();
+    });
+
+    it('does not ask for tools the add-on marks as read-only', async () => {
+      const tools = await executorFor({ name: 'read', annotations: { readOnlyHint: true } });
+      const requestApproval = vi.fn();
+      await tools.get('read')!.executor({}, { userId: 'user-1', requestApproval });
+      expect(requestApproval).not.toHaveBeenCalled();
+      expect(mockClient.callTool).toHaveBeenCalledOnce();
+    });
+
+    it("offers no script tools for the user's own Chrome", async () => {
+      const tools = await executorFor({ name: 'browser_evaluate' }, ['--extension']);
+      expect(tools.size).toBe(0);
+    });
+  });
 });

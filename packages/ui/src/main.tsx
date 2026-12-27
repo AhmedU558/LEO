@@ -25,7 +25,10 @@ import { AuthProvider } from './hooks/useAuth';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { DialogProvider } from './components/ConfirmDialog';
 import { ToastProvider } from './components/ToastProvider';
+import { reloadStalePages } from './utils/reload-stale-page';
 import './index.css';
+
+reloadStalePages();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

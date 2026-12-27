@@ -10,6 +10,9 @@
  * `POST /api/v1/mcp` config shape. Users can always edit the resulting row.
  */
 
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
 type PresetEnvKind = 'secret' | 'plain';
 
 export interface PresetEnvVar {
@@ -84,6 +87,42 @@ export const MCP_SERVER_PRESETS: readonly McpServerPreset[] = [
     ],
     warning:
       "browser-use runs its own agentic loop, so each task burns additional LLM tokens on top of OwnPilot's. Either OPENAI_API_KEY or ANTHROPIC_API_KEY must be set for the server to function.",
+  },
+  {
+    id: 'my-chrome',
+    defaultName: 'chrome',
+    displayName: 'My Chrome',
+    description:
+      'Lets LEO work in your own Chrome, where you are already signed in. It only sees the tabs you pick and the ones it opens, asks before it sends or changes anything, and never types passwords or pays.',
+    category: 'browser',
+    homepage:
+      'https://chromewebstore.google.com/detail/playwright-extension/mmlmfjhmonkocbjadbfplnigmagldckm',
+    installHint:
+      'First add Microsoft\'s free "Playwright Extension" to Chrome from the link above. The first time LEO uses Chrome, a page opens where you choose the tabs it may use.',
+    transport: 'stdio',
+    command: 'npx',
+    // Pinned: chrome-guard.ts depends on this version's tool names and replies.
+    // `snapshot-mode none` matters: otherwise page contents, passwords included, are saved to disk.
+    args: [
+      '-y',
+      '@playwright/mcp@0.0.88',
+      '--extension',
+      '--snapshot-mode',
+      'none',
+      '--output-dir',
+      join(tmpdir(), 'leo-chrome'),
+    ],
+    env: [
+      {
+        name: 'PLAYWRIGHT_MCP_EXTENSION_TOKEN',
+        description:
+          'Optional. The token from the extension skips the "choose tabs" page each time LEO connects.',
+        kind: 'secret',
+        required: false,
+      },
+    ],
+    warning:
+      'What LEO reads on a page is sent to the AI model you use for chat. Pick a local model for private pages.',
   },
   {
     id: 'playwright-mcp',

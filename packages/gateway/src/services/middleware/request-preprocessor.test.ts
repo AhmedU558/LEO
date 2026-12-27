@@ -504,6 +504,18 @@ describe('Request Preprocessor', () => {
       expect(routing.relevantMcpServers).toContain('github');
     });
 
+    it("suggests the user's own Chrome by exact name instead of LEO's browser", () => {
+      const index = buildTestIndex([]);
+      index.toolTagIndex = new Map([['wikipedia', new Set(['browse_web', 'search_memories'])]]);
+      index.mcpServers = [{ name: 'chrome', keywords: new Set(['chrome']), drivesBrowser: true }];
+      const names = (msg: string) => classifyRequest(msg, index).suggestedTools.map((t) => t.name);
+
+      const withChrome = names('Use my Chrome to open wikipedia and tell me the featured article');
+      expect(withChrome[0]).toBe('mcp.chrome.browser_navigate');
+      expect(withChrome).not.toContain('browse_web');
+      expect(names('open wikipedia please')).not.toContain('mcp.chrome.browser_navigate');
+    });
+
     it('does not match MCP servers for unrelated requests', () => {
       const index = buildTestIndex([]);
       index.mcpServers = [{ name: 'github', keywords: new Set(['github', 'repository']) }];
