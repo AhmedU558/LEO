@@ -39,6 +39,15 @@ describe('PostgreSQL schema bundle', () => {
     expect(MIGRATIONS_SQL).toContain('duplicate.duplicate_rank > 1');
   });
 
+  it('gives existing databases the column every skill install writes', () => {
+    const added = MIGRATIONS_SQL.indexOf(
+      'ALTER TABLE user_extensions ADD COLUMN IF NOT EXISTS granted_permissions'
+    );
+    expect(added).toBeGreaterThan(
+      MIGRATIONS_SQL.indexOf('CREATE TABLE IF NOT EXISTS user_extensions')
+    );
+  });
+
   it('runs tables, migrations, then indexes in order', async () => {
     const runSql = vi.fn(async () => undefined);
 

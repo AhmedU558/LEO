@@ -1057,6 +1057,36 @@ describe('ExtensionService', () => {
       expect(sections[0]).toContain('Skill 1 instructions.');
     });
 
+    it('keeps the order of ids and names the skills that do not fit', () => {
+      const skill = (id: string, instructions: string) => ({
+        ...makeRecord({
+          manifest: makeManifest({
+            id,
+            name: id,
+            description: `About ${id}`,
+            format: 'agentskills',
+            tools: [],
+            instructions,
+          }),
+        }),
+        id,
+      });
+      mockRepo.getEnabled.mockReturnValue([
+        skill('small', 'Small text.'),
+        skill('huge', 'x'.repeat(5000)),
+        skill('best', 'Best text.'),
+      ]);
+
+      const sections = svc.getSystemPromptSectionsForIds(['best', 'huge', 'small'], 1000);
+
+      expect(sections).toHaveLength(3);
+      expect(sections[0]).toContain('Best text.');
+      expect(sections[1]).toContain('Small text.');
+      expect(sections[2]).toContain('- huge: About huge');
+      expect(sections[2]).toContain('skill_parse_content');
+      expect(sections.join('').length).toBeLessThan(1000);
+    });
+
     it('returns leo system_prompt for matching ids', () => {
       const manifest = makeManifest({ system_prompt: 'Code helper.' });
       mockRepo.getEnabled.mockReturnValue([{ ...makeRecord({ manifest }), id: 'test-ext' }]);

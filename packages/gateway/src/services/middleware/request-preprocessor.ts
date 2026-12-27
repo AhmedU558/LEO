@@ -19,6 +19,7 @@
  */
 
 import type { MessageMiddleware, IMcpClientService } from '@leo/core/services';
+import type { Message } from '@leo/core/agent';
 import { TOOL_SEARCH_TAGS } from '@leo/core/tools';
 import type { IExtensionService } from '@leo/core/services';
 import { getExtensionService, getMcpClientService } from '@leo/core/services';
@@ -88,7 +89,10 @@ interface KeywordIndex {
 /** Cache TTL: 5 minutes */
 const INDEX_CACHE_TTL_MS = 5 * 60 * 1000;
 
-/** Minimum message length (in words) to attempt routing. Below this, include all. */
+/**
+ * Minimum message length (in words) to attempt routing. Below this, include all
+ * of a small library, or only the skills the message names from a large one.
+ */
 const MIN_WORDS_FOR_ROUTING = 3;
 
 /** Maximum extensions to inject per request */
@@ -608,10 +612,21 @@ function matchMcpServers(messageWords: Set<string>, mcpServers: McpServerEntry[]
 export function classifyRequest(message: string, index: KeywordIndex): RequestRouting {
   const messageWords = tokenizeMessage(message);
 
+  // Sending "all" or "any two" of a large skill library would flood the prompt.
+  const isLargeLibrary = index.extensions.length > MAX_EXTENSIONS_PER_REQUEST;
+
   // If message is too short to classify, return all extensions, no suggestions
   if (messageWords.size < MIN_WORDS_FOR_ROUTING) {
+    const named = isLargeLibrary
+      ? index.extensions
+          .filter((e) => {
+            const nameWords = extractKeywords(e.name);
+            return messageWords.size > 0 && [...messageWords].every((w) => nameWords.has(w));
+          })
+          .slice(0, MAX_EXTENSIONS_PER_REQUEST)
+      : index.extensions;
     return {
-      relevantExtensionIds: index.extensions.map((e) => e.id),
+      relevantExtensionIds: named.map((e) => e.id),
       relevantCategories: [],
       intentHint: null,
       confidence: 0,
@@ -622,21 +637,21 @@ export function classifyRequest(message: string, index: KeywordIndex): RequestRo
   // --- Extension scoring (existing) ---
   const scored: Array<{ ext: ExtensionKeywords; score: number }> = [];
 
+  // A word only one skill uses counts 1; a word most skills use ("create",
+  // "user") counts close to 0, so it cannot pick a skill by itself.
+  const total = index.extensions.length + 1;
+  const wordWeight = new Map<string, number>();
+  for (const word of messageWords) {
+    const users = index.extensions.filter((e) => e.keywords.has(word)).length;
+    if (users > 0) wordWeight.set(word, Math.log(total / users) / Math.log(total));
+  }
+
   for (const ext of index.extensions) {
-    let matchCount = 0;
-    for (const word of messageWords) {
-      if (ext.keywords.has(word)) matchCount++;
-    }
-
-    let score = matchCount / messageWords.size;
-
-    // Name match bonus
     const nameWords = extractKeywords(ext.name);
-    for (const nw of nameWords) {
-      if (messageWords.has(nw)) {
-        score += 0.3;
-        break;
-      }
+    let score = 0;
+    for (const [word, weight] of wordWeight) {
+      if (ext.keywords.has(word)) score += weight / messageWords.size;
+      if (nameWords.has(word)) score += 0.3 * weight;
     }
 
     scored.push({ ext, score });
@@ -645,7 +660,7 @@ export function classifyRequest(message: string, index: KeywordIndex): RequestRo
   scored.sort((a, b) => b.score - a.score);
 
   let selected = scored.filter((s) => s.score >= RELEVANCE_THRESHOLD);
-  if (selected.length === 0 && scored.length > 0) {
+  if (selected.length === 0 && !isLargeLibrary) {
     selected = scored.slice(0, FALLBACK_TOP_N);
   }
   if (selected.length > MAX_EXTENSIONS_PER_REQUEST) {
@@ -715,6 +730,23 @@ export function classifyRequest(message: string, index: KeywordIndex): RequestRo
   };
 }
 
+/** How many of the user's earlier messages a follow-up may look back through. */
+const MAX_FOLLOW_UP_LOOKBACK = 6;
+
+/**
+ * "Yes, publish it" names no skill, so it keeps the skills of the last request
+ * that did.
+ */
+function skillsFromEarlier(messages: readonly Message[], index: KeywordIndex): string[] {
+  const earlier = messages.filter((m) => m.role === 'user').slice(-MAX_FOLLOW_UP_LOOKBACK);
+  for (const { content } of earlier.reverse()) {
+    if (typeof content !== 'string') continue;
+    const ids = classifyRequest(content, index).relevantExtensionIds;
+    if (ids.length > 0) return ids;
+  }
+  return [];
+}
+
 // =============================================================================
 // Middleware
 // =============================================================================
@@ -742,6 +774,13 @@ export function createRequestPreprocessorMiddleware(): MessageMiddleware {
       }
 
       const routing = classifyRequest(content, index);
+      if (routing.relevantExtensionIds.length === 0 && index.extensions.length > 0) {
+        const agent = ctx.get<{ getConversation?(): { messages?: readonly Message[] } }>('agent');
+        routing.relevantExtensionIds = skillsFromEarlier(
+          agent?.getConversation?.().messages ?? [],
+          index
+        );
+      }
       ctx.set('routing', routing);
 
       const parts: string[] = [];

@@ -387,6 +387,44 @@ describe('Request Preprocessor', () => {
       }
     });
 
+    describe('with a large skill library', () => {
+      const skill = (name: string, description: string) => ({
+        id: name,
+        name,
+        description: `Use when the user wants to create ${description}`,
+        toolNames: [],
+      });
+      const library = [
+        skill('linkedin-post-writer', 'a LinkedIn post'),
+        skill('linkedin-growth', 'a LinkedIn growth plan'),
+        skill('seo-audit', 'an SEO audit of a website'),
+        ...Array.from({ length: 40 }, (_, i) => skill(`other-${i}`, `thing number${i}`)),
+      ];
+      const pick = (message: string) =>
+        classifyRequest(message, buildTestIndex(library)).relevantExtensionIds;
+
+      it('adds nothing for a greeting or an empty message', () => {
+        expect(pick('hi')).toEqual([]);
+        expect(pick('good morning')).toEqual([]);
+        expect(pick('')).toEqual([]);
+      });
+
+      it('finds a skill named in a short message', () => {
+        expect(pick('seo audit')).toEqual(['seo-audit']);
+      });
+
+      it('puts the best match first', () => {
+        expect(pick('write a linkedin post about quantum computers')[0]).toBe(
+          'linkedin-post-writer'
+        );
+      });
+
+      it('does not pick skills by words they all share, or at random', () => {
+        expect(pick('create something the user wants today')).toEqual([]);
+        expect(pick('tell me a story about dragons')).toEqual([]);
+      });
+    });
+
     it('handles empty message', () => {
       const index = buildTestIndex(testExtensions);
       const routing = classifyRequest('', index);
@@ -658,6 +696,35 @@ describe('createRequestPreprocessorMiddleware', () => {
 
     // DB called only once — second call uses cache
     expect(mockCustomDataRepoInst.listTables).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps the skill of the last request when a follow-up names none', async () => {
+    const names = ['company-blog', 'weather', 'recipes', 'invoices', 'translation', 'travel'];
+    mockGetExtensionService.mockReturnValue({
+      getEnabledMetadata: () =>
+        names.map((id) => ({
+          id,
+          name: id,
+          description: id,
+          format: 'agentskills',
+          toolNames: [],
+        })),
+    } as never);
+    const followUp = async (...earlier: string[]) => {
+      const messages = earlier.map((content) => ({ role: 'user', content }));
+      const set = vi.fn();
+      const ctx = { set, get: () => ({ getConversation: () => ({ messages }) }) };
+      await createRequestPreprocessorMiddleware()(
+        { content: 'yes, publish it now' } as any,
+        ctx as any,
+        vi.fn()
+      );
+      return set.mock.calls[0]![1].relevantExtensionIds;
+    };
+
+    expect(await followUp('write a blog about web security', 'ok')).toEqual(['company-blog']);
+    expect(await followUp('hello')).toEqual([]);
+    expect(await followUp()).toEqual([]);
   });
 
   // ---- Extension service integration (covers getIndexAsync extension path) ----
