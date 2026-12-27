@@ -11,6 +11,7 @@ import { getLog } from '../services/get-log.js';
 import { getErrorMessage } from '../services/error-utils.js';
 import { CORE_TOOLS, CORE_EXECUTORS } from './tools/core/index.js';
 import { getExecContext } from './exec-context.js';
+import { toolPicture } from './tool-pictures.js';
 
 const log = getLog('ToolRegistry');
 
@@ -831,6 +832,7 @@ export class ToolRegistry {
       toolCallId: toolCall.id,
       content,
       isError: result.value.isError,
+      picture: toolPicture(result.value.metadata),
     };
   }
 

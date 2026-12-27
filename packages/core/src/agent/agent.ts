@@ -17,12 +17,14 @@ import type {
   StreamChunk,
   ToolDefinition,
   ToolCall,
+  ToolResult,
   ModelConfig,
 } from './types.js';
 import { type IProvider, createProvider } from './provider.js';
 import { ToolRegistry, registerCoreTools } from './tools.js';
 import type { ConversationMemory } from './memory.js';
 import { createMemory } from './memory.js';
+import { modelSeesPictures, withToolPicture } from './tool-pictures.js';
 import { getErrorMessage } from '../services/error-utils.js';
 
 /**
@@ -313,7 +315,12 @@ export class Agent {
       }
 
       // Get context messages
-      const messages = this.memory.getFullContext(this.state.conversation.id);
+      const messages = withToolPicture(this.memory.getFullContext(this.state.conversation.id), () =>
+        modelSeesPictures(
+          this.config.provider.id ?? this.config.provider.provider,
+          this.config.model.model
+        )
+      );
 
       // Guard: providers require at least one message. If the context is empty
       // (conversation lost or no messages added), fail fast with a clear error
@@ -431,7 +438,7 @@ export class Agent {
         }
 
         // Execute approved tool calls with callbacks
-        const executionResults: { toolCallId: string; content: string; isError: boolean }[] = [];
+        const executionResults: ToolResult[] = [];
         if (approvedToolCalls.length > 0) {
           // Execute in parallel but with callbacks
           const execPromises = approvedToolCalls.map(async (toolCall) => {
@@ -466,6 +473,7 @@ export class Agent {
               toolCallId: result.toolCallId,
               content: result.content,
               isError: result.isError ?? false,
+              ...(result.picture && { picture: result.picture }),
             };
           });
 

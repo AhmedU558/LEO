@@ -99,12 +99,25 @@ function pcFoldersSection(userId: string): string {
   ].join('\n');
 }
 
+/** Names the tools, so models call them without searching first. */
+const APPS_SECTION =
+  process.platform === 'win32'
+    ? "\n\n## The user's apps\nYou can use Windows apps on the user's PC: " +
+      'use_tool("open_app", {app}), use_tool("read_app", {app}), ' +
+      'use_tool("use_app", {app, steps: [{do: "click", name}, {do: "type", name, text}, {do: "keys", keys}]}). ' +
+      'You already know these, so do not search first. LEO asks the user by itself when needed. ' +
+      'Websites need the Chrome tools.'
+    : '';
+
 /** The system prompt with the current folders in it, replacing any earlier list. */
 export function withPcFoldersPrompt(prompt: string, userId: string): string {
-  const rest = prompt.replace(/\n\n## The user's PC folders[\s\S]*?(?=\n\n## [^#]|$)/g, '');
+  const rest = prompt.replace(
+    /\n\n## The user's (?:PC folders|apps)[\s\S]*?(?=\n\n## [^#]|$)/g,
+    ''
+  );
   // Later sections are rebuilt for every message, so an addition at the end would be lost.
   const at = rest.indexOf('\n\n## Code Execution');
-  const section = pcFoldersSection(userId);
+  const section = pcFoldersSection(userId) + APPS_SECTION;
   return at < 0 ? rest + section : rest.slice(0, at) + section + rest.slice(at);
 }
 

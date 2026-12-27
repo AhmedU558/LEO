@@ -67,6 +67,8 @@ import {
   executeSocialTool,
   PC_TOOLS,
   executePcTool,
+  DESKTOP_TOOLS,
+  executeDesktopTool,
   CANVAS_TOOLS,
   executeCanvasTool,
   BROWSER_TOOLS,
@@ -168,6 +170,12 @@ export function registerGatewayTools(tools: ToolRegistry, userId: string, trace:
       // Commands on the user's PC, each one approved in the chat window.
       definitions: PC_TOOLS,
       executor: executePcTool as ToolExecutor,
+      needsUserId: true,
+    },
+    {
+      // The user's own apps, allowed once per app in a chat.
+      definitions: DESKTOP_TOOLS,
+      executor: executeDesktopTool as ToolExecutor,
       needsUserId: true,
     },
     {

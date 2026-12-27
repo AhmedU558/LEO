@@ -8,6 +8,7 @@ const {
   TimeoutError,
   InternalError: _InternalError,
   ValidationError: _ValidationError,
+  InternalError,
 } = await import('../types/errors.js');
 const { ok, err } = await import('../types/result.js');
 
@@ -294,6 +295,36 @@ describe('withRetry', () => {
       expect((caughtError as Error).message).toBe('ECONNRESET');
       // 1 initial + 1 retry = 2 calls
       expect(operation).toHaveBeenCalledTimes(2);
+    });
+  });
+
+  describe('waits a provider asks for', () => {
+    const limited = (wait: string) =>
+      err(new InternalError(`API error: 429 - Rate limit reached. Please try again in ${wait}.`));
+
+    it('waits that long instead of the shorter backoff', async () => {
+      const onRetry = vi.fn();
+      const operation = vi.fn().mockResolvedValueOnce(limited('11.85s')).mockResolvedValue(ok('x'));
+      const promise = withRetry(operation, { onRetry });
+      await vi.advanceTimersByTimeAsync(11_000);
+      expect(operation).toHaveBeenCalledTimes(1);
+      await vi.advanceTimersByTimeAsync(2_000);
+      expect(await promise).toEqual(ok('x'));
+      expect(onRetry.mock.calls[0]![2]).toBe(12_350);
+    });
+
+    it('gives up at once when the wait is long, and stops waiting on abort', async () => {
+      const daily = vi.fn().mockResolvedValue(limited('14m2.5s'));
+      expect((await withRetry(daily)).ok).toBe(false);
+      expect(daily).toHaveBeenCalledTimes(1);
+
+      const stop = new AbortController();
+      const operation = vi.fn().mockResolvedValueOnce(limited('50s')).mockResolvedValue(ok('x'));
+      const promise = withRetry(operation, { signal: stop.signal });
+      await vi.advanceTimersByTimeAsync(10);
+      stop.abort();
+      await vi.advanceTimersByTimeAsync(0);
+      expect(await promise).toEqual(ok('x'));
     });
   });
 

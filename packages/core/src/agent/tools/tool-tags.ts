@@ -442,6 +442,10 @@ export const TOOL_SEARCH_TAGS: Record<string, readonly string[]> = {
   // THE USER'S PC (folders they chose, commands they approve)
   // ─────────────────────────────────────────────
   list_pc_folders: ['pc', 'computer', 'laptop', 'folder', 'folders', 'documents', 'my files'],
+  list_apps: ['app', 'apps', 'program', 'window', 'open', 'installed', 'desktop', 'pc', 'windows'],
+  open_app: ['open', 'launch', 'start', 'app', 'program', 'desktop', 'calculator', 'notepad', 'pc'],
+  read_app: ['read', 'look', 'see', 'app', 'window', 'screen', 'buttons', 'desktop', 'pc'],
+  use_app: ['click', 'type', 'press', 'shortcut', 'app', 'window', 'desktop', 'control', 'pc'],
   run_command: [
     'run',
     'command',

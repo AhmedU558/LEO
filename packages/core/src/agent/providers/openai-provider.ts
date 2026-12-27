@@ -371,21 +371,24 @@ export class OpenAIProvider extends BaseProvider {
       // Retry the initial fetch for transient errors (429, 5xx, network).
       // Once streaming begins (first chunk yielded), no more retries.
       // Uses withRetry (same as complete()) — mocked in tests to skip delays.
-      const fetchResult = await withRetry(async () => {
-        const resp = await fetch(`${this.config.baseUrl}/chat/completions`, streamFetchOpts);
-        this.clearRequestTimeout();
+      const fetchResult = await withRetry(
+        async () => {
+          const resp = await fetch(`${this.config.baseUrl}/chat/completions`, streamFetchOpts);
+          this.clearRequestTimeout();
 
-        if (!resp.ok || !resp.body) {
-          const errorText = await resp.text().catch(() => '');
-          return err(
-            new InternalError(
-              `OpenAI stream error: ${resp.status}${errorText ? ` - ${errorText}` : ''}`
-            )
-          );
-        }
+          if (!resp.ok || !resp.body) {
+            const errorText = await resp.text().catch(() => '');
+            return err(
+              new InternalError(
+                `OpenAI stream error: ${resp.status}${errorText ? ` - ${errorText}` : ''}`
+              )
+            );
+          }
 
-        return ok(resp as unknown);
-      }, DEFAULT_RETRY_CONFIG);
+          return ok(resp as unknown);
+        },
+        { ...DEFAULT_RETRY_CONFIG, signal: streamFetchOpts.signal ?? undefined }
+      );
 
       if (!fetchResult.ok) {
         const fetchError =

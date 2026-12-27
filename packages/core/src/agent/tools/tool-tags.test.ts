@@ -1072,12 +1072,13 @@ describe('TOOL_SEARCH_TAGS — aggregate statistics', () => {
     }
   });
 
-  it('the exact tool count matches the source (234 tools)', () => {
+  it('the exact tool count matches the source (238 tools)', () => {
     // Total entry count is asserted; specific category breakdowns change as
     // tools are added/removed. Keep this assertion in sync with TOOL_SEARCH_TAGS.
     // 226 -> 230: added claw_save_skill, claw_recall_skill, browser_accessibility_tree, claw_execute.
     // 230 -> 232: added browser_navigate_back, browser_hover.
     // 232 -> 234: added list_pc_folders, run_command.
-    expect(Object.keys(TOOL_SEARCH_TAGS).length).toBe(234);
+    // 234 -> 238: added list_apps, open_app, read_app, use_app.
+    expect(Object.keys(TOOL_SEARCH_TAGS).length).toBe(238);
   });
 });

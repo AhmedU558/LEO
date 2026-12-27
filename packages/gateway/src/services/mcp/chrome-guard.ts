@@ -69,13 +69,13 @@ const FREE_KEYS = new Set([
   'Escape',
 ]);
 
-const SENSITIVE_FIELD =
+export const SENSITIVE_FIELD =
   /passw|passcode|passphrase|\bpin\b|one.?time|\botp\b|verification code|security code|\bcv[vc]\b|card.?(number|no\b)|\biban\b|account.?number|routing.?number|sort.?code|\bssn\b|social security|national id/i;
 
 // ponytail: English only. Unknown buttons ask anyway; only links rely on RISKY.
-const PAY =
+export const PAY =
   /\b(pay|buy|purchase|donate|place (your |the )?order|order now|complete (your |the )?order|send money|transfer (money|funds))\b/i;
-const RISKY =
+export const RISKY =
   /\b(delete|remove|send|post|publish|submit|confirm|unsubscribe|subscribe|log ?out|sign ?out|accept|agree|allow|approve|authori[sz]e|follow|unfollow|like|download)\b/i;
 const RISKY_HREF = /log-?out|sign-?out|unsubscribe|delete|remove/i;
 const FREE_BUTTON =

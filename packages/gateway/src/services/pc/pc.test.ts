@@ -85,7 +85,11 @@ describe('choosing folders', () => {
     expect(once.indexOf(folder)).toBeLessThan(once.indexOf('## Code Execution'));
     expect(withPcFoldersPrompt(once, USER)).toBe(once);
     saved.clear();
-    expect(withPcFoldersPrompt(once, USER)).toBe(start);
+    const without = withPcFoldersPrompt(once, USER);
+    expect(without).not.toContain(folder);
+    expect(without).toBe(withPcFoldersPrompt(start, USER));
+    // The section about apps is only there on Windows.
+    expect(without.replace(/\n\n## The user's apps\n.*/, '')).toBe(start);
   });
 });
 

@@ -23,6 +23,8 @@ const PLAIN_TITLES: Record<string, string> = {
   addon_action: 'Approve add-on action',
   pc_file: 'Approve change on your PC',
   pc_command: 'Approve command on your PC',
+  pc_app: 'Let LEO use an app',
+  pc_app_action: 'Approve action in an app',
 };
 
 const RISK_COLORS: Record<string, string> = {
